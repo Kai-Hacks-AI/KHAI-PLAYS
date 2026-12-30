@@ -1,7 +1,8 @@
 // Puts the files of an authorization into one message, in its order. The same files always give the same message.
 import { createHash } from 'node:crypto';
+import { stringify } from 'yaml';
 import type { Accepted, AcceptedFile } from './accepted.ts';
-import { split, Stop, type Session } from './authorization.ts';
+import { SKILLS, split, Stop, type Session } from './authorization.ts';
 
 export type Message = { text: string; sha256: string; characters: number; /** What stands in place of the program's own words, or null. */ opening: string | null };
 
@@ -22,6 +23,24 @@ function open({ path, bytes }: AcceptedFile): { front: Record<string, unknown>; 
 
 /** The first message to an author: the file as it stands, without its front matter. */
 export const firstMessage = (file: AcceptedFile): Message => asMessage(`${open(file).body}\n`);
+
+/** A text as somebody reads it: under its title, followed by its voice if it has one. What else stands above it is for our tools. */
+function proseOf(front: Record<string, unknown>, body: string): string {
+  const title = line(front.title);
+  const heading = `# ${title}`;
+  const voice = line(front.voice);
+  return [...(!title || body.split('\n')[0].trimEnd() === heading ? [] : [heading]), ...(voice ? [voice] : []), body].join('\n\n');
+}
+
+/** A file as an author gets it. Of a Skill the name and the description stay, because the program finds it by them. */
+export function asProse(file: AcceptedFile): Buffer {
+  if (!file.path.endsWith('.md') || !file.bytes.subarray(0, 4).equals(Buffer.from('---\n'))) return file.bytes;
+  const { front, body } = open(file);
+  if (!file.path.startsWith(`${SKILLS}/`) || !file.path.endsWith('/SKILL.md')) return Buffer.from(`${proseOf(front, body)}\n`);
+  const [name, description] = [line(front.name), line(front.description)];
+  if (!name || !description) throw new Stop(`${file.path} has no name or no description`);
+  return Buffer.from(`---\n${stringify({ name, description }, { lineWidth: 0 })}---\n\n${body}\n`);
+}
 
 /** As long as the texts with which the readers were tested, of which the shortest had 51 words. */
 const LONG_ENOUGH = 50;
@@ -56,11 +75,8 @@ export function layOut({ commissionFolder, files, opening, authorization }: Pick
     const { path } = file;
     const { front, body } = open(file);
     if (path.startsWith(`${commissionFolder}/reading-`)) return body;
-    const title = line(front.title);
-    if (!title) throw new Stop(`${path}: it has no title`);
-    const heading = `# ${title}`;
-    const voice = line(front.voice);
-    return [...(body.split('\n')[0].trimEnd() === heading ? [] : [heading]), ...(voice ? [voice] : []), body].join('\n\n');
+    if (!line(front.title)) throw new Stop(`${path}: it has no title`);
+    return proseOf(front, body);
   });
   return asMessage(`${parts.join('\n\n')}\n`, before);
 }

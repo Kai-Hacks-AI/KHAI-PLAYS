@@ -25,14 +25,14 @@ export type ForWriting = {
   words(session: Pick<Session, 'model' | 'effort'>, conversation: string | null): string[];
   /** Beside what shuts it in: it keeps no memory. */
   variables: Record<string, string>;
-  /** What a line says of the program itself, before it asks the model, or null for any other line. */
-  greets(line: string): Ran | null;
+  /** What a line says of the program itself, before it asks the model, or null for any other line. `skill` is the one that was offered. */
+  greets(line: string, skill: string): Ran | null;
   /** Whether this line holds the first words of the model. Then the first request is on record. */
   speaks(line: string): boolean;
   /** Its own records of what it sent, as far as they are written. */
   records(room: Room): Record<string, any>[];
   /** What really ran, the conversation, and whether the message ended well as far as the program tells. */
-  read(output: string, room: Room): { answer: string; ran: Ran | null; conversation: string | null; good: boolean; remarks: string[] };
+  read(output: string, room: Room, skill: string): { answer: string; ran: Ran | null; conversation: string | null; good: boolean; remarks: string[] };
 };
 
 export type Adapter = {

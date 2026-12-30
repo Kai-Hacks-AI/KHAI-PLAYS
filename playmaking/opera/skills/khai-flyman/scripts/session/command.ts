@@ -18,7 +18,7 @@ import { refusePlace } from './room.ts';
 import { check, publish, setUp, start, type Stage } from './session.ts';
 import { tryOut } from './try-out.ts';
 import { checkWriting, giveBack, setUpWriting, startWriting } from './writing.ts';
-import { invented, tryWriting } from './writing-trial.ts';
+import { invented, TRIAL_SKILL, tryWriting } from './writing-trial.ts';
 
 const HELP = `khai-plays machine [--clone <folder>] [--rooms <folder>] [--programs <folder>]
     where things lie on this computer, and what is missing
@@ -35,7 +35,7 @@ khai-plays session <unit> <authorization> setup [--tale <folder>] [--reserve]
 khai-plays session <unit> <authorization> start
     the session itself. It asks the model, and it can't be done twice
 khai-plays session <unit> <authorization> return [--seen <SHA-256>]
-    runs the format checks on what the author made. If they find something, exactly their output goes to the author, at most three times
+    makes the finished files out of the author's pages. What the Skill finds in the prose goes to the author, at most three times
 khai-plays session <unit> <authorization> record <worktree>
     puts the public page about the session into a worktree
 
@@ -134,7 +134,7 @@ async function main([what, ...words]: string[]): Promise<number> {
     needNode24(process.versions.node);
     const adapter = adapterFor(plain[0])!;
     const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: plain[1], minutes: 1, instructions: null, layout: 'texts', message: [] };
-    if (forAuthor) return await tryWriting(stage(), adapter, session, invented(NEUTRAL), say) ? 0 : 1;
+    if (forAuthor) return await tryWriting(stage(), adapter, { ...session, skill: TRIAL_SKILL }, invented(NEUTRAL), say) ? 0 : 1;
     return await tryOut(stage(), adapter, session, asMessage('Læs teksten, og skriv, hvad du ser.\n\n# Et hus\n\nHuset er åbent til søndag. «Kom ind!»\n')) ? 0 : 1;
   }
   if (what === 'dry-run' && plain.length === 4 && adapterFor(plain[0]) && EFFORTS.includes(plain[3])) {

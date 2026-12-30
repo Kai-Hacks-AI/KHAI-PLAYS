@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -7,10 +7,10 @@ import { Stop } from './authorization.ts';
 import { claudeCode } from './claude-code.ts';
 import { codex } from './codex.ts';
 import { dryRunForWriting } from './dry-run.ts';
-import { emptyFolder, folder, inventedLogin, sha256, unit } from './fixture.ts';
+import { emptyFolder, folder, git, inventedLogin, page, sha256, unit } from './fixture.ts';
 import { publish, type Stage } from './session.ts';
 import { checkWriting, giveBack, setUpWriting, startWriting } from './writing.ts';
-import { brief, first, inputs, program, says, SKILL_FOLDER, writingStage, type WritingForm } from './writing-fixture.ts';
+import { behind, brief, first, inputs, playwright, readOf, says, SKILL_FOLDER, target, writingStage, type Invented, type WritingForm } from './writing-fixture.ts';
 
 const fake = fileURLToPath(new URL('./fake-writer.ts', import.meta.url));
 const stops = (words: RegExp) => (error: unknown) => error instanceof Stop && words.test(error.message) || assert.fail(String(error));
@@ -43,9 +43,11 @@ test('a session from the yes to the record, with the checks given back once', as
   const one = house(t);
   setUpWriting(one.on, unit, id);
   assert.equal(one.inRoom('message.txt'), `Read ${brief} and write the text that it asks for. Use the khai-playwright Skill.\n`);
-  assert.equal(one.inRoom('work/.claude/skills/khai-playwright/SKILL.md'), inputs[`${SKILL_FOLDER}/SKILL.md`]);
+  assert.equal(one.inRoom('work/.claude/skills/khai-playwright/SKILL.md'), '---\nname: khai-playwright\ndescription: Writes a text of a house.\n---\n\nRead references/position.md first.\n', 'the program finds it by these two, and the rest is prose');
+  assert.equal(one.inRoom(`work/${brief}`), `# Opgave\n\nSkriv en fortæller, ${target}.\n`);
+  assert.equal(one.inRoom('work/patterns/language/engine.md'), '# Engine\n\nWords.\n');
   assert.equal(existsSync(join(one.room, 'work', 'playmaking')), false);
-  assert.equal(existsSync(join(one.room, 'work/.claude/skills/khai-playwright/scripts')), false);
+  assert.deepEqual(readdirSync(join(one.room, 'work/.claude/skills/khai-playwright')).sort(), ['SKILL.md', 'references']);
   await startWriting(one.on, unit, id);
   assert.equal(one.inRoom('work/playhouses/andersen/company/second.md'), 'Først kommer teksten.\n');
   assert.equal(one.inRoom('turn-1/answer.md'), 'I have written it. Nothing was missing.');
@@ -167,6 +169,7 @@ test('the runner checks the text itself, sends exactly what the checks say about
   assert.equal(one.inRoom('turn-3/message.txt'), says('Siden'));
   assert.equal(await giveBack(one.on, unit, id), true);
   await assert.rejects(giveBack(one.on, unit, id), stops(/no further message/));
+  assert.match(one.lines.join('\n'), /as it is/);
   assert.equal(existsSync(join(one.room, 'turn-5')), false);
   assert.deepEqual([2, 3, 4].map(number => one.turn(number).message), [says('Først'), says('Siden'), says('Siden')].map(sha256));
 });
@@ -186,34 +189,170 @@ test('a text with one changed or added line is no longer the author\'s, and noth
   assert.equal(existsSync(join(one.room, 'turn-2')), false);
 });
 
-test('a text that passes sends nothing and uses no message', async t => {
+const made = (one: House, path = target) => one.inRoom(`made/${path}`);
+const guidIn = (file: string) => /^guid: ([0-9a-f-]{36})$/m.exec(file)?.[1];
+
+test('a page that passes becomes a file beside the author\'s folder, sends nothing and uses no message', async t => {
   const one = house(t);
   await go(one);
   one.now.mode = 'mends it';
   assert.equal(await giveBack(one.on, unit, id), true);
+  assert.equal(existsSync(join(one.room, 'made', target)), false, 'a page without a heading makes no file');
+  assert.match(one.record(), /not made yet/);
   one.lines.length = 0;
   assert.equal(await giveBack(one.on, unit, id), false);
-  assert.match(one.lines.join('\n'), /second\.md: passed\.[\s\S]*Nothing goes to the author/);
+  assert.match(one.lines.join('\n'), /finds nothing\. Nothing goes to the author/);
   assert.equal(existsSync(join(one.room, 'turn-3')), false);
+  const guid = guidIn(made(one));
+  assert.equal(made(one), `---\ntitle: Først kommer teksten.\ntype: position\nlanguage: da\nowner: ${unit}/playhouse.md\nguid: ${guid}\n---\n`);
+  assert.equal(one.inRoom(`work/${target}`), '# Først kommer teksten.\n', 'the page stays as the author left it');
+  assert.ok(one.lines.join('\n').includes(join(one.room, 'made', ...target.split('/'))));
+  const row = `\`${target}\` \\| \`${sha256(one.inRoom(`work/${target}`))}\` \\| \`${sha256(made(one))}\``;
+  assert.match(one.record(), new RegExp(row), 'the record names both');
+  assert.ok(!one.record().includes(guid!));
+  await giveBack(one.on, unit, id);
+  assert.equal(guidIn(made(one)), guid, 'a text keeps its number');
 });
 
-test('without a text of the house there is nothing to check, and notes beside it are left alone', async t => {
+test('a finding about the prose comes back with the line of the author\'s own page', async t => {
+  const one = house(t, 'leaves a gap');
+  await go(one);
+  assert.equal(await giveBack(one.on, unit, id), true);
+  assert.equal(one.inRoom('turn-2/message.txt'), `${target}:4: Here something is missing.\n`);
+  await untilNoneIsLeft(one);
+  assert.equal(made(one).split('\n').indexOf('GAP') + 1, 10, 'and in the file it is another one');
+});
+
+/** Everything that lies in the folder from which is delivered. */
+const forDelivery = (one: House) => existsSync(join(one.room, 'made')) ? readdirSync(join(one.room, 'made'), { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).map(({ name }) => name) : [];
+
+/** Gives back what is found until no message is left. Then the last file stays, as it is. */
+async function untilNoneIsLeft(one: House) {
+  while (!existsSync(join(one.room, 'turn-4'))) assert.equal(await giveBack(one.on, unit, id), true);
+  await assert.rejects(giveBack(one.on, unit, id), stops(/no further message/));
+}
+
+/** A session with a finding, so that a file was made of the first page and a second message went out, in which the author did `then`. */
+async function revised(t: TestContext, then: string) {
+  const one = house(t, 'leaves a gap');
+  await go(one);
+  one.now.mode = then;
+  assert.equal(await giveBack(one.on, unit, id), true);
+  assert.match(one.lines.join('\n'), /  made: .*second\.md/, 'a file was made of the first page');
+  assert.deepEqual(forDelivery(one), [], 'as soon as the author has the word again, the file of the old page is gone');
+  one.lines.length = 0;
+  return one;
+}
+
+test('no file of an older page stays when the new page can\'t be made into one', async t => {
+  const one = await revised(t, 'takes the heading away');
+  one.now.mode = 'mends it';
+  assert.equal(await giveBack(one.on, unit, id), true);
+  assert.doesNotMatch(one.lines.join('\n'), /  made: /);
+  assert.deepEqual(forDelivery(one), []);
+  assert.match(one.record(), /not made yet/);
+  assert.equal(await giveBack(one.on, unit, id), true, 'the gap is still there');
+  assert.deepEqual(forDelivery(one), []);
+});
+
+test('no file stays when the author has taken the page away', async t => {
+  const one = await revised(t, 'removes the page');
+  await assert.rejects(giveBack(one.on, unit, id), stops(/second\.md is not there/));
+  assert.deepEqual(forDelivery(one), []);
+  assert.match(one.record(), /## What the author made[\s\S]*\nNothing\.\n/);
+});
+
+test('what somebody else put into the folder for delivery doesn\'t stay either', async t => {
+  const one = house(t, 'writes it well');
+  await go(one);
+  await giveBack(one.on, unit, id);
+  writeFileSync(join(one.room, 'made', 'old.md'), 'Old.\n');
+  await giveBack(one.on, unit, id);
+  assert.deepEqual(forDelivery(one), ['second.md']);
+});
+
+test('a text keeps its number over several messages, although its file is made anew', async t => {
+  const one = house(t, 'writes it well');
+  await go(one);
+  await giveBack(one.on, unit, id);
+  const guid = guidIn(made(one));
+  rmSync(join(one.room, 'made'), { recursive: true });
+  await giveBack(one.on, unit, id);
+  assert.equal(guidIn(made(one)), guid);
+});
+
+test('a fault in the technical lines is ours: the author hears nothing and loses no message', async t => {
+  const stony: Invented = { ...playwright, lines: { ...playwright.lines, soil: { from: 'brief' } } };
+  const with_ = (soil: string) => ({ ...behind(stony), [brief]: page('Opgave', `Skriv en fortæller, ${target}.`, `position_front_matter:\n  language: da\n  soil: ${soil}\n`) });
+  const more = with_('stone');
+  const one = house(t, 'leaves a gap', { inputs: Object.entries({ ...inputs, [brief]: more[brief] }).map(([path, text]) => [path, sha256(text)]) }, more);
+  await go(one);
+  await assert.rejects(giveBack(one.on, unit, id), stops(/second\.md:\d+: Nothing grows on stone\.[\s\S]*ours/));
+  assert.deepEqual(forDelivery(one), [], 'a file with a fault of ours is none to deliver');
+  assert.match(one.record(), /not made yet/);
+  assert.equal(existsSync(join(one.room, 'turn-2')), false);
+});
+
+test('without the text that was asked for there is nothing to check, and notes beside it are named and left alone', async t => {
   const one = house(t, 'writes elsewhere');
   await go(one);
-  await assert.rejects(giveBack(one.on, unit, id), stops(/made no text of playhouses\/andersen/));
+  await assert.rejects(giveBack(one.on, unit, id), stops(/second\.md is not there/));
+  assert.match(one.lines.join('\n'), /notes\.md/);
 });
 
-test('checks that can\'t run stop the session before an author writes', async t => {
-  for (const [path, text, says] of [
-    ['package-lock.json', '{"packages":{"node_modules/tool":{"version":"2.0.0","integrity":"sha512-other"}}}', /other packages than this runner has: tool/],
-    ['scripts/check-object.ts', 'throw new Error("no");\nprocess.exitCode = 1;\n', /something beside the author's files/], ['scripts/check-object.ts', 'process.exitCode = 3;\n', /check-object\.ts itself failed/],
-    ['scripts/check-object.ts', '', /find nothing in a text without any form/], ['scripts/check-object.ts', 'console.log("see playhouses/grimm/x.md"); process.exitCode = 1;\n', /something beside the author's files/],
-  ] as const) {
-    const one = house(t, 'good', {}, { [`${SKILL_FOLDER}/${path}`]: text });
-    await assert.rejects(async () => { setUpWriting(one.on, unit, id); }, stops(says), text);
-    assert.equal(existsSync(one.room), false);
+test('a folder may be asked for, and every page in it becomes a file of the same type', async t => {
+  const one = house(t, 'writes it well', { makes: [{ path: `${unit}/company/`, type: 'position', owner: 'null' }] });
+  await go(one);
+  assert.equal(await giveBack(one.on, unit, id), false);
+  assert.match(made(one), /^type: position$/m);
+  assert.doesNotMatch(made(one), /owner/, 'nobody owns it, and the authorization says so');
+});
+
+test('whatever is missing for a file stops the session before an author writes', async t => {
+  const other = (skill: Partial<Invented>, more: Record<string, string> = {}) => ({ ...behind({ ...playwright, ...skill }), ...more });
+  const at = (path: string) => `${SKILL_FOLDER}/${path}`;
+  const cases: [string, Partial<WritingForm>, Record<string, string>, RegExp][] = [
+    ['another package', {}, { [at('package-lock.json')]: '{"packages":{"node_modules/tool":{"version":"2.0.0","integrity":"sha512-other"}}}' }, /other packages than this runner has: tool/],
+    ['a command that fails', {}, { [at('scripts/for-the-runner.ts')]: 'throw new Error("no");\n' }, /khai-playwright itself failed/],
+    ['a command that finds nothing', {}, { [at('scripts/for-the-runner.ts')]: 'console.log(JSON.stringify({ schema: "kaal-shares/result@1", tool: "x", kind: "deterministic", execution: "COMPLETED", diagnostics: [], outcome: "PASS", detail: { findings: [], file: "", pageLines: [1] } }));\n' }, /finds nothing in a page without any form/],
+    ['another contract', {}, { [at('runner.json')]: '{"contract":2}' }, /contract/],
+    ['a command outside the Skill', {}, { [at('runner.json')]: '{"contract":1,"command":"../x.ts","types":{}}' }, /command/],
+    ['a type it doesn\'t know', { makes: [{ path: target, type: 'opera', owner: 'null' }] }, {}, /khai-playwright has no type opera/],
+    ['a type it can\'t make', { makes: [{ path: target, type: 'scroll', owner: 'null' }] }, {}, /can't make a scroll/],
+    ['a value that the brief leaves out', {}, other({ lines: { ...playwright.lines, soil: { from: 'brief' } } }), /the brief doesn't say soil/],
+    ['a value that the authorization leaves out', { makes: [{ path: target, type: 'position' }] }, {}, /the authorization doesn't say owner/],
+    ['a value that nobody asks for', { makes: [{ path: target, type: 'position', owner: 'null', colour: 'blue' }] }, {}, /colour/],
+    ['a text that the brief doesn\'t name', { makes: [{ path: `${unit}/company/third.md`, type: 'position', owner: 'null' }] }, {}, /third\.md stands neither/],
+    ['more than the Skill lets an author read', {}, other({ gets: ['playhouses/'] }), /khai-playwright doesn't let an author read patterns\/language\/engine\.md/],
+  ];
+  for (const [name, form, more, says] of cases) {
+    const one = house(t, 'good', form, more);
+    assert.throws(() => setUpWriting(one.on, unit, id), stops(says), name);
+    assert.equal(existsSync(one.room), false, name);
   }
-  assert.ok(Object.keys(program).length);
+});
+
+test('a second Skill, with a type and technical lines of its own, goes through a whole session', async t => {
+  const gardener: Invented = { name: 'khai-gardener', type: 'bed', lines: { title: { from: 'page' }, type: { from: 'type' }, soil: { from: 'brief' }, gardener: { from: 'authorization' }, tag: { from: 'new' } } };
+  const bed = `${unit}/garden/roses.md`;
+  const asked = page('Opgave', `Anlæg et bed, ${bed}.`, 'bed_front_matter:\n  soil: clay\n');
+  const reads = { [brief]: asked, ...readOf(gardener) };
+  const one = house(t, 'leaves a gap', { skill: gardener.name, makes: [{ path: bed, type: 'bed', gardener: 'Anna' }], inputs: Object.entries(reads).map(([path, text]) => [path, sha256(text)]) }, { ...reads, ...behind(gardener) });
+  assert.equal(await checkWriting(one.on, unit, id), true, one.lines.join('\n'));
+  await go(one);
+  assert.equal(await giveBack(one.on, unit, id), true);
+  assert.equal(one.inRoom('turn-2/message.txt'), `${bed}:4: Here something is missing.\n`);
+  await untilNoneIsLeft(one);
+  const tag = /^tag: ([0-9a-f-]{36})$/m.exec(made(one, bed))?.[1];
+  assert.equal(made(one, bed), `---\ntitle: Siden\ntype: bed\nsoil: clay\ngardener: Anna\ntag: ${tag}\n---\n\nEn linje.\nGAP\n`);
+  assert.match(one.record(), /Skills beside khai-gardener/);
+  assert.ok(existsSync(join(one.room, 'work/.claude/skills/khai-gardener/references/bed.md')));
+  assert.ok(git(one.github.github, 'log', '--oneline').length);
+});
+
+test('the runner names no Skill, no type and no check', () => {
+  const here = fileURLToPath(new URL('.', import.meta.url));
+  for (const name of readdirSync(here).filter(one => /^[a-z-]+\.ts$/.test(one) && !/fixture|fake/.test(one))) assert.doesNotMatch(readFileSync(join(here, name), 'utf8'), /khai-(?!plays|flyman|trial)[a-z]+['"/`]|persona|check-object/i, name);
 });
 
 test('an answer in another conversation ends it', async t => {

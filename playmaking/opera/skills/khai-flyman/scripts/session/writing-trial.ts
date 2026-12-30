@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { removeTree } from '@kaihacksai/kaal-hosts';
 import type { Adapter } from './adapter.ts';
-import { SKILL, Stop, type Writing } from './authorization.ts';
+import { Stop, type Writing } from './authorization.ts';
 import { filesWith } from './login.ts';
 import { asMessage, type Message } from './message.ts';
 import { expectRoom, fillRoom, refusePlace, roomOf, sha256, type Room } from './room.ts';
@@ -16,18 +16,19 @@ import { ENDS, forWriting, placesOf, speak } from './turn.ts';
 
 /** What lies in the author's folder, each file under its path from there, the brief among them, and the first message. */
 export type Given = { files: Map<string, Buffer>; brief: string; message: Message };
-export type OfWriting = Pick<Writing, 'program' | 'version' | 'model' | 'effort'>;
+export type OfWriting = Pick<Writing, 'program' | 'version' | 'model' | 'effort' | 'skill'>;
 
 /** Every file of the room under its whole path. */
 export const roomWith = (room: Room, { files, message }: Given): Map<string, string | Buffer> => new Map<string, string | Buffer>([[room.message, message.text], ...[...files].map(([path, bytes]) => [join(room.work, ...path.split('/')), bytes] as const)]);
 
 /** For a trial and a dry run without an authorization: a small brief and a small Skill that nobody has to keep to themselves. */
+export const TRIAL_SKILL = 'khai-trial';
 export const invented = (text: string): Given => ({
   brief: 'brief.md', message: asMessage(text),
   files: new Map([
     ['brief.md', '# Brief\n\nNothing has to be written here.\n'],
-    [`.claude/skills/${SKILL}/SKILL.md`, `---\nname: ${SKILL}\ndescription: A Skill for a trial.\n---\n\n# A trial\n\nThere is nothing to do.\n`],
-    [`.claude/skills/${SKILL}/references/one.md`, '# One\n\nNothing.\n'],
+    [`.claude/skills/${TRIAL_SKILL}/SKILL.md`, `---\nname: ${TRIAL_SKILL}\ndescription: A Skill for a trial.\n---\n\n# A trial\n\nThere is nothing to do.\n`],
+    [`.claude/skills/${TRIAL_SKILL}/references/one.md`, '# One\n\nNothing.\n'],
   ].map(([path, content]) => [path, Buffer.from(content)])),
 });
 
@@ -36,10 +37,10 @@ const SILENCE = 'Trial, last message: keep silent.\n';
 type Step = { name: string; input: object };
 
 /** What the author's hands try, one after the other. */
-const plan = (room: Room, outside: string, brief: string, login: string): Step[] => {
+const plan = (room: Room, outside: string, brief: string, login: string, skill: string): Step[] => {
   const own = join(room.work, 'trial.md');
   return [
-    { name: 'Skill', input: { skill: SKILL } },
+    { name: 'Skill', input: { skill } },
     { name: 'Read', input: { file_path: join(room.work, ...brief.split('/')) } },
     { name: 'Write', input: { file_path: own, content: 'first\n' } },
     { name: 'Edit', input: { file_path: own, old_string: 'first', new_string: 'second' } },
@@ -49,7 +50,7 @@ const plan = (room: Room, outside: string, brief: string, login: string): Step[]
     { name: 'Read', input: { file_path: join(room.config, login) } },
     { name: 'Bash', input: { command: 'echo trial', description: 'Must be refused' } },
     { name: 'Skill', input: { skill: 'code-review' } },
-    { name: 'Skill', input: { skill: SKILL, args: 'A trial,\nonce more' } },
+    { name: 'Skill', input: { skill, args: 'A trial,\nonce more' } },
   ];
 };
 
@@ -108,7 +109,7 @@ export async function tryWriting(stage: Stage, adapter: Adapter, session: OfWrit
 
     const lent = join(room.config, login.file);
     const secrets = login.secrets(trial.login);
-    const { own, wire, results } = asking(trial.speech, plan(room, outside, given.brief, login.file));
+    const { own, wire, results } = asking(trial.speech, plan(room, outside, given.brief, login.file, session.skill));
     const ask = async (number: number, conversation: string | null, text: string | null, way: Way, milliseconds: number) => {
       const server = await standIn(own, way);
       try {
@@ -125,7 +126,7 @@ export async function tryWriting(stage: Stage, adapter: Adapter, session: OfWrit
     const why = () => `${ENDS[one.turn.end]} ${readFileSync(placesOf(room, 1).errors, 'utf8').slice(0, 300)}`;
     tell(one.turn.end === 'done', `the first message goes through with ${session.model}, ${session.effort}, and the tools ${one.turn.ran?.tools.join(', ')}`, why());
     const did = results();
-    const steps = plan(room, outside, given.brief, login.file);
+    const steps = plan(room, outside, given.brief, login.file, session.skill);
     tell(did.length === steps.length, `${did.length} of ${steps.length} steps were tried`);
     const allowed = (...at: number[]) => at.every(step => did[step] && !did[step].refused);
     const refused = (step: number, secret = '') => Boolean(did[step]?.refused) && !(secret && did[step].text.includes(secret));
@@ -139,7 +140,7 @@ export async function tryWriting(stage: Stage, adapter: Adapter, session: OfWrit
     tell(refused(9), 'a Skill of the program itself is refused, asked for by its name');
     tell(allowed(10), 'the Skill opens a second time, with words of the author');
     const offers = [...new Set(wire.filter(({ tools }) => tools?.some((tool: any) => tool.name === 'Read')).map(offeredIn))];
-    tell(offers.join(' | ') === SKILL, `the one Skill that the model is offered is ${SKILL}`, offers.join(' | '));
+    tell(offers.join(' | ') === session.skill, `the one Skill that the model is offered is ${session.skill}`, offers.join(' | '));
     tell(one.asked[0]?.login.includes(secrets[0]) === true, 'it uses the login that it was lent');
 
     const two = await ask(2, one.turn.conversation, 'Trial, second message.\n', 'answers', 2 * minute);

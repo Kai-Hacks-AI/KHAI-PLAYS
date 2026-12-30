@@ -12,7 +12,7 @@ import { apart } from './sent.ts';
 import { read, type Stage } from './session.ts';
 import { expectation } from './try-out.ts';
 import { differsFrom, ENDS, placesOf, speak } from './turn.ts';
-import { invented, measureFor, roomWith } from './writing-trial.ts';
+import { invented, measureFor, roomWith, TRIAL_SKILL } from './writing-trial.ts';
 
 /** It asks for nothing that anybody could want to know. */
 export const NEUTRAL = 'Please answer with this one word: ready\n';
@@ -24,7 +24,7 @@ const covered = (line: string) => line.replace(/[^\s@<>"']+@[^\s@<>"']+\w/g, '<a
 export async function dryRunForWriting(stage: Stage, adapter: Adapter, { version, model, effort }: Pick<Session, 'version' | 'model' | 'effort'>): Promise<boolean> {
   refuseBilledKeys(stage.environment, Object.values(stage.adapters).flatMap(({ login }) => login.refused));
   const given = invented(NEUTRAL);
-  const session = { program: adapter.name, version, model, effort };
+  const session = { program: adapter.name, version, model, effort, skill: TRIAL_SKILL };
   const room = roomOf(stage.machine.rooms, `dry-run-${randomBytes(4).toString('hex')}`);
   refusePlace(room.folder, stage.profile);
   const program = adapter.find(stage.machine, version);

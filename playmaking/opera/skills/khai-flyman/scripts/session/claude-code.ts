@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { runArgv, type RunDetail } from '@kaihacksai/kaal-hosts';
 import type { Adapter } from './adapter.ts';
-import { SKILL, Stop, WRITING_TOOLS } from './authorization.ts';
+import { Stop, WRITING_TOOLS } from './authorization.ts';
 import { installed } from './machine.ts';
 import type { End, Ran } from './record.ts';
 import type { Room } from './room.ts';
@@ -46,7 +46,7 @@ function ranBy(init: Item, answers: Item[], results: Item[], requests: Item[], s
   };
 }
 /** An author is offered our one Skill and has no other. */
-const besidesOurs = (all: string[]) => all.includes(SKILL) ? all.filter(one => one !== SKILL) : [...all, `no ${SKILL}`];
+const beside = (skill: string) => (all: string[]) => all.includes(skill) ? all.filter(one => one !== skill) : [...all, `no ${skill}`];
 
 /** The two Skills that stay beside the others can be switched off one by one, and so can one that comes with a login. */
 const FOR_WRITING = { disableBundledSkills: true, skillOverrides: Object.fromEntries([...SKILLS_THAT_STAY, 'eval-builder'].map(name => [name, 'off'])) };
@@ -148,18 +148,18 @@ export function claudeCode({ managed = managedPlaces() }: { managed?: string[] }
         '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify(FOR_WRITING), '--permission-mode', 'acceptEdits', ...(conversation ? ['--resume', conversation] : []),
       ],
       variables: { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' },
-      greets(line) {
+      greets(line, skill) {
         const [item] = lines(line);
-        return item && isGreeting(item) ? ranBy(item, [], [], [], besidesOurs) : null;
+        return item && isGreeting(item) ? ranBy(item, [], [], [], beside(skill)) : null;
       },
       speaks: line => lines(line)[0]?.type === 'assistant',
       records: room => recordsIn(room).filter(item => item.type !== 'no JSON'),
-      read(output, room) {
+      read(output, room, skill) {
         const said = lines(output);
         const init = said.find(isGreeting);
         const results = said.filter(item => item.type === 'result');
         const [result] = results;
-        const ran = init ? ranBy(init, said.filter(item => item.type === 'assistant'), results, recordsIn(room).filter(item => item.type === 'api-request'), besidesOurs) : null;
+        const ran = init ? ranBy(init, said.filter(item => item.type === 'assistant'), results, recordsIn(room).filter(item => item.type === 'api-request'), beside(skill)) : null;
         const good = init !== undefined && init.apiKeySource === 'none' && !said.some(item => item.type === 'no JSON') && results.length === 1 && !result.is_error && result.subtype === 'success' && result.stop_reason === 'end_turn';
         return { answer: typeof result?.result === 'string' ? result.result : '', ran, conversation: typeof init?.session_id === 'string' ? init.session_id : null, good, remarks: remarksOn(said) };
       },
