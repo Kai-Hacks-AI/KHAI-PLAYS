@@ -1,4 +1,4 @@
-// The envelope: the lines at the top of a letter or a record. A program writes them and a program reads them, so there is
+// The envelope: the lines at the top of a letter, a record or a line of the register. A program writes them and a program reads them, so there is
 // exactly one way to write each. Whatever differs is refused with a sentence that says why. Nothing is guessed or repaired.
 import { randomUUID } from 'node:crypto';
 
@@ -21,7 +21,7 @@ export const owner = 'owner';
 export const isSeat = (name: string): boolean => Object.hasOwn(seats, name);
 
 export type Envelope = Record<string, string | string[]>;
-export type Kind = 'letter' | 'record';
+export type Kind = 'letter' | 'record' | 'line';
 
 const quote = JSON.stringify;
 const fail = (message: string): never => { throw new Refused(message); };
@@ -66,15 +66,33 @@ const list = (takes: (value: string) => string | undefined): Form => ({
   write: value => `[${(value as string[]).join(', ')}]`,
   read: text => /^\[[^\][]+\](?![\s\S])/.test(text) ? text.slice(1, -1).split(', ') : fail(`It stands in square brackets, with ", " between: ${text}`) });
 
+const oneOf = (single: string, form: Form): Form => ({
+  takes: value => value === single ? undefined : form.takes(value), write: value => value === single ? single : form.write(value),
+  read: text => text === single ? single : form.read(text) });
+const maybeEmpty = (form: Form): Form => ({
+  takes: value => Array.isArray(value) && !value.length ? undefined : form.takes(value), write: value => value.length ? form.write(value) : '[]',
+  read: text => text === '[]' ? [] : form.read(text) });
+
 const identity = (text: string) => isId(text) ? undefined : `${quote(text)} is no identity. A program makes them.`;
 const seat = (text: string) => isSeat(text) ? undefined : `There is no seat ${quote(text)}.`;
 const address = (text: string) => text === owner ? undefined : seat(text);
 const time = (text: string) => isTime(text) ? undefined : `${quote(text)} is no time in UTC such as 2026-12-29T08:05:25Z.`;
 const words = (text: string) => !text || text !== text.trim() || text.length > 300 || /\p{Cc}/u.test(text)
   ? 'It is one line of at most 300 signs, without space at its ends.' : undefined;
-const word = (text: string) => /^[a-z]+(?![\s\S])/.test(text) ? undefined : `${quote(text)} is no step.`;
+const word = (text: string) => /^[a-z]+(?:-[a-z]+)*(?![\s\S])/.test(text) ? undefined : `${quote(text)} is no step.`;
 const place = (text: string) => text.split('/').every(isSafeName) ? undefined : `${quote(text)} is no scope.`;
 const revision = (text: string) => /^[\da-f]{40}(?![\s\S])/.test(text) ? undefined : `${quote(text)} is no whole commit of 40 signs.`;
+const safe = (text: string) => isSafeName(text) && text !== owner ? undefined : `${quote(text)} is no address.`;
+const agent = (text: string) => /^agent-[1-9]\d*(?![\s\S])/.test(text) ? undefined : `${quote(text)} is no name of an agent such as agent-7.`;
+const hash = (text: string) => /^[\da-f]{64}(?![\s\S])/.test(text) ? undefined : `${quote(text)} is no SHA-256.`;
+const page = (text: string) => /^(?:[a-z\d]+(?:-[a-z\d]+)*\/)+[a-z\d]+(?:-[a-z\d]+)*\.md(?![\s\S])/.test(text) ? undefined : `${quote(text)} is no path of a page.`;
+const either = (...known: string[]) => (text: string) => known.includes(text) ? undefined : `It is ${known.join(' or ')}.`;
+const handedOn = (text: string) => {
+  const [what, to, ...more] = text.split('=');
+  return isId(what) && to !== undefined && !more.length && !safe(to) ? undefined : `${quote(text)} isn't <identity>=<address>.`;
+};
+/** A page in the version that was meant: its SHA-256, and the commit where that version lies. */
+const version = (name: string): [string, boolean, Form][] => [[`${name}-sha256`, false, quoted(hash)], [`${name}-commit`, false, quoted(revision)]];
 
 // In this order. The mark says whether every envelope of the kind has the field.
 const forms: Record<Kind, [string, boolean, Form][]> = {
@@ -89,6 +107,17 @@ const forms: Record<Kind, [string, boolean, Form][]> = {
     ['subject', false, quoted(words)], ['part-of', false, bare(identity)], ['replaces', false, bare(identity)],
     ['creation', false, bare(identity)], ['answers', false, list(identity)], ['revision', false, quoted(revision)],
     ['carried', false, bare(seat)], ['formerly', false, quoted(words)],
+  ],
+  // Which of them belong to which step stands in register.ts.
+  line: [
+    ['id', true, bare(identity)], ['address', true, bare(safe)], ['step', true, bare(word)],
+    ['agent', false, bare(agent)], ['runs-on', false, quoted(words)],
+    ...version('position'), ['persona', false, bare(page)], ...version('persona'), ['through', false, bare(page)], ...version('through'),
+    ['replaces', false, bare(identity)], ['assignment', false, bare(identity)], ['casting', false, bare(identity)], ['grant', false, bare(identity)],
+    ['goes-with', false, bare(either('address', 'assignment'))], ['post', false, maybeEmpty(list(word))],
+    ['for', false, oneOf('open', list(place))], ['grants', false, list(identity)], ['once', false, bare(either('true'))],
+    ['act', false, quoted(words)], ['ends', false, quoted(words)], ['hands-on', false, list(handedOn)],
+    ['sent', true, bare(time)],
   ],
 };
 
@@ -110,7 +139,7 @@ export function read(kind: Kind, text: string): { envelope: Envelope; body: stri
   if (end < 0) fail('Its envelope has no end: "---" on a line of its own.');
   const envelope: Envelope = {};
   for (const line of text.slice(4, end).split('\n')) {
-    const [, name, value] = /^([a-z-]+): (.*)$/.exec(line) ?? fail(`This line of the envelope can't be read: ${quote(line)}.`);
+    const [, name, value] = /^([a-z][a-z\d-]*): (.*)$/.exec(line) ?? fail(`This line of the envelope can't be read: ${quote(line)}.`);
     const form = forms[kind].find(([known]) => known === name)?.[2] ?? fail(`A ${kind} has no field ${quote(name)}.`);
     if (Object.hasOwn(envelope, name)) fail(`The field ${quote(name)} stands there twice.`);
     try {
