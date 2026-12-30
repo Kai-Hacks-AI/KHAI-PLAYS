@@ -9,7 +9,7 @@ import { codex } from './codex.ts';
 import { dryRunForPlaying } from './dry-run.ts';
 import { emptyFolder, folder, inventedLogin, sha256, unit } from './fixture.ts';
 import { checkPlaying, setUpPlaying, startPlaying } from './playing.ts';
-import { persona, playingStage, type PlayingForm } from './playing-fixture.ts';
+import { many, others, persona, playingStage, type PlayingForm } from './playing-fixture.ts';
 import { publish, type Stage } from './session.ts';
 
 const fake = fileURLToPath(new URL('./fake-player.ts', import.meta.url));
@@ -46,14 +46,14 @@ test('a play from the yes to the record: each hears exactly what the other said'
   const one = house(t);
   setUpPlaying(one.on, unit, id);
   assert.equal(one.inRoom('director/message.txt'), `${DIRECTOR}\n\n${PERSONA}\n`);
-  assert.equal(one.inRoom('performer/message.txt'), `${PERSONA}\n\n${PERFORMER}\n`, 'the scene is still missing');
+  assert.equal(one.inRoom('performer-1/message.txt'), `${PERSONA}\n\n${PERFORMER}\n`, 'the scene is still missing');
   await startPlaying(one.on, unit, id);
 
-  assert.equal(one.inRoom('performer/message.txt'), `${PERSONA}\n\n${PERFORMER}\n\nScene 1.\n`, 'the scene comes last');
+  assert.equal(one.inRoom('performer-1/message.txt'), `${PERSONA}\n\n${PERFORMER}\n\nScene 1.\n`, 'the scene comes last');
   assert.deepEqual([2, 3].map(number => one.inRoom(`director/turn-${number}/message.txt`)), ['Svar 1.\n', 'Svar 2.\n']);
-  assert.deepEqual([2, 3].map(number => one.inRoom(`performer/turn-${number}/message.txt`)), ['Scene 2.\n', 'Scene 3.\n']);
-  for (const part of ['director', 'performer']) assert.equal(existsSync(join(one.room, part, 'turn-4')), false, 'three times, as the authorization says');
-  assert.equal(one.inRoom('scene.md'), '## 1, Director\n\nScene 1.\n\n## 1, Performer\n\nSvar 1.\n\n## 2, Director\n\nScene 2.\n\n## 2, Performer\n\nSvar 2.\n\n## 3, Director\n\nScene 3.\n\n## 3, Performer\n\nSvar 3.\n');
+  assert.deepEqual([2, 3].map(number => one.inRoom(`performer-1/turn-${number}/message.txt`)), ['Scene 2.\n', 'Scene 3.\n']);
+  for (const part of ['director', 'performer-1']) assert.equal(existsSync(join(one.room, part, 'turn-4')), false, 'three times, as the authorization says');
+  assert.equal(one.inRoom('scene.md'), '## 1, Director\n\nScene 1.\n\n## 1, Lygtetænderen\n\nSvar 1.\n\n## 2, Director\n\nScene 2.\n\n## 2, Lygtetænderen\n\nSvar 2.\n\n## 3, Director\n\nScene 3.\n\n## 3, Lygtetænderen\n\nSvar 3.\n');
 
   const record = one.record();
   assert.match(record, /It was played to the end\./);
@@ -61,7 +61,7 @@ test('a play from the yes to the record: each hears exactly what the other said'
   assert.equal([...record.matchAll(/as in the trial/g)].length, 6);
   assert.ok(record.includes(sha256(one.inRoom('scene.md'))));
   assert.ok(!/Scene 1|Svar 1|1111111-2222/.test(record + one.lines.join('\n')), 'what they say is private');
-  for (const part of ['director', 'performer']) assert.equal(existsSync(join(one.room, part, 'config', '.credentials.json')), false);
+  for (const part of ['director', 'performer-1']) assert.equal(existsSync(join(one.room, part, 'config', '.credentials.json')), false);
 
   const worktree = emptyFolder(t);
   mkdirSync(join(worktree, folder, 'authorizations'), { recursive: true });
@@ -72,7 +72,7 @@ test('a play from the yes to the record: each hears exactly what the other said'
 test('the two are shut off from each other, without tools, Skills or a memory', async t => {
   const one = house(t);
   await go(one);
-  for (const part of ['director', 'performer']) {
+  for (const part of ['director', 'performer-1']) {
     const { words, variables, folder: work } = JSON.parse(one.inRoom(`${part}/temp/seen-2.json`));
     assert.equal(words[words.indexOf('--tools') + 1], '');
     assert.match(words[words.indexOf('--resume') + 1], part === 'director' ? /^d1/ : /^e1/);
@@ -80,18 +80,18 @@ test('the two are shut off from each other, without tools, Skills or a memory', 
     assert.equal(work, join(one.room, part, 'work'));
     assert.deepEqual(readdirSync(work), []);
   }
-  assert.ok(!one.inRoom('performer/message.txt').includes(DIRECTOR) && !one.inRoom('director/message.txt').includes(PERFORMER));
+  assert.ok(!one.inRoom('performer-1/message.txt').includes(DIRECTOR) && !one.inRoom('director/message.txt').includes(PERFORMER));
 });
 
 test('an opening text stands before one of them, in every turn', async t => {
   const path = `${folder}/performer-opening.md`;
   const text = '---\ntitle: The opening text\nlanguage: en\n---\n\nYou are on a stage.\n';
-  const one = house(t, 'good', { change: all => all.replace(/(performer:\n      )instructions: null/, `$1instructions:\n        path: ${path}\n        sha256: "${sha256(text)}"`) }, { [path]: text });
+  const one = house(t, 'good', { change: all => all.replace(/(- name: Lygtetænderen\n        )instructions: null/, `$1instructions:\n          path: ${path}\n          sha256: "${sha256(text)}"`) }, { [path]: text });
   await go(one);
-  assert.equal(one.inRoom('performer/opening.txt'), 'You are on a stage.');
+  assert.equal(one.inRoom('performer-1/opening.txt'), 'You are on a stage.');
   assert.equal(existsSync(join(one.room, 'director', 'opening.txt')), false);
-  const { words } = JSON.parse(one.inRoom('performer/temp/seen-3.json'));
-  assert.equal(words[words.indexOf('--system-prompt-file') + 1], join(one.room, 'performer', 'opening.txt'));
+  const { words } = JSON.parse(one.inRoom('performer-1/temp/seen-3.json'));
+  assert.equal(words[words.indexOf('--system-prompt-file') + 1], join(one.room, 'performer-1', 'opening.txt'));
   assert.match(one.record(), /performer-opening\.md/);
 });
 
@@ -120,7 +120,7 @@ test('a trial that fails leaves the play unused, and nothing begins twice', asyn
 });
 
 test('anything changed in one of the rooms, or put beside them, stops it', async t => {
-  for (const path of ['director/work/CLAUDE.md', 'performer/message.txt', 'beside.txt']) {
+  for (const path of ['director/work/CLAUDE.md', 'performer-1/message.txt', 'beside.txt']) {
     const one = house(t);
     setUpPlaying(one.on, unit, id);
     writeFileSync(join(one.room, path), 'x');
@@ -130,7 +130,7 @@ test('anything changed in one of the rooms, or put beside them, stops it', async
 
 test('whatever goes wrong with one of them, the play is over, and the record says where and why', async t => {
   const ways: Record<string, RegExp> = {
-    'director: has a Skill': /offered Skills/, 'performer: has a shell': /was not what the authorization names/, 'performer 2: another version': /was not what/, 'performer: a second model': /was not what/,
+    'director: has a Skill': /offered Skills/, 'performer-1: has a shell': /was not what the authorization names/, 'performer 2: another version': /was not what/, 'performer: a second model': /was not what/,
     'performer: tells whose login it is': /something else beside/, 'performer 3: says more later': /words of its own/, 'director 2: another conversation': /with an error/, 'performer 3: forgets': /something else beside/,
     'director: billed': /with an error/, 'performer 2: an error': /with an error/, 'performer 1: ends with 3': /with an error/, 'performer 2: uses a tool': /with an error/, 'director: is cut off': /with an error/,
     'performer 2: says nothing': /said nothing/, 'director 2: names a file': /not handed on/, 'performer 1: calls itself a command': /not handed on/,
@@ -141,7 +141,7 @@ test('whatever goes wrong with one of them, the play is over, and the record say
     assert.match(one.record(), says, mode);
     assert.match(one.record(), /\*\*This play doesn't count\.\*\*/, mode);
     assert.ok(!/nobody@|Se @|\/help/.test(one.record() + one.lines.join('\n')), mode);
-    for (const part of ['director', 'performer']) assert.equal(existsSync(join(one.room, part, 'config', '.credentials.json')), false, mode);
+    for (const part of ['director', 'performer-1']) assert.equal(existsSync(join(one.room, part, 'config', '.credentials.json')), false, mode);
   }
 });
 
@@ -199,4 +199,43 @@ test('a dry run asks twice in one talk, and says whether a play would count', as
   assert.match(one.lines.join('\n'), /would NOT count/);
   assert.ok(!one.lines.join('\n').includes('nobody@'));
   assert.ok(persona);
+});
+
+test('with several performers the Director says for whom something is, and nobody hears what was meant for another', async t => {
+  const one = house(t, 'calls them', { cast: many }, others);
+  setUpPlaying(one.on, unit, id);
+  const own = one.inRoom('performer-3/message.txt');
+  assert.match(own, /^# Kajen[\s\S]*# Nettet[\s\S]*Svar kun som den\.\n$/);
+  await startPlaying(one.on, unit, id);
+  const heard = (part: string, number: number) => one.inRoom(number === 1 ? `${part}/message.txt` : `${part}/turn-${number}/message.txt`);
+  assert.equal(heard('performer-1', 1), `${PERSONA}\n\n${PERFORMER}\n\nDet blæser.\n`);
+  assert.equal(existsSync(join(one.room, 'performer-1', 'turn-2')), false, 'nobody spoke to him again');
+  assert.match(heard('performer-2', 1), /Et barn mangler\.\n$/);
+  assert.equal(heard('performer-2', 2), 'Vandet stiger.\n');
+  assert.equal(heard('performer-2', 3), 'Vil du blive?\n\nTo be honest: det er koldt.\n');
+  assert.equal(heard('performer-3', 1), `${own}\nVandet stiger.\n`, 'their first message, in the second turn');
+  assert.equal(heard('director', 2), 'From Lygtetænderen:\n\nSvar 1.\n\nFrom Fiskerkonen:\n\nSvar 1.\n');
+  assert.equal(heard('director', 3), 'From Fiskerkonen:\n\nSvar 2.\n\nFrom Alt andet:\n\nSvar 1.\n');
+  assert.match(one.inRoom('scene.md'), /^## 1, Director\n\nJeg begynder med to\.[\s\S]*## 1, Lygtetænderen[\s\S]*## 1, Fiskerkonen[\s\S]*## 2, Director[\s\S]*## 3, Fiskerkonen\n\nSvar 3\.\n$/);
+  const record = one.record();
+  assert.match(record, /\| Turns \| 3 of 3 \|/);
+  assert.match(record, /\*\*Alt andet\*\*[\s\S]*places\/quay\.md[\s\S]*pieces\/net\.md/);
+  assert.match(record, /\| 2 \| Alt andet \| /);
+  assert.ok(!/Vandet|begynder|barn/.test(record + one.lines.join('\n')), 'what they say is private');
+});
+
+test('whoever is never spoken to is named in the record', async t => {
+  const one = house(t, 'calls them', { cast: many, change: text => text.replace('turns: 3', 'turns: 1') }, others);
+  await go(one);
+  assert.match(one.record(), /Nobody spoke to Alt andet\./);
+});
+
+test('words for nobody, or for somebody who isn\'t there, reach no one', async t => {
+  for (const mode of ['calls nobody', 'calls a stranger']) {
+    const one = house(t, mode, { cast: many }, others);
+    await assert.rejects(go(one), stops(/this play is over at the director, turn 1/), mode);
+    assert.match(one.record(), /for nobody here/, mode);
+    for (const part of ['performer-1', 'performer-2']) assert.equal(existsSync(join(one.room, part, 'turn-1')), false, mode);
+    assert.throws(() => setUpPlaying(one.on, unit, id, { reserve: true }), stops(/technical failure only/));
+  }
 });

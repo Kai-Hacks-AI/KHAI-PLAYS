@@ -74,10 +74,10 @@ test('two sessions can\'t borrow at once, and a lock left behind is told', async
   writeFileSync(one.lent, inventedLogin('B'));
   await assert.rejects(lend(kind, one.store, two, one.rooms, async () => assert.fail('it ran')), stops(/still lies in a/));
   // One of the two rooms of a play lies a step deeper.
-  const deep = roomOf(join(one.rooms, 'c'), 'performer');
+  const deep = roomOf(join(one.rooms, 'c'), 'performer-2');
   makeRoom(deep, 'x');
   writeFileSync(join(deep.config, kind.file), inventedLogin('B'));
-  await assert.rejects(lend(kind, one.store, two, one.rooms, async () => assert.fail('it ran')), stops(/still lies in c.performer/));
+  await assert.rejects(lend(kind, one.store, two, one.rooms, async () => assert.fail('it ran')), stops(/still lies in c.performer-2/));
   rmSync(join(deep.config, kind.file));
   assert.equal(existsSync(`${one.kept}.lock`), true, 'it gives nothing away by itself');
   assert.equal(existsSync(one.lent), true);

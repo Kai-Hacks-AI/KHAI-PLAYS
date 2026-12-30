@@ -82,10 +82,10 @@ const asTexts = (files: AcceptedFile[], asks: string): string => `${files.map(fi
   return proseOf(front, body);
 }).join('\n\n')}\n`;
 
-/** What one of the two in a play hears first, as far as it is known before the play. For the performer the first scene comes after it. */
+/** What somebody in a play hears first, as far as it is known before the play. For a performer the first scene comes after it. */
 export function layOutPart({ commissionFolder, parts }: Pick<AcceptedPlaying, 'commissionFolder' | 'parts'>, part: Part): Message {
   const { files, opening } = parts[part];
-  return asMessage(asTexts(files, `${commissionFolder}/${part}-`), opening && open(opening).body);
+  return asMessage(asTexts(files, `${commissionFolder}/${part.split('-')[0]}-`), opening && open(opening).body);
 }
 /** The words of the one as the other hears them: as they are, alone or after what stands in the first message. */
 export const handedOn = (words: string, before: Message | null = null): Message => asMessage(`${before ? `${before.text}\n` : ''}${words.trimEnd()}\n`, before?.opening ?? null);

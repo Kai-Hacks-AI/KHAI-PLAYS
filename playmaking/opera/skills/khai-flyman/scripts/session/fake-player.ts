@@ -8,7 +8,7 @@ const [wanted, ...words] = process.argv.slice(2);
 const url = process.env.ANTHROPIC_BASE_URL;
 const part = basename(dirname(process.cwd()));
 /** `performer 2: an error` goes wrong only there, and `trial: hides a request` only in the trial. */
-const [, where, when, what] = /^(?:(trial|director|performer)(?: (\d+))?: )?(.*)$/.exec(wanted)!;
+const [, where, when, what] = /^(?:(trial|director|performer(?:-\d)?)(?: (\d+))?: )?(.*)$/.exec(wanted)!;
 const after = (flag: string) => words.includes(flag) ? words[words.indexOf(flag) + 1] : null;
 const config = process.env.CLAUDE_CONFIG_DIR!;
 const token = JSON.parse(readFileSync(join(config, '.credentials.json'), 'utf8')).claudeAiOauth.accessToken;
@@ -23,7 +23,7 @@ mkdirSync(folder, { recursive: true });
 const kept: Item[] = existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line)) : [];
 const note = (item: Item) => { kept.push(item); appendFileSync(file, `${JSON.stringify(item)}\n`); };
 const number = kept.filter(one => one.type === 'api-request').length + 1;
-const here = url ? where === 'trial' : where === undefined || where === part && (when === undefined || Number(when) === number);
+const here = url ? where === 'trial' : where === undefined || (where === part || `${where}-1` === part) && (when === undefined || Number(when) === number);
 const mode = here ? what : 'good';
 writeFileSync(join(process.env.TEMP!, `seen-${number}.json`), JSON.stringify({ words, variables: Object.keys(process.env).sort(), folder: process.cwd() }));
 
@@ -47,7 +47,12 @@ if (mode !== 'hides a request') note({ type: 'api-request', id: String(number), 
 
 /** What this part says. The stand-in says it in a trial. */
 const spoken: Record<string, string> = { 'says nothing': ' ', 'names a file': 'Se @lygte.', 'calls itself a command': '/help' };
-let answer = spoken[mode] ?? `${part === 'director' ? 'Scene' : 'Svar'} ${number}.`;
+/** With several performers the Director says for whom something is. */
+const calls: Record<string, string[]> = {
+  'calls them': ['Jeg begynder med to.\n\nTo Lygtetænderen:\n\nDet blæser.\n\n**To Fiskerkonen:**\nEt barn mangler.', 'To Alt andet, Fiskerkonen:\n\nVandet stiger.', 'To Fiskerkonen: Vil du blive?\n\nTo be honest: det er koldt.'],
+  'calls nobody': ['Det blæser.'], 'calls a stranger': ['To Lygtetænderen:\n\nDet blæser.\n\nTo Fiskerkone:\n\nHemmeligt.'],
+};
+let answer = (part === 'director' ? calls[what]?.[Math.min(number, calls[what].length) - 1] : undefined) ?? spoken[mode] ?? `${part === 'director' ? 'Scene' : 'Svar'} ${number}.`;
 let tool = mode === 'uses a tool';
 if (url) {
   const response = await fetch(`${url}/v1/messages?beta=true`, { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify({ model, output_config: { effort }, ...shape, messages: talk }) });
