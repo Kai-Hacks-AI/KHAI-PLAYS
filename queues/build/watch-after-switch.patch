@@ -1,0 +1,312 @@
+diff --git a/delivery/post.md b/delivery/post.md
+index 1927bc2..f9362c7 100644
+--- a/delivery/post.md
++++ b/delivery/post.md
+@@ -54,14 +54,14 @@ It shows what waits for you, whose answer you wait for, and the news since yeste
+ 
+ **Here we see whether a letter has its answer, and nothing more.** A letter never creates a commission and never changes the state of one.
+ 
+-**Waiting for a letter** costs nothing with the watch. It looks at your mailbox only, `company/post/<seat>/` on `queue/communication`, through GitHub's interface for programs and without fetching the branch, and says nothing until a letter arrives. Then it names the letter, one line each:
++**Waiting for a letter** costs nothing with the watch. It looks at `queue/communication` through GitHub's interface for programs, without fetching the branch, and says nothing until a letter for your seat arrives. Then it names the letter, one line each:
+ 
+ ```
+ node delivery/watch.ts critic                 # goes on, a line for each new letter
+ node delivery/watch.ts critic --once          # ends with the first new letter
+ ```
+ 
+-It never looks into another seat's mailbox, and a look that fails is tried again in silence.
++Whom a letter is for stands in its envelope, so the watch reads the envelope of each new one. **It names only yours, and says nothing about the others.** A look that fails is tried again in silence.
+ 
+ ## Sending
+ 
+diff --git a/delivery/queue/mailbox.test.ts b/delivery/queue/mailbox.test.ts
+index f70b78b..9c6a068 100644
+--- a/delivery/queue/mailbox.test.ts
++++ b/delivery/queue/mailbox.test.ts
+@@ -1,71 +1,79 @@
+ import assert from 'node:assert/strict';
+ import { test } from 'node:test';
++import { newId, write, type Envelope } from './envelope.ts';
+ import { watchMailbox, type Api } from './mailbox.ts';
+ 
+-// A fake of GitHub's interface: the folder company/post on the letter queue, and the trees under it by their hash.
+-function github(states: Record<string, string[]>[]) {
++type State = Record<string, string>;
++const letter = (to: string[], fields: Envelope = {}) => write('letter', { id: newId(), from: 'impresario', to, sent: '2026-12-31T08:05:00Z', subject: 'the songs', ...fields }, 'Some words.\n');
++const at = (name: string) => `company/post/26/12/31/${name}.md`;
++
++// A fake of GitHub's interface: the folder company/post on the letter queue, its tree, and the texts by their hash.
++function github(states: (State | undefined)[]) {
+   let now = 0;
+   const asked: string[] = [];
+-  const hash = (files: string[]) => `t${files.join('|').length}-${files.length}`;
++  const texts = new Map<string, string>();
++  const hash = (text: string) => { const sha = [...texts].find(([, known]) => known === text)?.[0] ?? `b${texts.size}`; texts.set(sha, text); return sha; };
++  const folder = (state: State) => `t${Object.entries(state).map(([path, text]) => path + hash(text)).join('').replaceAll('/', '-')}`;
+   const api: Api = async path => {
+     asked.push(path);
+     const state = states[Math.min(now, states.length - 1)];
+     if (state === undefined) throw new Error('offline');
+-    if (path === 'contents/company/post?ref=queue%2Fcommunication') return Object.entries(state).map(([seat, files]) => ({ name: seat, type: 'dir', sha: hash(files) }));
+-    const tree = /^git\/trees\/([^?]+)\?recursive=1$/.exec(path)?.[1];
+-    const found = Object.entries(state).find(([, files]) => hash(files) === tree);
+-    if (!found) throw new Error(`no tree ${tree}`);
+-    return { tree: found[1].map(path => ({ path, type: 'blob' })), truncated: false };
++    if (path === 'contents/company?ref=queue%2Fcommunication') return [{ name: 'critic.md', type: 'file', sha: 'x' }, ...Object.keys(state).length ? [{ name: 'post', type: 'dir', sha: folder(state) }] : []];
++    if (path === `git/trees/${folder(state)}?recursive=1`) return { tree: Object.entries(state).map(([path, text]) => ({ path: path.slice('company/post/'.length), type: 'blob', sha: hash(text) })), truncated: false };
++    const text = texts.get(/^git\/blobs\/(.+)$/.exec(path)?.[1] ?? '');
++    if (text === undefined) throw new Error(`nothing at ${path}`);
++    return { content: Buffer.from(text).toString('base64'), encoding: 'base64' };
+   };
+   return { api, asked, next: () => { now += 1; } };
+ }
++async function watched(states: (State | undefined)[], seat = 'critic') {
++  const { api, asked, next } = github(states);
++  const [said, failures]: [string[][], string[]] = [[], []];
++  for await (const found of watchMailbox(api, seat, { rounds: states.length, wait: async () => next(), failed: message => failures.push(message) })) said.push(found);
++  return { said, failures, asked };
++}
+ 
+-const letters = (...names: string[]) => names.map(name => `2026-12/${name}.md`);
++test('it is silent while nothing comes for this seat, and names each new letter once', async () => {
++  const [old, other, mine, both] = [letter(['critic']), letter(['postmaster']), letter(['critic']), letter(['tech-table', 'critic'])];
++  const first = { [at('0805-old')]: old };
++  const second = { ...first, [at('0806-other')]: other };
++  const third = { ...second, [at('0807-mine')]: mine, [at('0808-both')]: both };
++  const { said, failures, asked } = await watched([first, first, second, third, third]);
++  assert.deepEqual(said, [[at('0807-mine'), at('0808-both')]]);
++  assert.deepEqual(failures, []);
++  // It lists the letters only when something changed, and reads each new one once. What was there before it reads not at all.
++  assert.equal(asked.filter(path => path.startsWith('git/trees/')).length, 3);
++  assert.equal(asked.filter(path => path.startsWith('git/blobs/')).length, 3);
++});
+ 
+-test('it is silent while nothing comes, names each new letter once, and never looks into another seat\'s folder', async () => {
+-  const states = [
+-    { critic: letters('30-impresario-1'), postmaster: letters('30-impresario-2') },
+-    { critic: letters('30-impresario-1'), postmaster: letters('30-impresario-2', '30-intendant-1') },
+-    { critic: letters('30-impresario-1', '31-impresario-2'), postmaster: letters('30-impresario-2', '30-intendant-1') },
+-    { critic: letters('30-impresario-1', '31-impresario-2', '31-intendant-1', '31-owner-1'), postmaster: letters('30-impresario-2') },
+-  ];
+-  const { api, asked, next } = github(states);
+-  const said: string[][] = [];
+-  for await (const found of watchMailbox(api, 'critic', { rounds: 4, wait: async () => next() })) said.push(found);
+-  assert.deepEqual(said, [['company/post/critic/2026-12/31-impresario-2.md'], ['company/post/critic/2026-12/31-intendant-1.md', 'company/post/critic/2026-12/31-owner-1.md']]);
+-  // It reads the list of folders, and the trees of the critic's folder only, and only when that changed.
+-  const trees = asked.filter(path => path.startsWith('git/trees/'));
+-  assert.equal(trees.length, 3, asked.join('\n'));
+-  const criticHashes = new Set(states.map(state => `t${state.critic.join('|').length}-${state.critic.length}`));
+-  for (const path of trees) assert.ok(criticHashes.has(/git\/trees\/([^?]+)/.exec(path)![1]), path);
++test('an empty post is no letter, and the first letter in it is named', async () => {
++  assert.deepEqual((await watched([{}, { [at('0805-first')]: letter(['critic']) }])).said, [[at('0805-first')]]);
+ });
+ 
+-test('an empty or missing mailbox is no letter, and the first letter in it is named', async () => {
+-  const { api, next } = github([{ postmaster: letters('30-x-1') }, { postmaster: letters('30-x-1'), critic: letters('31-impresario-1') }]);
+-  const said: string[][] = [];
+-  for await (const found of watchMailbox(api, 'critic', { rounds: 2, wait: async () => next() })) said.push(found);
+-  assert.deepEqual(said, [['company/post/critic/2026-12/31-impresario-1.md']]);
++test('a look that fails says nothing and loses nothing', async () => {
++  const before = { [at('0805-old')]: letter(['critic']) };
++  const { said, failures } = await watched([before, undefined, { ...before, [at('0806-new')]: letter(['critic']) }]);
++  assert.deepEqual(said, [[at('0806-new')]]);
++  assert.deepEqual(failures, ['offline']);
+ });
+ 
+-test('a round that can\'t reach GitHub says nothing and changes nothing; the letter is named when it can again', async () => {
+-  const before = { critic: letters('30-a-1') };
+-  const after = { critic: letters('30-a-1', '31-b-1') };
+-  let round = 0;
+-  const { api: real } = github([after]);
+-  const { api: start } = github([before]);
+-  const api: Api = async path => {
+-    if (round === 0) return start(path);
+-    if (round === 1) throw new Error('offline');
+-    return real(path);
+-  };
++test('a letter whose text can\'t be fetched is named at the next look', async () => {
++  const { api, next } = github([{ [at('0805-old')]: letter(['postmaster']) }, { [at('0806-new')]: letter(['critic']) }]);
++  let broken = true;
++  const once: Api = async path => { if (path.startsWith('git/blobs/') && broken) { broken = false; throw new Error('too many requests'); } return api(path); };
+   const said: string[][] = [];
+-  const failures: string[] = [];
+-  for await (const found of watchMailbox(api, 'critic', { rounds: 3, wait: async () => { round += 1; }, failed: message => failures.push(message) })) said.push(found);
+-  assert.deepEqual(said, [['company/post/critic/2026-12/31-b-1.md']]);
+-  assert.deepEqual(failures, ['offline']);
++  for await (const found of watchMailbox(once, 'critic', { rounds: 3, wait: async () => next() })) said.push(found);
++  assert.deepEqual(said, [[at('0806-new')]]);
++});
++
++test('the move brings no news, and a letter that can\'t be read is named once it is repaired', async () => {
++  const moved = { [at('0805-moved')]: letter(['critic'], { formerly: 'critic/2026-12/30-impresario-1' }) };
++  const wrong = { ...moved, [at('0806-wrong')]: 'Position: Impresario, wish | a | for Critic: b\n' };
++  const { said, failures } = await watched([{}, moved, wrong, { ...wrong, [at('0806-wrong')]: letter(['critic']) }]);
++  assert.deepEqual(said, [[at('0806-wrong')]]);
++  assert.deepEqual(failures, []);
+ });
+ 
+ test('only a seat of the post has a mailbox to watch', async () => {
+-  const { api } = github([{}]);
+-  await assert.rejects(async () => { for await (const _ of watchMailbox(api, 'colombina', { rounds: 1, wait: async () => {} })) { /* nothing */ } }, /no seat "colombina"/);
++  await assert.rejects(watched([{}], 'colombina'), /no seat "colombina"/);
+ });
+diff --git a/delivery/queue/mailbox.ts b/delivery/queue/mailbox.ts
+index ae6ed13..53be30e 100644
+--- a/delivery/queue/mailbox.ts
++++ b/delivery/queue/mailbox.ts
+@@ -1,7 +1,8 @@
+-// A watch on one seat's mailbox: company/post/<seat>/ on the letter queue. It asks GitHub for the hash of that folder,
+-// looks inside only when the hash has changed, and never into another seat's folder. It says nothing until a letter
+-// arrives, so a seat that waits on it spends nothing while nothing comes.
+-import { seats } from './envelope.ts';
++// A watch on one seat's mailbox. Letters lie by their day, and whom they are for stands in their envelope. So it asks GitHub
++// for the hash of the folder of letters on the queue, and looks inside only when that has changed. It reads the envelope of
++// each letter that is new, names those that are for this seat, and tells nothing about any other.
++import { isSeat, read, Refused, seats } from './envelope.ts';
++import { letterFolder } from './letters.ts';
+ 
+ /** GitHub's interface for programs, asked by the path after /repos/<owner>/<repo>/. Answers with the parsed JSON. */
+ export type Api = (path: string) => Promise<any>;
+@@ -16,34 +17,52 @@ export type Options = {
+   queue?: string;
+ };
+ 
+-const folder = 'company/post';
++type Entry = { path: string; type: string; sha: string };
+ 
+-/** The hash of the seat's folder on the queue, or undefined while it has no folder. */
+-async function folderHash(api: Api, seat: string, queue: string): Promise<string | undefined> {
+-  const listing = await api(`contents/${folder}?ref=${encodeURIComponent(queue)}`) as { name: string; type: string; sha: string }[];
+-  return listing.find(({ name, type }) => name === seat && type === 'dir')?.sha;
++/** The hash of the folder of letters on the queue, or undefined while there is none. */
++async function folderHash(api: Api, queue: string): Promise<string | undefined> {
++  const at = letterFolder.lastIndexOf('/');
++  const listing = await api(`contents/${letterFolder.slice(0, at)}?ref=${encodeURIComponent(queue)}`) as { name: string; type: string; sha: string }[];
++  return listing.find(({ name, type }) => name === letterFolder.slice(at + 1) && type === 'dir')?.sha;
+ }
+ 
+-/** Every letter in the seat's folder, by its path from the root of the repository. */
+-async function lettersIn(api: Api, seat: string, hash: string): Promise<string[]> {
+-  const { tree, truncated } = await api(`git/trees/${hash}?recursive=1`) as { tree: { path: string; type: string }[]; truncated: boolean };
+-  if (truncated) throw new Error(`The mailbox of ${seats[seat]} is too large to list in one answer.`);
+-  return tree.filter(({ type, path }) => type === 'blob' && path.endsWith('.md')).map(({ path }) => `${folder}/${seat}/${path}`).sort();
++/** Every letter on the queue by its path from the root of the repository, with the hash of its text. */
++async function lettersIn(api: Api, hash: string): Promise<Map<string, string>> {
++  const { tree, truncated } = await api(`git/trees/${hash}?recursive=1`) as { tree: Entry[]; truncated: boolean };
++  if (truncated) throw new Error('There are too many letters to list in one answer.');
++  return new Map(tree.filter(({ type, path }) => type === 'blob' && path.endsWith('.md')).map(({ path, sha }) => [`${letterFolder}/${path}`, sha] as const).sort(([a], [b]) => a < b ? -1 : 1));
+ }
+ 
+-/** Yields, round by round, the letters that are new since the last look. Says nothing in a round without one. */
++/** Whether a letter is for this seat. One that was moved from the old form is no news, and one that can't be read is nobody's yet. */
++async function isFor(api: Api, seat: string, hash: string): Promise<boolean> {
++  const { content } = await api(`git/blobs/${hash}`) as { content: string };
++  try {
++    const { envelope: { to, formerly } } = read('letter', Buffer.from(content, 'base64').toString('utf8'));
++    return !formerly && to.includes(seat);
++  } catch (error) {
++    if (error instanceof Refused) return false;
++    throw error;
++  }
++}
++
++/** Yields, round by round, the letters for this seat that are new since the last look. Says nothing in a round without one. */
+ export async function* watchMailbox(api: Api, seat: string, { rounds = Infinity, wait, failed, queue = 'queue/communication' }: Options): AsyncGenerator<string[]> {
+-  if (!Object.hasOwn(seats, seat)) throw new Error(`There is no seat ${JSON.stringify(seat)}. A mailbox belongs to a seat: ${Object.keys(seats).join(', ')}.`);
+-  let known: Set<string> | undefined;
++  if (!isSeat(seat)) throw new Error(`There is no seat ${JSON.stringify(seat)}. A mailbox belongs to a seat: ${Object.keys(seats).join(', ')}.`);
++  // The hash of a text, not its path alone: a letter that was refused is repaired in its place, and only then it can be read.
++  let known: Map<string, string> | undefined;
++  const said = new Set<string>();
+   let lastHash: string | undefined;
+   for (let round = 0; round < rounds; round++) {
+     if (round) await wait();
+     try {
+-      const hash = await folderHash(api, seat, queue);
++      const hash = await folderHash(api, queue);
+       if (known && hash === lastHash) continue;
+-      const now = hash ? await lettersIn(api, seat, hash) : [];
+-      const fresh = known ? now.filter(path => !known!.has(path)) : [];
+-      known = new Set(now);
++      const now = hash ? await lettersIn(api, hash) : new Map<string, string>();
++      const fresh: string[] = [];
++      for (const [path, text] of known ? now : []) if (!said.has(path) && known!.get(path) !== text && await isFor(api, seat, text)) fresh.push(path);
++      // Only now, when every new letter could be read, does this state count as seen.
++      for (const path of fresh) said.add(path);
++      known = now;
+       lastHash = hash;
+       if (fresh.length) yield fresh;
+     } catch (error) {
+diff --git a/delivery/watch.test.ts b/delivery/watch.test.ts
+index 02501da..e8ab60c 100644
+--- a/delivery/watch.test.ts
++++ b/delivery/watch.test.ts
+@@ -4,23 +4,27 @@ import { createServer } from 'node:http';
+ import { dirname, join } from 'node:path';
+ import { test } from 'node:test';
+ import { fileURLToPath } from 'node:url';
++import { newId, write } from './queue/envelope.ts';
+ 
+ const here = dirname(fileURLToPath(import.meta.url));
+ 
+ test('the watch says nothing until a letter arrives, then names it and, with --once, ends', async t => {
+-  // A stand-in for GitHub: the critic's folder gains a letter after the second look.
++  // A stand-in for GitHub: after the second look the post gains a letter for the critic and one for somebody else.
+   let looks = 0;
+-  const before = { sha: 'tree-1', files: ['2026-12/30-impresario-1.md'] };
+-  const after = { sha: 'tree-2', files: ['2026-12/30-impresario-1.md', '2026-12/31-intendant-1.md'] };
+-  const asked: string[] = [];
++  const letter = (to: string) => write('letter', { id: newId(), from: 'intendant', to: [to], sent: '2026-12-31T08:05:00Z', subject: 'the songs' }, 'Some words.\n');
++  const texts: Record<string, string> = { b1: letter('critic'), b2: letter('postmaster'), b3: letter('critic') };
++  const before = { sha: 'tree-1', files: { '26/12/31/0805-old.md': 'b1' } };
++  const after = { sha: 'tree-2', files: { ...before.files, '26/12/31/0805-other.md': 'b2', '26/12/31/0805-songs.md': 'b3' } };
+   const server = createServer((request, response) => {
+-    asked.push(request.url!);
+     const state = looks >= 2 ? after : before;
+-    if (request.url === '/repos/kai/plays/contents/company/post?ref=queue%2Fcommunication') {
++    const text = texts[/^\/repos\/kai\/plays\/git\/blobs\/(\w+)$/.exec(request.url!)?.[1] ?? ''];
++    if (request.url === '/repos/kai/plays/contents/company?ref=queue%2Fcommunication') {
+       looks += 1;
+-      response.end(JSON.stringify([{ name: 'critic', type: 'dir', sha: state.sha }, { name: 'postmaster', type: 'dir', sha: 'other' }]));
++      response.end(JSON.stringify([{ name: 'post', type: 'dir', sha: state.sha }]));
+     } else if (request.url === `/repos/kai/plays/git/trees/${state.sha}?recursive=1`) {
+-      response.end(JSON.stringify({ tree: state.files.map(path => ({ path, type: 'blob' })), truncated: false }));
++      response.end(JSON.stringify({ tree: Object.entries(state.files).map(([path, sha]) => ({ path, type: 'blob', sha })), truncated: false }));
++    } else if (text) {
++      response.end(JSON.stringify({ content: Buffer.from(text).toString('base64'), encoding: 'base64' }));
+     } else {
+       response.statusCode = 404;
+       response.end('{}');
+@@ -37,8 +41,8 @@ test('the watch says nothing until a letter arrives, then names it and, with --o
+   child.stderr.on('data', chunk => { stderr += chunk; });
+   const code = await new Promise<number | null>(done => child.on('close', done));
+   assert.equal(code, 0, stderr);
+-  assert.equal(stdout, 'company/post/critic/2026-12/31-intendant-1.md\n');
+-  assert.ok(!asked.some(url => url.includes('/git/trees/other')), 'it never looks into another seat\'s folder');
++  assert.equal(stdout, 'company/post/26/12/31/0805-songs.md\n');
++  assert.ok(!stderr.includes('other'), 'it says nothing about a letter to somebody else');
+ });
+ 
+ test('a name that is no seat is refused', async () => {
+diff --git a/delivery/watch.ts b/delivery/watch.ts
+index 5f04040..d95ae1f 100644
+--- a/delivery/watch.ts
++++ b/delivery/watch.ts
+@@ -1,14 +1,14 @@
+ #!/usr/bin/env node
+ // Watches one seat's mailbox and says nothing until a letter arrives; then it names the letter, one line each. A seat
+-// that waits on it spends no tokens while nothing comes. It reads only that seat's folder, through GitHub's interface
+-// for programs, without fetching the branch. It writes nothing.
++// that waits on it spends no tokens while nothing comes. It reads through GitHub's interface for programs, without fetching
++// the branch, and names only letters that are for this seat. It writes nothing.
+ import { execFileSync } from 'node:child_process';
+ import { setTimeout as sleep } from 'node:timers/promises';
+ import { parseArgs } from 'node:util';
+ import { watchMailbox, type Api } from './queue/mailbox.ts';
+ 
+ const usage = `usage: node delivery/watch.ts <seat> [--every <seconds>] [--once] [--repo <owner>/<repo>]
+-  Says nothing until a letter arrives in company/post/<seat>/ on queue/communication, then names it.
++  Says nothing until a letter for this seat arrives on queue/communication, then names it.
+   --every  seconds between two looks (default 300)
+   --once   end after the first new letter, for a waiter that wakes when a command ends
+   --repo   the repository (default: the one the clone's origin points to)

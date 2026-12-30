@@ -25,6 +25,17 @@ Content in context and the plans for correspondents are not in it.
 
 **The queue check for the merge queue (company/135) isn't on the default branch yet.** Both changes fit together without a conflict. Whichever lands second is brought current by a merge.
 
+## The watch on a mailbox (added on 31 December)
+
+The Postmaster's watch on one seat's mailbox is in review. It looks at a folder for each seat, and the new post has none: letters lie by their day, and whom they are for stands in the envelope. **[`watch-after-switch.patch`](watch-after-switch.patch) adapts it.** It fits on top of the switch and the watch together, as the watch stands at `9849ca3d`. It goes in when the switch is brought current, once the watch has landed.
+
+- The command stays the same: `node delivery/watch.ts critic`.
+- It reads the envelope of each new letter, names only those for the seat, and says nothing about the others.
+- The letters that the move brings are no news. A refused letter is named once it has been repaired. A look that fails loses nothing.
+- **A watch that runs while the switch lands goes deaf without a word,** because its folder disappears. Every seat that waits on one starts it again after the switch.
+
+Checked on Linux: 8 tests of its own, against a stand-in for GitHub. Not checked: GitHub itself, and Windows.
+
 ## What was checked
 
 | | |
