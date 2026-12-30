@@ -4,7 +4,7 @@ import { basename, dirname, join } from 'node:path';
 import { findWriting, type AcceptedWriting } from './accepted.ts';
 import { Stop } from './authorization.ts';
 import { lend, refuseBilledKeys, storeOf } from './login.ts';
-import { expectReady, finishedIn, inLines, make, placeOf, sortOut } from './making.ts';
+import { clearMade, expectReady, finishedIn, inLines, make, placeOf, sortOut } from './making.ts';
 import { asMessage, asProse, firstMessage, type Message } from './message.ts';
 import { expectRoom, fillRoom, hashesIn, refusePlace, sha256, type Room } from './room.ts';
 import { fewVariables } from './run.ts';
@@ -109,6 +109,7 @@ async function send(stage: Stage, unit: string, id: string, ready: Ready, before
   const { result: { turn, remarks }, secrets, problem } = await lend(adapter.login, storeOf(stage.home, adapter.name), room, stage.machine.rooms, async lent => {
     if (number === 1) writeFileSync(room.begun, `${new Date().toISOString()}\n`, { flag: 'wx' });
     mkdirSync(places.folder);
+    clearMade(room);
     if (text !== null) writeFileSync(places.message, text, { flag: 'wx' });
     // If the runner itself is ended now, this page is what remains.
     write({ number, began: new Date().toISOString(), milliseconds: null, end: 'broken off', exitCode: null, ran: null, conversation: before.at(-1)?.conversation ?? null, message: sha256(readFileSync(places.message)), said: null, work: hashesIn(room.work), look: null, told: '' }, lent);
@@ -162,6 +163,7 @@ export async function giveBack(stage: Stage, unit: string, id: string, seen: str
   // The author may have changed a file that was given, so the trial takes what the authorization names.
   const given = givenBy(accepted, message, accepted.tale.length ? join(room.work, 'tale') : null);
 
+  clearMade(room);
   const { asked, missing, beside } = sortOut(session.makes, Object.keys(now).filter(path => !given.files.has(path)));
   if (beside.length) stage.say(`Nobody asked for these, and they are left alone: ${beside.join(', ')}`);
   if (missing.length) stage.say(`Not there: ${missing.join(', ')}`);

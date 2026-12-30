@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -219,8 +219,64 @@ test('a finding about the prose comes back with the line of the author\'s own pa
   await go(one);
   assert.equal(await giveBack(one.on, unit, id), true);
   assert.equal(one.inRoom('turn-2/message.txt'), `${target}:4: Here something is missing.\n`);
+  await untilNoneIsLeft(one);
   assert.equal(made(one).split('\n').indexOf('GAP') + 1, 10, 'and in the file it is another one');
+});
+
+/** Everything that lies in the folder from which is delivered. */
+const forDelivery = (one: House) => existsSync(join(one.room, 'made')) ? readdirSync(join(one.room, 'made'), { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).map(({ name }) => name) : [];
+
+/** Gives back what is found until no message is left. Then the last file stays, as it is. */
+async function untilNoneIsLeft(one: House) {
+  while (!existsSync(join(one.room, 'turn-4'))) assert.equal(await giveBack(one.on, unit, id), true);
+  await assert.rejects(giveBack(one.on, unit, id), stops(/no further message/));
+}
+
+/** A session with a finding, so that a file was made of the first page and a second message went out, in which the author did `then`. */
+async function revised(t: TestContext, then: string) {
+  const one = house(t, 'leaves a gap');
+  await go(one);
+  one.now.mode = then;
+  assert.equal(await giveBack(one.on, unit, id), true);
+  assert.match(one.lines.join('\n'), /  made: .*second\.md/, 'a file was made of the first page');
+  assert.deepEqual(forDelivery(one), [], 'as soon as the author has the word again, the file of the old page is gone');
+  one.lines.length = 0;
+  return one;
+}
+
+test('no file of an older page stays when the new page can\'t be made into one', async t => {
+  const one = await revised(t, 'takes the heading away');
+  one.now.mode = 'mends it';
+  assert.equal(await giveBack(one.on, unit, id), true);
+  assert.doesNotMatch(one.lines.join('\n'), /  made: /);
+  assert.deepEqual(forDelivery(one), []);
+  assert.match(one.record(), /not made yet/);
+  assert.equal(await giveBack(one.on, unit, id), true, 'the gap is still there');
+  assert.deepEqual(forDelivery(one), []);
+});
+
+test('no file stays when the author has taken the page away', async t => {
+  const one = await revised(t, 'removes the page');
+  await assert.rejects(giveBack(one.on, unit, id), stops(/second\.md is not there/));
+  assert.deepEqual(forDelivery(one), []);
+  assert.match(one.record(), /## What the author made[\s\S]*\nNothing\.\n/);
+});
+
+test('what somebody else put into the folder for delivery doesn\'t stay either', async t => {
+  const one = house(t, 'writes it well');
+  await go(one);
+  await giveBack(one.on, unit, id);
+  writeFileSync(join(one.room, 'made', 'old.md'), 'Old.\n');
+  await giveBack(one.on, unit, id);
+  assert.deepEqual(forDelivery(one), ['second.md']);
+});
+
+test('a text keeps its number over several messages, although its file is made anew', async t => {
+  const one = house(t, 'writes it well');
+  await go(one);
+  await giveBack(one.on, unit, id);
   const guid = guidIn(made(one));
+  rmSync(join(one.room, 'made'), { recursive: true });
   await giveBack(one.on, unit, id);
   assert.equal(guidIn(made(one)), guid);
 });
@@ -232,6 +288,8 @@ test('a fault in the technical lines is ours: the author hears nothing and loses
   const one = house(t, 'leaves a gap', { inputs: Object.entries({ ...inputs, [brief]: more[brief] }).map(([path, text]) => [path, sha256(text)]) }, more);
   await go(one);
   await assert.rejects(giveBack(one.on, unit, id), stops(/second\.md:\d+: Nothing grows on stone\.[\s\S]*ours/));
+  assert.deepEqual(forDelivery(one), [], 'a file with a fault of ours is none to deliver');
+  assert.match(one.record(), /not made yet/);
   assert.equal(existsSync(join(one.room, 'turn-2')), false);
 });
 
@@ -284,8 +342,9 @@ test('a second Skill, with a type and technical lines of its own, goes through a
   await go(one);
   assert.equal(await giveBack(one.on, unit, id), true);
   assert.equal(one.inRoom('turn-2/message.txt'), `${bed}:4: Here something is missing.\n`);
+  await untilNoneIsLeft(one);
   const tag = /^tag: ([0-9a-f-]{36})$/m.exec(made(one, bed))?.[1];
-  assert.equal(made(one, bed), `---\ntitle: Først\ntype: bed\nsoil: clay\ngardener: Anna\ntag: ${tag}\n---\n\nEn linje.\nGAP\n`);
+  assert.equal(made(one, bed), `---\ntitle: Siden\ntype: bed\nsoil: clay\ngardener: Anna\ntag: ${tag}\n---\n\nEn linje.\nGAP\n`);
   assert.match(one.record(), /Skills beside khai-gardener/);
   assert.ok(existsSync(join(one.room, 'work/.claude/skills/khai-gardener/references/bed.md')));
   assert.ok(git(one.github.github, 'log', '--oneline').length);

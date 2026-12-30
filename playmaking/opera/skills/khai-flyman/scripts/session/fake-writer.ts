@@ -1,5 +1,5 @@
 // For the tests only: behaves like Claude Code with an author, in the way its first argument names. In a trial it speaks with the stand-in, and otherwise with nobody.
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { hashOf } from './sent.ts';
 
@@ -58,8 +58,11 @@ const briefs = join(process.cwd(), 'playhouses/andersen/commissions/playhouses-a
 const [wish] = existsSync(briefs) ? readdirSync(briefs).flatMap(name => /playhouses\/andersen\/(?!commissions)[a-z/]+\.md/.exec(readFileSync(join(briefs, name), 'utf8')) ?? []) : [];
 const target = join(process.cwd(), ...(wish ?? 'playhouses/andersen/company/second.md').split('/'));
 const script: Item[] = after('--resume')
-  ? [{ type: 'tool_use', id: `toolu_${number}`, name: 'Edit', input: { file_path: target, old_string: 'Først', new_string: mode === 'mends it' ? '# Først' : 'Siden' } }]
+  ? [{ type: 'tool_use', id: `toolu_${number}`, name: 'Edit', input: { file_path: target, ...(mode === 'takes the heading away' ? { old_string: '# Først', new_string: 'Først' } : { old_string: 'Først', new_string: mode === 'mends it' ? '# Først' : 'Siden' }) } }]
   : [{ type: 'tool_use', id: 'toolu_0', name: 'Write', input: { file_path: mode === 'writes elsewhere' ? join(process.cwd(), 'notes.md') : mode === 'changes the brief' ? join(process.cwd(), 'playhouses/andersen/commissions/playhouses-andersen/author-brief-narrator.md') : target, content: mode === 'leaves a gap' ? '# Først\n\nEn linje.\nGAP\n' : mode === 'writes it well' ? '# Først\n\nEn linje.\n' : 'Først kommer teksten.\n' } }];
+
+// No tool of an author can do it, and still the page may be gone.
+if (after('--resume') && mode === 'removes the page') { rmSync(target); script.length = 0; }
 
 function use({ name, input }: Item): { content: string; is_error?: true } {
   const refused = { content: 'Permission denied.', is_error: true } as const;

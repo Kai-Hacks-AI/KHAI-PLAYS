@@ -75,7 +75,7 @@ ceiling: 2                      # the session and its reserve
 
 ## After a message
 
-The author’s pages lie in the folder `work` of the room. Look at them, and change nothing. `return` makes a file out of each page that `makes` names, and puts it into the folder `made`, under its path in the repository. **The files in `made` are the ones to deliver.** A page keeps its `guid` when its file is made again. Whatever else the author wrote is named and left alone, such as the text for the Sourcebook.
+The author’s pages lie in the folder `work` of the room. Look at them, and change nothing. `return` makes a file out of each page that `makes` names, and puts it into the folder `made`, under its path in the repository. **The files in `made` are the ones to deliver, and nothing else lies there.** They always come from the author’s pages as they are now: `return` empties the folder before it makes them, and so does a new message to the author. If a page can’t be made into a file, is gone, or a technical line has a fault, there is none, and the record says so. A page keeps its `guid` when its file is made again. Whatever else the author wrote is named and left alone, such as the text for the Sourcebook.
 
 - **The Skill finds something in the prose:** it is shown and goes to the author, with the lines of the author’s own page. That is one of three.
 - **It finds nothing:** nothing is sent, and none of the three is used.

@@ -1,7 +1,7 @@
 // From an author's pages to finished files. The author writes prose. The technical lines above it are put together here, from the authorization, the brief and a number that is made once.
 // Which lines there are, and what a good text is, only the Skill knows.
 import { randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { AcceptedWriting } from './accepted.ts';
 import { Stop, type Made as Wanted } from './authorization.ts';
@@ -13,11 +13,19 @@ import { check, compose, type Finding, type Found, type Lines, type Made } from 
 export type Finished = Record<string, { page: string; file: string | null }>;
 export type Making = { files: string[]; /** For the author, about the author's own pages. */ findings: Found[]; /** Ours. */ faults: Found[] };
 
+/** Only what is to be delivered lies in `made`. What the runner notes about it lies beside. */
 const folderOf = (room: Room) => join(room.folder, 'made');
+const notesOf = (room: Room) => join(room.folder, 'making');
 export const placeOf = (room: Room, path: string) => join(folderOf(room), ...path.split('/'));
-const read = <T>(room: Room, name: string, empty: T): T => existsSync(join(folderOf(room), name)) ? JSON.parse(readFileSync(join(folderOf(room), name), 'utf8')) : empty;
+const read = <T>(room: Room, name: string, empty: T): T => existsSync(join(notesOf(room), name)) ? JSON.parse(readFileSync(join(notesOf(room), name), 'utf8')) : empty;
 const write = (path: string, text: string) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); };
 export const finishedIn = (room: Room): Finished => read(room, 'finished.json', {});
+
+/** Takes away every file that was made, because the author's pages may be others now. A text keeps its numbers. */
+export function clearMade(room: Room): void {
+  rmSync(folderOf(room), { recursive: true, force: true, maxRetries: 3 });
+  write(join(notesOf(room), 'finished.json'), '{}\n');
+}
 
 /** The text itself, or the folder in which it lies. */
 const wishFor = (makes: Wanted[], path: string) => makes.find(one => one.path === path) ?? makes.find(one => one.path.endsWith('/') && path.startsWith(one.path) && path.endsWith('.md'));
@@ -71,9 +79,10 @@ export function expectReady(accepted: AcceptedWriting, environment: Environment)
 /** The line of the page that a line of the file stands for. A technical line has none, and then it is the next one that has. */
 const onPage = ({ pageLines }: Made, line: number) => pageLines.slice(line - 1).find(one => one !== null) ?? pageLines.findLast(one => one !== null) ?? 1;
 
-/** Makes a file of every page, and checks them all. The pages stay as they are, and the files lie beside the author's folder. */
+/** Makes a file of every page, and checks them all. The pages stay as they are, and the files lie beside the author's folder. What was made before is gone, and with a fault of ours there is nothing to deliver. */
 export function make(accepted: AcceptedWriting, room: Room, pages: Map<string, Buffer>, environment: Environment): Making {
   const { skill, authorization: { session: { makes }, unit } } = accepted;
+  clearMade(room);
   const numbers = read<Record<string, Record<string, string>>>(room, 'numbers.json', {});
   const made = new Map<string, Made>();
   const all: Found[] = [];
@@ -87,15 +96,16 @@ export function make(accepted: AcceptedWriting, room: Room, pages: Map<string, B
     if ('findings' in one) all.push(...one.findings.map((finding: Finding) => ({ path, ...finding }))); else made.set(path, one);
     finished[path] = { page: sha256(bytes), file: 'file' in one ? sha256(one.file) : null };
   }
-  write(join(folderOf(room), 'numbers.json'), `${JSON.stringify(numbers, null, 2)}\n`);
-  for (const [path, { file }] of made) write(placeOf(room, path), file);
-  write(join(folderOf(room), 'finished.json'), `${JSON.stringify(finished, null, 2)}\n`);
+  write(join(notesOf(room), 'numbers.json'), `${JSON.stringify(numbers, null, 2)}\n`);
   const found = made.size ? check(skill, new Map([...made].map(([path, { file }]) => [path, file])), environment) : [];
   const faults = [...all, ...found].filter(({ part }) => part === 'technical');
   const findings = [...all, ...found.map(one => ({ ...one, line: one.part === 'prose' ? onPage(made.get(one.path)!, one.line) : one.line }))].filter(({ part }) => part === 'prose').sort((a, b) => a.path === b.path ? a.line - b.line : a.path < b.path ? -1 : 1);
   // Only the author's own files may be spoken of.
   const strange = findings.find(({ message }) => [...message.toLowerCase().matchAll(/\b(?:plays|playhouses|patterns|playmaking)\/[a-z0-9-]+/g)].some(([place]) => place !== unit) || /commissions\/|rehearsals\//i.test(message));
   if (strange) throw new Stop(`${skill.name} names something beside the author's files, so nothing goes back. Ask the Owner. It says:\n${inLines([strange])}`);
+  if (faults.length) return { files: [], findings, faults };
+  for (const [path, { file }] of made) write(placeOf(room, path), file);
+  write(join(notesOf(room), 'finished.json'), `${JSON.stringify(finished, null, 2)}\n`);
   return { files: [...made.keys()], findings, faults };
 }
 
