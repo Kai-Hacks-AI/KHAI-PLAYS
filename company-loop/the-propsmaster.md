@@ -1,10 +1,12 @@
 # The Propsmaster keeps our stock
 
-*company/116, a proposal for the Owner, through the Impresario. State of 30 December 2026, 11:56 Copenhagen. Nobody is cast, and nothing is raised.*
+*company/116, a proposal for the Owner, through the Impresario. State of 30 December 2026, 11:58 Copenhagen. Nobody is cast, and nothing is raised.*
 
 **When a khai file is made and has to live somewhere, that is the Propsmaster's work, and so is finding it again.** *"Not very creative, but creative enough to find the right material (and organize our stock)."* (The Owner, 30 December.) [The draft of the page](propsmaster.md) has 217 words.
 
-**We had drawn another seat, and overlooked what is there.** A Skill of the Propsmaster has long been in the repertoire. It searches our holdings, names owner, version, terms and gaps, and copies nothing. **That is the first half of the seat, ready to use. The second half, storing, stands nowhere yet.**
+**The seat is drawn from the Skill that exists,** `khai-propsmaster` in OPERA. We had overlooked it at first. It searches our holdings, names owner, version, terms and gaps, and copies nothing. **That is the first half of the seat, ready to use. The second half, storing, stands nowhere yet and is the open question.**
+
+**Only what the Owner keeps is stock.** The loop makes too much on purpose. Candidates that aren't kept stay in the record of their round or are let go, and nobody finds them on a shelf.
 
 ## At both ends of the loop
 

@@ -1,12 +1,18 @@
 # The loop is the casting
 
-*company/116, fourth design for the Owner, through the Impresario. State of 30 December 2026, 11:56 Copenhagen. It replaces the earlier ones, on the Owner's words of today. Nothing is started and no authorization is drafted. Nobody who writes, performs or reads in a loop sees this page, and neither does the Critic.*
+*company/116, fourth design for the Owner, through the Impresario. State of 30 December 2026, 11:58 Copenhagen. It replaces the earlier ones, on the Owner's words of today. Nothing is started and no authorization is drafted. Nobody who writes, performs or reads in a loop sees this page, and neither does the Critic.*
 
 **Casting is a process, and playing drives it.** A khai object goes into play as it was first written, whole. The play meets material that nobody prepared, and shows what the object does with it: which forces it makes to play with, what the Agent had to supply, and what could do its own work in another type. That goes into the type it earns, the original gets shorter, and it is played again. **At the end the Owner decides which files to keep.**
 
 So two things are cast in the same rounds: each piece of matter into the file that carries it, and a Persona into a chair by sitting in it. This holds for every khai type.
 
 **A round is measured by its forces.** *"It's not about if we predict everything, it's about if it creates meaningful forces to play with."* (The Owner, 30 December.)
+
+**The loop makes too much on purpose, so that each file can be cut to the bone.**
+
+1. **Too much:** a round may bring more Personas, Plots, Pieces and versions than anybody will keep.
+2. **Handed out:** a passage can go from a file without being lost, because it first goes where it may earn a place. That is what makes the cut possible, down to what only this file carries.
+3. **Chosen:** the Owner keeps few. The rest stays in the record of its round or is let go. It never becomes stock.
 
 Two first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-one-henriette.md) and [the held Andersen](trial-andersen.md).
 
@@ -15,7 +21,7 @@ Two first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-
 | | Position | Does | Hands on |
 |---|---|---|---|
 | **1. Research** | **Dramaturg** | opens every round. In the first, researches the sources, **in our stock and outside,** and finds where each piece of matter belongs. Later, reads the record of the play and says what has earned another type, and which | the map of the matter |
-| **2. Write** | **Playwright** | writes every file the round needs: the shortened original, and each new file the matter has earned | the files |
+| **2. Write** | **Playwright** | writes every file the round needs: the original cut to the bone, and each new file the matter has earned. **More than one version is welcome** | the files |
 | **3. Play** | **Director** | stages the play with these files, **invents in it**, and reads it | the scene, and the marks |
 | **4. Steer** | **Impresario** | reads the round and decides whether to play again, which files go round, and when the loop hands over. Keeps the record | the next round, or the finished set |
 | | | ***the loop ends here*** | |
@@ -42,7 +48,8 @@ Two first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-
 | *Propsmaster* | *gets its home, its owner and its version* | *once the Owner keeps the ferry, everybody links to that one* |
 
 - **Only a play gives a reason to move something later.** Dislike or length alone doesn't. In the first round of a new object the sources may give it.
-- **Nothing is lost.** What leaves one file and isn't yet needed in another stays on the map, word for word.
+- **Cut boldly.** What leaves a file stands on the map, word for word, for as long as the loop runs. So nobody has to keep a good passage where it doesn't belong only to save it.
+- **A new file is a candidate** until the Owner keeps it. It has to pull when it is played, like the original.
 - **The object gets shorter because each file carries its own work.** The measures of company/115 say where to look. They end no loop and stop no text.
 
 ### When somebody else is mentioned
@@ -107,7 +114,7 @@ And in every round:
 
 **When the files keep making forces, whatever comes, and the play gives no more reason to move anything.** The last play before that brings material that none of the earlier ones had. The Impresario also hands over, with the marks open, when two rounds undo each other or when a round shows nothing that the one before hadn't.
 
-**What is handed over:** the files, the map, and for each file one line on what the play showed. The Intendant and the Owner get all of it. The Critic gets the finished whole and nothing else.
+**What is handed over:** all the candidates that still pull, the map, and for each file one line on what the play showed and what would be missing without it. So the Owner chooses among too many, and not whether to accept the only one. The Intendant and the Owner get all of it. The Critic gets the finished whole and nothing else.
 
 ## The record of a round
 
@@ -122,11 +129,15 @@ One page, kept by the Impresario:
 | **The map** | the lines that moved, and why |
 | **The steering** | what goes round next, what rests, what is ready, and why |
 
-**Files in the loop are drafts.** They lie in the commission's folder, and only what the Owner keeps goes into the house, once. An accepted text stays accepted and unchanged until the Owner takes its successor.
+**Files in the loop are drafts.** They lie in the commission's folder, and only what the Owner keeps goes into the house, once, through the Propsmaster. An accepted text stays accepted and unchanged until the Owner takes its successor.
 
 ## Who sits there
 
 **Playwright, Director and Dramaturg belong to each house** (company/117), and each house may play in its own way. Until its chairs are cast, an Agent without a Persona takes each for one session, with the page of the Position once the Owner has accepted it, and until then with a question of one page. The Impresario and the Intendant are the seats that carry these names today.
+
+## One of four loops
+
+**The aim of the Owner and the Impresario is four loops, each opened by a commission:** casting, the Production, the Pattern, and delivery beneath them. This page draws only the first. Three things in it could serve the others too: material nobody prepared, too much before the choice, and nobody judging what they made.
 
 ## What the runner needs
 
@@ -145,4 +156,4 @@ One page, kept by the Impresario:
 1. **Is this the process you mean?**
 2. **The Propsmaster:** do you accept [the seat and its page](the-propsmaster.md)?
 3. **When does the Critic come?** We read *the finished whole* as the finished Company of a house, as you decided before: one letter for each house, and not one for each Persona that leaves a loop.
-4. **One yes for each round?** *We recommend it while we learn,* with all its sessions named in it.
+4. **One yes for each round?** *We recommend it while we learn,* with the highest number of sessions named in it, because many candidates also mean many plays.
