@@ -32,7 +32,10 @@ const session = mode === 'another conversation' ? '99999999-2222-3333-4444-55555
 say({ type: 'system', subtype: 'init', session_id: session, tools: mode === 'has a shell' ? ['Bash'] : [], mcp_servers: [], model, claude_code_version: mode === 'another version' ? '9.9.9' : '2.1.358', skills, apiKeySource: mode === 'billed' ? 'ANTHROPIC_API_KEY' : 'none' });
 
 const opening = after('--system-prompt-file');
-const shape = { system: [text('You are a Claude agent.'), ...(opening ? [text(readFileSync(opening, 'utf8'))] : [])], tools: [] };
+const lines = ['You are a Claude agent.', 'Be exact.', 'Be brief.'];
+if (mode === 'leaves a line out') lines.splice(1, 1);
+if (mode === 'turns two lines round') lines.reverse();
+const shape = { system: [text(lines.join('\n')), ...(opening ? [text(readFileSync(opening, 'utf8'))] : [])], tools: [] };
 const before: Item[] = kept.findLast(one => one.type === 'fake-talk')?.talk ?? [];
 // A program that shortens a long talk takes the beginning away.
 const talk = mode === 'forgets' ? before.slice(2) : [...before];

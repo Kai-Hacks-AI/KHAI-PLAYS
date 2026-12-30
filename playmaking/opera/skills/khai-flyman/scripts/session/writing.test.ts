@@ -123,7 +123,7 @@ test('anything changed in the room before the start stops it, and so does a seco
 test('whatever goes wrong, the session is over, and its record says why', async t => {
   const ways: Record<string, RegExp> = {
     'has a Skill': /other Skills than ours[\s\S]*\| deep-research \|/, 'has no Skill': /other Skills than ours/, 'has a shell': /was not what the authorization names/, 'another version': /was not what/, 'has a connector': /was not what/, 'a second model': /was not what/,
-    'tells whose login it is': /something else beside the message/, billed: /with an error/, 'an error': /with an error/, 'ends with 3': /with an error/,
+    'tells whose login it is': /something else beside the message/, 'leaves a line out later': /something else beside the message/, 'turns two lines round later': /something else beside the message/, billed: /with an error/, 'an error': /with an error/, 'ends with 3': /with an error/,
   };
   for (const [mode, says] of Object.entries(ways)) {
     const one = house(t, mode);

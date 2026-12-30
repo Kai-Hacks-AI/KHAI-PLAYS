@@ -61,7 +61,7 @@ ceiling: 2                      # the play and its reserve
 ## What the runner watches
 
 - **Before the play it is played once with a stand-in,** all turns and both parts, with the real texts. Every message has to arrive sign for sign, no tool may be offered, and a tool that is asked for may do nothing. If one of these doesn’t hold, nothing begins.
-- **What went to the model is compared with that trial in every turn,** line by line and in order. If the program adds or leaves out one line, the play is over.
+- **What went to the model is compared with that trial in every turn,** line by line and in order. Each turn has its own lines there. If the program adds one, leaves one out or puts one in another place, the play is over.
 - **The whole talk has to be there.** Each request must hold every message and every answer before it. If the program has shortened a talk, the play is over.
 - **Model, effort, version, tools, connectors and Skills** have to be the authorized ones in each turn.
 - **The time limit holds for all turns together,** and the login has to last until then.

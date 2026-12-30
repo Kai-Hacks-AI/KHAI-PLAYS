@@ -132,6 +132,7 @@ test('whatever goes wrong with one of them, the play is over, and the record say
   const ways: Record<string, RegExp> = {
     'director: has a Skill': /offered Skills/, 'performer: has a shell': /was not what the authorization names/, 'performer 2: another version': /was not what/, 'performer: a second model': /was not what/,
     'performer: tells whose login it is': /something else beside/, 'performer 3: says more later': /words of its own/, 'director 2: another conversation': /with an error/, 'performer 3: forgets': /something else beside/,
+    'performer 2: leaves a line out': /something else beside/, 'director 3: turns two lines round': /something else beside/,
     'director: billed': /with an error/, 'performer 2: an error': /with an error/, 'performer 1: ends with 3': /with an error/, 'performer 2: uses a tool': /with an error/, 'director: is cut off': /with an error/,
     'performer 2: says nothing': /said nothing/, 'director 2: names a file': /not handed on/, 'performer 1: calls itself a command': /not handed on/,
   };
