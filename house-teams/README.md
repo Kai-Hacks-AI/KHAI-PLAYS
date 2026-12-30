@@ -2,6 +2,8 @@
 
 *company/117, for the Owner, through the Impresario. State of 30 December 2026, 11:18 Copenhagen. Drafts only: no page is raised, nobody is cast, and no session starts. Not for anybody who performs or reads in either house, or for the Critic.*
 
+**Since then the Owner has narrowed it:** a house needs its own Position only where its voice is part of what makes it different. What that means for each of these pages stands in [the picture of the loops](../loops/README.md#5-house-or-company), and it goes before what follows here.
+
 **The map of company/105 was wrong, and this one replaces it.** It named one standing Position for Andersens Teater and two for Schauspielhaus Grimm, and left the rest to each Production. The Owner had decided on 28 December that every house has these standings of its own. We had that decision on our pages and didn't use it.
 
 ## The corrected map

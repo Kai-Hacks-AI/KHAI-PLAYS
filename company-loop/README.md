@@ -133,11 +133,11 @@ One page, kept by the Impresario:
 
 ## Who sits there
 
-**Playwright, Director and Dramaturg belong to each house** (company/117), and each house may play in its own way. Until its chairs are cast, an Agent without a Persona takes each for one session, with the page of the Position once the Owner has accepted it, and until then with a question of one page. The Impresario and the Intendant are the seats that carry these names today.
+**Whether Playwright, Director and Dramaturg belong to each house or to the whole Company** is [a question for the Owner](../loops/README.md#5-house-or-company). Until these chairs are cast, an Agent without a Persona takes each for one session, with the page of the Position once the Owner has accepted it, and until then with a question of one page. The Impresario and the Intendant are the seats that carry these names today.
 
-## One of four loops
+## One of three loops
 
-**The aim of the Owner and the Impresario is four loops, each opened by a commission:** casting, the Production, the Pattern, and delivery beneath them. This page draws only the first. Three things in it could serve the others too: material nobody prepared, too much before the choice, and nobody judging what they made.
+**Casting, Production and Pattern are three loops, each opened by a commission,** and the Postmaster's stream carries them. [The whole picture, with the Skills and the order](../loops/README.md).
 
 ## What the runner needs
 
