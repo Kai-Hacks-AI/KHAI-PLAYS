@@ -9,7 +9,7 @@ unit: company
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: "61d01c43705670e5ed0129f441362f041b6ff53b"
+  commit: "4c78a150850fc7e3a15f11b52b109e8ea69ed854"
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
@@ -27,8 +27,8 @@ sessions:
       sha256: "094c134c6e26da161a19940974871230370127df579e18468c34ead8f7268d97"
     layout: texts
     message:
-      - path: company/commissions/critic-first-look/text-play.md
-        sha256: "a87f8495f8b2f92edebb34ddc34e7e371bfdcc41b0a5edd764cde638a44c7309"
+      - path: company/commissions/critic-first-look/text-play-reader.md
+        sha256: "dec16818bdfe66f0645a06d797be1ec11f4bf86d3df4b579dd3d85aa16f59021"
       - path: company/commissions/critic-first-look/text-lergaarden.md
         sha256: "7651847d33cf09b529f483b7e31d77bea2d0e820e4b7c22b1ec0c229b85c0801"
       - path: company/commissions/critic-first-look/text-tove.md
@@ -53,11 +53,11 @@ cost_ceiling: null
 
 This authorization covers one session. A model that has been told nothing about us gets a small invented work of five texts, whole and in Danish, and one question. An opening text says only that somebody reads. Both stand beside this authorization.
 
-The session is new, with one message and one answer. It has no tool, web, connector or memory. It isn't told that it is called the Critic, or that the work was written for it.
+The session is new, with one message and one answer. It has no tool, web, connector or memory. It isn't told that it is called the Critic, or that the work was written for it. The source of the play, `text-play.md`, names who wrote the work and who keeps it. The copy the session gets, `text-play-reader.md`, leaves out that one sentence and is otherwise the same.
 
 The letter goes to the Owner unedited, whatever it says. It is no gate and no judgement on a Playhouse. No house and no text of a house occurs in it.
 
-Before this session the Owner starts one dry run with the same program, model and effort. It never counts and isn't part of this authorization. If it says that a session wouldn't count, this one isn't started.
+Before this session the Owner starts one dry run with the same program, model and effort: Claude Code 2.1.358 and `claude-fable-5-2` at high effort. It never counts and isn't part of this authorization. If it says that a session wouldn't count, this one isn't started.
 
 Nothing is held in reserve. If the session fails, or another model answers, that is written down and the Owner is asked. If one of the texts changes, this authorization no longer holds and a new one is needed.
 
