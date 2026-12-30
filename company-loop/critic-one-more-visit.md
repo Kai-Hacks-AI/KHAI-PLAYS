@@ -37,6 +37,8 @@ The second one tells the reader to distrust the sentence, and so it may weaken t
 
 ## Raising it
 
-On `rehearsal/company/positions`, built on `810b1069`: branch `workshop/company/positions/critic-one-more-visit`, page, questions and round `469eecf8aed5c431c57818f18bd4ff15f9e8b246`, then `7aa96b5a52a16be5891a85c4a6eeea1847996765` with `auth-046`. `auth-047` and `auth-048` follow when the visit and the answer lie there.
+On `rehearsal/company/positions`, built on `810b1069`: branch `workshop/company/positions/critic-one-more-visit`, page, questions and round `469eecf8aed5c431c57818f18bd4ff15f9e8b246`, then `7aa96b5a52a16be5891a85c4a6eeea1847996765` with `auth-046`.
+
+**The visit has been invented and laid down.** For the session in the chair, raise `f037800a7a28d2a9d8430be2a4325aeae35a6a04` with `auth-047`. It lies on top of the Impresario's record of the visit, `2a01c83f`, and pins that commit. SHA-256 of the authorization's page: `8035cbda341bb14bb21ea5a75434055c36f016371631440ad4dedeae3a285887`. `auth-048`, the marks, follows when the answer lies there.
 
 **Checked:** the delivery check passes as a Casting, the runner's own code reads the authorization and puts the message together, and the language check passes. No model was asked.

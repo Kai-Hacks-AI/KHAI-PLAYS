@@ -1,18 +1,18 @@
 # Lighter approvals, with every gate kept
 
-*company/135 and company/141, for the Impresario and the Owner. State of 30 December 2026, 17:55 Copenhagen. We raise nothing, and no live ruleset has changed.*
+*company/135 and company/141, for the Impresario and the Owner. State of 30 December 2026, 22:22 Copenhagen. We raise nothing, and no live ruleset has changed.*
 
-**1, 2 and 3 have landed. 7 is the next one we recommend, and with it 6 is no longer needed.** Each is its own decision.
+**1, 2, 3 and 7 have landed. 4 is made anew on top of them, and 6 is no longer needed.** Each is its own decision.
 
 | | What the Owner says yes to | Branch, into `repertoire` | Commit |
 |---|---|---|---|
 | **1** | the standing Rehearsal of the Dramaturg's Skill | `commission/khai-dramaturg` | `a6261d0586bce3146af8a59a4d81829a1344a6eb` |
 | **2** | the standing Rehearsal of the Propsmaster's Skill | `commission/khai-propsmaster` | `d37b298621bfbcad7ec3129eaef99e75d88a1621` |
 | **3** | a Skill can open again and again without a new registration | `rigging/standing-rehearsals` | `26690b6a5b9e86f5d01d2b7d35b386614b8fbd8b` |
-| **4** | our check also judges what a merge queue would land | `rigging/merge-queue-check` | `a47e47a82366b0227a3b6b37b063d8805db00443`, on top of the Impresario's `3cde03eb` |
+| **4** | our check also judges what a merge queue would land | `rigging/merge-queue-check` | `c8a96f23924be3113d73ddee3e005b6b7711a146`, a merge of today's `repertoire` into the commit raised before, `a47e47a8`. A plain push is enough |
 | **5** | the merge queue itself | `rigging/merge-queue` | `f03843de48106c7004f4725b3f701d8856000d13`, on top of 4. It has to be built anew on the tip once 4 has landed |
 | **6** | a merge queue on the Rehearsal of the Company's Positions | `rigging/positions-queue` | `7ac94deaa2693f7c781d6dc1511e4d7250206630`, on top of 4. **Not needed any more, see 7** |
-| **7** | a branch is brought current by merging its own base (company/141) | `rigging/base-sync` | `64bc36fa47df7245329d2f65393719363bc5f9da`, on today's `repertoire` |
+| **7** | a branch is brought current by merging its own base (company/141) | `rigging/base-sync` | `64bc36fa47df7245329d2f65393719363bc5f9da`, landed as `ea3eb92` |
 
 4 changes nothing until 5 is live.
 
