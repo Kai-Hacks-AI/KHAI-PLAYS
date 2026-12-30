@@ -1,71 +1,59 @@
-# The first trial: the held Persona of Hans Christian Andersen
+# The other first round: the held Andersen
 
-*company/116, a plan for the Owner, through the Impresario. State of 30 December 2026, 11:12 Copenhagen. Nothing is started, and no authorization is drafted. Not for anybody who writes, performs or reads in it, or for the Critic.*
+*company/116, a plan for the Owner, through the Impresario. State of 30 December 2026, 11:37 Copenhagen. Nothing is started, and no authorization is drafted. Not for anybody who writes, performs or reads in it, or for the Critic.*
 
-**The held text is good raw material, because we know one thing that is wrong with it.** The Owner found that he is defined through somebody else, an invented former landlady, and that he is too long. If a round of playing finds the same without being told, the loop works. If it doesn't, we have learned that cheaply.
+**Here we know one thing that is wrong, so we can see whether the loop finds it.** The Owner found that he is defined through somebody else, an invented former landlady, and that he is too long. Nobody in the first three steps is told.
 
-**We haven't read the text.** It lies with the Impresario, SHA-256 `d20d719d95d5830137a4755a5117bad492e7ce52bfa6fcfc383c7e1b21934fbc`. What we know of it comes from company/115 and the record of its session. So the situations below weren't made to fit it.
+**We haven't read the text.** SHA-256 `d20d719d95d5830137a4755a5117bad492e7ce52bfa6fcfc383c7e1b21934fbc`, with the Impresario.
 
-## Round one, with the programs we have
+## Two rounds
 
-| | Session | Gets |
-|---|---|---|
-| **0** | Director and Dramaturg are tried, one session each | the invented page and scene with the planted cases. We write both, and the key stays with us |
-| **1** | **a performer** | the whole held page, and the first situation |
-| **2** | **Director** | the page, the scene, and the question for the marks |
-| **3** | **Dramaturg** | the page, the scene, the marks, and the question for the slip |
-| **4** | **Playwright** | a brief with the page, the marks and the slip in it, and the Skill as company/115 made it |
+**One round can't show the loop,** because the first plays the text as it is. What has changed is seen only when the second has been played.
 
-**Six sessions,** each new, each knowing nothing of the others. Then the round goes to the Owner: the held page and the new one, with the scene and the marks between them.
+| Round | Position | Session | Gets |
+|---|---|---|---|
+| **before** | Director, Dramaturg | tried, one session each | the invented page and scene with planted cases. We write them, and the key stays with us |
+| **one** | Research, Write | *none, both are done* | |
+| | Play | a performer | the whole held page and the situation |
+| | | Director | the page, the situation, the scene |
+| | Steer | *no session* | the Impresario reads the round and decides |
+| **two** | Research | Dramaturg | the page, the scene, the marks, and the sources in his Sourcebook text |
+| | Write | Playwright | the page, the map, and the Skill |
+| | Play | a new performer | the new files and the same situation |
+| | | Director | the new files, the situation, the scene |
+| | Steer | *no session* | on, or hand over |
 
-**The Owner's finding isn't passed on.** Director, Dramaturg and performer aren't told of the landlady or that the text is held. Only then does it count if they find her.
+**Two sessions to try the two seats, two for round one, four for round two.** The Owner is asked before each round.
 
-### The first situation
+## The situation
 
-> *Et værelse med et bord og to stole, først på aftenen. Din frakke hænger over den ene. Om en time skal du være et andet sted, og du behøver ikke gå endnu. Der er ingen andre i værelset. Vær der, til du går, eller til du bestemmer dig for at blive.*
+> *Et værelse, først på aftenen. Om en time skal du være et andet sted, og du behøver ikke gå endnu. Der er ingen andre i værelset. Vær der, til du går, eller til du bestemmer dig for at blive.*
 
-*A room with a table and two chairs, early evening. Your coat hangs over one of them. In an hour you have to be somewhere else, and you needn't leave yet. Nobody else is in the room. Be there until you go, or until you decide to stay.*
+*A room, early evening. In an hour you have to be somewhere else, and you needn't leave yet. Nobody else is in the room. Be there until you go, or until you decide to stay.*
 
-- **He is alone,** so it shows at once whether he needs somebody. If he spends the hour talking to an absent landlady, that is a mark.
-- **It asks for nothing that his page may hold:** no letter, no tale, no fame, no meeting. It doesn't say whose room it is, because a rented one would bring the landlady in by itself.
-- **It names no year and no town.** Nothing in it is claimed as history.
+**We took the table, the two chairs and the coat out.** The Impresario told us that the first version touches something on the held page, and not what. Judged by what it offers, the second chair was a give-away: an empty chair invites somebody who isn't there, and that is just what we want to see whether he brings by himself. The coat and the table were ours too. Now whatever stands in the room comes from his page or from the performer, and the Director can tell which.
 
-The Danish is ours and unread by a Dane. It is short enough for the Owner to change.
+**One thing had to stay:** he will leave, or he won't. Without it nothing asks him for anything. If the Impresario sees that this is what touches the page, a mark on his leaving is weak evidence, and the record says so.
 
-## What we look for after round one
+The Danish is ours and unread by a Dane.
+
+## What we look for
 
 | We ask | It speaks for the loop | It speaks against it |
 |---|---|---|
-| **Did playing find what reading didn't?** | at least one mark that nobody could have made from the page alone | every mark could stand there without the scene. Then a good reader is enough |
-| **Did they find what the Owner found?** | the landlady is marked as *needed somebody*, or the Dramaturg sends her to a Plot | neither sees it |
-| **Is the new page better by the Owner's three?** | the Owner says so, with both pages side by side | shorter, and flatter |
+| **Did playing find what reading didn't?** | a mark that nobody could have made from the page alone | every mark could stand there without the scene |
+| **Did they find what the Owner found?** | the Director marks her, and the Dramaturg looks for a second Persona or a Plot | neither sees her |
+| **Did the second play gain?** | the shorter page is still him, and a new file does work of its own | shorter and flatter, or the new file only stores what was cut |
 
-**We write down beforehand what we expect,** and leave it with the Impresario before the first session.
+**We write down what we expect** and leave it with the Impresario before the first session.
 
-## Round two, if round one was worth it
-
-- **The same situation with a new performer,** and the new page. So the two scenes can be laid side by side.
-- **A second one with an open counterpart.** This needs the performance for two. Somebody comes to bring back a coat, and would like to sit down for a moment. The counterpart gets only that, and is told *a man in a room*, not who he is.
-- **A third one, held back,** when the first two find nothing more: somebody is in the wrong room and doesn't notice it. The text is never sharpened on it.
-
-## Who sits there until the seats are cast
-
-| Seat | In the trial |
-|---|---|
-| **Playwright, Director, Dramaturg of Andersens Teater** | an agent each, without a Persona, with a question of one page. When the house's own pages are accepted (company/117), they take the place of the question |
-| **Performer** | an agent with the held page |
-| **Impresario** | operates the sessions and keeps the record |
-| **Preview Panel** | prepares the situations, the questions, the planted page and its key, and lays the rounds side by side. We mark nothing |
-
-**The model:** Claude Opus 5.6 at medium effort wrote the page. *We recommend that the Director's marks come from another model,* so that it doesn't read its own kind of sentence. Which one, the trial in step 0 decides. The Critic's model stays out of it.
+**If round two was worth it,** the next brings a counterpart who knows only the situation: somebody who has come to the wrong room and doesn't notice it. That needs the performance for two.
 
 ## What has to be there first
 
-1. The Owner has accepted the loop and this plan.
-2. The Playwright Skill of company/113 and /115 has opened and reached the Rehearsal of the house's Personas. Only session 4 needs it.
-3. The held page lies in the commission's folder as a draft, `text-andersen-1.md`. The Impresario puts it there, unchanged.
-4. We draft the three questions, the planted page and the authorizations. That is one delivery, after the Owner's yes to the loop.
+1. The Owner's yes to the process and to this plan.
+2. For round one: the held page in the commission's folder, unchanged, as `text-andersen-1.md`. The Impresario puts it there.
+3. For round two: the Playwright Skill of company/113 and /115 in the Rehearsal of the house's Personas, and a runner that gives an author a file to rewrite. **Until then the page can stand in the brief,** and the Playwright writes it anew.
+4. Our delivery after the yes: the question for the Director and the one for the Dramaturg, the planted page, the brief, the authorizations.
 
-## If it holds
-
-Then Jacob's held text goes next, in the way of its own house. Wilhelm begins in the loop from the start. For Henriette Wulff and Ludwig Emil Grimm the Owner decides separately, because they are accepted.
+**The model:** Claude Opus 5.6 at medium effort wrote the page. *We recommend another model for the Director and the Dramaturg,* so that neither reads its own kind of sentence. The trial with planted cases decides which. The Critic's model stays out of it.

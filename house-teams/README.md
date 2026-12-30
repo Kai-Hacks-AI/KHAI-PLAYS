@@ -62,9 +62,11 @@ At Andersens Teater the question doesn't come up. *Iscenesætter* answers for th
 
 ## Who takes part in the loop
 
+**Since the Owner's word on the six Positions, the order in [the loop](../company-loop/README.md) is:** the Dramaturg opens every round, the Playwright writes, the Director stages and reads, the Impresario steers. The pages below fit it as they are.
+
 **The core of company/116 is these three, by house.** Until they are cast, an agent without a Persona takes each for one session, with the page once it is accepted.
 
-- **In Andersens Teater:** *Stykkeskriver* writes and sharpens, *Iscenesætter* stages and reads the playing, *Dramaturg* doubts and sends elsewhere. *Fortæller* joins when a text is to be told.
+- **In Andersens Teater:** *Dramaturg* researches and says where matter belongs, *Stykkeskriver* writes, *Iscenesætter* stages and reads the playing. *Fortæller* joins when a text is to be told.
 - **In Schauspielhaus Grimm:** *Schreibplatz*, *Regie* or the other Director, and *Dramaturgie*. *Herausgeber* may be asked what of a text is received and what is the house's own.
 
 **One caution from company/105 stays.** An author who sits in a house may begin to write in the voice of the house. The chair gives a pull and no style. Whoever writes a Princess Play still knows nothing of the other one.

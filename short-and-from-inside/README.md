@@ -2,6 +2,17 @@
 
 *company/115, for the Impresario and the Owner. State of 30 December 2026, 11:08 Copenhagen. Nothing is raised, and nothing accepted has changed. Not for anybody who writes, performs or reads one of these texts.*
 
+**Since then, 11:37: the Owner has answered.** A Persona is written from its own point of view and in its own voice, and **first person is optional**. *Projection*, *Action*, *Shadow* and *Tell* stay as the template has them. The measure of length is a direction and no gate. A third commit brings this into the Skill, on top of the two below and for the same pull request:
+
+`d93986a73c5adea1d960f920f7d5d6f58e5e2f4a`
+
+- **Taken out:** our sentences on how a *Shadow* may show and on how the Persona notices a *Tell*, and the demand that the page speaks as the Persona itself. These chapters are word for word what they were before company/115, and a test now holds them.
+- **Put in:** a mention of another person is a cue to look for a second Persona. It may stay and link to that Persona. If the other has an identity and playable drives of their own, they get a file of their own, and what matters only when the two meet goes into a Plot.
+- **Withdrawn:** our advice to take Jette through the loop before she is cast. [Her rehearsal is the first round](../company-loop/round-one-henriette.md).
+- **Told from outside or from inside:** a page in the third person can be written from the person's own point of view. So *From inside? No.* in part 2 doesn't rest on the pronoun. It rests on a teller who knows more than the person does.
+
+139 tests pass, and [Tell and Action](#tell-and-action) are answered below.
+
 Part 2 of the commission, the new briefs, is replaced by company/116. We had finished them when that came, and keep them aside with three drafts for Plots.
 
 **The Skill now asks every type for the Owner's three: written from inside, in a voice of its own, and short.** Measured by them, both accepted Personas are about four times too long, both are told from outside, and Ludwig is defined through another man.
@@ -47,6 +58,17 @@ Branch `workshop/opera/khai-playwright-prose/pages-of-prose`, into `rehearsal/op
 | **Alone?** | **Nearly.** Nobody in particular defines her. But Action and Shadow turn on an unnamed other who takes the place she gives up. | **No.** The man who walked in front of him in France is in every chapter but Tell. Take him out, and Action and most of Shadow are gone. |
 
 **The two also resemble each other.** In both, the heel lifts under pressure, and both then look at the floor as if it had spoken: *som om det var gulvet, der havde sagt noget*, and *als hätte ihn dort jemand gerufen*. Their authors knew nothing of each other. Whoever sharpens one of them should know it.
+
+### Tell and Action
+
+*Added on the Owner's word that a Tell stays physically distinct from the chosen Action. A report only.*
+
+| | Action, chosen | Tell, escapes | Distinct? |
+|---|---|---|---|
+| **Jette** | gives up the best place, steps aside, leaves her hand on it | the right heel slips out of the shoe, and falls back with a small clap | **Yes.** Hand and heel. She can do both at once, and an observer sees the one and hears the other |
+| **Ludwig** | puts everything down and walks five steps with the other man's left foot, turns before the sixth, points with two fingers | both heels rise, barely a finger's breadth | **Only when he isn't walking.** Both lie in the feet. The two fingers and the turn are his alone, and the rising heels are clear while he stands or sits. In the walk itself a lifted heel would read as part of it |
+
+**So Jette holds. Ludwig holds in rest and blurs in his walk,** just when he stops before the sixth step and may be under most pressure. If he is played, that is the moment to watch. Looking down at the floor afterwards is in both, and it is neither Tell nor Action. It is what they do once they have noticed.
 
 ### What could move out
 
