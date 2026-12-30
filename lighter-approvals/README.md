@@ -1,8 +1,8 @@
 # Lighter approvals, with every gate kept
 
-*company/135, for the Impresario and the Owner. State of 30 December 2026, 17:10 Copenhagen. Nothing is raised, and no live ruleset has changed.*
+*company/135, for the Impresario and the Owner. State of 30 December 2026, 17:32 Copenhagen. Nothing is raised, and no live ruleset has changed.*
 
-**Five small pull requests, each its own decision.** Two of them take the place of three registrations that are still open today.
+**Six small pull requests, each its own decision.** Two of them take the place of three registrations that are still open today.
 
 | | What the Owner says yes to | Branch, into `repertoire` | Commit |
 |---|---|---|---|
@@ -11,6 +11,7 @@
 | **3** | a Skill can open again and again without a new registration | `rigging/standing-rehearsals` | `26690b6a5b9e86f5d01d2b7d35b386614b8fbd8b` |
 | **4** | our check also judges what a merge queue would land | `rigging/merge-queue-check` | `a47e47a82366b0227a3b6b37b063d8805db00443`, on top of the Impresario's `3cde03eb` |
 | **5** | the merge queue itself | `rigging/merge-queue` | `f03843de48106c7004f4725b3f701d8856000d13`, on top of 4. It has to be built anew on the tip once 4 has landed |
+| **6** | a merge queue on the Rehearsal of the Company's Positions | `rigging/positions-queue` | `7ac94deaa2693f7c781d6dc1511e4d7250206630`, on top of 4. It doesn't need 5 |
 
 **1 and 2 first,** because sessions wait for them. 4 changes nothing until 5 is live. 3 is needed only when the first of these Skills opens.
 
@@ -51,7 +52,7 @@
 | nobody can bypass, no force push, no deletion | the same |
 | **the branch must be up to date** | **off.** The queue does this in its place |
 
-**The last line is the one setting that changes, and the Owner should know it.** With it on, a pull request that has fallen behind probably couldn't enter the queue. GitHub's page says a queue gives the same benefit. We found no page that says how the two behave together. Rehearsals have no queue, and there the setting stays on.
+**The last line is the one setting that changes, and the Owner should know it.** With it on, a pull request that has fallen behind probably couldn't enter the queue. GitHub's page says a queue gives the same benefit. We found no page that says how the two behave together. Rehearsals without a queue keep the setting on.
 
 **Tech Table's *Template compliance* isn't required today.** It only reports. We left that as it is. If it is to become required, it first has to listen to the queue as well, or everything would wait for it. A test now refuses a required check that doesn't.
 
@@ -86,14 +87,67 @@ The Postmaster's guide and Skill say this in pull request 5.
 - **No more replays into `repertoire`,** and no pins that break with them.
 - **After the Owner's approval the same command.** It works from a computer with GitHub's own program. From our cloud machine it doesn't.
 - **If the queue throws one out,** the reason stands in the check. Something landed that doesn't go with it.
-- **Castings into Rehearsals** are as before. Two open ones for the same Rehearsal still wait for each other.
+- **Castings into Rehearsals** are as before, except into the Company's Positions once 6 is live.
+
+## A merge queue on the Company's Positions
+
+**Several rounds wait there at once, and each landing pushes the others behind.** Replaying one renames its commits, so the pin in its authorization is wrong, and a corrected authorization goes back to the Owner. With a queue nobody replays anything.
+
+**GitHub gives a queue only to a branch that is named exactly, not to a pattern** such as "all Rehearsals". So this starts with the one Rehearsal where it hurts. It gets a ruleset of its own. Another Rehearsal can follow in the same way, with a small change and a yes for each. It pays only where several changes wait at once.
+
+### How a pin stays valid
+
+**A pin can go on naming a commit.** The queue leaves the round's commits as they are and joins them to the newer tip with one merge. The pinned commit keeps its name and lies in the history of the Rehearsal, before the authorization. That is what our runner asks for.
+
+**The content hashes are there already, and the runner checks them.** Every text of a session has its own in the authorization, and it has to be the same at the pin and on the Rehearsal's newest state. So if another round has changed one of the pinned texts meanwhile, the session doesn't start, and the authorization goes back to the Owner. That is as it should be.
+
+**So we propose no change to pins.** Without the commit, the runner would have to search for the text with that hash, and nothing would be gained.
+
+We tried it with the runner's own code, on small invented repositories:
+
+| | What the runner says |
+|---|---|
+| another round lands first, then this one through the queue | the authorization holds, with the pin it had |
+| more lands afterwards | it still holds |
+| the round that landed first changed a pinned text | no session |
+| this round is replayed, as today | no session, the pin isn't there any more |
+
+### What stays and what changes
+
+- **All protections of the other Rehearsals stay:** the Owner's approval at the head, a push takes it away, code owner review, no bypass, no force push, *Delivery route* required. A test compares the two rulesets.
+- **One setting is off, as on the repertoire:** the branch must be up to date. The queue does this in its place, and the check runs again on exactly what lands. If the Rehearsal has been closed meanwhile, for instance, nothing more lands.
+- **One protection moves into the check, and gets stronger.** A round could be started by mistake from another open Rehearsal and bring its unaccepted work along. Until now only the setting above stopped that, and only once the target had moved. The check now refuses it for every Rehearsal. None of the 12 changes open today is affected.
+- **A Sync still has to begin at the Rehearsal's newest state.** If something lands first, the queue refuses it and it is made again.
+
+### The Owner's steps
+
+The order matters, so that the branch is never without protection:
+
+1. 4 and 6 land on `repertoire`.
+2. The Impresario brings them into the Positions with a Sync. GitHub takes the check for a queue from the branch itself, and today's branch doesn't have it yet. Without this step everything in the queue would wait and fall out.
+3. The Owner, with their own account:
+
+```sh
+node delivery/rulesets.mjs install positions-queue
+gh api -X PUT repos/Kai-Hacks-AI/KHAI-PLAYS/rulesets/30312222 --input delivery/rulesets/rehearsal-v2.json
+node delivery/rulesets.mjs diff
+```
+
+The first line sets up the new ruleset, the second takes this one branch out of the general one.
+
+**That Sync is one more landing,** so the rounds that are open now fall behind once more. It is best made when they are in, or right before they are replayed for the last time.
+
+**The way back:** the second command with the file as it was, then the new ruleset is deleted in GitHub's settings.
+
+**5 and 6 touch the same places in our files.** Whichever lands second is built anew by us.
 
 ## Checked
 
 - **4 and 5 together:** 854 tests, 810 pass, 44 skipped because the template programs weren't installed. Seven play the queue on small repositories, among them another branch at the same commit, a fork, and a record that is missing or says something else. Three of them failed before the change.
 - **3:** 607 tests of the delivery check pass. One is new and opens the same Skill twice.
-- **Each of the five passes the delivery check,** on today's `repertoire`. 3 and 5 go together without conflict.
+- **6:** 897 tests, 853 pass, 44 skipped for the same reason. Five new tests play the queue on a Rehearsal, and one runs the step that asks GitHub, with a stand-in. They failed before the change.
+- **Each passes the delivery check,** on today's `repertoire`, except 5, which has to be built anew. 3 and 5 go together without conflict.
 
 **Not checked:** a real merge queue. No page of GitHub's shows the message our check reads in full, so the first landing should be a small one, and it is the trial. If the check can't judge it, nothing lands.
 
-Sources: [managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), [rules of a ruleset](https://docs.github.com/en/rest/repos/rules).
+Sources: [a queue needs a branch without a pattern](https://github.blog/changelog/2024-02-27-repository-rules-configure-merge-queue-rule-public-beta) (February 2024, when rulesets first got queues; we found nothing newer that says otherwise), [managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), [rules of a ruleset](https://docs.github.com/en/rest/repos/rules).
