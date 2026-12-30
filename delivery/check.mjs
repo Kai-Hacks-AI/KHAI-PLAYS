@@ -1118,6 +1118,20 @@ function requiredDefaultTip({ defaultBranch, remote = 'origin' }) {
   return tip;
 }
 
+// A Workshop can have been started from another Rehearsal of the same unit. Its history is linear and its paths are right, but
+// it would bring that Rehearsal's unlanded work along. As its history is linear, the oldest commit that is new here gives it away.
+function refuseOtherRehearsal({ to, baseSha, headSha, remote = 'origin' }) {
+  const oldest = git('rev-list', '--reverse', `${baseSha}..${headSha}`).split('\n', 1)[0];
+  if (!oldest) return;
+  const prefix = `refs/remotes/${remote}/`;
+  const other = git('for-each-ref', '--contains', oldest, '--format=%(refname)', `${prefix}rehearsal/`)
+    .split('\n').find(ref => ref && ref !== `${prefix}${to}`);
+  if (other) {
+    reject(`The Workshop brings work of another Rehearsal, ${other.slice(prefix.length)}.`,
+      `Start it from ${to} and take over only its own commits.`);
+  }
+}
+
 // True when the head brings a default-branch commit that the Rehearsal (base) lacks.
 function bringsDefaultHistory(head, tip, base) {
   let bases = [];
@@ -1740,6 +1754,7 @@ function checkNewRoute(route, paths) {
     reject('A Casting, Closing Casting or Hotfix must not contain merge commits.',
       'Rebase the Workshop onto the Rehearsal tip (on GitHub, Update with rebase). Only a Sync merges.');
   }
+  refuseOtherRehearsal(route);
 
   if (closed) reject('The Rehearsal is closed.', 'Only a pure Sync or Opening can proceed.');
 
@@ -1777,24 +1792,27 @@ function checkNewRoute(route, paths) {
   return hotfix ? 'Hotfix Casting' : 'Casting';
 }
 
-// A merge queue asks for the same verdict once more, on the commit that would land: the current default tip and one pull
+// A merge queue asks for the same verdict once more, on the commit that would land: the current tip of its target and one pull
 // request. Its event names only the number. Where the change comes from, repository and branch, stands in GitHub's record of
 // that pull request, which the workflow has read. The record has to agree with the event and with the repository in every
 // point, and then the pull request is judged by the branch and repository that it names.
+// Its target is the default branch or a Rehearsal. Nothing else has a queue.
 function queuedPullRequest({ merge_group: group, repository }, merge) {
   const defaultBranch = repository?.default_branch;
-  const prefix = `refs/heads/gh-readonly-queue/${defaultBranch}/pr-`;
+  const target = typeof group.base_ref === 'string' ? group.base_ref.replace(/^refs\/heads\//, '') : '';
+  const hasQueue = target !== '' && (target === defaultBranch || branchParts(target, 'rehearsal') !== null);
+  const prefix = `refs/heads/gh-readonly-queue/${target}/pr-`;
   const named = typeof group.head_ref === 'string' && group.head_ref.startsWith(prefix) &&
     /^([1-9]\d*)-[0-9a-f]{40}(?![\s\S])/.exec(group.head_ref.slice(prefix.length));
-  if (!named || group.base_ref !== `refs/heads/${defaultBranch}` || group.head_sha !== merge || !commit.test(merge)) {
-    reject('The merge queue did not name one pull request into the default branch.', 'Take the pull request out of the queue and add it again.');
+  if (!hasQueue || !named || group.base_ref !== `refs/heads/${target}` || group.head_sha !== merge || !commit.test(merge)) {
+    reject('The merge queue did not name one pull request into the default branch or a Rehearsal.', 'Take the pull request out of the queue and add it again.');
   }
   const [tip, sha, ...more] = git('show', '-s', '--format=%P', merge).trim().split(' ');
-  if (!sha || more.length || tip !== group.base_sha || tip !== requiredDefaultTip({ defaultBranch })) {
-    reject('The queued merge is not the default tip with one pull request.', 'The queue builds one pull request at a time. Add it again.');
+  if (!sha || more.length || tip !== group.base_sha || tip !== trackingCommit(`refs/remotes/origin/${target}`)) {
+    reject('The queued merge is not the target\'s tip with one pull request.', 'The queue builds one pull request at a time. Add it again.');
   }
   const number = Number(named[1]);
-  const { base, head } = recordedPullRequest(number, { id: repository.id, defaultBranch, sha });
+  const { base, head } = recordedPullRequest(number, { id: repository.id, target, sha });
   const remote = 'refs/remotes/origin/';
   if (head.repo.id === repository.id && !git('for-each-ref', '--points-at', sha, '--format=%(refname)', remote)
     .split('\n').includes(`${remote}${head.ref}`)) {
@@ -1804,7 +1822,7 @@ function queuedPullRequest({ merge_group: group, repository }, merge) {
     base: { sha: tip, ref: base.ref, repo: { id: base.repo.id } }, head: { sha, ref: head.ref, repo: { id: head.repo.id } } } };
 }
 
-function recordedPullRequest(number, { id, defaultBranch, sha }) {
+function recordedPullRequest(number, { id, target, sha }) {
   const refuse = why => reject(`GitHub's record of the queued pull request ${why}.`, 'Take the pull request out of the queue and add it again.');
   let pull;
   try {
@@ -1814,7 +1832,7 @@ function recordedPullRequest(number, { id, defaultBranch, sha }) {
   }
   if (pull?.number !== number) refuse('has another number or none');
   if (pull.state !== 'open') refuse('does not say that it is open');
-  if (!Number.isInteger(id) || pull.base?.repo?.id !== id || pull.base.ref !== defaultBranch) refuse('names another target');
+  if (!Number.isInteger(id) || pull.base?.repo?.id !== id || pull.base.ref !== target) refuse('names another target');
   if (pull.head?.sha !== sha) refuse('names another head');
   if (!Number.isInteger(pull.head.repo?.id) || typeof pull.head.ref !== 'string' || !pull.head.ref) refuse('does not say where the change comes from');
   return pull;

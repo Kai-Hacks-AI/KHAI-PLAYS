@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engagementQueue, itemQueue, postQueue } from './check.mjs';
-import { approved, canonical, checkedApproved, classify, exclusions, install, knownLegacy, queueRules, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
+import { approved, canonical, checkedApproved, classify, exclusions, install, knownLegacy, mergeQueue, queueRules, withQueue, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
 
 const files = approved();
 const byName = Object.fromEntries(files.map(file => [file.name, file]));
@@ -14,8 +14,8 @@ const byName = Object.fromEntries(files.map(file => [file.name, file]));
 const gated = files.filter(({ name }) => !Object.hasOwn(queueRules, name));
 const rule = (ruleset, type) => ruleset.rules.find(entry => entry.type === type);
 
-test('the approved rulesets are opening, queue-names, queues, rehearsal and rehearsal-v2', () => {
-  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'queue-names', 'queues', 'rehearsal', 'rehearsal-v2']);
+test('the approved rulesets are opening, positions-queue, queue-names, queues, rehearsal and rehearsal-v2', () => {
+  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'positions-queue', 'queue-names', 'queues', 'rehearsal', 'rehearsal-v2']);
 });
 
 for (const ruleset of files) {
@@ -29,10 +29,10 @@ test('opening protects the default branch and its deletion', () => {
   assert.ok(rule(byName.opening, 'deletion'));
 });
 
-test('rehearsal-v2 is rehearsal with only its name and target changed', () => {
-  assert.deepEqual(byName['rehearsal-v2'].conditions.ref_name.include, ['refs/heads/rehearsal/**/*']);
+test('rehearsal-v2 is rehearsal with only its name and target changed, without the Rehearsal that has a queue', () => {
+  assert.deepEqual(byName['rehearsal-v2'].conditions.ref_name, { include: ['refs/heads/rehearsal/**/*'], exclude: byName['positions-queue'].conditions.ref_name.include });
   const retarget = { ...byName.rehearsal, name: 'rehearsal-v2',
-    conditions: { ref_name: { ...byName.rehearsal.conditions.ref_name, include: ['refs/heads/rehearsal/**/*'] } } };
+    conditions: byName['rehearsal-v2'].conditions };
   assert.ok(same(retarget, byName['rehearsal-v2']));
 });
 
@@ -48,6 +48,24 @@ test('the three queues are kept from force pushes and from deletion, and no othe
       assert.match(policyErrors({ ...byName[name], conditions: { ref_name: { ...ref_name, exclude } } }).join(), /exclusions differ/);
     }
     for (const rules of [[], [...byName[name].rules, { type: 'update' }]]) assert.match(policyErrors({ ...byName[name], rules }).join(), /rules must be exactly/);
+  }
+});
+
+test('positions-queue has every protection of the other Rehearsals, and a queue in place of the replay', () => {
+  const queue = structuredClone(byName['positions-queue']);
+  assert.deepEqual(withQueue, ['positions-queue']);
+  assert.deepEqual(queue.conditions.ref_name, { include: ['refs/heads/rehearsal/company/positions'], exclude: [] }, 'GitHub gives a queue only to a branch named exactly');
+  assert.ok(queue.conditions.ref_name.include.every(ref => !/[*?[]/.test(ref)));
+  assert.deepEqual(rule(queue, 'merge_queue').parameters, mergeQueue);
+  assert.equal(mergeQueue.merge_method, 'MERGE', 'a commit that an authorization pins stays in the history');
+  assert.equal(mergeQueue.max_entries_to_build, 1);
+  queue.rules = queue.rules.filter(({ type }) => type !== 'merge_queue');
+  rule(queue, 'required_status_checks').parameters.strict_required_status_checks_policy = true;
+  assert.ok(same({ ...queue, name: 'rehearsal-v2', conditions: byName['rehearsal-v2'].conditions }, byName['rehearsal-v2']));
+  for (const change of [{ merge_method: 'REBASE' }, { max_entries_to_build: 2 }, { max_entries_to_merge: 2 }, { grouping_strategy: 'HEADGREEN' }]) {
+    const other = structuredClone(byName['positions-queue']);
+    Object.assign(rule(other, 'merge_queue').parameters, change);
+    assert.match(policyErrors(other).join(), /merge queue must land one pull request at a time/);
   }
 });
 
@@ -156,7 +174,7 @@ const mutations = {
   'no code-owner review': r => { rule(r, 'pull_request').parameters.require_code_owner_review = false; },
   'no last-push approval': r => { rule(r, 'pull_request').parameters.require_last_push_approval = false; },
   'unattributed changes unapproved': r => { rule(r, 'pull_request').parameters.require_extra_approval_for_unattributed_changes = false; },
-  'branches not up to date': r => { rule(r, 'required_status_checks').parameters.strict_required_status_checks_policy = false; },
+  'branches up to date or not, the other way': r => { const c = rule(r, 'required_status_checks').parameters; c.strict_required_status_checks_policy = !c.strict_required_status_checks_policy; },
   'enforce-on-create flipped': r => { const c = rule(r, 'required_status_checks').parameters; c.do_not_enforce_on_create = !c.do_not_enforce_on_create; },
   'other required check': r => { rule(r, 'required_status_checks').parameters.required_status_checks = [{ context: 'Delivery route' }]; },
   'no pull request rule': r => { r.rules = r.rules.filter(x => x.type !== 'pull_request'); },
@@ -164,7 +182,8 @@ const mutations = {
   'evaluate only': r => { r.enforcement = 'evaluate'; },
   'bypass actor': r => { r.bypass_actors = [{ actor_id: 5, actor_type: 'RepositoryRole', bypass_mode: 'always' }]; },
   'extra include': r => { r.conditions.ref_name.include.push('refs/heads/x'); },
-  'an exclusion': r => { r.conditions.ref_name.exclude = ['refs/heads/x']; },
+  'another exclusion': r => { r.conditions.ref_name.exclude = ['refs/heads/x']; },
+  'a queue where none is approved, or none where one is': r => { r.rules = rule(r, 'merge_queue') ? r.rules.filter(x => x.type !== 'merge_queue') : [...r.rules, { type: 'merge_queue', parameters: mergeQueue }]; },
 };
 for (const ruleset of gated) for (const [what, mutate] of Object.entries(mutations)) {
   test(`policy: ${ruleset.name} with ${what} is refused`, () => {

@@ -40,16 +40,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           QUEUED_REF: ${{ github.event.merge_group.head_ref }}
+          QUEUED_BASE: ${{ github.event.merge_group.base_ref }}
         run: |
-          queue="refs/heads/gh-readonly-queue/$DEFAULT_BRANCH/pr-"
-          if [[ "$QUEUED_REF" != "$queue"* || ! "${QUEUED_REF#"$queue"}" =~ ^([1-9][0-9]*)-[0-9a-f]{40}$ ]]; then
-            echo 'Delivery route refused: The merge queue did not name one pull request into the default branch. Take the pull request out of the queue and add it again.'
+          # The default branch or a Rehearsal. Nothing else has a queue.
+          target="${QUEUED_BASE#refs/heads/}"
+          queue="refs/heads/gh-readonly-queue/$target/pr-"
+          if [[ ! ( "$target" == "$DEFAULT_BRANCH" || "$target" =~ ^rehearsal/[a-z0-9-]+/[a-z0-9-]+$ ) || "$QUEUED_REF" != "$queue"* || ! "${QUEUED_REF#"$queue"}" =~ ^([1-9][0-9]*)-[0-9a-f]{40}$ ]]; then
+            echo 'Delivery route refused: The merge queue did not name one pull request into the default branch or a Rehearsal. Take the pull request out of the queue and add it again.'
             exit 1
           fi
           record="$RUNNER_TEMP/queued-pull-request.json"
           gh api "repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}" > "$record"
           printf 'Delivery queued pull request=%s record=%s\n' "${BASH_REMATCH[1]}" "$(sha256sum "$record" | cut -d ' ' -f 1)"
-          printf 'QUEUED_PULL_REQUEST=%s\n' "$record" >> "$GITHUB_ENV"
+          printf 'QUEUED_PULL_REQUEST=%s\nQUEUED_TARGET=%s\n' "$record" "$target" >> "$GITHUB_ENV"
       - name: Check proposed merge
         shell: bash
         run: |
@@ -57,8 +60,12 @@ jobs:
           git check-ref-format "refs/heads/$DEFAULT_BRANCH"
           git fetch --prune --no-tags --no-recurse-submodules --no-write-fetch-head origin '+refs/heads/*:refs/remotes/origin/*'
           default_tip="$(git rev-parse --verify "refs/remotes/origin/$DEFAULT_BRANCH^{commit}")"
-          if [[ ( "$GITHUB_EVENT_NAME" == merge_group || "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" ) && "$BASE_SHA" != "$default_tip" ]]; then
+          if [[ "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" && "$BASE_SHA" != "$default_tip" ]]; then
             echo 'Delivery route refused: The default branch advanced. Update the branch to regenerate the test merge.'
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == merge_group && "$BASE_SHA" != "$(git rev-parse --verify "refs/remotes/origin/$QUEUED_TARGET^{commit}")" ]]; then
+            echo 'Delivery route refused: The target of the merge queue advanced. Add the pull request to the queue again.'
             exit 1
           fi
           git fetch --no-tags --no-recurse-submodules --no-write-fetch-head origin "$BASE_SHA" "$HEAD_SHA" "$GITHUB_SHA"

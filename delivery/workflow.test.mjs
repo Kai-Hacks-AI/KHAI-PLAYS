@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 
 function workflow(name) {
@@ -26,9 +29,9 @@ test('only the step that reads the record of a queued pull request holds the tok
   const [step] = verdict.match(queuedRecord);
   assert.match(step, /^      - name: Read the queued pull request\n        if: github\.event_name == 'merge_group'\n        shell: bash\n        env:\n/m);
   assert.equal(step.match(/^      - /gm).length, 1);
-  assert.deepEqual(step.match(/\$\{\{[^}]*\}\}/g), ['${{ github.token }}', '${{ github.event.merge_group.head_ref }}']);
-  assert.deepEqual(step.match(/\bgh\b[^\n]*/g), ['gh-readonly-queue/$DEFAULT_BRANCH/pr-"', 'gh api "repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}" > "$record"']);
-  assert.deepEqual(step.match(/[^\n]*GITHUB_ENV[^\n]*/g), [`          printf 'QUEUED_PULL_REQUEST=%s\\n' "$record" >> "$GITHUB_ENV"`]);
+  assert.deepEqual(step.match(/\$\{\{[^}]*\}\}/g), ['${{ github.token }}', '${{ github.event.merge_group.head_ref }}', '${{ github.event.merge_group.base_ref }}']);
+  assert.deepEqual(step.match(/\bgh\b[^\n]*/g), ['gh-readonly-queue/$target/pr-"', 'gh api "repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}" > "$record"']);
+  assert.deepEqual(step.match(/[^\n]*GITHUB_ENV[^\n]*/g), [`          printf 'QUEUED_PULL_REQUEST=%s\\nQUEUED_TARGET=%s\\n' "$record" "$target" >> "$GITHUB_ENV"`]);
   assert.doesNotMatch(step, /\b(?:node|curl|git)\b/);
 });
 
@@ -67,6 +70,10 @@ test('the verdict checks out the event base and executes only the fetched defaul
   assert.doesNotMatch(verdict, /node --test|\bgit (?:checkout|switch|worktree)\b|\b(?:npm|npx)\b/);
 });
 
+test('the queue builds on the tip of its target, default branch or Rehearsal', () => {
+  assert.ok(verdict.includes('if [[ "$GITHUB_EVENT_NAME" == merge_group && "$BASE_SHA" != "$(git rev-parse --verify "refs/remotes/origin/$QUEUED_TARGET^{commit}")" ]]; then'));
+});
+
 test('the verdict validates and logs immutable event evidence before executing the checker', () => {
   assert.deepEqual(verdict.match(/^ +env:.*$/gm), ['    env:', '        env:']);
   assert.equal(verdict.match(/^    env:\n([\s\S]*?)^    steps:/m)?.[1],
@@ -79,7 +86,7 @@ test('the verdict validates and logs immutable event evidence before executing t
   assert.ok(verdict.includes('git check-ref-format "refs/heads/$DEFAULT_BRANCH"'));
   assert.ok(verdict.includes("git fetch --prune --no-tags --no-recurse-submodules --no-write-fetch-head origin '+refs/heads/*:refs/remotes/origin/*'"));
   assert.ok(verdict.includes('default_tip="$(git rev-parse --verify "refs/remotes/origin/$DEFAULT_BRANCH^{commit}")"'));
-  assert.ok(verdict.includes('if [[ ( "$GITHUB_EVENT_NAME" == merge_group || "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" ) && "$BASE_SHA" != "$default_tip" ]]; then'));
+  assert.ok(verdict.includes('if [[ "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" && "$BASE_SHA" != "$default_tip" ]]; then'));
   assert.match(verdict, /The default branch advanced\. Update the branch to regenerate the test merge\./);
   assert.match(verdict, /parents="\$\(git show -s --format=%P "\$GITHUB_SHA"\)"/);
   assert.match(verdict, /printf 'Delivery evidence head=%s base=%s merge=%s parents=%s\\n' "\$HEAD_SHA" "\$BASE_SHA" "\$GITHUB_SHA" "\$parents"/);
@@ -94,8 +101,8 @@ test('the separate policy job runs the same-repository Rigging PR head tests', (
 });
 
 test('every check that a merge queue has to wait for listens to the merge queue', () => {
-  const { rules } = JSON.parse(readFileSync(new URL('./rulesets/opening.json', import.meta.url), 'utf8'));
-  const { required_status_checks: required } = rules.find(({ type }) => type === 'required_status_checks').parameters;
+  const required = ['opening', 'positions-queue'].flatMap(name => JSON.parse(readFileSync(new URL(`./rulesets/${name}.json`, import.meta.url), 'utf8'))
+    .rules.find(({ type }) => type === 'required_status_checks').parameters.required_status_checks);
   const sources = readdirSync(new URL('../.github/workflows/', import.meta.url)).map(file => workflow(file.replace(/\.yml$/, '')));
   for (const { context } of required) {
     const owners = sources.filter(source => source.includes(`\n    name: ${context}\n`));
@@ -103,4 +110,28 @@ test('every check that a merge queue has to wait for listens to the merge queue'
     assert.match(owners[0], /^  merge_group:\n    types: \[checks_requested\]$/m, context);
   }
   assert.ok(verdict.includes('if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then\n            HEAD_SHA="$(git rev-parse --verify "$GITHUB_SHA^2")"\n'));
+});
+
+// The step itself, with a stand-in for GitHub's program.
+test('the step takes a queue on the default branch or on a Rehearsal, and no other', { skip: process.platform === 'win32' }, t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'queued-record-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  writeFileSync(join(cwd, 'gh'), '#!/bin/sh\nprintf \'{"asked":"%s"}\' "$2"\n', { mode: 0o755 });
+  const [step] = verdict.match(queuedRecord);
+  const script = step.split('        run: |\n')[1].replace(/^ {10}/gm, '');
+  const sha = 'a'.repeat(40);
+  const run = (base, head = `refs/heads/gh-readonly-queue/${base}/pr-12-${sha}`) => {
+    const env = { PATH: `${cwd}:${process.env.PATH}`, RUNNER_TEMP: cwd, GITHUB_ENV: join(cwd, 'env'), GITHUB_REPOSITORY: 'o/r',
+      DEFAULT_BRANCH: 'repertoire', QUEUED_BASE: `refs/heads/${base}`, QUEUED_REF: head };
+    const { status, stdout, stderr } = spawnSync('bash', ['-eo', 'pipefail', '-c', script], { cwd, env, encoding: 'utf8' });
+    return { status, said: stdout + stderr };
+  };
+  for (const base of ['repertoire', 'rehearsal/company/positions']) {
+    const { status, said } = run(base);
+    assert.equal(status, 0, said);
+    assert.equal(readFileSync(join(cwd, 'queued-pull-request.json'), 'utf8'), '{"asked":"repos/o/r/pulls/12"}');
+  }
+  for (const base of ['queue/commission', 'workshop/a/b', 'rehearsal', 'rehearsal/a b', 'rehearsal/../x', 'x/repertoire']) assert.equal(run(base).status, 1, base);
+  assert.equal(run('rehearsal/company/positions', `refs/heads/gh-readonly-queue/repertoire/pr-12-${sha}`).status, 1);
+  assert.equal(run('repertoire', 'refs/heads/gh-readonly-queue/repertoire/pr-12-abc').status, 1);
 });

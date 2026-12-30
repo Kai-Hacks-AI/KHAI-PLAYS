@@ -5,7 +5,9 @@
   "bypass_actors": [],
   "conditions": {
     "ref_name": {
-      "exclude": [],
+      "exclude": [
+        "refs/heads/rehearsal/company/positions"
+      ],
       "include": [
         "refs/heads/rehearsal/**/*"
       ]

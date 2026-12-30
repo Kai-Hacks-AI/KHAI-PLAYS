@@ -9,11 +9,12 @@ const dir = new URL('./rulesets/', import.meta.url);
 const repo = process.env.RULESETS_REPO ?? 'Kai-Hacks-AI/KHAI-PLAYS';
 const kept = ['name', 'target', 'enforcement', 'bypass_actors', 'conditions', 'rules'];
 
-// The approved include target of each ruleset. Exclusions must be empty.
+// The approved include target of each ruleset. Exclusions must be the approved ones.
 export const targets = {
   opening: ['~DEFAULT_BRANCH'],
   rehearsal: ['refs/heads/repertoire/**/*'],
   'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
+  'positions-queue': ['refs/heads/rehearsal/company/positions'],
   queues: ['refs/heads/queue/commission', 'refs/heads/queue/communication', 'refs/heads/queue/engagement'],
   'queue-names': ['refs/heads/queue', 'refs/heads/queue/**/*'],
 };
@@ -22,7 +23,10 @@ export const targets = {
 // keeps the three branches from being rewritten or deleted. `queue-names` refuses to create any other branch under
 // queue/, and the three queues are its exclusions. The engagements never reach the default branch. What reaches the default branch is judged like everything else.
 export const queueRules = { queues: ['deletion', 'non_fast_forward'], 'queue-names': ['creation'] };
-export const exclusions = { 'queue-names': ['refs/heads/queue/commission', 'refs/heads/queue/communication', 'refs/heads/queue/engagement'] };
+// GitHub gives a merge queue only to a branch that is named exactly, never to a pattern. So a Rehearsal with a queue leaves
+// `rehearsal-v2` and has a ruleset of its own, with every protection of the other Rehearsals.
+export const exclusions = { 'rehearsal-v2': ['refs/heads/rehearsal/company/positions'],
+  'queue-names': ['refs/heads/queue/commission', 'refs/heads/queue/communication', 'refs/heads/queue/engagement'] };
 
 // Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
 // targets, merge methods, rules, checks, bypass actors), so order never decides MATCH or DIFFERS.
@@ -34,7 +38,16 @@ export function canonical(value) {
 
 // do_not_enforce_on_create per ruleset: the default branch always enforces the check; a rehearsal collector
 // is created before its first PR exists, so its creation is not held to the check.
-export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true };
+export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true, 'positions-queue': true };
+
+// A merge queue builds the current tip with one approved pull request, waits for the required check on exactly that commit, and
+// lands that commit. So what lands has been checked on the tip it lands on, and no branch has to be replayed for it, which would
+// dismiss its approval and rename the commits that an authorization pins. One at a time, because the check judges one.
+export const withQueue = ['positions-queue'];
+export const mergeQueue = {
+  check_response_timeout_minutes: 15, grouping_strategy: 'ALLGREEN', max_entries_to_build: 1, max_entries_to_merge: 1,
+  merge_method: 'MERGE', min_entries_to_merge: 1, min_entries_to_merge_wait_minutes: 0,
+};
 
 // Every protection an approved ruleset must carry. Returns the list of violations (empty when compliant).
 export function policyErrors(ruleset) {
@@ -59,7 +72,11 @@ export function policyErrors(ruleset) {
   if (pr.require_last_push_approval !== true) errors.push('last-push approval required');
   if (pr.require_extra_approval_for_unattributed_changes !== true) errors.push('unattributed changes need an extra approval');
   const checks = rule('required_status_checks')?.parameters ?? {};
-  if (checks.strict_required_status_checks_policy !== true) errors.push('branches must be up to date');
+  // Every ruleset sees to it that the check has run on what lands: by a branch that is up to date, or by a merge queue.
+  const queued = withQueue.includes(ruleset.name);
+  if (queued && !same(rule('merge_queue')?.parameters, mergeQueue)) errors.push('the merge queue must land one pull request at a time, on the approved terms');
+  if (!queued && rule('merge_queue')) errors.push('this ruleset has no merge queue');
+  if (checks.strict_required_status_checks_policy !== !queued) errors.push(queued ? 'the merge queue brings a branch up to date, not its owner' : 'branches must be up to date');
   if (checks.do_not_enforce_on_create !== enforceOnCreate[ruleset.name]) errors.push('do_not_enforce_on_create differs from the approved value');
   if (!same(checks.required_status_checks, [{ context: 'Delivery route', integration_id: 15368 }])) errors.push('required check must be Delivery route from GitHub Actions');
   if (ruleset.name === 'opening' && !rule('deletion')) errors.push('the default branch must be protected from deletion');

@@ -1,4 +1,4 @@
-// The verdict on what a merge queue would land: the default tip with one pull request, judged like the pull request itself.
+// The verdict on what a merge queue would land: the tip of its target with one pull request, judged like the pull request itself.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -41,8 +41,8 @@ function repository(t: TestContext) {
     return git('rev-parse', 'HEAD');
   };
   // What GitHub's own record says of the pull request with this number. A test may change a part of it, or leave the record out.
-  const recorded = (ref: string, sha: string, change: Record<string, unknown> = {}) => ({
-    number: 12, state: 'open', base: { ref: main, repo: { id: 7 } }, head: { ref, sha, repo: { id: 7 } }, ...change });
+  const recorded = (ref: string, sha: string, change: Record<string, unknown> = {}, to = main) => ({
+    number: 12, state: 'open', base: { ref: to, repo: { id: 7 } }, head: { ref, sha, repo: { id: 7 } }, ...change });
   const verdict = (merge: string, base: string, pull: unknown, change: Record<string, unknown> = {}) => {
     const event = join(cwd, '.git', 'event.json');
     const record = join(cwd, '.git', 'pull.json');
@@ -54,7 +54,10 @@ function repository(t: TestContext) {
     const { status, stdout, stderr } = spawnSync(process.execPath, [checker], { cwd, env: given, encoding: 'utf8' });
     return { status, said: stdout + stderr };
   };
-  return { git, commit, stand, land, recorded, verdict, first };
+  // The same, for a queue on another branch than the default one.
+  const verdictOn = (to: string, merge: string, base: string, pull: unknown) => verdict(merge, base, pull, {
+    head_ref: `refs/heads/gh-readonly-queue/${to}/pr-12-${base}`, base_ref: `refs/heads/${to}` });
+  return { git, commit, stand, land, recorded, verdict, verdictOn, first };
 }
 
 const passes = ({ status, said }: { status: number | null; said: string }, route: string) => {
@@ -143,10 +146,102 @@ test('a group of two, another target, another commit and a tip that moved are re
   const pull = r.recorded('rigging/one', one);
   const first = r.land(r.first, one);
   const both = r.land(first, two);
-  refuses(r.verdict(both, r.first, pull), /not the default tip with one pull request/);
+  refuses(r.verdict(both, r.first, pull), /not the target's tip with one pull request/);
   refuses(r.verdict(first, r.first, pull, { base_ref: 'refs/heads/other' }), /did not name one pull request/);
   refuses(r.verdict(first, r.first, pull, { head_ref: 'refs/heads/rigging/one' }), /did not name one pull request/);
   refuses(r.verdict(first, r.first, pull, { head_sha: two }), /did not name one pull request/);
   r.stand(main, two);
-  refuses(r.verdict(first, r.first, pull), /not the default tip with one pull request/);
+  refuses(r.verdict(first, r.first, pull), /not the target's tip with one pull request/);
+});
+
+// A Rehearsal with one landed Casting, and its registration on the default tip.
+const one = 'rehearsal/opera/one';
+function rehearsal(t: TestContext) {
+  const r = repository(t);
+  const tip = r.commit(r.first, registration('one'));
+  r.stand(main, tip);
+  const work = r.commit(tip, { [`${skill}/references/first.md`]: 'first\n' });
+  const base = r.land(tip, work);
+  r.stand(one, base);
+  const cast = (from: string, name: string, files: Files, branch = `workshop/opera/one/${name}`) => {
+    const head = r.commit(from, files);
+    r.stand(branch, head);
+    return { head, pull: r.recorded(branch, head, {}, one) };
+  };
+  return { ...r, tip, base, cast };
+}
+
+test('a Casting behind its Rehearsal lands without being replayed, and the commit that it pins keeps its name', t => {
+  const r = rehearsal(t);
+  const pinned = r.commit(r.base, { [`${skill}/references/second.md`]: 'second\n' });
+  const { head, pull } = r.cast(pinned, 'second', { [`${skill}/references/pin.md`]: `${pinned}\n` });
+  const moved = r.land(r.base, r.commit(r.base, { [`${skill}/references/third.md`]: 'third\n' }));
+  r.stand(one, moved);
+  const landed = r.land(moved, head);
+  passes(r.verdictOn(one, landed, moved, pull), 'Casting');
+  r.git('merge-base', '--is-ancestor', pinned, landed);
+  assert.equal(r.git('show', `${landed}:${skill}/references/second.md`), r.git('show', `${pinned}:${skill}/references/second.md`));
+});
+
+test('a queued Casting is judged by the Rehearsal it would land on: once that is closed, nothing more lands', t => {
+  const r = rehearsal(t);
+  const { head, pull } = r.cast(r.base, 'late', { [`${skill}/references/late.md`]: 'late\n' });
+  passes(r.verdictOn(one, r.land(r.base, head), r.base, pull), 'Casting');
+  const closed = r.land(r.base, r.commit(r.base, registration('one', ',"spent":true')));
+  r.stand(one, closed);
+  refuses(r.verdictOn(one, r.land(closed, head), closed, pull), /The Rehearsal is closed/);
+});
+
+test('the queue of a Rehearsal keeps the unit, the linear history, and a Sync that has to begin at the tip', t => {
+  const r = rehearsal(t);
+  const outside = r.cast(r.base, 'outside', { 'README.md': 'outside\n' });
+  refuses(r.verdictOn(one, r.land(r.base, outside.head), r.base, outside.pull), /README\.md/);
+  const side = r.commit(r.base, { [`${skill}/references/a.md`]: 'a\n' });
+  const merged = r.land(side, r.commit(r.base, { [`${skill}/references/b.md`]: 'b\n' }));
+  r.stand('workshop/opera/one/merged', merged);
+  refuses(r.verdictOn(one, r.land(r.base, merged), r.base, r.recorded('workshop/opera/one/merged', merged, {}, one)), /must not contain merge commits/);
+
+  const tip = r.commit(r.tip, { 'README.md': 'moved on\n' });
+  r.stand(main, tip);
+  const name = `workshop/opera/one/sync-${tip.slice(0, 7)}`;
+  const sync = r.land(r.base, tip);
+  r.stand(name, sync);
+  passes(r.verdictOn(one, r.land(r.base, sync), r.base, r.recorded(name, sync, {}, one)), 'Sync');
+  const moved = r.land(r.base, r.commit(r.base, { [`${skill}/references/c.md`]: 'c\n' }));
+  r.stand(one, moved);
+  refuses(r.verdictOn(one, r.land(moved, sync), moved, r.recorded(name, sync, {}, one)), /valid Sync/);
+});
+
+test('a Workshop that was started from another open Rehearsal of the unit is refused, with or without a queue', t => {
+  const r = rehearsal(t);
+  const both = r.commit(r.tip, registration('two'));
+  r.stand(main, both);
+  const other = r.commit(r.tip, { [`${skill}/references/not-landed-here.md`]: 'other\n' });
+  r.stand('rehearsal/opera/two', other);
+  const { head, pull } = r.cast(other, 'strayed', { [`${skill}/references/mine.md`]: 'mine\n' });
+  const merge = r.land(r.base, head);
+  refuses(r.verdictOn(one, merge, r.base, pull), /brings work of another Rehearsal, rehearsal\/opera\/two/);
+  // The other Rehearsal may have moved on since.
+  r.stand('rehearsal/opera/two', r.commit(other, { [`${skill}/references/later.md`]: 'later\n' }));
+  refuses(r.verdictOn(one, merge, r.base, pull), /brings work of another Rehearsal/);
+  // What both have from the default tip is nobody's own.
+  const own = r.cast(r.base, 'own', { [`${skill}/references/mine.md`]: 'mine\n' });
+  passes(r.verdictOn(one, r.land(r.base, own.head), r.base, own.pull), 'Casting');
+});
+
+test('a queue on any other branch, a record with another target and a Rehearsal that moved are refused', t => {
+  const r = rehearsal(t);
+  const { head, pull } = r.cast(r.base, 'work', { [`${skill}/references/work.md`]: 'work\n' });
+  const merge = r.land(r.base, head);
+  for (const to of ['workshop/opera/one/other', 'rehearsal', 'rehearsal/', 'rehearsal/Opera/one', 'queue/commission', 'rehearsal/../repertoire']) {
+    refuses(r.verdictOn(to, merge, r.base, pull), /did not name one pull request/);
+  }
+  refuses(r.verdictOn(one, merge, r.base, r.recorded('workshop/opera/one/work', head)), /names another target/);
+  refuses(r.verdict(merge, r.base, pull), /not the target's tip with one pull request/);
+  // The event names one branch as its target and another one in the name of the queue.
+  refuses(r.verdict(merge, r.base, pull, { base_ref: `refs/heads/${one}` }), /did not name one pull request/);
+  r.stand(one, r.commit(r.base, {}));
+  refuses(r.verdictOn(one, merge, r.base, pull), /not the target's tip with one pull request/);
+  r.git('update-ref', '-d', `refs/remotes/origin/${one}`);
+  refuses(r.verdictOn(one, merge, r.base, pull), /not the target's tip with one pull request/);
 });
