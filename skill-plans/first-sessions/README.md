@@ -1,8 +1,8 @@
 # Five first sessions, Bare
 
-*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 14:58 Copenhagen. Nothing is raised or started. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
+*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 16:20 Copenhagen. The Director's is raised, and nothing is started. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
 
-**All five can begin as soon as you want them.**
+**The Director's, the Impresario's and the Playwright's can begin as soon as you want them.** The Dramaturg's and the Critic's drafts get their final commit and hash once their Rehearsal exists.
 
 ## For the Owner
 
@@ -10,10 +10,10 @@
 
 > Yes to the first session, Bare, by `claude-opus-5-6`, as in the draft `auth-001` of each of these:
 >
-> - the Director: `khai-director-try-a-file`, SHA-256 `f9c0b516be231a49664ffb21d703686f9bc8951be8cc85602179a8e312f26e5c`
-> - the Impresario: `khai-impresario-steer-a-loop`, SHA-256 `957cb48806971feb51e2228d2ace25084543acfcfb75537a0cf354b22120d0ff`
-> - the Dramaturg: `khai-dramaturg-open-a-round`, SHA-256 `415a245bb20a1a5ce23b30608b057363d426056479ee9041c326bacc9e4b02d3`
-> - the Playwright: `khai-playwright-cut-a-page`, SHA-256 `9e5c0684b782b9d5693674a9adde092dee1e559e0b77725d4b1fd0ea81821fed`
+> - the Director: `khai-director-try-a-file`, with the SHA-256 in the Impresario's pull request
+> - the Impresario: `khai-impresario-steer-a-loop`, SHA-256 `a00f64301cfe9cdc7fabc92797c3765fda83bfe71e810a3b6503b239f677f9da`
+> - the Dramaturg: `khai-dramaturg`, SHA-256 follows
+> - the Playwright: `khai-playwright-prose`, SHA-256 `41af6a20bec9d55bce4af0961d994f130a5e730aa4de2c38cfb82dc2ec1a20b0`
 >
 > Each holds once its draft has been cast unchanged with my review. Before them I start one dry run.
 
@@ -38,7 +38,7 @@
 
 **The Critic reads *Dans på lånt gulv*.** You tossed a coin through the Impresario and kept to it, knowing that a Danish work also tries how well the model reads Danish. Scene Shop wrote it (company/131), and we haven't read it. *One Dark Window* stays closed to the Critic.
 
-> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-022`, SHA-256 `ab4812d36cb240b5c1d2dd7450efc6cd72c7da267211eb649b26f2c0bc962c62`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
+> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-022`, SHA-256 follows. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
 
 **It gets** the five texts under their titles, each with its line about the voice, and the question. No tool, one message, at most 30 minutes, nothing in reserve. The Sourcebook stays out. **It needs a dry run of its own,** because model and effort differ from the other four:
 
@@ -72,19 +72,19 @@ The Critic has no key. Six questions about the letter stand in [the plan](../cri
 
 ## For the Impresario
 
-**Each needs a Rehearsal of its own,** because a Rehearsal covers one Skill and the change of the Skill lands there later. All four are independent of each other, and each has two steps:
+**Each goes into the [standing Rehearsal of its Skill](../../lighter-approvals/README.md),** built on its actual tip. All four are independent of each other.
 
-| | The registration, into `repertoire` | Commit | Then one Casting: texts, letter and `auth-001` | Unit |
-|---|---|---|---|---|
-| **Director** | `commission/khai-director-try-a-file` | `1183a25d8a62fdc7b508ef9d288f2610c4ceab8d` | `9d489d5484fcd4483adb2c4c88e9eac91f2f41f2` | `playmaking/opera/skills/khai-director` |
-| **Impresario** | `commission/khai-impresario-steer-a-loop` | `9bf51ba42eb0256921c6c3489949f0740c4f5125` | `e641f1eb2634894b0def63cdb780c61ad16265b2` | `playmaking/opera/skills/khai-impresario` |
-| **Dramaturg** | `commission/khai-dramaturg-open-a-round` | `9656b96b54d4b1f924658325590a060754b7f599` | `b4fc00bda53ed2daba34f26c9b7f8c829686428c` | `playmaking/opera/skills/khai-dramaturg` |
-| **Playwright** | `commission/khai-playwright-cut-a-page` | `1f47d567a2ae1aef28d95a190c9a40e189fd2e33` | `9f36ae4e32dbb12b031cb996a7cae211b548a728` | `playmaking/opera/skills/khai-playwright` |
+| | Rehearsal | The Casting: texts, letter and `auth-001` |
+|---|---|---|
+| **Director** | `rehearsal/opera/khai-director-try-a-file` | raised by the Impresario |
+| **Impresario** | `rehearsal/opera/khai-impresario-steer-a-loop` | `35affad2a4bd870787f1ee43437989c289918865` |
+| **Playwright** | `rehearsal/opera/khai-playwright-prose` | `ec819f8282ef6f6cd8f6926eaf114774ca46caf1` |
+| **Dramaturg** | `rehearsal/opera/khai-dramaturg` | follows, once its registration has landed |
 
-- **The Rehearsal** has the name of the commission behind `rehearsal/opera/`, and begins at the tip after the registration.
+**Each authorization now says what its letter tells about invention.** The Director's letter says that the two people don't exist. The other three say nothing about it, and their authorizations say that.
+
 - **The Casting is two commits** and one pull request. **Its approval is the yes to that session.**
-- **The Critic's** is `critic-first-look`, for the unit `company`, and its Rehearsal is `rehearsal/company/critic-first-look`. Registration: `9109a7ec35d37ace8f377010064631bef6360673`, on today's default branch. After it one Casting: `3e6eb57e165dfbbeb4f8b570c5bc9cc6e401d401`, two commits, `workshop/company/critic-first-look/first-session`. *The one with the English work and `auth-021` isn't used.* The copies there have the original words. A program changed only the names that links point to, and left out the lines at the top that the Critic doesn't get.
-- **The Playwright's change of the Skill** waits for company/113 and /115. Its Bare doesn't.
+- **The Critic's** is `critic-first-look`, for the unit `company`, and its Rehearsal is `rehearsal/company/critic-first-look`. Registration: `9109a7ec35d37ace8f377010064631bef6360673`, on today's default branch. After it one Casting, which we build on the Rehearsal's tip, `workshop/company/critic-first-look/first-session`. *The one with the English work and `auth-021` isn't used.* The copies there have the original words. A program changed only the names that links point to, and left out the lines at the top that the Critic doesn't get.
 - **The runner** is the one of the Persona sessions, `9932639f`. It stays where it is.
 
 ```
