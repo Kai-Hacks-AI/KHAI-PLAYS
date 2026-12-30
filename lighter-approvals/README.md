@@ -1,8 +1,8 @@
 # Lighter approvals, with every gate kept
 
-*company/135, for the Impresario and the Owner. State of 30 December 2026, 17:32 Copenhagen. Nothing is raised, and no live ruleset has changed.*
+*company/135 and company/141, for the Impresario and the Owner. State of 30 December 2026, 17:55 Copenhagen. We raise nothing, and no live ruleset has changed.*
 
-**Six small pull requests, each its own decision.** Two of them take the place of three registrations that are still open today.
+**1, 2 and 3 have landed. 7 is the next one we recommend, and with it 6 is no longer needed.** Each is its own decision.
 
 | | What the Owner says yes to | Branch, into `repertoire` | Commit |
 |---|---|---|---|
@@ -11,9 +11,36 @@
 | **3** | a Skill can open again and again without a new registration | `rigging/standing-rehearsals` | `26690b6a5b9e86f5d01d2b7d35b386614b8fbd8b` |
 | **4** | our check also judges what a merge queue would land | `rigging/merge-queue-check` | `a47e47a82366b0227a3b6b37b063d8805db00443`, on top of the Impresario's `3cde03eb` |
 | **5** | the merge queue itself | `rigging/merge-queue` | `f03843de48106c7004f4725b3f701d8856000d13`, on top of 4. It has to be built anew on the tip once 4 has landed |
-| **6** | a merge queue on the Rehearsal of the Company's Positions | `rigging/positions-queue` | `7ac94deaa2693f7c781d6dc1511e4d7250206630`, on top of 4. It doesn't need 5 |
+| **6** | a merge queue on the Rehearsal of the Company's Positions | `rigging/positions-queue` | `7ac94deaa2693f7c781d6dc1511e4d7250206630`, on top of 4. **Not needed any more, see 7** |
+| **7** | a branch is brought current by merging its own base (company/141) | `rigging/base-sync` | `64bc36fa47df7245329d2f65393719363bc5f9da`, on today's `repertoire` |
 
-**1 and 2 first,** because sessions wait for them. 4 changes nothing until 5 is live. 3 is needed only when the first of these Skills opens.
+4 changes nothing until 5 is live.
+
+## A branch is brought current by syncing
+
+**The Owner decided it on 30 December: a branch is brought current by a merge of its base, not by a replay.** Pull request 7 lets the delivery check accept that.
+
+| What comes in | The check says |
+|---|---|
+| a merge of the Rehearsal's newest state, or of an older one, as GitHub's *Update branch* makes it | passes, also twice in a row |
+| a merge in which both sides changed the same file, and Git joined them by itself | passes |
+| a merge that changes, adds or leaves out anything of its own, or where somebody resolved a conflict | refused |
+| a merge of any other branch | refused |
+| the default branch, other than through a Sync | refused, as before |
+| work of another open Rehearsal | refused. This is new: until now only the setting "must be up to date" stopped it, and a merge of the base would have got past that |
+
+**If the two conflict,** the branch is still replayed, or the change is made again. A resolved conflict is work, and it has to lie in a commit that can be read.
+
+**What it means for pins: they stay valid.** The commits of the round keep their names, so an authorization that pins one of them needs no correction and doesn't go back to the Owner for that. The hashes of the texts are still checked. If the sync brings in a change to a pinned text, the session doesn't start. **One condition: a Casting lands with a merge commit.** A squash or a rebase gives its commits other names.
+
+**What it doesn't save for certain: the approval.** GitHub's own page says that *Update branch* can dismiss an approval, and so can new changes on the base. So sync first and ask the Owner afterwards. If something else lands in between, the sync may cost one more approval, though never a new pin.
+
+**What it means for the queues:**
+
+- **The Rehearsals need none.** 6 was there for the pins, and 7 does that for all Rehearsals, without a new ruleset and without a step for the Owner. We recommend not to raise 6. It would still save approvals where several rounds wait at once, and it can be taken up again if that hurts.
+- **On the repertoire the queue is still worth having,** for one reason only: an approved pull request lands without a sync, so its approval stays. For the pins it isn't needed.
+
+**4 and 7 meet in one paragraph of `delivery/README.md`.** Whichever lands second is made anew by us, and then 5 on top of both.
 
 ## One standing Rehearsal for each Skill
 
@@ -84,12 +111,14 @@ The Postmaster's guide and Skill say this in pull request 5.
 
 ### What changes for the Impresario
 
-- **No more replays into `repertoire`,** and no pins that break with them.
+- **No more replays into `repertoire`,** once 5 is live.
 - **After the Owner's approval the same command.** It works from a computer with GitHub's own program. From our cloud machine it doesn't.
 - **If the queue throws one out,** the reason stands in the check. Something landed that doesn't go with it.
-- **Castings into Rehearsals** are as before, except into the Company's Positions once 6 is live.
+- **Castings into Rehearsals** are synced and not replayed, once 7 has landed.
 
 ## A merge queue on the Company's Positions
+
+*Not recommended any more since 7. It stays here in case the approvals become the burden.*
 
 **Several rounds wait there at once, and each landing pushes the others behind.** Replaying one renames its commits, so the pin in its authorization is wrong, and a corrected authorization goes back to the Owner. With a queue nobody replays anything.
 
@@ -148,6 +177,8 @@ The first line sets up the new ruleset, the second takes this one branch out of 
 - **6:** 897 tests, 853 pass, 44 skipped for the same reason. Five new tests play the queue on a Rehearsal, and one runs the step that asks GitHub, with a stand-in. They failed before the change.
 - **Each passes the delivery check,** on today's `repertoire`, except 5, which has to be built anew. 3 and 5 go together without conflict.
 
-**Not checked:** a real merge queue. No page of GitHub's shows the message our check reads in full, so the first landing should be a small one, and it is the trial. If the check can't judge it, nothing lands.
+- **7:** 159 tests of the delivery check pass on today's `repertoire`. The whole delivery suite passed on the state before it (866 tests, 822 pass, 44 skipped for the same reason). Nine tests are new, and six of them failed before the change. The other three hold what stays refused. None of the 12 changes that were open this afternoon is hit by the new refusal.
+
+**Not checked:** *Update branch* on GitHub itself, and a real merge queue. No page of GitHub's shows the message our check reads in full, so the first landing should be a small one, and it is the trial. If the check can't judge it, nothing lands.
 
 Sources: [a queue needs a branch without a pattern](https://github.blog/changelog/2024-02-27-repository-rules-configure-merge-queue-rule-public-beta) (February 2024, when rulesets first got queues; we found nothing newer that says otherwise), [managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), [rules of a ruleset](https://docs.github.com/en/rest/repos/rules).

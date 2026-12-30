@@ -1,5 +1,5 @@
 ---
-title: Authorization of the reading of two tellings
+title: Authorization of the reading that reviews the set around Jette
 language: en
 type: run-authorization
 id: auth-018
@@ -13,7 +13,7 @@ definition_pin:
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
-  harness_commit: "<the accepted runner that hands on earlier answers>"
+  harness_commit: "<the accepted runner that can rewrite>"
 sessions:
   - id: R1
     role: reading
@@ -24,12 +24,19 @@ sessions:
     minutes: 30
     instructions: null
     layout: texts
-    answers:
-      of: [auth-012, auth-017]
-      under: ["The first", "The second"]
+    scenes:
+      # <with a second and a third version also auth-019 and auth-020 after the first, and their names>
+      of: [auth-014, auth-017]
+      under: ["The long page, played", "The short page, played"]
     message:
-      - path: playhouses/andersen/commissions/playhouses-andersen/reading-jette-forces.md
-        sha256: "8ab31f35de2fa5bcbefc5906a4e4c739b3169630a0780b735636803b59b89f64"
+      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md
+        sha256: "<of text-jette-1.md>"
+      # <and one entry each for text-jette-2.md and text-jette-3.md, if they are there>
+      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-short.md
+        sha256: "<of text-jette-short.md>"
+      # <and one entry for each other file that it made>
+      - path: playhouses/andersen/commissions/playhouses-andersen/reading-jette-set.md
+        sha256: "8a85eaa50a7272b600e07f61d536a71ad0a687df3a6865779fbe8931a2991022"
 reserve:
   reading: 0
 ceiling: 1
@@ -40,12 +47,10 @@ stop_rules:
 cost_ceiling: null
 ---
 
-# Authorization of the reading of two tellings
+# Authorization of the reading that reviews what became of Jette
 
-It covers the third session of `round-jette-compared.md`, and falls under the one yes to that page.
+It covers the sixth session of the round that `round-jette.md` describes, and falls under the one yes to that page. The round ends with it.
 
-One reader gets two tellings under neutral names, in an order that nobody chose, and the question, and answers once. The runner takes the tellings from the computer where they were given. No word of them, and none of this answer, becomes public.
-
-The reader is told nothing about who told, or why there are two.
+One reader gets the long page, the short one, the other files if there are any, the scenes of both pages and the question, and answers once: what the cut preserved, what it lost, and what each file is worth by itself. This reader has to know which scene belongs to which page, so nothing is blind here. The answer goes to the Owner and is private. It changes no text.
 
 Not a content approval.

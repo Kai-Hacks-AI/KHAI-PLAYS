@@ -13,7 +13,7 @@ definition_pin:
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
-  harness_commit: "<the accepted runner that can rewrite>"
+  harness_commit: "<the accepted runner that can play, rewrite and hand over a scene>"
 sessions:
   - id: W1
     role: writing

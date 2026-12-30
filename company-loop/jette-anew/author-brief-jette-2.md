@@ -11,9 +11,9 @@ front_matter:
 
 There is <one version / there are two / three versions> of one person, Henriette Wulff, called Jette, in Danish, written with too much in it on purpose. <It lies at / They lie at> <one path for each that is there: `playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md`, `playhouses/andersen/commissions/playhouses-andersen/text-jette-2.md`, `playhouses/andersen/commissions/playhouses-andersen/text-jette-3.md`>. Leave what is there as it is.
 
-**Write the short page that carries only her,** in Danish, with all six chapters. It goes to `playhouses/andersen/commissions/playhouses-andersen/text-jette-short-1.md`. **One is enough.**
+**Write the short page that carries only her,** in Danish, with all six chapters. It goes to `playhouses/andersen/commissions/playhouses-andersen/text-jette-short.md`. **There is one, and only one.**
 
-<Only if there are several versions: "You may take it from one of them or bring them together, if that is one Jette. If two of them are really two ways in, and both are strong, write a page from each: from the second `playhouses/andersen/commissions/playhouses-andersen/text-jette-short-2.md`, from the third `playhouses/andersen/commissions/playhouses-andersen/text-jette-short-3.md`. Then keep them apart, each with its own voice and what drives her there. Say when you hand in what you did.">
+<Only if there are several versions: "You may take it from one of them or bring them together, if that is one Jette. It stays one page. Say when you hand in what you did.">
 
 ## Files of their own
 
@@ -23,13 +23,13 @@ Each of them has its own voice and stands without her. Somebody who has never he
 
 ## The map
 
-This is what a reader wrote, word for word. It is advice. Where you see her better, follow her, and say so when you hand in.
+This is what a reader wrote, word for word. The reader has also seen how Jette was played after what is there, and quotes from that what you have to know. It is advice. Where you see her better, follow her, and say so when you hand in.
 
-<the answer of the second session, unchanged>
+<the answer of the third session, unchanged>
 
 ## What holds
 
-- **Now the measure of the Skill counts.** Take a sentence out and look whether anybody would play her differently. If not, it stays out.
+- **Now the measure of the Skill counts.** Take a sentence out and look whether anybody would play her differently. If not, it stays out. What was a force in the play should stay one.
 - **From inside,** in her own point of view and voice. Nobody explains her.
 - *Projection* is what she puts into a room, *Action* one deliberate move that others can see, *Shadow* what she doesn't know about herself and what may show, and *Tell* what escapes her under pressure, physically distinct from *Action*.
 - **She isn't explained through anybody else.** What two people do when they meet belongs in a Plot.

@@ -1,6 +1,6 @@
 # The reading of the Director's answer
 
-*company/139, for the Owner, through the Impresario. State of 30 December 2026, 17:42 Copenhagen. Nothing is raised or started. Not for whoever reads.*
+*company/139, for the Owner, through the Impresario. State of 30 December 2026, 17:38 Copenhagen. Nothing is raised or started. Not for whoever reads.*
 
 **One session by Codex, on the computer where the answer already lies.** The runner takes the answer from the room of the Director's session itself, checks it, and sends it with the rest of the message to the hosted Codex model, as prompt input. Neither the answer nor anything said about it reaches GitHub. Which files were read, the hashes of both answers, program, model and times stand in the record there.
 

@@ -1,5 +1,5 @@
 ---
-title: Authorization of the reading that draws the map of Jette
+title: Authorization of the play with the whole version of Jette
 language: en
 type: run-authorization
 id: auth-014
@@ -15,35 +15,45 @@ evidence_pins:
   scorer_sha256: null
   harness_commit: "<the accepted runner that can rewrite>"
 sessions:
-  - id: R1
-    role: reading
-    model: claude-sonnet-5-6
+  - id: P1
+    role: playing
+    model: claude-opus-5-6
     effort: medium
     program: Claude Code 2.1.358
     tools: []
-    minutes: 30
-    instructions: null
-    layout: texts
-    message:
-      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md
-        sha256: "<of text-jette-1.md>"
-      # <and one entry each for text-jette-2.md and text-jette-3.md, if they are there>
-      - path: playhouses/andersen/commissions/playhouses-andersen/reading-jette-map.md
-        sha256: "4c5b137bfb6ad1765adaadf0496199662be3dd673e9833f8835422efd93e9698"
+    minutes: 60
+    turns: 6
+    director:
+      instructions: null
+      message:
+        - path: playhouses/andersen/commissions/playhouses-andersen/director-jette.md
+          sha256: "f9ab4f03a14329ecba39f628a196c4309dcdf0f22752d6c1ec389aafdb1ccff6"
+    performers:
+      - name: Jette
+        instructions: null
+        message:
+          - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-1.md
+            sha256: "<of text-jette-1.md>"
+          - path: playhouses/andersen/commissions/playhouses-andersen/performer-jette.md
+            sha256: "df1376835f0b2870902acb47efcf7a5bca316d15c2a94c05ec0d5aff79134c0b"
 reserve:
-  reading: 0
-ceiling: 1
+  playing: 1
+ceiling: 2
 stop_rules:
   - The planned number of sessions is reached.
-  - "Wrong model, tool list or program version, a file that isn't listed here, or a tool that is used: the reading doesn't count."
-  - An unwelcome answer is never a reason to ask again.
+  - "Wrong model, tool list or program version, a file that isn't listed here, or a tool that is used: the play doesn't count."
+  - A dull play is never a reason to play again.
 cost_ceiling: null
 ---
 
-# Authorization of the reading that draws the map of Jette
+# Authorization of the play with the whole version of Jette
 
-It covers the second session of the round that `round-jette.md` describes, and falls under the one yes to that page.
+It covers the second session of the round that `round-jette.md` describes, and falls under the one yes to that page. It comes before anything is cut.
 
-One reader gets every version that the first session made, one or up to three, and the question, answers once, and is told nothing else. The whole answer goes word for word into the brief of the next author, and so it becomes public.
+The Director invents what happens and doesn't know the page. Whoever plays her gets the page whole, and after it only what to do. Neither is told that there is another version or another play. The first message of the Director is fixed, and it is the same in every play of this round.
+
+The scene stays on the computer where it was played, and goes to the Owner and to the readers of this round. No word of it lies in the repository, except what the map quotes. One more play is held back for a technical failure only and needs the Owner's word.
+
+It casts nobody and covers no other play.
 
 Not a content approval.

@@ -1,6 +1,6 @@
 # The readings of the Playwright's and the Impresario's answers
 
-*After the two sessions of 30 December, for the Owner, through the Impresario. State of 30 December 2026, 17:42 Copenhagen. Nothing is raised or started. Not for whoever reads.*
+*After the two sessions of 30 December, for the Owner, through the Impresario. State of 30 December 2026, 17:38 Copenhagen. Nothing is raised or started. Not for whoever reads.*
 
 **Two sessions by Codex, one for each answer,** on the computer where the answers lie. Everything is as in [the Director's reading](the-directors-reading.md): what the reader gets and in which order, who reads, what stays private, and what the record keeps. The two don't depend on each other, nor on the Director's.
 

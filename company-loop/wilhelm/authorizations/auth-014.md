@@ -1,5 +1,5 @@
 ---
-title: Authorization of the reading that draws the map of Wilhelm
+title: Authorization of the play with the whole version of Wilhelm
 language: en
 type: run-authorization
 id: auth-014
@@ -15,35 +15,45 @@ evidence_pins:
   scorer_sha256: null
   harness_commit: "<the accepted runner that can rewrite>"
 sessions:
-  - id: R1
-    role: reading
-    model: claude-sonnet-5-6
+  - id: P1
+    role: playing
+    model: claude-opus-5-6
     effort: medium
     program: Claude Code 2.1.358
     tools: []
-    minutes: 30
-    instructions: null
-    layout: texts
-    message:
-      - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md
-        sha256: "<of text-wilhelm-1.md>"
-      # <and one entry each for text-wilhelm-2.md and text-wilhelm-3.md, if they are there>
-      - path: playhouses/grimm/commissions/playhouses-grimm-personas/reading-wilhelm-map.md
-        sha256: "26d2c7bdc334f8d5e722745a550a9c85f40d219f4509a4d7f0f7500afa404a20"
+    minutes: 60
+    turns: 6
+    director:
+      instructions: null
+      message:
+        - path: playhouses/grimm/commissions/playhouses-grimm-personas/director-wilhelm.md
+          sha256: "598f57c01d5d402f9c8b5b4d2f0f134f482c76e08b3d607894f7a87e7aaf98a5"
+    performers:
+      - name: Wilhelm
+        instructions: null
+        message:
+          - path: playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md
+            sha256: "<of text-wilhelm-1.md>"
+          - path: playhouses/grimm/commissions/playhouses-grimm-personas/performer-wilhelm.md
+            sha256: "dfac7e8ecf96c353c461e04afecdf28115fbf4513bea2dd0c03b5c3526070141"
 reserve:
-  reading: 0
-ceiling: 1
+  playing: 1
+ceiling: 2
 stop_rules:
   - The planned number of sessions is reached.
-  - "Wrong model, tool list or program version, a file that isn't listed here, or a tool that is used: the reading doesn't count."
-  - An unwelcome answer is never a reason to ask again.
+  - "Wrong model, tool list or program version, a file that isn't listed here, or a tool that is used: the play doesn't count."
+  - A dull play is never a reason to play again.
 cost_ceiling: null
 ---
 
-# Authorization of the reading that draws the map of Wilhelm
+# Authorization of the play with the whole version of Wilhelm
 
-It covers the second session of the round that `round-wilhelm.md` describes, and falls under the one yes to that page.
+It covers the second session of the round that `round-wilhelm.md` describes, and falls under the one yes to that page. It comes before anything is cut.
 
-One reader gets every version that the first session made, one or up to three, and the question, answers once, and is told nothing else. The whole answer goes word for word into the brief of the next author, and so it becomes public.
+The Director invents what happens and doesn't know the page. Whoever plays him gets the page whole, and after it only what to do. Neither is told that there is another version or another play. The first message of the Director is fixed, and it is the same in every play of this round.
+
+The scene stays on the computer where it was played, and goes to the Owner and to the readers of this round. No word of it lies in the repository, except what the map quotes. One more play is held back for a technical failure only and needs the Owner's word.
+
+It casts nobody and covers no other play.
 
 Not a content approval.

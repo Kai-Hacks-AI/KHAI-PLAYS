@@ -1,5 +1,5 @@
 ---
-title: Authorization of the same telling with the new version of Jette
+title: Authorization of the play with the short page of Jette
 language: en
 type: run-authorization
 id: auth-017
@@ -9,46 +9,51 @@ unit: playhouses/andersen
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: "<the Casting with the chosen version>"
+  commit: "<the Casting with these files>"
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
-  harness_commit: "9932639fafa53c3f3cf050087d5fe85a30b7f27d"
+  harness_commit: "<the accepted runner that can rewrite>"
 sessions:
-  - id: T1
-    role: reading
+  - id: P1
+    role: playing
     model: claude-opus-5-6
     effort: medium
     program: Claude Code 2.1.358
     tools: []
-    minutes: 30
-    instructions:
-      path: playhouses/andersen/commissions/playhouses-andersen/telling-opening.md
-      sha256: "95d256d424e29d703d55edc852904b7a3b3a4edd37e40ec4aa358dca430828d2"
-    layout: texts
-    message:
-      - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-short-<its number>.md
-        sha256: "<of the chosen version>"
-      - path: playhouses/andersen/company/narrator.md
-        sha256: "e4a1444d1c883b081afb607e7b6c8ef66c8a8de01bf900b7009530e85ee05ed0"
-      - path: playhouses/andersen/commissions/playhouses-andersen/reading-telling.md
-        sha256: "3d16519ca531d80d4ca6abd838ed6f974fae8f4f5f46e5ae832a04e8e75fb6c4"
+    minutes: 60
+    turns: 6
+    director:
+      instructions: null
+      message:
+        - path: playhouses/andersen/commissions/playhouses-andersen/director-jette.md
+          sha256: "f9ab4f03a14329ecba39f628a196c4309dcdf0f22752d6c1ec389aafdb1ccff6"
+    performers:
+      - name: Jette
+        instructions: null
+        message:
+          - path: playhouses/andersen/commissions/playhouses-andersen/text-jette-short.md
+            sha256: "<of text-jette-short.md>"
+          - path: playhouses/andersen/commissions/playhouses-andersen/performer-jette.md
+            sha256: "df1376835f0b2870902acb47efcf7a5bca316d15c2a94c05ec0d5aff79134c0b"
 reserve:
-  reading: 0
-ceiling: 1
+  playing: 1
+ceiling: 2
 stop_rules:
   - The planned number of sessions is reached.
-  - "Wrong model, tool list or program version, a file that isn't listed here, or a tool that is used: the rehearsal doesn't count."
-  - A weak or unwelcome telling is never a reason to begin again.
+  - "Wrong model, tool list or program version, a file that isn't listed here, or a tool that is used: the play doesn't count."
+  - A dull play is never a reason to play again.
 cost_ceiling: null
 ---
 
-# Authorization of the same telling with the new version of Jette
+# Authorization of the play with the short page of Jette
 
-It covers the second session of `round-jette-compared.md`, and falls under the one yes to that page. It is `auth-012` with one file exchanged: in place of Jette's page of today stands the version that the Owner has chosen. Everything else is the same, down to the commit of the runner.
+It covers the fifth session of the round that `round-jette.md` describes, and falls under the one yes to that page. It is `auth-014` with one file exchanged: in place of the whole version stands the short page.
 
-Whoever plays her gets that page whole and nothing beside what is listed, and isn't told that there is another version or another telling. What is said is private and goes to the Owner.
+The Director invents what happens and doesn't know the page. Whoever plays her gets the page whole, and after it only what to do. Neither is told that there is another version or another play. The first message of the Director is fixed, and it is the same in every play of this round.
 
-Nothing is held in reserve. It casts nobody, and the Position stays with whom it stands.
+The scene stays on the computer where it was played, and goes to the Owner and to the readers of this round. No word of it lies in the repository, except what the map quotes. One more play is held back for a technical failure only and needs the Owner's word.
+
+It casts nobody and covers no other play.
 
 Not a content approval.
