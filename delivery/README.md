@@ -18,6 +18,7 @@ The [units registry](units.json) defines the Solution collections and the depth 
 | Post | This repository's `queue/communication` → default branch | New letters under `company/post/<seat>/` |
 | Items | This repository's `queue/commission` → default branch | New records of commissions under `delivery/items/<house>/<number>/` |
 | Meeting | This repository's `meeting/<name>` → default branch | One closed [meeting](meetings.md) under `company/meetings/<name>/`, its question, contributions and conclusion |
+| Engagements | This repository's `queue/engagement`, pushed directly; never to the default branch | One file for each role under `company/engagements/` or `playhouses/<house>/engagements/`: which agent takes it. See [the engagements](engagements.md) |
 | Register | This repository's `register/<name>` → default branch | New lines of the [register](register.md) under `company/register/<address>/`, and nothing else |
 | Founding | This repository's `setup/ground-zero` → default branch | Delivery only, for the bootstrap PR |
 | Touring | Selected packages from the default branch → npmjs | Publishing follows Opening |
