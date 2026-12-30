@@ -1,6 +1,6 @@
 # Step 2: the runner asks the Skill, and the author reads prose
 
-*company/113, for the Impresario and the Owner. State of 30 December 2026, 10:28 Copenhagen. Not raised. [The whole design](../skills-plug-in.md), [step 1](6-prose-becomes-a-file.md).*
+*company/113, for the Impresario and the Owner. State of 30 December 2026, 13:20 Copenhagen, after the Owner's review. Not raised. [The whole design](../skills-plug-in.md), [step 1](6-prose-becomes-a-file.md).*
 
 **An author now writes a page of prose, and the runner delivers a finished file.** It knows no Skill, no type and no template any more. An invented Skill, with a type and technical lines of its own, went through a whole session, and nothing in the runner was written for it.
 
@@ -16,6 +16,8 @@
 | **The record** | one hash for each text | two: the page as the author left it, and the finished file |
 
 **The finished files lie in the folder `made` of the room.** The author's pages stay untouched in `work`.
+
+**Only what was made last lies in `made`.** The Owner's review found that an older file stayed there when a revised page could no longer be made into a file, or was taken away. Now every `return` empties the folder first, and so does every message to the author. With a fault in a technical line nothing lies there at all. What the runner notes for itself lies in a folder `making` beside it. A text keeps its number.
 
 ## What an authorization says in addition
 
@@ -41,7 +43,7 @@ The runner's own refusals stay as they were: authorizations, records, Sourcebook
 
 | | Branch | Into | Commit |
 |---|---|---|---|
-| 1 | `workshop/opera/session-runner/asks-the-skill` | `rehearsal/opera/session-runner` | `846cd7703d91d815c45d71d5b09ec43e71b43934` |
+| 1 | `workshop/opera/session-runner/asks-the-skill` | `rehearsal/opera/session-runner` | `846cd7703d91d815c45d71d5b09ec43e71b43934`, and on top of it `fb0694f1d2199e065e36b56cb780ff9f66b1e5c6` |
 | 2 | `workshop/opera/khai-playwright-prose/pages-of-prose` | `rehearsal/opera/khai-playwright-prose`, after step 1 | `5ed5a0d3e9b97473d65bde634c1644276ecd8356`, with `git cherry-pick` |
 
 | 3 | the same as 2, in the same pull request | | `87168f245b5de3ffb250426f78781f0121824f74`, on top of it |
@@ -83,7 +85,7 @@ Henriette Wulff, Hans Christian Andersen and Jacob Grimm were written on the old
 
 ## Checked
 
-- **The runner:** 268 of 271 tests pass, and three are for Windows only. The new ones were written first. The type check passes.
+- **The runner:** 272 of 275 tests pass, and three are for Windows only. Four are new since the review. The new ones were written first. The type check passes.
 - **The Skill:** 137 tests pass. The old and the new check say the same, to the letter, on 3,309 Markdown files of the repository and both houses.
 - **Both together,** with the real Claude Code 2.1.358, a stand-in, an invented login and Jacob's brief: an empty chapter was found, sent back with line 21 of the author's page, mended, and the finished file passed.
 - The delivery check passes for all pull requests of steps 1 and 2.
