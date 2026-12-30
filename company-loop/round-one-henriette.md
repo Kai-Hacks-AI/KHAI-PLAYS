@@ -1,6 +1,6 @@
 # Round one: Henriette Wulff tells a story
 
-*company/116, a plan for the Owner, through the Impresario. State of 30 December 2026, 11:37 Copenhagen. Nothing is started, and no new authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
+*company/116, a plan for the Owner, through the Impresario. State of 30 December 2026, 11:46 Copenhagen. Nothing is started, and no new authorization is drafted. Not for anybody who performs, writes or reads in it, or for the Critic.*
 
 **Her first rehearsal as Fortæller is the first round, and nothing prepared for it changes.** She goes in as the Owner accepted her, whole. The texts, the casting for this one rehearsal and `auth-012` stay as [they were delivered](../road-to-opening/fortaeller-raising.md). Each still waits for its own yes. We withdraw our advice of company/115 to shorten her first.
 
@@ -24,7 +24,7 @@ They stay apart, because an answer to one could colour the other.
 | **Asked in** | company/111 | this round |
 | **By** | the first reader | the Director, and for round two the Dramaturg |
 | **Gets** | the telling, later the list of what happened | her page, the page of *Fortæller*, the assignment, the telling |
-| **Says** | three questions, passage by passage | the marks: brought out, supplied, not touched, could work elsewhere, *Shadow* showed |
+| **Says** | three questions, passage by passage | the marks: force, slack, supplied, could work elsewhere, *Shadow* showed |
 | **Leads to** | the chair is extended, or vacant again | what she keeps, and what gets a file of its own |
 
 **In this order:** the Owner reads the telling. The first reader reads. The Director reads. Neither reader sees the other's marks. The Impresario lays both in the record. The Owner decides about the chair, and the Impresario steers the page.
@@ -33,16 +33,16 @@ They stay apart, because an answer to one could colour the other.
 
 ## What this telling can show, and what not
 
-**The story isn't hers.** It is about a kitchen with a jar. That is good for the chair, and it limits what we learn about her page.
+**The story isn't hers, and that is its strength.** A kitchen, a jar, a knot: her page has never heard of them, and neither had its author. So we see what she does with the unknown. Which moment can't she pass by? To whom does she give the best place in the story? What does it cost her not to know why the one is gone?
 
 | It can show | It can't show |
 |---|---|
-| which of her sentences reach her way of telling, and which words of her own come from there | that a memory is dead weight because it didn't come up. **Nothing leaves her page only because this telling didn't touch it** |
-| what the Agent had to supply to be her | how she is with one other person |
-| whether something of her page pushes into a story where it doesn't belong. That would be a strong cue for a file of its own | whether that file would carry a scene. For this it has to be played |
-| whether two files work together: her page and the chair's | whether a gap lies in her page or in the chair's. If that isn't clear, the Director says so |
+| which forces her page makes out of a strange story, and which words of the page they come from | that a memory is dead weight because it didn't come up. **Nothing leaves her page only because this telling was silent about it** |
+| where it goes slack, and any good teller could have said the same | what she does when something happens to her. Nothing can be thrown in while she tells: it is one message and one answer |
+| what the Agent had to supply, and whether it grew out of her | how she is with one other person |
+| whether something of her page pushes into the story and does work of its own there. That is a cue for a file of its own | whether that file would carry a scene. For this it has to be played |
 
-**So a second play may be needed before anything moves,** with a situation nearer to her own life. The Impresario decides it from the marks.
+**So a second play is likely before anything moves,** and there the Director invents: something comes in that neither she nor her page expects. The Impresario decides it from the marks.
 
 ## If something moves
 
@@ -54,4 +54,4 @@ They stay apart, because an answer to one could colour the other.
 2. **After it, one more session: the Director's reading,** with a question of one page. An Agent takes it, because the chair in Andersens Teater isn't cast. We draft the question and the authorization after the Owner's yes to this plan.
 3. The telling has to reach that session. Today this means that it lies in the repository, so it comes after the Owner has read it and allows that. Otherwise it waits for the runner to hand a scene over by its hash.
 
-**The Director is tried first** on the invented page and scene with planted cases, which also serves [the Andersen trial](trial-andersen.md).
+The question for the Director's reading then serves [the Andersen trial](trial-andersen.md).

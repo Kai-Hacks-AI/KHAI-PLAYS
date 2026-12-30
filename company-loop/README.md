@@ -1,10 +1,12 @@
 # The loop is the casting
 
-*company/116, second design for the Owner, through the Impresario. State of 30 December 2026, 11:37 Copenhagen. It replaces the first, on the Owner's words of today. Nothing is started and no authorization is drafted. Nobody who writes, performs or reads in a loop sees this page, and neither does the Critic.*
+*company/116, third design for the Owner, through the Impresario. State of 30 December 2026, 11:46 Copenhagen. It replaces the earlier ones, on the Owner's words of today. Nothing is started and no authorization is drafted. Nobody who writes, performs or reads in a loop sees this page, and neither does the Critic.*
 
-**Casting is a process, and playing drives it.** A khai object goes into play as it was first written, whole. The play shows what it brought out, what the Agent had to supply, and what could do its own work in another type. That goes into the type it earns, the original gets shorter, and it is played again. **At the end the Owner decides which files to keep.**
+**Casting is a process, and playing drives it.** A khai object goes into play as it was first written, whole. The play meets material that nobody prepared, and shows what the object does with it: which forces it makes to play with, what the Agent had to supply, and what could do its own work in another type. That goes into the type it earns, the original gets shorter, and it is played again. **At the end the Owner decides which files to keep.**
 
 So two things are cast in the same rounds: each piece of matter into the file that carries it, and a Persona into a chair by sitting in it. This holds for every khai type.
+
+**A round is measured by its forces.** *"It's not about if we predict everything, it's about if it creates meaningful forces to play with."* (The Owner, 30 December.)
 
 Two first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-one-henriette.md) and [the held Andersen](trial-andersen.md).
 
@@ -14,7 +16,7 @@ Two first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-
 |---|---|---|---|
 | **1. Research** | **Dramaturg** | opens every round. In the first, researches the sources and finds where each piece of matter belongs. Later, reads the record of the play and says what has earned another type, and which | the map of the matter |
 | **2. Write** | **Playwright** | writes every file the round needs: the shortened original, and each new file the matter has earned | the files |
-| **3. Play** | **Director** | stages the play with these files, and reads it | the scene, and the marks |
+| **3. Play** | **Director** | stages the play with these files, **invents in it**, and reads it | the scene, and the marks |
 | **4. Steer** | **Impresario** | reads the round and decides whether to play again, which files go round, and when the loop hands over. Keeps the record | the next round, or the finished set |
 | | | ***the loop ends here*** | |
 | **5. Review** | **Intendant** | reviews once, for the Owner, what the loop hands over | a word to the Owner |
@@ -32,7 +34,7 @@ Two first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-
 |---|---|---|
 | **Research** | gets its place, or a new one, **with the passage of the play that gives the reason** | *A Persona tells of a ferry for half a page. In the scene the performer stood on it and needed nothing else.* It has earned a Place |
 | **Write** | moves: the new file is written, and the original loses those words | the ferry becomes a Place, and the Persona keeps the wet sleeve |
-| **Play** | is tried where it now stands | does the ferry carry a scene, and is the Persona still whole without it? |
+| **Play** | is tried where it now stands, against something new | does the ferry pull at somebody, and does the Persona still pull without it? |
 | **Steer** | goes round again, rests, or is ready | the ferry goes round again, the Persona rests |
 
 - **Only a play gives a reason to move something later.** Dislike or length alone doesn't. In the first round of a new object the sources may give it.
@@ -49,19 +51,25 @@ Two first rounds are planned: [Henriette Wulff's rehearsal as Fortæller](round-
 | the other has an identity and playable drives of their own | they get a file of their own |
 | what matters happens when the two meet | that encounter gets its place in a Plot |
 
-## Playing and reading
+## Playing: the file meets the unknown
 
-**The Director stages with the files as they are.** Whoever plays a Persona gets the whole file, *Shadow* included, and plays unknowing. Each performance has new performers. A performer is an Agent holding the file, and no seventh Position.
+**The Director invents.** Situations, counterparts, a turn in the middle of the scene: whatever the moment asks for, prepared or not. A situation is there to expose the file, so it may touch anything in it. One limit holds: **the Director invents what happens, and never what the person does, feels or knows.**
+
+The files stay as they are. Whoever plays a Persona gets the whole file, *Shadow* included, and plays unknowing. Each performance has new performers. A performer is an Agent holding the file, and no Position of its own.
+
+**A force is what the file does to the unknown:** it wants something of it, refuses it, can't leave it alone, pays for it. We know it by a choice that somebody else in the same place wouldn't have made. A Place, a Piece or a Position is asked the same: does it pull at whoever meets it?
 
 Then the Director reads the scene and marks it. Each mark quotes its words:
 
 | Mark | It means |
 |---|---|
-| **brought out** | the scene lives from these words of the file |
-| **supplied** | the Agent had to make this up to go on. The Director says whether the file lacks it or leaves it open rightly |
-| **not touched** | nothing in the play drew on it. One play can't show that it is dead weight |
+| **force** | here the file pulled, and this is what it did with the unknown. The Director quotes the scene, and the words of the file it came from |
+| **slack** | the unknown came, and the file had nothing to meet it with. The scene went on, and anybody could have played it |
+| **supplied** | the Agent made this up. If it grew out of a force, that is the file at work. If it had to stand in for one, something is missing |
 | **could work elsewhere** | it did something of its own: a place, a thing, a change, a person, an encounter |
 | ***Shadow* showed** | a good sign, and never a fault |
+
+**What stayed silent in one play proves nothing.** If a passage stays silent whatever comes, the Dramaturg looks at it.
 
 **The Director says what the play did. The Dramaturg says which type that is.** So finding and placing lie in two hands.
 
@@ -71,24 +79,43 @@ Then the Director reads the scene and marks it. Each mark quotes its words:
 |---|---|---|
 | **Dramaturg** | the place of a piece of matter | the play, and the Director's marks. The next round is opened by a new session, which sees the map and not whose reasoning is behind it |
 | **Playwright** | the files | the Director. The Playwright doesn't comment on them |
-| **Director** | the staging | the Dramaturg, who strikes a mark that the situation caused and not the file |
+| **Director** | the inventions | the Dramaturg, who strikes a force where the turn left no choice |
 | **Impresario** | the choice of what goes round, and the end | the Intendant, who gets the record |
 | **Intendant** | the review | the Owner |
 
 And in every round:
 
 1. **Nobody who performs sees a mark, a map or an earlier version,** and nobody performs the same file twice.
-2. **Steering is a choice of files and situations, never a remark on the text.** What the Owner or the Impresario thinks of a text reaches none of the first three steps.
+2. **Steering is a choice of files, never a remark on the text or the staging.** What the Owner or the Impresario thinks of a text reaches none of the first three steps.
 3. **Nothing beside a file points to its *Shadow*.**
 4. **A mark whose words can't be found** in the scene or the file doesn't count.
 5. **The Playwright may leave a file as it is** and says why in one line.
 6. **No session is repeated because its result was weak.**
 
-**"Nothing found" has to mean something.** Before they begin, the Director and the Dramaturg are each tried once on an invented page and scene with planted cases. Whoever misses a kind isn't believed when they later find none of it.
+**A seat may be checked before it begins,** on an invented page and scene with planted cases. That says whether we can rely on its marks. It is no measure of the loop, and neither is anything we expected beforehand.
+
+## A Propsmaster?
+
+*The Owner: "Dramaturg vs Propsmaster (arguably part of the loop)." This is a question, and the Owner decides it.*
+
+**A Propsmaster would bring things into the play that the file has never heard of.** A letter to the wrong address, a chair that is too low, a dog's lead without a dog. The seat knows the house, the place and the year, and what one can do with each thing. **It doesn't know the file,** and the author doesn't know what is coming.
+
+| | Dramaturg | Propsmaster | Director |
+|---|---|---|---|
+| **Matter moves** | out of the file, into the type it earns | from outside, into the play | within the play, from one moment to the next |
+| **Knows the file** | yes, and its sources | **no** | yes |
+| **Asks** | where does this belong? | what could one do with this? | what happens now? |
+| **Acts** | before writing | between writing and playing | while it is played |
+
+**That is what the Director can't give.** Whoever has read the file invents with it in mind, toward it or around it. Only somebody who hasn't can bring something really unknown.
+
+**Where it would sit:** between steps 2 and 3. The Propsmaster lays a table of things, each with one line on where it comes from. The Director takes from it or leaves it, during the play too. **Afterwards most things go back.** If one made a force, the Dramaturg puts it on the map, and it may become a Piece.
+
+**Now or later?** *We recommend to try it now as work, and not yet as a chair:* one session of an Agent, without a page and without a casting. One table serves several rounds. In [the Andersen trial](trial-andersen.md) one scene gets a thing from the table and the other only what the Director invents. If the table brings forces that the Director's inventions don't, the seat has earned a page.
 
 ## When the Impresario hands over
 
-**When the play gives no more reason to change a file,** also in one situation that nobody has worked on before. The Impresario also hands over, with the marks open, when two rounds undo each other or when a round shows nothing that the one before hadn't.
+**When the files keep making forces, whatever comes, and the play gives no more reason to move anything.** The last play before that brings material that none of the earlier ones had. The Impresario also hands over, with the marks open, when two rounds undo each other or when a round shows nothing that the one before hadn't.
 
 **What is handed over:** the files, the map, and for each file one line on what the play showed. The Intendant and the Owner get all of it. The Critic gets the finished whole and nothing else.
 
@@ -100,7 +127,7 @@ One page, kept by the Impresario:
 |---|---|
 | **The files** | which went round, with hash and length before and after |
 | **Who** | Position, model and session for each step |
-| **The play** | the situation and the hash of the scene. The scene stays on the computer until the Owner has read it, unless the Owner decides otherwise |
+| **The play** | the situation, what was invented and by whom, and the hash of the scene. The scene stays on the computer until the Owner has read it, unless the Owner decides otherwise |
 | **The marks** | all of them, with short quotations |
 | **The map** | the lines that moved, and why |
 | **The steering** | what goes round next, what rests, what is ready, and why |
@@ -117,14 +144,15 @@ One page, kept by the Impresario:
 |---|---|---|
 | **Research** | one question and texts, one answer | a scene handed over by its hash, without passing through the repository |
 | **Write** | several files of several types from one session, each made and checked | **an existing file given and rewritten in the same session,** which is refused today |
-| **Play** | one performer with several files, one message, one answer | **two or more performers who answer each other** |
+| **Play** | one performer with several files, one message, one answer. The Director can invent beforehand | **a play in turns:** the Director brings something in, the performer answers, and it goes on. Later with two performers |
 | **Read** | as for research | the same, and a lookup of each quotation |
 | **Steer** | a record for each session | one record for the round |
 
-**In this order, each a delivery of its own, test-first:** rewriting a given file, scenes by their hash, the lookup, the record of a round, the performance for several. *File, Runner, Agent* holds throughout: every Agent gets and writes prose alone.
+**In this order, each a delivery of its own, test-first:** the play in turns, rewriting a given file, scenes by their hash, the lookup, the record of a round, two performers. The first moved to the front, because without it the Director can't invent during the play. *File, Runner, Agent* holds throughout: every Agent gets and writes prose alone.
 
 ## For the Owner
 
 1. **Is this the process you mean?**
-2. **When does the Critic come?** We read *the finished whole* as the finished Company of a house, as you decided before: one letter for each house, and not one for each Persona that leaves a loop.
-3. **One yes for each round?** *We recommend it while we learn,* with all its sessions named in it.
+2. **A Propsmaster:** tried now as one session, a chair at once, or not at all? *We recommend to try it.*
+3. **When does the Critic come?** We read *the finished whole* as the finished Company of a house, as you decided before: one letter for each house, and not one for each Persona that leaves a loop.
+4. **One yes for each round?** *We recommend it while we learn,* with all its sessions named in it.
