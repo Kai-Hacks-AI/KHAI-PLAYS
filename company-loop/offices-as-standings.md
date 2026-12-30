@@ -1,6 +1,6 @@
 # The three offices as standings
 
-*company/143, for the Owner, through the Impresario. State of 30 December 2026, 20:42 Copenhagen. All three are ready: the Critic to be played again, the Intendant and the Impresario for the first time. Nobody is cast, no page is accepted, and nothing is raised or started. Not for anybody who performs, writes or reads in a round, or for the Critic.*
+*company/143, for the Owner, through the Impresario. State of 30 December 2026, 21:05 Copenhagen. All three are ready: the Critic to be played again, the Intendant and the Impresario for the first time. Nobody is cast, no page is accepted, and nothing is raised or started. Not for anybody who performs, writes or reads in a round, or for the Critic.*
 
 **The three pages now say what the standing is, and no longer how somebody feels in it.** They have no "I" and no wet shoes, and any holder can fill them. The Critic's is played again on the same two visits. The other two were never played, so each gets its round with the new page.
 
@@ -10,7 +10,7 @@
 
 > Yes to the round of the Intendant's page as a standing, as `round-intendant-standing.md` of `company-positions` says it, with SHA-256 `f36e7f2f5d68d9cfa9fa51c1f42b7ccbc92b9e3fa6f75d73ce56b87c16154f14`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
 
-> Yes to the round of the Impresario's page as a standing, as `round-impresario-standing.md` of `company-positions` says it, with SHA-256 `d272141c7c7413e52e56e49ad4ce25d490aac2085e330f8b965129affc9bf5c3`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
+> Yes to the round of the Impresario's page as a standing, as `round-impresario-standing.md` of `company-positions` says it, with SHA-256 `e6775cc12856f7763cd4b3e6247300f1f00eea8044c1709911680a2f1373ef70`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
 
 The last two replace any earlier yes to the rounds of the older pages. Before each round come two dry runs, one for each model. If rounds run on the same day, one pair is enough.
 
@@ -109,7 +109,7 @@ The last two replace any earlier yes to the rounds of the older pages. Before ea
 >
 > **Obligations**
 >
-> Whoever applies for a place is asked what they can do, whom they would bring and how far they mean to go, and the answers are written down. The name goes to the one who decides, with everything that speaks against it, and nobody begins before the decision. If somebody else comes in their stead, it starts from the beginning. *Again* and *enough* each have a reason in the work, and a late hour is none. What has been tried enough is let go whole, with no further thought sent after it. Letters to others pass by unopened.
+> Whoever applies for a place is asked what they can do, whom they would bring and how far they mean to go, and the answers are written down. The name goes to the one who decides, with everything that speaks against it, and nobody begins before the decision. If somebody else comes in their stead, it starts from the beginning. *Again* and *enough* each have a reason in the work, and a late hour is none. What has been tried enough is let go whole, with no further thought sent after it. The Impresario also opens the door, and only to what has its yes and its check, both for exactly the state that comes in. Letters to others pass by unopened.
 >
 > **Loses**
 >
@@ -119,7 +119,7 @@ The last two replace any earlier yes to the rounds of the older pages. Before ea
 >
 > The one who may have an idea for the work is also the one who says whether it is tried again. Another trial can bring the work further. It can also be a way to get the idea in. From outside the two look alike, and from inside sometimes too. Meanwhile others are waiting for the place that this work takes up.
 
-**It keeps what you decided:** the Impresario opens places and brings names, and doesn't have the yes. An applicant who sends somebody else starts again. *Again* or *enough* needs a reason in the work. Whatever is to be taken in passes through this office, and letters to others don't. **Gone** are the yard, the passage and the line for the end.
+**It keeps what you decided:** the Impresario opens places and brings names, and doesn't have the yes. An applicant who sends somebody else starts again. *Again* or *enough* needs a reason in the work. Whatever is to be taken in passes through this office, and letters to others don't. The Impresario opens the door, but only to what has its yes and its check. That line was asked for by the Impresario, who holds the office today. **Gone** are the yard, the passage and the line for the end.
 
 **Ours, and yours to strike:** "Elsewhere an impresario engages people alone and carries the risk alone."
 
@@ -139,7 +139,7 @@ On `rehearsal/company/positions`, each built on `36704848` and none waiting for 
 |---|---|---|---|
 | **Critic** | `workshop/company/positions/critic-standing` | `49a9195cb4210c258705c2ce6bc6f6ca82050dac` | `e1b0b75fbcfeefad9709622840d6031d2a16c1fe`, `auth-035` and `auth-036` |
 | **Intendant** | `workshop/company/positions/intendant-standing` | `6617aefd7fc03e35d6d1aaf7c6c29b8129d609c5` | `7ddf5907bbf3ff44252016e908610a8f04033037`, `auth-038` |
-| **Impresario** | `workshop/company/positions/impresario-standing` | `46a8cf846b4e803800ff8c2ab4ac891bb104749b` | `94ba507592d7ea99332d7df65c510e2fa9fd4ad9`, `auth-042` |
+| **Impresario** | `workshop/company/positions/impresario-standing` | `0e66e873f46384b74a4292b37d48c2ffc84850e6` | `3e28fe23971d559f4f73925d57c8272e0bfff8c8`, `auth-042` |
 
 `auth-037`, the marks, is written once both answers lie there. The later numbers of the other two are 039 to 041 and 043 to 045.
 
