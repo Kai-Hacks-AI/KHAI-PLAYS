@@ -52,9 +52,14 @@ Only a text that hasn't arrived on the default branch can be repaired. What has 
 
 A meeting belongs to the seats that take part, and ends in one conclusion. Its arrival on the default branch is its minutes. You look after its way, as with the queues. What it asks and what it concludes belong to the convenor and the seats it names.
 
-- **When it opens,** check the question with the meeting check. If the convenor wants it, write each seat named in `with` a letter that the meeting waits for its word. A letter names the meeting by its name, never by its branch.
-- **While it runs,** look at what each push brings. Each seat writes its own file and nobody edits another's. Tell the one who pushed, by letter, if the check refuses something. Remind a silent seat once, if the convenor wants it. Silence stops nobody.
-- **When the convenor has concluded,** bring the branch current with the default branch, check it again, and raise one pull request that takes the meeting as it is. Its description says what the meeting was about, what was decided and by whom, and what stays pending. It serves no commission: it is the record that later commissions name.
+**Checking a meeting** is done on its branch, with `scripts/meeting-check.mjs` of this Skill: `node delivery/skills/khai-postmaster/scripts/meeting-check.mjs <name>`, after a fetch. It reads the meeting as it stands on `origin/meeting/<name>`, or on a revision you name, and uses the same rules as the route.
+
+- **An open meeting** passes when the question and every contribution are in order and only the conclusion is missing. The script says so, and that is expected until the convenor closes it. Anything else it names is a problem now, conclusion or not.
+- **A closed meeting** passes only the full check, the conclusion included. That is the check the route makes when it lands.
+
+- **When it opens,** check it as an open meeting. If the convenor wants it, write each seat named in `with` a letter that the meeting waits for its word. A letter names the meeting by its name, never by its branch.
+- **While it runs,** check it again after each push, still as an open meeting. Each seat writes its own file and nobody edits another's. Tell the one who pushed, by letter, if the check names something. Remind a silent seat once, if the convenor wants it. Silence stops nobody.
+- **When the convenor has concluded,** bring the branch current with the default branch, check it as a closed meeting, and raise one pull request that takes the meeting as it is. Its description says what the meeting was about, what was decided and by whom, and what stays pending. It serves no commission: it is the record that later commissions name.
 - **Merge** only with the Owner's approval of that state, as with a queue below. If the branch moves after an approval, the approval doesn't hold for the new state.
 
 **When you convene a meeting yourself,** you open it and you close it. Keep the question small enough for one round, name few seats, and set a condition for closing that can be met. Where the Owner decides, record how the decision was given. A decision that lives only in a conversation is confirmed in writing, at the latest by the Owner's approval of the minutes, or it stays pending.
