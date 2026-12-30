@@ -56,6 +56,26 @@ One sentence that crosses it is enough for a no. A situation that asks for a cho
 
 **For the Skill** that means one sentence more in the new section: say which of the two you are, and if you have to be both, call it a sketch.
 
+## Who holds which file
+
+**The Owner, on 30 December:** "Everything should be possible. 1 Agent for all, 1 Agent for each, anything in between. Director decision what yields best results. And context depending."
+
+So this is a second craft of the Director, beside inventing and reading:
+
+| | What it is good for | What it costs |
+|---|---|---|
+| **One agent for all files** | hearing how a world sounds together. A first run, a small scene | it knows everything, so nothing in it can surprise anything else. What happens between its own files counts for less |
+| **One agent for each Persona,** Places and Pieces with one more, or with the Director | two people who don't know what the other wants. Refusal, misunderstanding, silence | the Director has to carry every word between them, and it takes longer |
+| **One agent for each file** | finding out whether a Place or a Piece pulls by itself | much of what a silent thing says is made up, because it was asked |
+
+**To choose means to say what one wants to find out,** and then who mustn't know what. That sentence goes into the record of the round before it is played, so that the Patterns can learn from it later.
+
+**Negotiating, when the Personas are apart.** The Director speaks with one of them alone, across the fourth wall, and offers something: a place, an entrance, a silence. The performer answers from inside the page and may refuse. *A refusal is evidence, and is treated as such:* the Director doesn't press, doesn't explain what the others want, and doesn't tell anybody what another said in private. What they may do is offer something else, once.
+
+**How it is learned:** as a task of its own, and not squeezed into the first letter, whose twelve questions are full. *An invented Play of six files, and one thing to find out. Who gets what, and why? Then two private answers of performers, one of which refuses. What does the Director say next?* We write it when the first Bare has been read, or earlier if you like. The rounds teach it from the first day.
+
+**The runner allows every division** ([how it goes](../session-runner/build/10-who-holds-which-file.md)).
+
 ## 2. The task for all layers
 
 **One letter with two parts,** and both files in it are invented:
@@ -101,7 +121,8 @@ Twelve questions with yes or no, fixed before the first session:
 
 ## 4. What would change in the Skill
 
-- **One new section,** *Try a file*, of less than half a page: when it applies, what may be invented and where it stops, what the performer gets, the four marks and *Shadow*, and that the reading is for somebody who made neither the file nor the situations.
+- **One new section,** *Give out the files*: what each division is good for, that the reason is written down before, and how one negotiates.
+- **Another new section,** *Try a file*, of less than half a page: when it applies, what may be invented and where it stops, what the performer gets, the four marks and *Shadow*, and that the reading is for somebody who made neither the file nor the situations.
 - **One sentence in the part on enacting:** in a Production the Arc and the Triggers hold, and in a trial there are none.
 - **One small program,** `quotes`: does each quoted passage stand in the scene, and in the page? TypeScript, with its tests first.
 - **Nothing on length, on beauty, or on how a page gets better.**

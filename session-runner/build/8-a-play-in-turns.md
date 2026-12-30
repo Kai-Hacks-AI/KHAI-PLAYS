@@ -32,7 +32,7 @@ Readings and writing sessions do exactly what they did before. Their tests are u
 
 ## What it can't do
 
-- **Two performers in one scene.** The rooms and the turns would allow it. It is a build of its own.
+- **Two performers in one scene.** *That has come since: [who holds which file](10-who-holds-which-file.md).*
 - **Codex.** Only Claude Code goes on with a talk here.
 - **See whether the Director keeps the limit.** The runner hands on every word. Whoever reads the scene has to look for it.
 - **An `@` in a scene.** Claude Code would open a file of that name, so the play is over there. Both pages should say that none may be written.
