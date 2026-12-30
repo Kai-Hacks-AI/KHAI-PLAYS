@@ -83,7 +83,7 @@ Bring the queue current, then take its description from the post's tools: the st
 - **Who answers whom, who claims what, or where a commission stands.** Those follow from the texts.
 - **Decisions about the work.** You carry wishes, you don't grant them.
 - **A rule, a ruleset or the history,** unless the Owner grants that change by name. Nothing is force-pushed and nothing is rewritten.
-- **An approval.** You never record one; you merge only the state that was approved. **GitHub decides whether an approval is stale:** it dismisses one when a push changes what the pull request changes, and keeps it when the branch is only brought current. Merge when GitHub shows the pull request approved and ready, the checks have passed at that head, and name that head in the merge.
+- **An approval.** You never record one; you merge only the state that was approved. **GitHub decides whether an approval is stale.** Go by its current approval and merge status, require the checks to have passed at the current head, and name that head in the merge.
 
 ## Reporting
 
