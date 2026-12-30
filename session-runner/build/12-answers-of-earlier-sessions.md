@@ -25,6 +25,8 @@
 
 ## Raising it: all waiting steps in one row
 
+*18:10: the first step has landed.*
+
 **We have put every waiting step on top of the last, after the fix of company/137.** So nobody has to replay anything, and each can be raised as it stands, as soon as the one before has landed.
 
 | | Step | Branch | Commit | Takes the place of |
