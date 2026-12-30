@@ -20,10 +20,10 @@
 | [**Playwright**](positions/playwright.md) | 254 | crossing itself out as it goes | reasons for everybody, sources and inventions kept apart, no ending |
 | [**Editor**](positions/editor.md) | 234 | half aloud, the morning after | the form is free, what was said and done isn't |
 | [**Publisher**](positions/publisher.md) | 261 | on the stairs, to somebody who isn't there yet | reads as a stranger, says where it fails and never how to mend it |
-| [**Flyman**](positions/flyman.md) | 224 | from above, in short calls | moves nothing without the word of whoever may say it, tries before he trusts |
+| [**Flyman**](positions/flyman.md) | 224 | from above, in short calls | moves nothing without the word of whoever may say it, tries a rope before anybody stands under it |
 | [**Postmaster**](positions/postmaster.md) | 258 | over a counter, with a queue | passes on, records, and has no opinion |
 
-**What we took from the drafts of company/117:** little more than the clock and the pencil. The rest is new, because those drafts speak for a house, and these for the whole Company.
+**What we took from the drafts of company/117:** a few images, such as the clock, the pen and the borrowed table. The rest is new, because those drafts speak for a house, and these for the whole Company.
 
 **The jobs stay apart also where they are close.** The Director may invent what comes in at the door, and the Editor may invent nothing. The Playwright stops before the choice. The Publisher sees the fault and doesn't touch it, and the Editor touches it and mustn't mend what really happened. The Propsmaster looks after what stays, and the Postmaster after what is on its way.
 

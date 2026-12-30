@@ -85,4 +85,4 @@ Twelve questions with yes or no, fixed before the first session:
 
 ## Checked
 
-We read the Skill with its eight references. **No model was asked.**
+We read the Skill itself for this plan, and its references only as far as company/118 needed them. **No model was asked.**
