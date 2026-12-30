@@ -1,6 +1,8 @@
 # File, Runner, Agent: what is common, and what each Skill brings
 
-*company/113, a design for the Owner, through the Impresario. State of 30 December 2026, 09:11 Copenhagen. Nothing is built. The runner it speaks of is `9932639f`.*
+*company/113, a design for the Owner, through the Impresario. State of 30 December 2026, 09:11 Copenhagen. The runner it speaks of is `9932639f`.*
+
+**Accepted on 30 December, and built in parallel with the artistic work.** The three Persona sessions run on today's runner, and what they teach goes into the steps. [Step 1](build/6-prose-becomes-a-file.md) is delivered. The two decisions at the end are settled: the sessions don't wait, and their briefs stay as they are.
 
 **An Agent reads and writes prose. The runner fills in the technical lines, and the Skill says which ones and checks them.** The runner knows no type, no template and no chapter any more. Each Skill brings its own, through one small command that the runner and the delivery check both call.
 
@@ -41,17 +43,16 @@ Each Skill that takes part has one file, `runner.json`:
   "contract": 1,
   "command": "scripts/for-the-runner.ts",
   "types": {
-    "persona": { "prose": "references/persona.md", "lines": "templates/persona.json" }
-  },
-  "author": { "reads": ["SKILL.md", "references/"], "may-get": ["playhouses/*/company/**", "patterns/**"] }
+    "persona": { "prose": "references/persona.md", "lines": "templates/element.json" }
+  }
 }
 ```
 
-The command knows two words. Both answer in the result form of KAAL SHARES, which the runner already uses, so we build no form of our own.
+What an author of this Skill may get joins it in step 2, when the runner asks for it. The command knows two words. Both answer in the result form of KAAL SHARES, which the runner already uses, so we build no form of our own.
 
 | | Gets | Answers |
 |---|---|---|
-| `compose` | the page, the type, and what is known: owner, language, `guid` | the finished file, and which of its lines belongs to which line of the page |
+| `compose` | the page, the type, and what is known: owner, language, `guid` | the finished file or what is wrong with the page, and which of its lines belongs to which line of the page |
 | `check` | one or more finished files | passed, or findings: file, line, **prose or technical**, and a sentence |
 
 - **An error isn't a finding.** If the command fails, nothing goes to the author.
@@ -99,8 +100,8 @@ The two sentences, the same in all three briefs:
 
 Each step is a delivery of its own, test-first, in TypeScript.
 
-1. **The Skill:** `runner.json`, the split templates, `compose` and `check`. *The test: all 13 finished texts get the same verdict as before, and each can be made again from its prose.*
-2. **The runner** calls the contract, and the Playwright's name is gone from it. *The test: a second, invented Skill with a type of its own goes through a whole session with a stand-in, and no line of the runner is changed for it.*
+1. **The Skill:** `runner.json`, the technical templates, `compose` and `check`. *The test: all 13 finished texts get the same verdict as before, and each can be made again from its prose.*
+2. **The runner** calls the contract, and the Playwright's name is gone from it. In the same step `SKILL.md` and the references are reduced to prose, because until then an author still has to write whole files. *The test: a second, invented Skill with a type of its own goes through a whole session with a stand-in, and no line of the runner is changed for it.*
 3. **The three drafts and briefs are renewed.**
 4. **The delivery check** finds its verifiers through `runner.json`. *The test: the same verdict as today on every file of the repertoire, and on broken ones.*
 5. **The Sourcebook's page.**
