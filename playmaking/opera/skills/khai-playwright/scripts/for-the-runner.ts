@@ -30,7 +30,7 @@ function check(paths: string[]): Answer {
   if (!paths.length) throw new Error('check needs at least one file');
   const contracts = new Map<ObjectType, Contract>();
   const contractOf = (type: ObjectType) => {
-    if (!contracts.has(type)) contracts.set(type, readContract(skill(types[type].prose), type));
+    if (!contracts.has(type)) contracts.set(type, readContract(skill(types[type].prose)));
     return contracts.get(type);
   };
   const findings = paths.flatMap(path => inspect(readFileSync(path, 'utf8'), contractOf).findings.map(one => ({ path, ...one })));
