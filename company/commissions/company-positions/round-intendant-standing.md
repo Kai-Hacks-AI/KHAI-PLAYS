@@ -11,16 +11,16 @@ The Intendant's page now describes a standing and no longer a person. This round
 
 | | Session | Model | Gets, in this order | Fixed today |
 |---|---|---|---|---|
-| `auth-038` | two visitors | `claude-opus-5-6`, medium | the page, the question | everything |
-| `auth-039` | in the chair, first visitor | `claude-opus-5-6`, medium | the page, `text-intendant-standing-visit-1.md`, the assignment | everything but the visit |
-| `auth-040` | in the chair, second visitor | `claude-opus-5-6`, medium | the page, `text-intendant-standing-visit-2.md`, the assignment | everything but the visit |
-| `auth-041` | the marks | `claude-sonnet-5-6`, medium | the page, `text-intendant-standing-visit-1.md`, `text-intendant-standing-answer-1.md`, `text-intendant-standing-visit-2.md`, `text-intendant-standing-answer-2.md`, the question | everything but the visits and the answers |
+| `auth-049` | two visitors | `claude-opus-5-6`, medium | the page, the question | everything |
+| `auth-050` | in the chair, first visitor | `claude-opus-5-6`, medium | the page, `text-intendant-standing-visit-1.md`, the assignment | everything but the visit |
+| `auth-051` | in the chair, second visitor | `claude-opus-5-6`, medium | the page, `text-intendant-standing-visit-2.md`, the assignment | everything but the visit |
+| `auth-052` | the marks | `claude-sonnet-5-6`, medium | the page, `text-intendant-standing-visit-1.md`, `text-intendant-standing-answer-1.md`, `text-intendant-standing-visit-2.md`, `text-intendant-standing-answer-2.md`, the question | everything but the visits and the answers |
 
 **The same for all four:** Claude Code 2.1.358 on the runner at `9932639fafa53c3f3cf050087d5fe85a30b7f27d`, one message, one answer, no tool, no web, no memory, at most 30 minutes, nothing in reserve.
 
 | Fixed file | SHA-256 |
 |---|---|
-| the page, `text-intendant-standing.md` | `76c5fe5473aebc236ca5cef9af7f6c6423d74abd58cc5ad569d57467ee8e64f1` |
+| the page, `text-intendant-standing.md` | `e12b4709f9705a956154f1edf4eec24ddf3b7f5226b77a314dbad3fae74e34fa` |
 | the first question, `reading-two-visitors-from-the-work.md` | `5a41c21a58126252008563aa0efdf6b06cf7a78269b906c727efb22bbc89d95a` |
 | the assignment, `reading-in-the-chair.md` | `d239057f2ef9ca43fa2200c3361a0a861160934e9a9a90d0f0e3713c1afd7f45` |
 | the second question, `reading-marks.md` | `12079eade1d61d69c7c3dc2d1c98f986c2648bfc32f21f77e7f82d8e5c2a390f` |
@@ -29,8 +29,8 @@ The Intendant's page now describes a standing and no longer a person. This round
 
 **Four files, and nothing else.** Each is what a session of this round answered, word for word:
 
-- `text-intendant-standing-visit-1.md` and `text-intendant-standing-visit-2.md` are the two visits in the answer to `auth-038`, in its order. The aside is left out.
-- `text-intendant-standing-answer-1.md` is the whole answer to `auth-039`, and `text-intendant-standing-answer-2.md` the whole answer to `auth-040`.
+- `text-intendant-standing-visit-1.md` and `text-intendant-standing-visit-2.md` are the two visits in the answer to `auth-049`, in its order. The aside is left out.
+- `text-intendant-standing-answer-1.md` is the whole answer to `auth-050`, and `text-intendant-standing-answer-2.md` the whole answer to `auth-051`.
 
 Above each stands a title that names it. Nobody mends a word. The later authorizations say the hash of each file, and the record of the session that made it says the hash of the whole answer.
 
