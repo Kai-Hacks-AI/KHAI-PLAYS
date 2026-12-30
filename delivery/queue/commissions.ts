@@ -21,9 +21,11 @@ export type Standing = {
   /** The newest creation, how it was reviewed, and all reviews that no rework has taken up yet. */
   creation?: string; revision?: string; reviewed?: string; unanswered: string[];
   last: string; withdrawnBy?: string; records: Step[];
+  /** What the commissioner or the holder added while it was open. A note changes nothing else. */
+  notes: Step[];
 };
 
-type Rule = { after: (State | undefined)[]; then: State; by: 'any' | 'asked' | 'holder' | 'commissioner'; has: string[] };
+type Rule = { after: (State | undefined)[]; then: State | 'unchanged'; by: 'any' | 'asked' | 'holder' | 'commissioner' | 'commissioner or holder'; has: string[] };
 // Which word may follow which standing, who may say it, what it makes of the commission, and its own fields.
 const rules: Record<string, Rule> = {
   commissioned: { after: [undefined], then: 'Commissioned', by: 'any', has: ['to', 'scope', 'subject', 'part-of', 'replaces', 'formerly'] },
@@ -35,6 +37,9 @@ const rules: Record<string, Rule> = {
   returned: { after: ['Created'], then: 'Claimed', by: 'commissioner', has: ['follows', 'creation'] },
   closed: { after: ['Created'], then: 'Closed', by: 'commissioner', has: ['follows', 'creation'] },
   withdrawn: { after: ['Commissioned', 'Claimed', 'Created'], then: 'Withdrawn', by: 'commissioner', has: ['follows', 'creation'] },
+  // A short note on an open commission. It changes neither where it stands nor whose turn it is. What changes what is owed
+  // or what has to be accepted is a return, or a new commission.
+  noted: { after: ['Commissioned', 'Claimed', 'Created'], then: 'unchanged', by: 'commissioner or holder', has: ['follows'] },
 };
 export const steps = Object.keys(rules);
 const always = ['id', 'commission', 'step', 'from', 'sent', 'carried'];
@@ -99,14 +104,22 @@ function follow(folder: string, records: Step[]): Standing {
     const { after, then, by } = rules[step];
     if (!after.includes(standing?.state)) no(standing ? `${quote(step)} can't follow here. The commission is ${standing.state}.` : `A commission begins with "commissioned", and not with ${quote(step)}.`);
     if (!standing) {
-      standing = { commission, folder, scope: record.scope!, subject: record.subject!, commissioner: from, asked: record.to, state: then, partOf: record.partOf,
-        replaces: record.replaces, formerly: record.formerly, unanswered: [], last: step, records: [record] };
+      standing = { commission, folder, scope: record.scope!, subject: record.subject!, commissioner: from, asked: record.to, state: then as State, partOf: record.partOf,
+        replaces: record.replaces, formerly: record.formerly, unanswered: [], last: step, records: [record], notes: [] };
       continue;
     }
     if (commission !== standing.commission) no(`It belongs to another commission than the records before it.`);
     if (follows !== standing.records.at(-1)!.id) no(`"follows" names the record before it, ${standing.records.at(-1)!.id}.`);
     if (step === 'claimed' && standing.asked && from !== standing.asked) no(`This commission is written to ${seats[standing.asked]}. Others can claim it once ${seats[standing.asked]} has released it.`);
     if (by === 'holder' && from !== standing.holder) no(`Only ${seats[standing.holder!]} can say ${quote(step)} here.`);
+    if (by === 'commissioner or holder' && from !== standing.commissioner && from !== standing.holder) {
+      no(`Only ${[standing.commissioner, standing.holder].filter(Boolean).filter((seat, at, all) => all.indexOf(seat) === at).map(seat => seats[seat!]).join(' or ')} can say ${quote(step)} here.`);
+    }
+    if (step === 'noted') {
+      standing.notes.push(record);
+      standing.records.push(record);
+      continue;
+    }
     if (by === 'commissioner' && from !== standing.commissioner && from !== owner) no(`Only ${seats[standing.commissioner]}${step === 'withdrawn' ? ' or the Owner' : ''} can say ${quote(step)} here.`);
     if (rules[step].has.includes('creation')) {
       const current = standing.creation;
@@ -130,7 +143,7 @@ function follow(folder: string, records: Step[]): Standing {
     const independent = others.filter(other => other !== standing!.holder);
     standing.reviewed = !standing.creation ? undefined : independent.length ? `independently reviewed by ${independent.map(nameOf).join(' and ')}` : others.length ? 'own review only' : 'not reviewed';
     standing.unanswered = [...reviews].filter(([, { answered }]) => !answered).map(([review]) => review);
-    Object.assign(standing, { state: then, last: step });
+    Object.assign(standing, { state: then as State, last: step });
     standing.records.push(record);
   }
   return standing!;
