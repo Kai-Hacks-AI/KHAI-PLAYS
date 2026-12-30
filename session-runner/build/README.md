@@ -165,3 +165,5 @@ khai try codex 0.179.0
 > **It starts no reading.** Each one needs its own authorization, accepted by you, and your login, which only you enter.
 >
 > **Undoing it:** revert this pull request. Claude Code reads as before.
+
+**The newest state of all waiting steps,** in one row: [a reader compares answers of earlier sessions](12-answers-of-earlier-sessions.md).

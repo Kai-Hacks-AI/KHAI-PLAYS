@@ -1,6 +1,6 @@
 # A reader compares answers of earlier sessions
 
-*company/136, for the Impresario and the Owner. State of 30 December 2026, 16:20 Copenhagen. Not raised. No session starts with it. How it is used stands in the Skill's own page, `references/reading-sessions.md`.*
+*company/136, for the Impresario and the Owner. State of 30 December 2026, 16:53 Copenhagen. Not raised. No session starts with it. How it is used stands in the Skill's own page, `references/reading-sessions.md`.*
 
 **A reader can now get what others have answered, without knowing whose it is, and without any of it going through the repository.** Until now a reader got only files that were cast, and those are public.
 
@@ -23,17 +23,28 @@
 
 **Hand an answer to an author or into a play.** Only readings have it.
 
-## Raising it
+## Raising it: all waiting steps in one row
 
-| | Branch | Into | Commit |
-|---|---|---|---|
-| 1 | `workshop/opera/session-runner/earlier-answers` | `rehearsal/opera/session-runner`, after the web research | `cc62971d890b76df5ff2b649f1c6aea315535dbe`, on top of `f1442b252c77fa18610b6d60434e17b7eac72cb7` |
+**We have put every waiting step on top of the last, after the fix of company/137.** So nobody has to replay anything, and each can be raised as it stands, as soon as the one before has landed.
 
-It doesn't touch the files of the play in turns, so the fix of company/137 beneath it changes nothing here.
+| | Step | Branch | Commit | Takes the place of |
+|---|---|---|---|---|
+| 1 | the play in turns, and its fix (company/137) | `workshop/opera/session-runner/plays-in-turns` | `fe972bdc63bc95fc9373333fdcfee01d14acad4b` | `4ac7c5de` |
+| 2 | **a reader gets earlier answers** (this page) | `workshop/opera/session-runner/earlier-answers` | `f061ce07148131ebf127788c61c3fd5b6dba3378` | `cc62971d` |
+| 3 | an author rewrites a text | `workshop/opera/session-runner/rewriting` | `9e08cde37628bfb1f2a13fb178d67c7c75d6f5d3` | `a73f12ed` |
+| 4 | several performers | `workshop/opera/session-runner/many-performers` | `9a4b319701fe878049b4bd90f29c1de8f0b014b3` | `ceead12a` |
+| 5 | the Dramaturg on the web | `workshop/opera/session-runner/web-research` | `ae3f5977f14e6cc4fe12cc44a436d529508d88fd` | `f1442b25` |
+
+**Step 2 is two commits.** The first is `f13349c41a56af3337c085e8457ca68109d4b30e`, which the reading of the Director's answer names as its runner. The second only adds the new tests to the list of those that run, because we had forgotten them there.
+
+**Why this one comes second:** the reading of the Director's answer (company/139) waits for it, and it needs nothing of the others.
+
+**One mistake of ours is mended in step 5.** A text of a commission that serves a Skill lost its title there on the way to the reader, because the runner took it for a page of the Skill. That would have hit the Director's, Dramaturg's and Playwright's sessions, had they run on that version. None has.
 
 ## Checked
 
-- **The tests:** 344, of which 341 pass and 3 are for Windows only. The new ones were written first. The type check passes.
-- **With answers of small programs in place of a model.** Rooms that the runner of `auth-012` makes have the same places and the same line in their record; that was checked by reading the code.
+- **The whole row:** 351 tests at its end. 348 pass, and 3 are for Windows only and were skipped here.
+- **Each step alone:** the type check and the delivery check.
+- **With answers of small programs in place of a model.** Rooms that the runner of `auth-012` makes have the same places and the same line in their record. That was checked by reading the code.
 
 **Not checked:** Windows, and a real login. No model was asked.

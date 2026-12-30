@@ -1,6 +1,6 @@
 # Jette is written anew, and both versions are played
 
-*company/136, for the Owner, through the Impresario. State of 30 December 2026, 16:20 Copenhagen. Nothing is raised or started. Not for anybody who writes, performs or reads in either round, or for the Critic.*
+*company/136, for the Owner, through the Impresario. State of 30 December 2026, 16:53 Copenhagen. Nothing is raised or started. Not for anybody who writes, performs or reads in either round, or for the Critic.*
 
 **Two rounds, each with a yes of its own.** The first writes her anew in four sessions. The second lets the page of today and the new one tell the same story, and one reader who doesn't know what they are says which gives more to play with.
 
@@ -53,8 +53,8 @@
 | | For | State |
 |---|---|---|
 | **The Playwright Skill as prose** in the Rehearsal of the house | the first round | accepted, still to be opened into `repertoire` and brought over |
-| **The runner that lets an author rewrite** | the first round | waits behind the play in turns |
-| **The runner that hands a reader earlier answers** | the comparison's reader only | built today, comes last in the same row |
+| **The runner that lets an author rewrite** | the first round | `9e08cde3`, third in [the row](../../session-runner/build/12-answers-of-earlier-sessions.md) |
+| **The runner that hands a reader earlier answers** | the comparison's reader only | `f061ce07`, second in the same row |
 
 **Whoever wants to be quicker** can cast the two pages now. They don't depend on any of this. Only the authorizations do.
 
