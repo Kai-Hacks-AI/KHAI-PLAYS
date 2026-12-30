@@ -114,7 +114,7 @@ async function send(stage: Stage, unit: string, id: string, ready: Ready, before
     // If the runner itself is ended now, this page is what remains.
     write({ number, began: new Date().toISOString(), milliseconds: null, end: 'broken off', exitCode: null, ran: null, conversation: before.at(-1)?.conversation ?? null, message: sha256(readFileSync(places.message)), said: null, work: hashesIn(room.work), look: null, told: '' }, lent);
     stage.say('The author writes. You can leave them alone, and Ctrl+C ends it.');
-    return speak({ stage, adapter, program, room, session, number, conversation: before[0]?.conversation ?? null, milliseconds, expected, seen });
+    return speak({ stage, adapter, way: forWriting(adapter), program, room, session, number, conversation: before[0]?.conversation ?? null, milliseconds, expected, seen });
   }, milliseconds / (stage.minute ?? 60_000));
   write(turn, secrets);
   for (const line of [...remarks, ...(problem ? [problem] : [])]) stage.say(`Look: ${line}`);

@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSyn
 import { basename, join, relative } from 'node:path';
 import { HostsError, withLock } from '@kaihacksai/kaal-hosts';
 import type { LoginKind } from './adapter.ts';
-import { Stop } from './authorization.ts';
+import { PARTS, Stop } from './authorization.ts';
 import type { Environment } from './machine.ts';
 import { everything, type Room } from './room.ts';
 
@@ -51,7 +51,7 @@ export async function lend<T>(kind: LoginKind, store: string, room: Room, rooms:
     });
   } catch (error) {
     if (entered || !(error instanceof HostsError && error.code === 'LOCK_HELD')) throw error;
-    const left = existsSync(rooms) ? readdirSync(rooms).filter(name => existsSync(join(rooms, name, relative(room.folder, lent)))) : [];
+    const left = existsSync(rooms) ? readdirSync(rooms).flatMap(name => [name, ...PARTS.map(part => join(name, part))]).filter(name => existsSync(join(rooms, name, relative(room.folder, lent)))) : [];
     throw new Stop([
       'another session has the login, or a runner was ended before it could give it back. If no session runs, log in again after you have taken these away:',
       `${kept}.lock`, ...left.map(name => `the login still lies in ${name}: ${join(rooms, name, relative(room.folder, lent))}`),
