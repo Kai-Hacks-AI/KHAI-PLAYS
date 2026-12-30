@@ -1,6 +1,6 @@
 # Step 2: the runner asks the Skill, and the author reads prose
 
-*company/113, for the Impresario and the Owner. State of 30 December 2026, 10:10 Copenhagen. Not raised. [The whole design](../skills-plug-in.md), [step 1](6-prose-becomes-a-file.md).*
+*company/113, for the Impresario and the Owner. State of 30 December 2026, 10:28 Copenhagen. Not raised. [The whole design](../skills-plug-in.md), [step 1](6-prose-becomes-a-file.md).*
 
 **An author now writes a page of prose, and the runner delivers a finished file.** It knows no Skill, no type and no template any more. An invented Skill, with a type and technical lines of its own, went through a whole session, and nothing in the runner was written for it.
 
@@ -44,7 +44,9 @@ The runner's own refusals stay as they were: authorizations, records, Sourcebook
 | 1 | `workshop/opera/session-runner/asks-the-skill` | `rehearsal/opera/session-runner` | `846cd7703d91d815c45d71d5b09ec43e71b43934` |
 | 2 | `workshop/opera/khai-playwright-prose/pages-of-prose` | `rehearsal/opera/khai-playwright-prose`, after step 1 | `5ed5a0d3e9b97473d65bde634c1644276ecd8356`, with `git cherry-pick` |
 
-They don't depend on each other's order.
+| 3 | the same as 2, in the same pull request | | `87168f245b5de3ffb250426f78781f0121824f74`, on top of it |
+
+The runner and the Skill don't depend on each other's order.
 
 > CAST: the runner asks the Skill, and an author writes prose
 >
@@ -63,6 +65,17 @@ They don't depend on each other's order.
 - **The three Persona sessions stay on the runner that their authorizations name.** While one of them is open, the runner's folder on that computer must not move to this version. It would refuse them, because they don't say `skill` and `makes`.
 - **A Play can't be written in a session of the new form yet.** Which texts it draws on is the author's choice, and a page doesn't say it. That has to come before the first Princess Play, and we suggest it as a step of its own.
 - **The OPERA package takes two passages out of `SKILL.md` when it is built,** and they lie in `delivering.md` now. Its build will stop there until it is adapted. It also doesn't know the new command yet. Nothing in the delivery runs that build. We bring the change once the Skill has opened.
+
+## What the three sessions taught
+
+Henriette Wulff, Hans Christian Andersen and Jacob Grimm were written on the old runner. The Impresario read what their authors handed in and said.
+
+| What happened | What this step does |
+|---|---|
+| All three worried that the owner's file wasn't in their room | they hear nothing of an owner file any more |
+| One put the line on the voice into quotation marks | the Skill asks for a plain line |
+| One set the name as a heading above the chapters, unsure whether that is allowed | the Skill says so plainly: the name stands once, as the title |
+| All three took "the same folder" for the working folder | for step 3: the first message names the whole path of the text for the Sourcebook |
 
 ## What this teaches for step 3
 
