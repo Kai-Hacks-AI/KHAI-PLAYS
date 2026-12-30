@@ -2,6 +2,8 @@
 
 *company/120, for the Owner, through the Impresario. State of 30 December 2026, 12:50 Copenhagen. Nothing is raised or started. Not for anybody who takes part in a session, or for whoever reads the answers.*
 
+**Since then (company/135): the registration below isn't raised.** [The Propsmaster's Skill gets a standing Rehearsal](../lighter-approvals/README.md), and we build the Casting and its hash anew on its tip.
+
 **Bare can begin as soon as you want it.** Agent is drafted. Skill and Script can't be written yet, because they depend on what the first two show.
 
 ## For the Owner

@@ -1,6 +1,6 @@
 # Lighter approvals, with every gate kept
 
-*company/135, for the Impresario and the Owner. State of 30 December 2026, 16:20 Copenhagen. Nothing is raised, and no live ruleset has changed.*
+*company/135, for the Impresario and the Owner. State of 30 December 2026, 15:58 Copenhagen. Nothing is raised, and no live ruleset has changed.*
 
 **Five small pull requests, each its own decision.** Two of them take the place of three registrations that are still open today.
 
