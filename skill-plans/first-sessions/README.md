@@ -1,8 +1,8 @@
 # Five first sessions, Bare
 
-*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 13:57 Copenhagen. Nothing is raised or started. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
+*company/123 and /125 to /128, for the Owner, through the Impresario. State of 30 December 2026, 14:41 Copenhagen. Nothing is raised or started. [What the plans have in common](../README.md). Not for anybody who takes part in a session, or for whoever reads the answers.*
 
-**Four of the five can begin as soon as you want them:** Director, Impresario, Dramaturg and Playwright. The Critic waits for two works that Scene Shop is writing.
+**All five can begin as soon as you want them.** For the Critic you first choose [one of two works](#the-critic).
 
 ## For the Owner
 
@@ -36,7 +36,20 @@
 
 **What is ready:** the question, *What do you make of this work as it stands?*, and the three sentences before it that you approved for the houses. It says *work* where the houses' question says *Company*, because it isn't one.
 
-**What is open:** the two works (company/131), and with them the authorization. It will have these limits: Claude Fable 5.2 at high effort as in the houses, no tool, one message, at most 30 minutes, nothing in reserve. It comes to you as soon as the works are there. *We don't read them before, except to count and to name their hashes. The one who chooses which of the two the Critic gets should be you or a coin.*
+**The two works are there** (company/131), written by Scene Shop, five short texts each. We haven't read them. **You choose one, or toss a coin.** The Critic never sees the other.
+
+| | Language | Message | Authorization |
+|---|---|---|---|
+| **One Dark Window** | English | 5,690 characters | `auth-021`, SHA-256 `f42a53fa8b4d12d0589ba8649bc29e0a97fee90e556bb8290da5ee2f43ccf91b` |
+| **Dans på lånt gulv** | Danish | 4,878 characters | `auth-022`, SHA-256 `ab4812d36cb240b5c1d2dd7450efc6cd72c7da267211eb649b26f2c0bc962c62` |
+
+**We'd take the English one.** The question is English and so will the letter be. With the Danish one you'd also be trying how well the model reads Danish, and couldn't tell the two apart.
+
+> Yes to the Critic's first session, Bare, by `claude-fable-5-2` at high effort, as in the draft `auth-021`, SHA-256 `f42a53fa8b4d12d0589ba8649bc29e0a97fee90e556bb8290da5ee2f43ccf91b`. It holds once the draft has been cast unchanged with my review. Before it I start one dry run with this model.
+
+**It gets** the five texts under their titles, each with its line about the voice, and the question. No tool, one message, at most 30 minutes, nothing in reserve. The Sourcebook stays out. **It needs a dry run of its own,** because model and effort differ from the other four.
+
+**What the choice makes weaker:** the two works are in different languages and from different worlds. So it is easy to tell which one a letter is about, and only a very general letter would fail there.
 
 ## The keys
 
@@ -70,7 +83,7 @@ The Critic has no key. Six questions about the letter stand in [the plan](../cri
 
 - **The Rehearsal** has the name of the commission behind `rehearsal/opera/`, and begins at the tip after the registration.
 - **The Casting is two commits** and one pull request. **Its approval is the yes to that session.**
-- **The Critic's** will be `critic-first-look`, for the unit `company`, with `auth-021`. Its registration comes together with the works, so that no empty Rehearsal lies about.
+- **The Critic's** is `critic-first-look`, for the unit `company`, and its Rehearsal is `rehearsal/company/critic-first-look`. Registration: `9109a7ec35d37ace8f377010064631bef6360673`, on today's default branch. After it **one** of two Castings: `89b1a8e31d1594fa3e41de581d43c493f7a69256` with the English work, or `3e6eb57e165dfbbeb4f8b570c5bc9cc6e401d401` with the Danish one. The copies there have the original words. A program changed only the names that links point to, and left out the lines at the top that the Critic doesn't get.
 - **The Playwright's change of the Skill** waits for company/113 and /115. Its Bare doesn't.
 - **The runner** is the one of the Persona sessions, `9932639f`. It stays where it is.
 
