@@ -5,11 +5,13 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import type { Code, Heading, ListItem, Nodes } from 'mdast';
 import { isAlias, isMap, isNode, isScalar, isSeq, LineCounter, parseDocument, visit } from 'yaml';
 
-const objectTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play', 'position', 'process', 'pitch'] as const;
-type ObjectType = (typeof objectTypes)[number];
+export const objectTypes = ['persona', 'place', 'piece', 'plot', 'plan', 'play', 'position', 'process', 'pitch'] as const;
+export type ObjectType = (typeof objectTypes)[number];
 
 type Diagnostic = { line: number; message: string };
-type Contract = { sections: string[] };
+/** Whose matter a finding is: the author's prose, or the technical lines above it. */
+export type Finding = Diagnostic & { part: 'prose' | 'technical' };
+export type Contract = { sections: string[] };
 const requiredMetadata = ['title', 'type'] as const;
 const planVerdicts = ['[ ]', '[x]', '[F]', '[W]', '[-]'] as const;
 const targetVerdict = /^(?:`(\[[^\]\n]*\])`|(\[[^\]\n]*\]))(?=\s|$)/u;
@@ -447,6 +449,34 @@ function objectLabel(type: ObjectType) {
   return type[0].toUpperCase() + type.slice(1);
 }
 
+/** Everything that is wrong with one file, in the order of its lines. `contract` is missing where the type is unknown or its template can't be read. */
+export function inspect(source: string, contractOf: (type: ObjectType) => Contract | undefined, expectedType?: ObjectType): { type?: ObjectType; contract?: Contract; findings: Finding[] } {
+  const object = splitObject(source);
+  if ('error' in object) return { findings: [{ line: 1, message: object.error!, part: 'technical' }] };
+
+  const metadata = checkMetadata(object.yaml, expectedType);
+  const type = expectedType ?? metadata.type;
+  const contract = type && contractOf(type);
+  const technical = [...metadata.diagnostics];
+  if (!type || !contract) return { type, findings: technical.map(one => ({ ...one, part: 'technical' })) };
+  for (const { key, line } of metadata.sections ?? []) {
+    if (type === 'play' && key === 'Name') {
+      technical.push({
+        line,
+        message: 'Do not list "Name" in YAML metadata "sections". The billed title stays in the Play\'s declared language; put alternative titles in "titles".',
+      });
+    } else if (!contract.sections.includes(key)) {
+      technical.push({
+        line,
+        message: `Unknown section "${key}" in YAML metadata "sections". Use the section names in the ${objectLabel(type)} template.`,
+      });
+    }
+  }
+  const prose = checkSections(object.markdown, object.bodyOffset, contract.sections, type);
+  const findings: Finding[] = [...technical.map(one => ({ ...one, part: 'technical' as const })), ...prose.map(one => ({ ...one, part: 'prose' as const }))];
+  return { type, contract, findings: findings.sort((left, right) => left.line - right.line) };
+}
+
 export function runChecker(defaultType?: ObjectType): number {
   const usage = defaultType
     ? 'Usage: node scripts/check-persona.ts [--] <persona.md> [<persona.md> ...]'
@@ -517,40 +547,10 @@ export function runChecker(defaultType?: ObjectType): number {
       continue;
     }
 
-    const object = splitObject(source);
-    if ('error' in object) {
-      console.error(`${path}:1: ${object.error}`);
+    const { type, contract, findings } = inspect(source, getContract, expectedType);
+    if (findings.length) {
       failed = true;
-      continue;
-    }
-
-    const metadata = checkMetadata(object.yaml, expectedType);
-    const type = expectedType ?? metadata.type;
-    const contract = type && getContract(type);
-    const diagnostics = [...metadata.diagnostics];
-    if (type && contract) {
-      if (metadata.sections) {
-        for (const { key, line } of metadata.sections) {
-          if (type === 'play' && key === 'Name') {
-            diagnostics.push({
-              line,
-              message: 'Do not list "Name" in YAML metadata "sections". The billed title stays in the Play\'s declared language; put alternative titles in "titles".',
-            });
-          } else if (!contract.sections.includes(key)) {
-            diagnostics.push({
-              line,
-              message: `Unknown section "${key}" in YAML metadata "sections". Use the section names in the ${objectLabel(type)} template.`,
-            });
-          }
-        }
-      }
-      diagnostics.push(...checkSections(object.markdown, object.bodyOffset, contract.sections, type));
-      diagnostics.sort((left, right) => left.line - right.line);
-    }
-
-    if (diagnostics.length) {
-      failed = true;
-      for (const { line, message } of diagnostics) console.error(`${path}:${line}: ${message}`);
+      for (const { line, message } of findings) console.error(`${path}:${line}: ${message}`);
     } else if (type && contract) {
       console.log(`${path}: ${objectLabel(type)} structure check passed.`);
     }
