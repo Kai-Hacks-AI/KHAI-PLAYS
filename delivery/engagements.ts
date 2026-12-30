@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The engagements, for the Impresario, the agents and the Postmaster: who holds which role, and the next line. They live on
+// The engagements, for the Impresario, the units and the Postmaster: which unit holds which role, and the next line. They live on
 // queue/engagement, which is pushed directly and never lands in content. It writes one file at most, and pushes nothing.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
@@ -10,14 +10,15 @@ import { appendLine, engagementQueue, engagements, engagementSteps, expectFile, 
 import { runAsCommand } from './queue/desk.ts';
 import { git, home } from './queue/store.ts';
 
-const usage = `usage: node delivery/engagements.ts                      who holds each role now, who waits, and what is vacant
-       node delivery/engagements.ts at <time> [<role>]      who held each role, or one, at that time
-       node delivery/engagements.ts rounds <engagement>     where the default branch and the queues name an engagement
+const usage = `usage: node delivery/engagements.ts                         who holds each role now, who waits, and what is vacant
+       node delivery/engagements.ts at <line or time> [<role>] who held each role, or one, at that line or time
+       node delivery/engagements.ts rounds <engagement>        where the default branch and the queues name an engagement
        node delivery/engagements.ts next <role> <step> --by <who> --words "<a few words>"
-            [--agent "<harness and version>" --model <model> --effort <effort>] [--line <identity>]
-       node delivery/engagements.ts check <file>...         whether files can be pushed to ${engagementQueue}
+            [--unit "<unit and version>" --web yes|no --models <model>[,<model>] --agents <number>]
+            [--line <identity>] [--successor <identity>]
+       node delivery/engagements.ts check <file>...            whether files can be pushed to ${engagementQueue}
 A role is named as critic, for company/engagements/critic.md, or as playhouses/grimm/the-wolf.
-Steps: ${engagementSteps.join(', ')}. The agent writes "applied" with --by agent. Fetch first: git fetch --prune`;
+Steps: ${engagementSteps.join(', ')}. The unit writes "applied" with --by unit. Fetch first: git fetch --prune`;
 
 const queueRef = `refs/remotes/origin/${engagementQueue}`;
 const root = () => realpathSync.native(git('rev-parse', '--show-toplevel').trimEnd());
@@ -45,7 +46,7 @@ function queued(): Map<string, Line[]> {
   return files;
 }
 
-const agentOf = ({ agent, model, effort }: Engagement) => `${agent}, ${model}, ${effort}`;
+const remitOf = ({ unit, web, models, agents }: Engagement) => `${unit}, web ${web}, models ${models}, up to ${agents} agent${agents === '1' ? '' : 's'}`;
 const roleName = (path: string) => path.replace(/^company\/engagements\//, '').replace(/\/engagements\//, '/').replace(/\.md$/, '');
 
 function overview(): string {
@@ -55,24 +56,28 @@ function overview(): string {
     const holders = heldAt(lines);
     const waiting = engagements(lines).filter(({ approved, ended }) => !approved && !ended);
     return [`${roleName(path)}: ${holders.length ? `held by ${holders.length}` : 'vacant'}`,
-      ...holders.map(one => `- ${one.id}, ${agentOf(one)}, since ${one.approved!.sent}`),
-      ...waiting.map(one => `- waits for approval: ${one.id}, ${agentOf(one)}, accepted ${one.sent}`)].join('\n');
+      ...holders.map(one => `- ${one.id}, ${remitOf(one)}, since ${one.approved!.sent}`),
+      ...waiting.map(one => `- waits for approval: ${one.id}, ${remitOf(one)}, accepted ${one.sent}`)].join('\n');
   }).join('\n\n');
 }
 
-function heldThen(time: string, role?: string): string {
-  if (Number.isNaN(Date.parse(time))) throw new Error(usage);
+/** Who held a role at a line of the queue, by its identity, or at a time. A line belongs to one role, and finds it. */
+function heldThen(when: string, role?: string): string {
   const files = queued();
-  const wanted = role ? [pathOf(role)] : [...files.keys()];
+  const fits = [...files].filter(([, lines]) => lines.some(({ id }) => id.startsWith(when)));
+  if (fits.length > 1 || (fits.length === 1 && fits[0][1].filter(({ id }) => id.startsWith(when)).length > 1)) throw new Refused(`${when} fits several lines. Give more of it.`);
+  const event = fits[0]?.[1].find(({ id }) => id.startsWith(when));
+  if (!event && Number.isNaN(Date.parse(when))) throw new Refused(`${when} is neither a line on ${engagementQueue} nor a time.`);
+  const wanted = event ? [event.path] : role ? [pathOf(role)] : [...files.keys()];
   return wanted.map(path => {
-    const holders = heldAt(files.get(path) ?? [], time);
-    return `${roleName(path)} at ${time}: ${holders.length ? holders.map(one => `\n- ${one.id}, ${agentOf(one)}`).join('') : 'nobody'}`;
+    const holders = heldAt(files.get(path) ?? [], event?.id ?? when);
+    return `${roleName(path)} at ${event ? `line ${event.id}` : when}: ${holders.length ? holders.map(one => `\n- ${one.id}, ${remitOf(one)}`).join('') : 'nobody'}`;
   }).join('\n');
 }
 
-/** Where content and the queues name an engagement: a round's record names it, and never the agent. */
+/** Where content and the queues name an engagement: a round's record names it, beside the agents the unit actually started. */
 function rounds(wanted: string): string {
-  const all = [...queued().values()].flatMap(engagements);
+  const all = [...queued().values()].flatMap(lines => engagements(lines));
   const matches = all.filter(({ id }) => id.startsWith(wanted));
   if (matches.length !== 1) throw new Refused(matches.length ? `${wanted} fits several engagements. Give more of it.` : `There is no engagement ${wanted}.`);
   const [one] = matches;
@@ -83,13 +88,13 @@ function rounds(wanted: string): string {
     try { out = git('grep', '-l', '-F', '-e', one.id, ref, '--', ':!*/engagements/*'); } catch { continue; }
     for (const line of out.split('\n').filter(Boolean)) found.add(line.slice(line.indexOf(':') + 1));
   }
-  return `${one.id}, ${agentOf(one)}\n${found.size ? [...found].sort().map(path => `- ${path}`).join('\n') : 'Named nowhere yet.'}`;
+  return `${one.id}, ${remitOf(one)}\n${found.size ? [...found].sort().map(path => `- ${path}`).join('\n') : 'Named nowhere yet.'}`;
 }
 
 /** Appends one line to a role's file in this clone, on top of what the queue has, and tries it. */
 function next(args: string[]): string {
   const text = { type: 'string' } as const;
-  const { values: v, positionals } = parseArgs({ args, allowPositionals: true, options: { by: text, words: text, agent: text, model: text, effort: text, line: text } });
+  const { values: v, positionals } = parseArgs({ args, allowPositionals: true, options: { by: text, words: text, unit: text, web: text, models: text, agents: text, line: text, successor: text } });
   const [role, step] = positionals;
   if (positionals.length !== 2 || !v.by || !v.words) throw new Error(usage);
   const path = pathOf(role);
@@ -99,13 +104,13 @@ function next(args: string[]): string {
   if (here && queuedBytes) expectGrowth(path, queuedBytes, here);
   const before = (here ?? queuedBytes)?.toString('utf8').replaceAll('\r\n', '\n') ?? header;
   const lines = before === header ? [] : expectFile(path, Buffer.from(before), known);
-  let line = v.line;
-  if (line) {
-    const fits = lines.filter(({ id }) => id.startsWith(line!));
-    if (fits.length !== 1) throw new Refused(fits.length ? `${line} fits several lines. Give more of it.` : `There is no line ${line} in ${path}.`);
-    line = fits[0].id;
-  }
-  const row: Row = { id: newId(), sent: now(), step, by: v.by, agent: v.agent, model: v.model, effort: v.effort, line, words: v.words };
+  const full = (short?: string) => {
+    if (!short) return undefined;
+    const fits = lines.filter(({ id }) => id.startsWith(short));
+    if (fits.length !== 1) throw new Refused(fits.length ? `${short} fits several lines. Give more of it.` : `There is no line ${short} in ${path}.`);
+    return fits[0].id;
+  };
+  const row: Row = { id: newId(), sent: now(), step, by: v.by, unit: v.unit, web: v.web, models: v.models, agents: v.agents, line: full(v.line), successor: full(v.successor), words: v.words };
   const after = appendLine(before, row);
   expectFile(path, Buffer.from(after), known);
   mkdirSync(dirname(file), { recursive: true });
