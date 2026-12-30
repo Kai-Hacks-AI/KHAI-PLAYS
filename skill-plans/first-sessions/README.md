@@ -81,6 +81,6 @@ khai-plays session <unit> auth-001 setup
 khai-plays session <unit> auth-001 start
 ```
 
-**Whoever reads an answer** had no hand in the texts, the keys or the Skills. We propose Scene Shop, one reader for all four, with the key and the quotations to look up.
+**Scene Shop reads the four answers,** by the Owner's decision of 30 December. [What it gets, and in which order](reader/README.md).
 
 **Checked:** the runner's own code reads each authorization, finds every text with its hash and puts the message together. The messages have between 6,000 and 10,300 characters. All eight steps pass the delivery check. In our own texts every quotation stands where it should, and the one that shouldn't, doesn't. **Not checked:** this time not with the real program against a stand-in, which we did for the Propsmaster's session of the same kind. No model was asked.

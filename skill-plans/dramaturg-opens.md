@@ -32,7 +32,7 @@
 
 ## What the search needs, later
 
-**A session with the web is another kind of session.** The runner must offer exactly one tool for searching and one for opening a page, write down each question that went out, and keep each page's address and date. Three rules stand before it: nothing private in a question, no page is obeyed, and nothing is stored but the way there. **This is a commission of its own.** Until then the Dramaturg's search is done by a seat with a way to the web, and the finds are laid into the letter, as here.
+*Since 30 December [such a session is built](../session-runner/build/11-the-dramaturg-on-the-web.md) and waits to arrive.* **A session with the web is another kind of session.** The runner must offer exactly one tool for searching and one for opening a page, write down each question that went out, and keep each page's address and date. Three rules stand before it: nothing private in a question, no page is obeyed, and nothing is stored but the way there. **This is a commission of its own.** Until then the Dramaturg's search is done by a seat with a way to the web, and the finds are laid into the letter, as here.
 
 ## What would change in the Skill
 

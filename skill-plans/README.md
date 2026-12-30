@@ -6,7 +6,8 @@
 |---|---|---|---|
 | `khai-director` | try a file | [plan](../director-skill/README.md) | nothing |
 | `khai-impresario` | steer a loop | [plan](impresario-steers.md) | nothing |
-| `khai-dramaturg` | open a round and look outside | [plan](dramaturg-opens.md) | nothing for the opening. *Looking outside needs a runner with a way to the web* |
+| `khai-impresario` | engage the Company | [plan](impresario-engages.md) | the first session of *steer a loop* |
+| `khai-dramaturg` | open a round and look outside | [plan](dramaturg-opens.md) | nothing for the opening. Looking outside uses [the session with the web](../session-runner/build/11-the-dramaturg-on-the-web.md), once that has arrived |
 | `khai-playwright` | cut a given file and offer versions | [plan](playwright-cuts.md) | nothing for Bare. *The change of the Skill waits for company/113 and /115* |
 | *none yet* | be the Critic | [plan](critic.md) | somebody else who writes a small finished work |
 | `khai-propsmaster` | store, find, put right | [plan](../propsmaster-skill/README.md) | *its first session is ready* |
