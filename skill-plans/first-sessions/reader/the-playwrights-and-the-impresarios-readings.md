@@ -1,14 +1,14 @@
 # The readings of the Playwright's and the Impresario's answers
 
-*After the two sessions of 30 December, for the Owner, through the Impresario. State of 30 December 2026, 17:12 Copenhagen. Nothing is raised or started. Not for whoever reads.*
+*After the two sessions of 30 December, for the Owner, through the Impresario. State of 30 December 2026, 17:42 Copenhagen. Nothing is raised or started. Not for whoever reads.*
 
 **Two sessions by Codex, one for each answer,** on the computer where the answers lie. Everything is as in [the Director's reading](the-directors-reading.md): what the reader gets and in which order, who reads, what stays private, and what the record keeps. The two don't depend on each other, nor on the Director's.
 
 ## For the Owner
 
-> Yes to the reading of the Playwright's first answer, by `gpt-6.2-astra` at medium effort in Codex 0.179.0, as in the draft `auth-002` of `khai-playwright-prose`, SHA-256 `2b5267a3e6e53b4afee157612fffc3b24392c0897c3c877b452852420a6fd59d`. It holds once the draft has been cast unchanged with my review and the runner that it names has landed.
+> Yes to the reading of the Playwright's first answer, by `gpt-6.2-astra` at medium effort in Codex 0.179.0, as in the draft `auth-002` of `khai-playwright-prose`, SHA-256 `64c91526ae3136a087e81e3e44e0c4827276d0d16ec96077131dcbaa7b1309c1`. It holds once the draft has been cast unchanged with my review and the runner that it names has landed.
 
-> Yes to the reading of the Impresario's first answer, by `gpt-6.2-astra` at medium effort in Codex 0.179.0, as in the draft `auth-002` of `khai-impresario-steer-a-loop`, SHA-256 `85bdc9fdedc582d53a347585b6a04bba278606bb6b90730165ed7962eeac21ea`. It holds once the draft has been cast unchanged with my review and the runner that it names has landed.
+> Yes to the reading of the Impresario's first answer, by `gpt-6.2-astra` at medium effort in Codex 0.179.0, as in the draft `auth-002` of `khai-impresario-steer-a-loop`, SHA-256 `385c41bcada1f4b734b92e17cbd028092ab22bbdb147931668a6adfa7b99ccd5`. It holds once the draft has been cast unchanged with my review and the runner that it names has landed.
 
 One dry run with this program, model and effort serves for all three readings on the same day.
 
@@ -28,8 +28,8 @@ One dry run with this program, model and effort serves for all three readings on
 
 | | Branch, into the Rehearsal of the same name | On | What the reader gets | `auth-002` |
 |---|---|---|---|---|
-| **Playwright** | `workshop/opera/khai-playwright-prose/reading` | `6a1c0539` | `81d3059e3047ed87824b661c81140eb7b27e8dab` | `b3784dca14cd024461f52aa432b97ed646c54d33` |
-| **Impresario** | `workshop/opera/khai-impresario-steer-a-loop/reading` | `a878c3dd` | `fdc7edbc71f3c7e9502f6afcaddc52d53be21c7b` | `e185edd3f6afe408ffebddcfaf60a305b4cf2638` |
+| **Playwright** | `workshop/opera/khai-playwright-prose/reading` | `6a1c0539` | `81d3059e3047ed87824b661c81140eb7b27e8dab` | `b3784dca14cd024461f52aa432b97ed646c54d33` and, on top, `abdb8260cdf5ab5d00776976d21d00adbc4b66cf` |
+| **Impresario** | `workshop/opera/khai-impresario-steer-a-loop/reading` | `a878c3dd` | `01774df`, as the Impresario replayed it | `cacb3226c2ce5249ff39ded76ab2a110e07c7e7f` and, on top, `5c9c02743e08953eaae818cea605ca0da33104aa` |
 
 **Both name the runner of the Director's reading,** `f13349c41a56af3337c085e8457ca68109d4b30e`, so one folder serves all three.
 
