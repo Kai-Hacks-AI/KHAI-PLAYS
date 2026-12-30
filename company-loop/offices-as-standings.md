@@ -1,18 +1,14 @@
 # The three offices as standings
 
-*company/143 and company/144, for the Owner, through the Impresario. State of 30 December 2026, 21:49 Copenhagen. The Critic's page has been played again and gets [one more visit](critic-one-more-visit.md). The Intendant's and the Impresario's pages are revised on the forces you chose. Nobody is cast, no page is accepted, and nothing is raised or started by us. Not for anybody who performs, writes or reads in a round, or for the Critic.*
+*company/143 and company/144, for the Owner, through the Impresario. State of 30 December 2026, 21:49 Copenhagen. The Critic's Position has been played again and gets [one more visit](critic-one-more-visit.md). The Intendant's and the Impresario's Positions are revised on the forces you chose. Nobody is cast, no Position is accepted, and nothing is raised or started by us. Not for anybody who performs, writes or reads in a round, or for the Critic.*
 
-**The three pages now say what the standing is, and no longer how somebody feels in it.** They have no "I" and no wet shoes, and any holder can fill them. The Critic's replay has taken place. The other two haven't been played yet, and each has its round ready with the newest page.
+**The three Positions now say what the standing is, and no longer how somebody feels in it.** They have no "I" and no wet shoes, and any holder can fill them. The Critic's replay has taken place. The other two haven't been played yet, and each has its round ready.
 
 ## For the Owner
 
-> Yes to the round of the Intendant's page as a standing, as `round-intendant-standing.md` of `company-positions` says it, with SHA-256 `b24c9fbc3131660e568dd05862692215286038e1f748f4f6b68caab0d1578c42`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
+The yes for the Intendant's and the Impresario's rounds, and the commits to raise, now stand on [A Position is a Position](a-position-is-a-position.md). They replace the ones that stood here.
 
-> Yes to the round of the Impresario's page as a standing, as `round-impresario-standing.md` of `company-positions` says it, with SHA-256 `50d7c6c924531e7fd158b466627716f3b203a86cf2544bb8e5811c5ab9f8b8c0`. It covers the four sessions named there and holds once that page has been cast unchanged with my review.
-
-Both replace every earlier yes to a round of these two pages. Before each round come two dry runs, one for each model. If rounds run on the same day, one pair is enough.
-
-## The Critic's page
+## The Position Critic
 
 > **Taxonomy**
 >
@@ -42,7 +38,7 @@ Both replace every earlier yes to a round of these two pages. Before each round 
 
 ### Where each decision went
 
-| Your decision | In the page |
+| Your decision | In the Position |
 |---|---|
 | reads only when the work is finished and every yes is given | **Has,** the last two sentences |
 | what it reads, and what it doesn't | **Has** |
@@ -59,9 +55,9 @@ Both replace every earlier yes to a round of these two pages. Before each round 
 2. **"Both grew while the door was still shut,"** in **Loses.** It says why the Critic can't have them.
 3. **"People quote such a sentence for years, and hardly anybody asks how often its writer went back to look,"** in **Drives.** It gives the sentence its pull. What the Critic then does is left open.
 
-**"From the hip" isn't in the page any more,** because the line about writing tonight goes. If it is to hold, it belongs into the question that comes with the work.
+**"From the hip" isn't in the Position any more,** because the line about writing tonight goes. If it is to hold, it belongs into the question that comes with the work.
 
-## The Intendant's page
+## The Position Intendant
 
 > **Taxonomy**
 >
@@ -87,7 +83,7 @@ Both replace every earlier yes to a round of these two pages. Before each round 
 >
 > A Company that endures. One that still has a stage, and something worth playing on it, when everybody who works there today is gone.
 
-## The Impresario's page
+## The Position Impresario
 
 > **Taxonomy**
 >
@@ -137,27 +133,13 @@ Both replace every earlier yes to a round of these two pages. Before each round 
 7. **Impresario, Drives:** "The evening is on the posters, the lamps are lit, and people have paid to sit down."
 8. **Both, Taxonomy:** how each office is placed among the others. **Gone** are the two sentences in Owner about how other theatres do it.
 
-## Playing the Critic's page again
+## Playing the Critic's Position again
 
-**Only the page is new.** Visits, assignment, question for the marks, models, effort, program and runner are those of the first round.
+**Only the Position is new.** Visits, assignment, question for the marks, models, effort, program and runner are those of the first round.
 
-**One answer for each page and visit is a glimpse and no proof.** The same page can answer differently tomorrow. The visits were also invented with the earlier page in view, so they may suit it better.
+**One answer for each Position and visit is a glimpse and no proof.** The same Position can answer differently tomorrow. The visits were also invented with the earlier Position in view, so they may suit it better.
 
-**We haven't seen the marks,** and nothing on the page is drawn from them except your decisions. We wrote both versions, so the comparison is for somebody else to read.
-
-## Raising it
-
-On `rehearsal/company/positions`, neither waiting for the other. **The Critic's has landed.** The Intendant's and the Impresario's new commits lie on top of the ones already raised on these branches, so a plain push is enough. The Intendant's branch has an approval for the older page. It must not land on that.
-
-| | Branch | Page and round | Authorization |
-|---|---|---|---|
-| **Critic** | `workshop/company/positions/critic-standing` | `49a9195cb4210c258705c2ce6bc6f6ca82050dac` | `e1b0b75fbcfeefad9709622840d6031d2a16c1fe`, `auth-035` and `auth-036` |
-| **Intendant** | `workshop/company/positions/intendant-standing` | `b8fbf4e3504bf9ad09206e04476e30f56995d887` | `b565201f91e3a1e1ba31a820de79140fc110914c`, `auth-049` |
-| **Impresario** | `workshop/company/positions/impresario-standing` | `c56fc83839798facfe7c6b1a37b5ababa249c25c` | `2e900e3bd0c9f92c4480e06033b7dd5baaff96d6`, `auth-053` |
-
-The later numbers are 050 to 052 and 054 to 056.
-
-**The older rounds can't start by mistake.** `auth-049` replaces `auth-038`, which had replaced `auth-027`. `auth-053` replaces `auth-042`, which had replaced `auth-031`. All of them land together, and the runner refuses an authorization that another one has replaced.
+**We haven't seen the marks,** and nothing on the Position is drawn from them except your decisions. We wrote both versions, so the comparison is for somebody else to read.
 
 ## Checked
 
