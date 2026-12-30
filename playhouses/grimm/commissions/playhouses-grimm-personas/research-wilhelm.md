@@ -36,6 +36,6 @@ Nichts davon hält die Runde auf.
 ## Was der Auftrag weglässt, und warum
 
 - **Den Abend des 25. Dezember 1845** und wen er dort traf. Eine Persona braucht ihn nicht. Erfindet ein Autor etwas dazu, wird es vor der Annahme mit den Zeugen verglichen.
-- **Die Frage des früheren Auftrags:** was er mit etwas Gutem tut, von dem er nicht weiß, von wem es kommt. Ihr Brief steht unter dem Bezeugten. Als Frage schöbe sie beide Fassungen durch dieselbe Tür.
+- **Die Frage des früheren Auftrags:** was er mit etwas Gutem tut, von dem er nicht weiß, von wem es kommt. Ihr Brief steht unter dem Bezeugten. Als Frage schöbe sie jede Fassung durch dieselbe Tür.
 - **Den Wortlaut.** Der Auftrag erzählt nach, was in den Schriften steht. Wo er dabei nah am Wortlaut ist, sind es Dinge: Wachtel, Mantel, Heuschrecke.
 - **Dass ein Bruder anders arbeitete als er.** Die Zeugen stellen die beiden gern gegeneinander. Das wäre eine Persona, die durch eine andere erklärt wird.

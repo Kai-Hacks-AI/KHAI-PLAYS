@@ -9,12 +9,11 @@ front_matter:
 
 # Auftrag an den Autor, der Wilhelm schreibt
 
-**Schreib Wilhelm Grimm als Persona, auf Deutsch, zweimal.** Es gibt noch keine Seite über ihn. Du fängst mit ihm an.
+**Schreib Wilhelm Grimm als Persona, auf Deutsch.** Es gibt noch keine Seite über ihn. Du fängst mit ihm an.
 
-- Die erste Fassung kommt nach `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md`.
-- Die zweite kommt nach `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-2.md`.
+**Ein ganzer Wilhelm genügt.** Er kommt nach `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-1.md`.
 
-**Die beiden kommen durch verschiedene Türen herein.** In der zweiten treibt ihn etwas anderes, und sie klingt anders. Wer die eine spielt, würde anders wählen als jemand, der die andere spielt. Beide sind Wilhelm, und beide tragen seinen Namen als Titel.
+**Entwürfe sind willkommen.** Vielleicht kommt er auch durch eine andere Tür herein, dort treibt ihn etwas anderes, und wer ihn spielt, würde anders wählen. Dann schreib auch den, nach `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-2.md`, und einen dritten nach `playhouses/grimm/commissions/playhouses-grimm-personas/text-wilhelm-3.md`. Jeder ist ganz, mit allen sechs Kapiteln, und trägt seinen Namen als Titel. Schreib keinen, um einen Platz zu füllen.
 
 ## Schreib zu viel
 
@@ -66,4 +65,4 @@ Nichts davon muss vorkommen. Es steht hier, damit du weißt, was man weiß und w
 
 Später als am 26. Dezember 1845 weiß er nichts, und nichts Späteres scheint durch. Erfinden darfst du frei. Gib ihm keine Diagnose, und leite nichts über ihn aus seinem Land, seinem Beruf oder seiner Familie ab. Er ist mehr als ein Kranker, ein Bruder oder der Mann der Märchen. Erzähl keines nach. Die Worte aus seinen Schriften stehen hier nicht, denn sie sollen nicht abgeschrieben werden.
 
-Bitte such nicht nach weiteren Quellen. Findest du keinen zweiten Wilhelm, gib einen ab und sag, warum. Trägt keiner einen Menschen, schreib keinen und sag das.
+Bitte such nicht nach weiteren Quellen. Findest du keinen Menschen darin, schreib keinen und sag das.
