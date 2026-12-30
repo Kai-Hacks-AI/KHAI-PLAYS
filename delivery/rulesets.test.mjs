@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { itemQueue, postQueue } from './check.mjs';
-import { approved, canonical, checkedApproved, classify, exclusions, install, knownLegacy, queueRules, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
+import { approved, canonical, checkedApproved, classify, exclusions, install, knownLegacy, mergeQueue, queueRules, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
 
 const files = approved();
 const byName = Object.fromEntries(files.map(file => [file.name, file]));
@@ -156,7 +156,7 @@ const mutations = {
   'no code-owner review': r => { rule(r, 'pull_request').parameters.require_code_owner_review = false; },
   'no last-push approval': r => { rule(r, 'pull_request').parameters.require_last_push_approval = false; },
   'unattributed changes unapproved': r => { rule(r, 'pull_request').parameters.require_extra_approval_for_unattributed_changes = false; },
-  'branches not up to date': r => { rule(r, 'required_status_checks').parameters.strict_required_status_checks_policy = false; },
+  'the other way to be up to date': r => { const c = rule(r, 'required_status_checks').parameters; c.strict_required_status_checks_policy = !c.strict_required_status_checks_policy; },
   'enforce-on-create flipped': r => { const c = rule(r, 'required_status_checks').parameters; c.do_not_enforce_on_create = !c.do_not_enforce_on_create; },
   'other required check': r => { rule(r, 'required_status_checks').parameters.required_status_checks = [{ context: 'Delivery route' }]; },
   'no pull request rule': r => { r.rules = r.rules.filter(x => x.type !== 'pull_request'); },
@@ -173,6 +173,21 @@ for (const ruleset of gated) for (const [what, mutate] of Object.entries(mutatio
     assert.ok(!same(copy, ruleset));
   });
 }
+
+test('policy: only the default branch has a merge queue, and it lands one pull request at a time', () => {
+  assert.deepEqual(rule(byName.opening, 'merge_queue').parameters, mergeQueue);
+  for (const name of ['rehearsal', 'rehearsal-v2']) {
+    assert.equal(rule(byName[name], 'required_status_checks').parameters.strict_required_status_checks_policy, true);
+    const copy = structuredClone(byName[name]); copy.rules.push({ type: 'merge_queue', parameters: mergeQueue });
+    assert.match(policyErrors(copy).join(), /only the default branch/);
+  }
+  const none = structuredClone(byName.opening); none.rules = none.rules.filter(x => x.type !== 'merge_queue');
+  assert.match(policyErrors(none).join(), /one pull request at a time/);
+  for (const [key, value] of Object.entries({ max_entries_to_build: 5, max_entries_to_merge: 5, merge_method: 'SQUASH', grouping_strategy: 'HEADGREEN' })) {
+    const copy = structuredClone(byName.opening); rule(copy, 'merge_queue').parameters[key] = value;
+    assert.match(policyErrors(copy).join(), /one pull request at a time/, key);
+  }
+});
 
 test('policy: opening without deletion protection is refused', () => {
   const copy = structuredClone(byName.opening); copy.rules = copy.rules.filter(x => x.type !== 'deletion');

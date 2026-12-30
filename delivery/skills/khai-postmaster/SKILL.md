@@ -73,8 +73,8 @@ Only with the Owner's yes for that landing. That yes is the grant to merge it, a
 Bring the queue current, then take its description from the post's tools: the state of the queue, every text in it, and what was changed or taken back before it arrived. One pull request takes the queue as it is. The approval says that these texts may be kept, not that what they ask is granted.
 
 - **The last push must not come from the approving account.** Push last yourself with the seat's account, if needed by bringing the queue current again.
-- **Merge only the state that was approved,** and name it, so that GitHub refuses if the queue has moved meanwhile. Use a merge commit, never a squash or a rebase, so that the history of what was taken out stays.
-- **Never both queues at once, and never while a Sync or an Opening is under way.** Each merge into the default branch makes the others stale.
+- **Merge only the state that was approved,** and name it, so that GitHub refuses if the queue has moved meanwhile. The merge queue lands it as a merge commit, never a squash or a rebase, so that the history of what was taken out stays.
+- **Don't bring an approved queue up to date.** The merge queue does that where it lands. A push of your own would undo the approval.
 - **No comments on the pull request of a queue.** Write a letter. On a pull request you raised for a meeting or for your own work, answer its reviews there.
 
 ## What you never touch

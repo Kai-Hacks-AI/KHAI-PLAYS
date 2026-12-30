@@ -71,8 +71,8 @@ node delivery/post.mjs queue
 
 - **What the last command prints is the description** of the pull request: the state of the queue, every letter in it, and what was changed or taken back before it arrived.
 - **The approval says that these letters may be kept.** It doesn't say yes to what they ask.
-- **It is for this one state.** Whoever merges names the state that was approved, and GitHub refuses if the queue has moved: `gh api -X PUT repos/<owner>/<repository>/pulls/<number>/merge -f merge_method=merge -f sha=<approved state>`.
-- **It goes at no fixed hour,** when no Sync and no Opening is under way, and never both queues at once. As long as each merge makes the others stale, one would undo the approval of the other.
+- **It is for this one state.** Whoever merges names the state that was approved, and GitHub refuses if the queue has moved: `gh pr merge <number> --match-head-commit <approved state>`. That puts it into the merge queue, which lands it as a merge commit on the current state of the default branch. A push meanwhile takes it out of the queue again.
+- **It goes at no fixed hour** and waits for nothing else. What lands before it doesn't undo its approval.
 - **Nobody writes comments there.** Write a letter.
 
 **A letter comes in while the pull request is open?** Nobody waits, and nothing is lost. The letter is part of the pull request from then on, the check runs again, and an approval that was given is gone. The Owner reads the one new letter and approves the new state. If it happens again and again, the Postmaster asks for a short pause, with a letter. That is a request and no lock.

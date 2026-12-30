@@ -36,6 +36,14 @@ export function canonical(value) {
 // is created before its first PR exists, so its creation is not held to the check.
 export const enforceOnCreate = { opening: false, rehearsal: true, 'rehearsal-v2': true };
 
+// The merge queue of the default branch. It builds the current tip with one approved pull request, waits for the required
+// check on exactly that commit, and lands that commit. So what lands has been checked on the tip it lands on, and no branch
+// has to be brought up to date for it, which would dismiss its approval. One at a time, because the check judges one.
+export const mergeQueue = {
+  check_response_timeout_minutes: 15, grouping_strategy: 'ALLGREEN', max_entries_to_build: 1, max_entries_to_merge: 1,
+  merge_method: 'MERGE', min_entries_to_merge: 1, min_entries_to_merge_wait_minutes: 0,
+};
+
 // Every protection an approved ruleset must carry. Returns the list of violations (empty when compliant).
 export function policyErrors(ruleset) {
   const errors = [];
@@ -59,7 +67,11 @@ export function policyErrors(ruleset) {
   if (pr.require_last_push_approval !== true) errors.push('last-push approval required');
   if (pr.require_extra_approval_for_unattributed_changes !== true) errors.push('unattributed changes need an extra approval');
   const checks = rule('required_status_checks')?.parameters ?? {};
-  if (checks.strict_required_status_checks_policy !== true) errors.push('branches must be up to date');
+  // Every ruleset sees to it that the check has run on what lands: by a branch that is up to date, or by the merge queue.
+  const queued = ruleset.name === 'opening';
+  if (queued && !same(rule('merge_queue')?.parameters, mergeQueue)) errors.push('the merge queue must land one pull request at a time, on the approved terms');
+  if (!queued && rule('merge_queue')) errors.push('only the default branch has a merge queue');
+  if (checks.strict_required_status_checks_policy !== !queued) errors.push(queued ? 'the merge queue brings a branch up to date, not its owner' : 'branches must be up to date');
   if (checks.do_not_enforce_on_create !== enforceOnCreate[ruleset.name]) errors.push('do_not_enforce_on_create differs from the approved value');
   if (!same(checks.required_status_checks, [{ context: 'Delivery route', integration_id: 15368 }])) errors.push('required check must be Delivery route from GitHub Actions');
   if (ruleset.name === 'opening' && !rule('deletion')) errors.push('the default branch must be protected from deletion');
