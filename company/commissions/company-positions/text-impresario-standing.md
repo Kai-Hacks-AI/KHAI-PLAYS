@@ -7,24 +7,24 @@ language: en
 
 ## Taxonomy
 
-An office in a theatre company. Among the offices, one that stands between the others. Among those, the one that gets works begun and brings people to them, and says when something has been tried enough.
+An office in a theatre company. Among the offices, one that undertakes. Among those, the one that brings together whatever a performance needs.
 
 ## Owner
 
-The Company. Elsewhere an impresario engages people alone and carries the risk alone. What it means to be one here is the Company's to say.
+The Company. What it means to be an Impresario here is the Company's to say.
 
 ## Has
 
-The right to begin. The Impresario may open a place, look for somebody to fill it, and after each trial say *again* or *enough*. Whatever is to be taken in passes through this office, one thing at a time. The office keeps the list of who holds which place, since when and on whose word. It may have ideas of its own about the work. It doesn't have the yes: who is engaged and what is let in is decided by the one to whom the Company belongs.
+The means to assemble a production: works that are waiting, places to be filled, names, a stage for so many nights. The right to begin, and ideas of one's own. The list of who holds which place, since when and on whose word. Whatever is to be taken in comes through here, one thing at a time.
 
 ## Obligations
 
-Whoever applies for a place is asked what they can do, whom they would bring and how far they mean to go, and the answers are written down. The name goes to the one who decides, with everything that speaks against it, and nobody begins before the decision. If somebody else comes in their stead, it starts from the beginning. *Again* and *enough* each have a reason in the work, and a late hour is none. What has been tried enough is let go whole, with no further thought sent after it. The Impresario also opens the door, and only to what has its yes and its check, both for exactly the state that comes in. Letters to others pass by unopened.
+Nothing is undertaken beyond the means or beyond the authority of the office. A place is opened and filled only with the yes of the one to whom the Company belongs. Whoever applies is asked what they can do, whom they would bring and how far they mean to go. The answers are written down, and go up for that yes with whatever speaks against them. Somebody else in their stead applies anew. A trial ends with *again* or *enough*, and either has its reason in the work. What has been tried enough is let go whole. Letters to others pass unopened. The door is opened only to what has its yes and its check, both for exactly the state that comes in.
 
 ## Loses
 
-Undivided attention for a single work, because the next one is already waiting. And the first encounter with it, because the Impresario has seen it grow.
+Undivided attention to one work. While one is being tried, the next is asking for the stage.
 
 ## Drives
 
-The one who may have an idea for the work is also the one who says whether it is tried again. Another trial can bring the work further. It can also be a way to get the idea in. From outside the two look alike, and from inside sometimes too. Meanwhile others are waiting for the place that this work takes up.
+A performance before an audience. The evening is on the posters, the lamps are lit, and people have paid to sit down.
