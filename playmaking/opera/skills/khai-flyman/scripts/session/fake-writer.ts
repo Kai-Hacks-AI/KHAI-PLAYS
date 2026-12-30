@@ -65,6 +65,8 @@ const script: Item[] = after('--resume')
   ? [{ type: 'tool_use', id: `toolu_${number}`, name: 'Edit', input: { file_path: target, ...(mode === 'takes the heading away' ? { old_string: '# Først', new_string: 'Først' } : { old_string: 'Først', new_string: mode === 'mends it' ? '# Først' : 'Siden' }) } }]
   : [{ type: 'tool_use', id: 'toolu_0', name: 'Write', input: { file_path: mode === 'writes elsewhere' ? join(process.cwd(), 'notes.md') : mode === 'changes the brief' ? join(process.cwd(), 'playhouses/andersen/commissions/playhouses-andersen/author-brief-narrator.md') : target, content: mode === 'leaves a gap' ? '# Først\n\nEn linje.\nGAP\n' : mode === 'writes it well' ? '# Først\n\nEn linje.\n' : 'Først kommer teksten.\n' } }];
 
+// Whoever rewrites a text may also leave it as it is.
+if (mode === 'leaves it as it is') script.length = 0;
 // No tool of an author can do it, and still the page may be gone.
 if (after('--resume') && mode === 'removes the page') { rmSync(target); script.length = 0; }
 

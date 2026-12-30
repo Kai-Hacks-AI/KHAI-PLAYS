@@ -2,7 +2,7 @@
 // no login, no folder of this computer, no number of the conversation, and no word of what was said or sent.
 import type { AcceptedWriting } from './accepted.ts';
 import { SKILLS, WRITING_TOOLS } from './authorization.ts';
-import type { Finished } from './making.ts';
+import { inPlace, type Finished } from './making.ts';
 import type { Message } from './message.ts';
 import { code, lookThrough, name, names, table } from './record.ts';
 import { ENDS, type Turn } from './turn.ts';
@@ -13,8 +13,10 @@ const file = (path: string) => code(/^[\w.-]+(\/[\w.-]+)*$/.test(path) ? path : 
 export function recordOfWriting({ authorization: { id, pin, harness, session }, acceptedIn, path }: AcceptedWriting, message: Message, given: Record<string, string>, turns: Turn[], finished: Finished, isReserve: boolean, secrets: string[]): { path: string; text: string } {
   const last = turns.at(-1)!;
   const ran = [...turns].reverse().find(turn => turn.ran)?.ran ?? null;
-  const made = Object.entries(last.work).filter(([one]) => !(one in given));
-  const changed = Object.entries(given).filter(([one, hash]) => last.work[one] !== hash).map(([one]) => one);
+  const rewritten = (one: string) => inPlace(session.makes, one) && last.work[one] !== given[one];
+  const made = Object.entries(last.work).filter(([one]) => !(one in given) || rewritten(one));
+  const changed = Object.entries(given).filter(([one, hash]) => last.work[one] !== hash && !rewritten(one)).map(([one]) => one);
+  const olds = [...new Map(session.makes.flatMap(({ rewrites }) => rewrites ? [[rewrites.path, rewrites] as const] : [])).values()];
   const good = turns.every(({ end }) => end === 'done' || end === 'added later');
   const text = `---
 title: "Record of the writing session under ${id}"
@@ -23,7 +25,7 @@ language: en
 
 # Record of the writing session under ${id}
 
-${isReserve ? 'This is the reserve. The first session failed for a technical reason, and it has a page of its own. ' : ''}${ENDS[last.end]}${good ? '' : ' **This session is over.**'} ${last.end === 'broken off' ? 'What lay in the folder at the end is not known.' : changed.length ? `**The author changed ${changed.length} of the files that were given:** ${changed.map(file).join(', ')}.` : 'Every file that the author was given is unchanged.'}
+${isReserve ? 'This is the reserve. The first session failed for a technical reason, and it has a page of its own. ' : ''}${ENDS[last.end]}${good ? '' : ' **This session is over.**'} ${last.end === 'broken off' ? 'What lay in the folder at the end is not known.' : changed.length ? `**The author changed ${changed.length} of the files that were given:** ${changed.map(file).join(', ')}.` : `Every ${olds.length ? 'other ' : ''}file that the author was given is unchanged.`}
 
 ${table(['', 'Authorized', 'Reported by the program'], [
   ['Program', `${session.program} ${session.version}`, ran ? `${name(ran.program)} ${name(ran.version)}` : 'nothing'],
@@ -53,7 +55,13 @@ The author writes pages of prose. The runner makes the finished files out of the
 
 ${made.length ? table(['Page', 'SHA-256 of the page', 'SHA-256 of the finished file'], made.map(([one, hash]) => [file(one), code(hash), !session.makes.some(({ path }) => path === one || path.endsWith('/') && one.startsWith(path)) ? 'not asked for' : finished[one]?.page === hash && finished[one].file ? code(finished[one].file) : 'not made yet'])) : 'Nothing.'}
 
-## What the author was given
+${olds.length ? `## What was there already
+
+What stands above such a text stayed as it was. The author got its prose.
+
+${table(['Text', 'SHA-256 in the repository', 'SHA-256 of what the author got', 'Afterwards'], olds.map(({ path, sha256 }) => [code(path), code(sha256), code(given[path]), !session.makes.some(one => one.path === path) ? 'stays, and the new text lies beside it' : last.end === 'broken off' ? 'not known' : rewritten(path) ? 'rewritten' : 'left as it was']))}
+
+` : ''}## What the author was given
 
 The Skill lay where the program looks for it. Here it has its path in the repository. The author got the prose of these files, without the technical lines above it.
 

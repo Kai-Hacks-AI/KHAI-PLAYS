@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { AcceptedWriting } from './accepted.ts';
-import { Stop, type Made as Wanted } from './authorization.ts';
+import { split, Stop, type Made as Wanted } from './authorization.ts';
 import type { Environment } from './machine.ts';
 import { sha256, type Room } from './room.ts';
 import { check, compose, type Finding, type Found, type Lines, type Made } from './skill.ts';
@@ -36,6 +36,14 @@ export function sortOut(makes: Wanted[], paths: string[]): { asked: string[]; mi
   return { asked, missing: makes.map(({ path }) => path).filter(path => !asked.some(one => path.endsWith('/') ? one.startsWith(path) : one === path)), beside: paths.filter(path => !asked.includes(path)) };
 }
 
+/** Whether this text is there already and is rewritten in its place. */
+export const inPlace = (makes: Wanted[], path: string) => makes.some(one => one.path === path && one.rewrites?.path === path);
+
+/** What stands above the text that is there already, if the new one takes its place. */
+function above({ originals }: AcceptedWriting, { path, rewrites }: Wanted): Record<string, unknown> {
+  return rewrites?.path === path ? split(originals.find(one => one.path === path)!.bytes.toString('utf8'), path).front : {};
+}
+
 function linesFor({ skill, authorization: { session } }: Pick<AcceptedWriting, 'skill' | 'authorization'>, { type }: Wanted): Lines {
   const lines = skill.types.get(type);
   if (lines === undefined) throw new Stop(`${session.skill} has no type ${type}`);
@@ -51,8 +59,9 @@ function knownOf(accepted: AcceptedWriting, wish: Wanted, fresh: (name: string) 
   const brief = named !== null && typeof named === 'object' ? named as Record<string, unknown> : {};
   const strange = Object.keys(wish.says).filter(name => lines[name]?.from !== 'authorization');
   if (strange.length) throw new Stop(`the authorization says ${strange.join(', ')} for ${wish.path}, and a ${wish.type} has no such line from there`);
-  return Object.fromEntries(Object.entries(lines).filter(([, { from }]) => from !== 'page' && from !== 'type').map(([name, { from, optional }]) => {
-    if (from === 'new') return [name, fresh(name)];
+  const old = above(accepted, wish);
+  const known = Object.fromEntries(Object.entries(lines).filter(([, { from }]) => from !== 'page' && from !== 'type').map(([name, { from, optional }]) => {
+    if (from === 'new') return [name, typeof old[name] === 'string' ? old[name] : fresh(name)];
     if (from === 'authorization') {
       if (!Object.hasOwn(wish.says, name) || wish.says[name] === null && !optional) throw new Stop(`the authorization doesn't say ${name} for ${wish.path}`);
       return [name, wish.says[name]];
@@ -62,6 +71,10 @@ function knownOf(accepted: AcceptedWriting, wish: Wanted, fresh: (name: string) 
     if (typeof value !== 'string' || !value.trim() || /[\r\n]/.test(value)) throw new Stop(`the brief doesn't say ${name} for a ${wish.type}`);
     return [name, value];
   }));
+  // A session changes the prose. What the Owner accepted above it stays, line for line, and a line may only be added.
+  const other = Object.entries(old).filter(([name, value]) => lines[name]?.from !== 'page' && String(value) !== String(lines[name]?.from === 'type' ? wish.type : known[name])).map(([name]) => name);
+  if (other.length) throw new Stop(`above ${wish.path} something else would stand than today: ${other.join(', ')}. A session changes the prose only`);
+  return known;
 }
 
 /** Whether everything for a file is there, and whether the Skill works on this computer, is known before an author writes, and not afterwards. */
@@ -69,6 +82,7 @@ export function expectReady(accepted: AcceptedWriting, environment: Environment)
   const { skill, authorization: { session: { makes, brief, message } } } = accepted;
   for (const wish of makes) {
     if (!accepted.named(wish.path)) throw new Stop(`${wish.path} stands neither in the prose of ${brief} nor in ${message.path}, so the author wouldn't know where to write`);
+    if (wish.rewrites && !accepted.named(wish.rewrites.path)) throw new Stop(`${wish.rewrites.path} stands neither in the prose of ${brief} nor in ${message.path}, so the author wouldn't know what to rewrite`);
     const known = knownOf(accepted, wish, () => randomUUID());
     const nothing = compose(skill, { type: wish.type, page: 'A trial.\n', known }, environment);
     if ('file' in nothing || nothing.findings.some(({ part }) => part !== 'prose')) throw new Stop(`${skill.name} finds nothing in a page without any form`);

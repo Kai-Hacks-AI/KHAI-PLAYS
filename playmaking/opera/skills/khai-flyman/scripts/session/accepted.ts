@@ -14,6 +14,8 @@ export type EarlierAnswer = { id: string; sha256: string; text: string; under: s
 export type Accepted = { authorization: Authorization; acceptedIn: string; rehearsal: string; path: string; commissionFolder: string; files: AcceptedFile[]; opening: AcceptedFile | null; /** Answers of earlier sessions. They lie in rooms of this computer and in no repository. */ answers?: EarlierAnswer[] };
 /** `tale` lies in no repository. Whoever makes the room brings it, and only its hashes stand in the authorization. */
 export type AcceptedWriting = Pick<Accepted, 'acceptedIn' | 'rehearsal' | 'path' | 'commissionFolder' | 'files'> & { authorization: WritingAuthorization; message: AcceptedFile; tale: Listed[]; skill: Skill;
+  /** The texts that are there already and that the author rewrites. */
+  originals: AcceptedFile[];
   /** What stands above the brief, which no author sees, and whether the author is told of a path. */
   front: Record<string, unknown>; named(path: string): boolean };
 
@@ -179,10 +181,11 @@ export function findWriting(asked: Asked): AcceptedWriting {
   const found = find(asked);
   const authorization = readWriting(found.text);
   const readFile = prove(found, authorization, asked);
-  const { pin, session: { message, inputs, brief, house, skill: name } } = authorization;
+  const { pin, session: { message, inputs, brief, house, skill: name, makes } } = authorization;
   const tale = inputs.filter(({ path }) => path.startsWith('tale/'));
   const files = inputs.filter(one => !tale.includes(one)).map(readFile);
   const first = readFile(message);
+  const originals = [...new Map(makes.flatMap(({ rewrites }) => rewrites ? [[rewrites.path, rewrites] as const] : [])).values()].map(readFile);
 
   // Everything of the Skill comes from the same commit: what the author reads, and the command that the author never sees.
   const own = `${SKILLS}/${name}/`;
@@ -199,5 +202,5 @@ export function findWriting(asked: Asked): AcceptedWriting {
   const { front, body } = split(files.find(({ path }) => path === brief)!.bytes.toString('utf8'), brief);
   if (house && !body.includes(`${house}/company/`)) throw new Stop(`the brief doesn't speak of ${house}, so none of its texts may lie in this room`);
   const told = body + split(first.bytes.toString('utf8'), message.path).body;
-  return { authorization, skill, front, named: path => told.includes(path), message: first, acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files, tale };
+  return { authorization, skill, front, named: path => told.includes(path), message: first, acceptedIn: found.acceptedIn, rehearsal: found.rehearsal, path: found.path, commissionFolder: found.folder, files, tale, originals };
 }

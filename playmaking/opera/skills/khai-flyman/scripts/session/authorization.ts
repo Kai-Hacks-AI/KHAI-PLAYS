@@ -9,7 +9,7 @@ export type Listed = { path: string; sha256: string };
 export type Earlier = { of: string[]; under: string[] };
 export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[]; answers?: Earlier | null };
 /** One text that an author is asked for, or a folder of them, which ends with a slash. `says` holds the technical lines whose value the Owner decides. */
-export type Made = { path: string; type: string; says: Record<string, string | null> };
+export type Made = { path: string; type: string; says: Record<string, string | null>; /** The text that is there already: under the same path it is rewritten in its place, and under another it stays, and the new one is a version of it. */ rewrites: Listed | null };
 /** A session in which an author writes: the brief, everything else that lies in the folder, and the first message. */
 export type Writing = Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> & { message: Listed; inputs: Listed[]; brief: string; /** The one Skill that the author is offered, and what is made with it. */ skill: string; makes: Made[]; /** The one Playhouse from which a Play may borrow. */ house: string | null; reserve: 0 | 1 };
 /** What one of the two in a play hears first, and the text in place of the program's own words. */
@@ -100,10 +100,10 @@ function givenAs(path: string, unit: string, commission: string, skill: string):
   return pattern && !LENSES.includes(pattern) && !path.endsWith('/sourcebook.md') ? 'pattern' : null;
 }
 
-/** What an author may make: texts of the unit. Records, Sourcebooks and the files that programs look for are none. */
+/** What an author may make or rewrite: texts of the unit, and versions of them that a round keeps in its commission, as `text-<name>.md`. Records, Sourcebooks and the files that programs look for are none. */
 function mayBeMade(path: string, unit: string, commission: string): boolean {
   const folder = path.endsWith('/');
-  return path !== `${unit}/` && kindOf(folder ? `${path}x.md` : path, unit, commission) === 'text' && !path.startsWith(`${unit}/commissions/`) && !/(^|\/)readme\.md$/i.test(path);
+  return path !== `${unit}/` && kindOf(folder ? `${path}x.md` : path, unit, commission) === 'text' && !/(^|\/)readme\.md$/i.test(path);
 }
 
 type Fields = (value: unknown, names: string[], where: string) => Record<string, unknown>;
@@ -224,14 +224,25 @@ export const readWriting = (text: string): WritingAuthorization => readAll(text,
   const makes: Made[] = [];
   check(Array.isArray(one.makes) && one.makes.length > 0, 'the session makes nothing');
   for (const entry of Array.isArray(one.makes) ? one.makes : []) {
-    const { path: place, type, ...says } = entry !== null && typeof entry === 'object' ? entry as Record<string, unknown> : {};
+    const { path: place, type, rewrites: old = null, ...says } = entry !== null && typeof entry === 'object' ? entry as Record<string, unknown> : {};
     if (typeof place !== 'string' || !PLAIN_PATH.test(place.replace(/\/$/, ''))) { check(false, `${JSON.stringify(place)} is no plain path`); continue; }
     check(mayBeMade(place, unit, commission) && !inputs.some(({ path }) => path === place), `${place} must not be made here`);
     check(!makes.some(({ path }) => path.toLowerCase() === place.toLowerCase()), `${place} stands twice`);
     check(typeof type === 'string' && /^[a-z][a-z0-9-]*$/.test(type), `${place} has no type`);
     for (const [name, value] of Object.entries(says)) check(/^[a-z][a-z0-9_-]*$/.test(name) && (value === null || typeof value === 'string' && value.trim() !== '' && !/[\r\n]/.test(value)), `${place}: ${name} is neither one line nor null`);
-    makes.push({ path: place, type: String(type), says: says as Made['says'] });
+    let rewrites: Listed | null = null;
+    if (old !== null) {
+      const { path, sha256 } = fields(old, FIELDS.file, `rewrites of ${place}`);
+      check(!place.endsWith('/'), `${place}: a folder rewrites nothing`);
+      check(typeof path === 'string' && PLAIN_PATH.test(path) && mayBeMade(path, unit, commission), `${JSON.stringify(path)} is no text that may be rewritten here`);
+      check(typeof sha256 === 'string' && /^[0-9a-f]{64}$/.test(sha256), `${path} has no whole hash`);
+      rewrites = { path: String(path), sha256: String(sha256) };
+    }
+    makes.push({ path: place, type: String(type), says: says as Made['says'], rewrites });
   }
+  // An old text lies either where the new one goes, or beside it and stays.
+  for (const { path, rewrites } of makes) if (rewrites && makes.some(one => one.path !== path && (one.path === rewrites.path || one.path.endsWith('/') && rewrites.path.startsWith(one.path)))) check(false, `${rewrites.path} is there already, and another text would be made in its place`);
+  for (const { rewrites } of makes) if (rewrites) check(!inputs.some(({ path }) => path === rewrites.path) && makes.every(one => one.rewrites?.path !== rewrites.path || one.rewrites.sha256 === rewrites.sha256), `${rewrites.path} stands twice`);
   const briefs: string[] = [];
   const houses = new Set<string>();
   for (const { path } of inputs) {

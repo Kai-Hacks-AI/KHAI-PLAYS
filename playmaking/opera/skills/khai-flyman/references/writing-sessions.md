@@ -54,10 +54,30 @@ ceiling: 2                      # the session and its reserve
 - **The first message is a file `writing-<name>.md` of the commission.** Without its front matter it is what the author hears first, and it names the brief. So the Owner accepts it together with everything else.
 - **Exactly one brief.** Beside it an author may get the one Skill that the session names, which has to be whole, `SKILL.md` with all of `references/`, and texts of opened Patterns without their Sourcebooks. The two lenses, `patterns/grimm` and `patterns/andersen`, are refused.
 - **`makes` names each text, or a folder that ends with a slash,** whose pages all have the one type. The brief or the first message has to name the path in its prose. Beside `path` and `type` stand the technical lines that the Skill takes from the authorization, for a text of a house its `owner`. A line that a text doesn’t have is written as `null`. The language comes from the brief, from the field `<type>_front_matter` or `front_matter`.
+- **An author may rewrite a text that is there already.** See below.
 - **The Skill can narrow what an author gets,** and never widen it.
 - **A Play may borrow single texts from the Company of one Playhouse,** if its brief speaks of that Company. The overview of the Company is a record and is refused.
 - **Everything else is refused by its path:** other briefs, the operator’s page, records, authorizations, Sourcebooks.
 - **The number is free in every open commission of the unit.** A house can have two, and the runner refuses a number that stands in both.
+
+## Rewriting a text
+
+```yaml
+    makes:
+      - path: <unit>/company/<name>.md
+        type: position
+        owner: <unit>/playhouse.md
+        rewrites:
+          path: <unit>/company/<name>.md
+          sha256: "<of the file as it is now>"
+```
+
+The author finds the text in the room as prose, like everything else. The brief or the first message has to name it.
+
+- **Under the same path it is rewritten in its place.** What stands above it stays, its `guid` too, and only title, voice and prose are the author’s. If the brief or the authorization would change another line there, no room is made. An author may also leave the text as it is. Then nothing is made, and the record says so.
+- **Under another path the old text stays,** and the new one is a version beside it with a `guid` of its own. One text may have several versions, but not one in its place and one beside it in the same session.
+- **A round keeps its versions in the commission,** as `<unit>/commissions/<commission>/text-<name>.md`. Texts of that form are the only ones that may be made there.
+- **The hash is that of the accepted file.** If the text has changed since the yes, nothing begins.
 
 ## What the runner watches
 

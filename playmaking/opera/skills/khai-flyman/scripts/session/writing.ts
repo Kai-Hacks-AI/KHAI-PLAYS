@@ -4,7 +4,7 @@ import { basename, dirname, join } from 'node:path';
 import { findWriting, type AcceptedWriting } from './accepted.ts';
 import { Stop } from './authorization.ts';
 import { lend, refuseBilledKeys, storeOf } from './login.ts';
-import { clearMade, expectReady, finishedIn, inLines, make, placeOf, sortOut } from './making.ts';
+import { clearMade, expectReady, finishedIn, inLines, inPlace, make, placeOf, sortOut } from './making.ts';
 import { asMessage, asProse, firstMessage, type Message } from './message.ts';
 import { expectRoom, fillRoom, hashesIn, refusePlace, sha256, type Room } from './room.ts';
 import { fewVariables } from './run.ts';
@@ -35,7 +35,7 @@ function prepare(stage: Stage, unit: string, id: string) {
 }
 
 /** The pages of a tale lie in no repository. They come from this folder, and their hashes stand in the authorization. */
-function givenBy({ authorization: { session }, files, tale }: AcceptedWriting, message: Message, from: string | null): Given {
+function givenBy({ authorization: { session }, files, originals, tale }: AcceptedWriting, message: Message, from: string | null): Given {
   if (tale.length && !from) throw new Stop(`the author gets ${tale.map(({ path }) => path).join(', ')}, and they lie in no repository. Say where: --tale <folder>`);
   if (!tale.length && from) throw new Stop('this author gets no tale');
   const pages = tale.map(({ path, sha256: hash }) => {
@@ -45,14 +45,14 @@ function givenBy({ authorization: { session }, files, tale }: AcceptedWriting, m
     if (sha256(bytes) !== hash) throw new Stop(`${file} is not the authorized file`);
     return { path, bytes };
   });
-  return { brief: session.brief, message, files: new Map([...files.map(one => ({ path: one.path, bytes: asProse(one) })), ...pages].map(({ path, bytes }) => [placeInRoom(path), bytes])) };
+  return { brief: session.brief, message, files: new Map([...[...files, ...originals].map(one => ({ path: one.path, bytes: asProse(one) })), ...pages].map(({ path, bytes }) => [placeInRoom(path), bytes])) };
 }
 
 function show(stage: Stage, { authorization: { id, session } }: AcceptedWriting, message: Message) {
   stage.say(`${id}: ${session.program} ${session.version}, ${session.model}, ${session.effort}, at most ${session.minutes} minutes for all messages together`);
   stage.say(`The author gets these ${session.inputs.length} files and no other, as prose, and the brief is ${session.brief}:`);
   for (const { path } of session.inputs) stage.say(`  ${path}`);
-  stage.say(`With ${session.skill} is made: ${session.makes.map(({ path, type }) => `${path} (${type})`).join(', ')}`);
+  stage.say(`With ${session.skill} is made: ${session.makes.map(({ path, type, rewrites }) => `${path} (${type}${!rewrites ? '' : rewrites.path === path ? ', rewritten in its place' : `, from ${rewrites.path}, which stays`})`).join(', ')}`);
   stage.say(`The first message: ${message.text.trim()}`);
 }
 
@@ -164,9 +164,15 @@ export async function giveBack(stage: Stage, unit: string, id: string, seen: str
   const given = givenBy(accepted, message, accepted.tale.length ? join(room.work, 'tale') : null);
 
   clearMade(room);
-  const { asked, missing, beside } = sortOut(session.makes, Object.keys(now).filter(path => !given.files.has(path)));
+  const same = hashesOf(given);
+  // A text that was given to be rewritten is the author's as soon as one letter in it is another.
+  const left = Object.keys(now).filter(path => inPlace(session.makes, path) && now[path] === same[path]);
+  const { asked, beside, ...rest } = sortOut(session.makes, Object.keys(now).filter(path => !given.files.has(path) || inPlace(session.makes, path) && !left.includes(path)));
+  const missing = rest.missing.filter(path => !left.includes(path));
   if (beside.length) stage.say(`Nobody asked for these, and they are left alone: ${beside.join(', ')}`);
   if (missing.length) stage.say(`Not there: ${missing.join(', ')}`);
+  for (const path of left) stage.say(`  left as it was: ${path}. Nothing is made of it`);
+  if (!asked.length && left.length) { writeRecord(stage, { ...ready, given }, unit, id, turns, []); return false; }
   if (!asked.length) throw new Stop(`${missing.join(', ')} is not there, so there is nothing to make a file of`);
   const pages = new Map(asked.map(path => [path, readFileSync(join(room.work, ...path.split('/')))]));
   for (const [path, bytes] of pages) if (sha256(bytes) !== last.work[path]) throw new Stop(`the author's folder has changed since the last message: ${path}`);
@@ -180,10 +186,10 @@ export async function giveBack(stage: Stage, unit: string, id: string, seen: str
   stage.say(output.trimEnd());
   const over = 'The text goes to the Owner as it is';
   if (turns.length >= MOST_MESSAGES) { stage.say(over); throw new Stop('no further message is allowed'); }
-  const left = session.minutes * (stage.minute ?? 60_000) - turns.reduce((all, { milliseconds }) => all + milliseconds!, 0);
-  if (left <= 0) { stage.say(over); throw new Stop('the time is used up'); }
+  const time = session.minutes * (stage.minute ?? 60_000) - turns.reduce((all, { milliseconds }) => all + milliseconds!, 0);
+  if (time <= 0) { stage.say(over); throw new Stop('the time is used up'); }
   const problem = adapter.refuses(asMessage(output).text);
   if (problem) throw new Stop(`this can't go to the author as it is: ${problem}`);
-  await send(stage, unit, id, { ...ready, given }, turns, output, left, seen);
+  await send(stage, unit, id, { ...ready, given }, turns, output, time, seen);
   return true;
 }
