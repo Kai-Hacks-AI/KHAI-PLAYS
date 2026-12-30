@@ -20,7 +20,7 @@ test('the settings lie in the profile, and what was written is read again', t =>
 
 test('settings that are missing, unknown, relative or no JSON are refused', t => {
   const home = emptyFolder(t);
-  stops(() => readMachine(home), /khai machine/);
+  stops(() => readMachine(home), /khai-plays machine/);
   const good = { clone: home, rooms: home, programs: home };
   for (const [text, words] of [['{', /can't be read/], ['[]', /exactly/], [JSON.stringify({ ...good, token: 'x' }), /exactly/], [JSON.stringify({ clone: home, rooms: home }), /exactly/], [JSON.stringify({ ...good, rooms: 'rooms' }), /rooms/], [JSON.stringify({ ...good, clone: 7 }), /clone/]] as const) {
     writeFileSync(join(home, 'machine.json'), text);

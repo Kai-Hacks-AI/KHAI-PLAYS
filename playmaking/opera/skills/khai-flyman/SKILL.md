@@ -1,6 +1,6 @@
 ---
 name: khai-flyman
-description: Govern KHAI PLAYS Rigging and apply KAAL delivery capabilities to repository controls and automation. Also deliver the technical layer of publication, which covers preparing raw Performance sources from archived records, mechanical rendering, live assembly and deterministic verification of editions. Also run a reading by a model under an authorization that the Owner has accepted.
+description: Govern KHAI PLAYS Rigging and apply KAAL delivery capabilities to repository controls and automation. Also deliver the technical layer of publication, which covers preparing raw Performance sources from archived records, mechanical rendering, live assembly and deterministic verification of editions. Also run a reading by a model, or a session in which a model writes, under an authorization that the Owner has accepted.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -19,3 +19,7 @@ When Publishing needs the technical layer, deliver it as described in [publicati
 ## Readings by a model
 
 When an accepted authorization asks for a reading, run it as described in [readings by a model](references/reading-sessions.md). The runner checks the authorization, the texts and itself, shuts the program in, and writes the public record. Trials with a stand-in need no authorization. Never start a reading without one, never begin one a second time, and never handle the login yourself: the Owner logs in, and the runner lends the login.
+
+## Writing sessions
+
+When an accepted authorization lets an author write, run the session as described in [writing sessions](references/writing-sessions.md). It is the same runner, with the same login and the same care. The author gets the authorized files and one Skill, and nothing goes back to them but the output of the format checks. Never add a word of your own, and never use the reserve because a text is weak.

@@ -82,10 +82,10 @@ export function codex({ managed = managedPlaces() }: { managed?: string[] } = {}
       secrets(text) {
         let login: Item | null = null;
         try { login = JSON.parse(text); } catch { /* Told below. */ }
-        if (login?.OPENAI_API_KEY) throw new Stop('this login holds a key that is billed by use. Run: khai login, and choose the subscription');
+        if (login?.OPENAI_API_KEY) throw new Stop('this login holds a key that is billed by use. Run: khai-plays login, and choose the subscription');
         const { id_token, access_token, refresh_token } = login?.tokens ?? {};
-        if (![id_token, access_token, refresh_token].every(one => typeof one === 'string' && one.length >= 40)) throw new Stop("the login of Codex can't be read. Run: khai login");
-        if (login?.auth_mode !== 'chatgpt') throw new Stop('this is no login of a subscription. Run: khai login');
+        if (![id_token, access_token, refresh_token].every(one => typeof one === 'string' && one.length >= 40)) throw new Stop("the login of Codex can't be read. Run: khai-plays login");
+        if (login?.auth_mode !== 'chatgpt') throw new Stop('this is no login of a subscription. Run: khai-plays login');
         // The first part of a token names only its form.
         return [access_token, id_token].map(one => one.split('.').slice(1).join('.') || one).concat(refresh_token);
       },

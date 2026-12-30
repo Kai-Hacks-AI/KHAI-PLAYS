@@ -1,6 +1,6 @@
 # Readings by a model
 
-In a reading a model gets one message and gives one answer. It has no tool, no connector and no settings of anybody. A Critic’s look at a finished house and the check of a language by a reader are readings. Writing is not covered here.
+In a reading a model gets one message and gives one answer. It has no tool, no connector and no settings of anybody. A Critic’s look at a finished house and the check of a language by a reader are readings. For an author, see [writing sessions](writing-sessions.md).
 
 **The runner carries out a decision and makes none.** What is read, by which model and with which question stands in an authorization, and the Owner has accepted it through its pull request. The Flyman looks after the runner and has no say in the texts.
 
@@ -10,14 +10,14 @@ In a reading a model gets one message and gives one answer. It has no tool, no c
 
 | Line | What it does | Asks a model |
 | --- | --- | --- |
-| `khai machine --clone <folder>` | Writes where the clone, the rooms and the programs lie, and shows what is missing. On Windows the last two lie in `%PUBLIC%\khai-plays` unless `--rooms` and `--programs` say otherwise | no |
-| `khai try <program> <version>` | Runs the real program against a stand-in on this computer | no |
-| `khai login <program>` | Logs in with the subscription, in the browser | no |
-| `khai dry-run <program> <version> <model> <effort>` | One neutral message through the real login. It shows what the login adds, and it never counts. The Owner starts it | **once** |
-| `khai session <unit> <authorization> check` | The same trial with the message of this reading | no |
-| `khai session <unit> <authorization> setup` | Makes the room with the message | no |
-| `khai session <unit> <authorization> start` | The reading | **once** |
-| `khai session <unit> <authorization> record <worktree>` | Puts the public page about the reading into a worktree | no |
+| `khai-plays machine --clone <folder>` | Writes where the clone, the rooms and the programs lie, and shows what is missing. On Windows the last two lie in `%PUBLIC%\khai-plays` unless `--rooms` and `--programs` say otherwise | no |
+| `khai-plays try <program> <version>` | Runs the real program against a stand-in on this computer | no |
+| `khai-plays login <program>` | Logs in with the subscription, in the browser | no |
+| `khai-plays dry-run <program> <version> <model> <effort>` | One neutral message through the real login. It shows what the login adds, and it never counts. The Owner starts it | **once** |
+| `khai-plays session <unit> <authorization> check` | The same trial with the message of this reading | no |
+| `khai-plays session <unit> <authorization> setup` | Makes the room with the message | no |
+| `khai-plays session <unit> <authorization> start` | The reading | **once** |
+| `khai-plays session <unit> <authorization> record <worktree>` | Puts the public page about the reading into a worktree | no |
 
 Each step looks at GitHub’s state of now. If something is wrong, it stops, names the reason and changes nothing.
 
@@ -26,7 +26,7 @@ Each step looks at GitHub’s state of now. If something is wrong, it stops, nam
 A trial with a stand-in can't show what a real login adds. So the Owner can start a dry run before a reading, with the same program, version, model and effort:
 
 ```
-khai dry-run claude-code 2.1.351 claude-sonnet-5-6 medium
+khai-plays dry-run claude-code 2.1.351 claude-sonnet-5-6 medium
 ```
 
 It sends *Please answer with this one word: ready*, with the program’s own words before it. Then it says which notes the program made only because of the login, whether the model got anything beside the message that it doesn’t get without a login, and whether a reading like this would count. It covers addresses and numbers on the screen. **Its room is private,** because the program’s own notes there may hold whose login it is.
@@ -44,7 +44,7 @@ npm ci --ignore-scripts
 npm link
 ```
 
-`npm link` makes the word `khai` known. Several versions of a program can lie side by side, each in a folder of its own:
+`npm link` makes the word `khai-plays` known. Several versions of a program can lie side by side, each in a folder of its own:
 
 ```
 npm install --prefix <programs>/claude-code-2.1.351 @anthropic-ai/claude-code@2.1.351

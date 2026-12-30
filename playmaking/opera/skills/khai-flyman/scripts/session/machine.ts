@@ -27,7 +27,7 @@ function proven(value: unknown, where: string): Machine {
 export function readMachine(home: string): Machine {
   const file = join(home, 'machine.json');
   let text: string;
-  try { text = readFileSync(file, 'utf8'); } catch { throw new Stop('this computer has no settings yet. Run: khai machine --clone <folder>'); }
+  try { text = readFileSync(file, 'utf8'); } catch { throw new Stop('this computer has no settings yet. Run: khai-plays machine --clone <folder>'); }
   let value: unknown;
   try { value = JSON.parse(text); } catch { throw new Stop(`${file} can't be read`); }
   return proven(value, file);

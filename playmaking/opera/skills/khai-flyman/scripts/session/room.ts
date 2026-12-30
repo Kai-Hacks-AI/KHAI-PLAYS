@@ -1,4 +1,5 @@
-// The room of one reading: the message, with an opening text if there is one, and empty folders for the program. It lies outside every profile and every repository.
+// The room of one session: the message, with an opening text if there is one, what an author may read, and empty folders for the program. It lies outside every profile and every repository.
+import { createHash } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { inspectPath, realPath, removeTree, runArgv, type PathInfo, type RunDetail } from '@kaihacksai/kaal-hosts';
@@ -6,7 +7,7 @@ import { Stop } from './authorization.ts';
 
 export type Room = {
   folder: string;
-  /** Where the program runs. It is empty and stays so. */
+  /** Where the program runs. For a reading it is empty and stays so. */
   work: string; home: string; config: string; temp: string; message: string;
   /** The opening text, if there is one of ours. */
   opening: string;
@@ -48,14 +49,18 @@ function closeToOthers(folder: string): void {
   if (!me || tool('icacls.exe', folder, '/inheritance:r', '/grant:r', `*${me}:(OI)(CI)F`)?.status !== 0) throw new Stop(`${folder} can't be closed to the other accounts of this computer`);
 }
 
-export function makeRoom(room: Room, message: string, opening: string | null = null): void {
-  if (kindOf(room.folder) !== 'absent') throw new Stop(`${room.folder} exists already. If no reading has begun there, take it away yourself and run setup again`);
+const ofReading = (room: Room, message: string, opening: string | null) => new Map<string, string | Buffer>([[room.message, message], ...(opening === null ? [] : [[room.opening, opening] as const])]);
+
+export const makeRoom = (room: Room, message: string, opening: string | null = null): void => { fillRoom(room, ofReading(room, message, opening)); };
+
+/** Makes the room with these files, each under its whole path. A room that isn't complete is taken away again. */
+export function fillRoom(room: Room, files: Map<string, string | Buffer>): void {
+  if (kindOf(room.folder) !== 'absent') throw new Stop(`${room.folder} exists already. If no session has begun there, take it away yourself and run setup again`);
   try {
     mkdirSync(room.folder, { recursive: true });
     closeToOthers(room.folder);
     for (const folder of [room.work, room.home, room.config, room.temp]) mkdirSync(folder);
-    writeFileSync(room.message, message);
-    if (opening !== null) writeFileSync(room.opening, opening);
+    for (const [path, content] of files) { if (path.startsWith(room.work + sep)) mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, content, { flag: 'wx' }); }
   } catch (error) {
     removeTree(room.folder);
     throw error;
@@ -72,15 +77,31 @@ export function everything(folder: string): { path: string; kind: Kind }[] {
   });
 }
 
-/** The room is exactly as setup made it. What it has to be follows from the authorization, so no list in the room can be changed with it. */
-export function expectUntouched(room: Room, message: string, opening: string | null = null): void {
+export const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
+
+export const expectUntouched = (room: Room, message: string, opening: string | null = null): void => { expectRoom(room, new Map([...ofReading(room, message, opening)].map(([path, content]) => [path, sha256(content)]))); };
+
+/** The room is exactly as setup made it. What it has to be follows from the authorization, so no list in the room can be changed with it. Each file is named by its whole path and has its hash. */
+export function expectRoom(room: Room, files: Map<string, string>): void {
   if (kindOf(room.folder) !== 'folder') throw new Stop('there is no room yet. Run setup first');
-  const files = new Map([[room.message, message], ...(opening === null ? [] : [[room.opening, opening] as const])]);
-  const wanted = new Map<string, string>([...[room.work, room.home, room.config, room.temp].map(path => [path, 'folder'] as const), ...[...files.keys()].map(path => [path, 'file'] as const)]);
+  const folders = new Set([room.work, room.home, room.config, room.temp]);
+  for (const path of files.keys()) for (let above = dirname(path); above !== room.folder; above = dirname(above)) folders.add(above);
+  const wanted = new Map<string, string>([...[...folders].map(path => [path, 'folder'] as const), ...[...files.keys()].map(path => [path, 'file'] as const)]);
   const there = everything(room.folder);
+  refuseLinks(there);
+  const wrong = [...there.filter(({ path, kind }) => wanted.get(path) !== kind).map(({ path }) => path), ...[...wanted.keys()].filter(path => !there.some(one => one.path === path))];
+  if (!wrong.length) for (const [path, hash] of files) if (sha256(readFileSync(path)) !== hash) wrong.push(path);
+  if (wrong.length) throw new Stop(`the room has changed since setup: ${[...new Set(wrong)].map(path => relative(room.folder, path)).join(', ')}`);
+}
+
+function refuseLinks(there: { path: string; kind: Kind }[]): void {
   const link = there.find(({ kind }) => kind === 'link');
   if (link) throw new Stop(`a link lies in the room: ${link.path}`);
-  const wrong = [...there.filter(({ path, kind }) => wanted.get(path) !== kind).map(({ path }) => path), ...[...wanted.keys()].filter(path => !there.some(one => one.path === path))];
-  if (!wrong.length) for (const [path, text] of files) if (!readFileSync(path).equals(Buffer.from(text))) wrong.push(path);
-  if (wrong.length) throw new Stop(`the room has changed since setup: ${[...new Set(wrong)].map(path => relative(room.folder, path)).join(', ')}`);
+}
+
+/** Every file below a folder with its hash, named from there with plain slashes. */
+export function hashesIn(folder: string): Record<string, string> {
+  const there = everything(folder);
+  refuseLinks([{ path: folder, kind: kindOf(folder) }, ...there]);
+  return Object.fromEntries(there.filter(({ kind }) => kind === 'file').map(({ path }) => [relative(folder, path).replaceAll(sep, '/'), sha256(readFileSync(path))] as const).sort(([one], [two]) => one < two ? -1 : 1));
 }

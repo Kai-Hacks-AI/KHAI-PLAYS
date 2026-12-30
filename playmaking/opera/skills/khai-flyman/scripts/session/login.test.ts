@@ -55,7 +55,7 @@ test('a broken, missing or billed login never takes the place of the good one', 
   for (const text of ['{', '{}', JSON.stringify({ claudeAiOauth: { accessToken: 'sk-ant-api03-x' } }), null]) {
     const one = stage(t);
     const { problem } = await lend(kind, one.store, one.room, one.rooms, async () => { if (text !== null) writeFileSync(one.lent, text); else rmSync(one.lent); });
-    assert.match(problem!, /khai login/);
+    assert.match(problem!, /khai-plays login/);
     assert.equal(readFileSync(one.kept, 'utf8'), inventedLogin());
     assert.equal(existsSync(one.lent), false);
   }
@@ -80,7 +80,7 @@ test('two sessions can\'t borrow at once, and a lock left behind is told', async
 test('no login, or one that is billed by use, starts nothing', async t => {
   const never = async () => assert.fail('it ran');
   const none = stage(t);
-  await assert.rejects(lend(kind, emptyFolder(t), none.room, none.rooms, never), stops(/khai login/));
+  await assert.rejects(lend(kind, emptyFolder(t), none.room, none.rooms, never), stops(/khai-plays login/));
   for (const [text, words] of [
     ['x', /can't be read/], ['null', /can't be read/], ['{"claudeAiOauth":{"accessToken":""}}', /can't be read/],
     [JSON.stringify({ claudeAiOauth: { ...JSON.parse(inventedLogin()).claudeAiOauth, accessToken: `sk-ant-api03-${'x'.repeat(40)}` } }), /billed/],

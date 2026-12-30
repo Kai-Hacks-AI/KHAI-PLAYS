@@ -24,7 +24,7 @@ function install(t: TestContext, { version = '2.1.351', answers = '2.1.351', siz
   writeFileSync(file, script + '#'.repeat(Math.max(0, size - script.length)), { mode: 0o755 });
   return { ...nothing, programs };
 }
-const windows = { skip: process.platform === 'win32' ? 'the real program is tried by: khai try' : false };
+const windows = { skip: process.platform === 'win32' ? 'the real program is tried by: khai-plays try' : false };
 
 test('T5: exactly the version of the authorization, and no placeholder', windows, t => {
   const adapter = claudeCode({ managed: [] });

@@ -5,34 +5,39 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { withLock } from '@kaihacksai/kaal-hosts';
+import { roleOf } from './accepted.ts';
 import type { Adapter } from './adapter.ts';
 import { EFFORTS, Stop, type Session } from './authorization.ts';
 import { claudeCode } from './claude-code.ts';
 import { codex } from './codex.ts';
-import { dryRun } from './dry-run.ts';
+import { dryRun, dryRunForWriting, NEUTRAL } from './dry-run.ts';
 import { refuseBilledKeys, storeOf } from './login.ts';
 import { homeOf, needNode24, readMachine, writeMachine, type Machine } from './machine.ts';
 import { asMessage } from './message.ts';
 import { refusePlace } from './room.ts';
 import { check, publish, setUp, start, type Stage } from './session.ts';
 import { tryOut } from './try-out.ts';
+import { checkWriting, giveBack, setUpWriting, startWriting } from './writing.ts';
+import { invented, tryWriting } from './writing-trial.ts';
 
-const HELP = `khai machine [--clone <folder>] [--rooms <folder>] [--programs <folder>]
+const HELP = `khai-plays machine [--clone <folder>] [--rooms <folder>] [--programs <folder>]
     where things lie on this computer, and what is missing
-khai try <program> <version>
-    tries a program with a stand-in for the model. No model is asked
-khai login <program>
-    logs in once, in the browser. The login is kept for readings only
-khai dry-run <program> <version> <model> <effort>
-    one neutral message through the real login, before a reading. It asks the model once, and it never counts
-khai session <unit> <authorization> check
-    the same trial with the message of this reading. No model is asked
-khai session <unit> <authorization> setup
-    makes the room
-khai session <unit> <authorization> start
-    the reading itself. It asks the model once, and it can't be done twice
-khai session <unit> <authorization> record <worktree>
-    puts the public page about the reading into a worktree
+khai-plays try <program> <version> [writing]
+    tries a program with a stand-in for the model, as for a reading or as for an author. No model is asked
+khai-plays login <program>
+    logs in once, in the browser. The login is kept for these sessions only
+khai-plays dry-run <program> <version> <model> <effort> [writing]
+    one neutral message through the real login, before a reading or a writing session. It asks the model once, and it never counts
+khai-plays session <unit> <authorization> check [--tale <folder>]
+    the same trial with the message of this session, and with its files if it writes. No model is asked
+khai-plays session <unit> <authorization> setup [--tale <folder>] [--reserve]
+    makes the room. The pages of a tale lie in no repository, so say where. The reserve is only for a writing session that failed for a technical reason
+khai-plays session <unit> <authorization> start
+    the session itself. It asks the model, and it can't be done twice
+khai-plays session <unit> <authorization> return [--seen <SHA-256>]
+    runs the format checks on what the author made. If they find something, exactly their output goes to the author, at most three times
+khai-plays session <unit> <authorization> record <worktree>
+    puts the public page about the session into a worktree
 
 <program> is claude-code or codex`;
 
@@ -67,7 +72,7 @@ function machine(words: string[]): boolean {
   for (const adapter of Object.values(adapters)) {
     const versions = adapter.installed(here);
     tell(versions.length > 0, `${adapter.name}: ${versions.join(', ')}`, `${adapter.name} is not in ${here.programs}`);
-    tell(existsSync(join(storeOf(home(), adapter.name), adapter.login.file)), `login for ${adapter.name}`, `a login for ${adapter.name}. Run: khai login ${adapter.name.toLowerCase().replaceAll(' ', '-')}`);
+    tell(existsSync(join(storeOf(home(), adapter.name), adapter.login.file)), `login for ${adapter.name}`, `a login for ${adapter.name}. Run: khai-plays login ${adapter.name.toLowerCase().replaceAll(' ', '-')}`);
   }
   return whole;
 }
@@ -87,7 +92,35 @@ async function login(adapter: Adapter): Promise<void> {
     if (status !== 0 || !existsSync(kept)) throw new Stop('the login wasn\'t finished');
     adapter.login.secrets(readFileSync(kept, 'utf8'));
   });
-  say('The login is there. It is lent to a room only while a reading runs.');
+  say('The login is there. It is lent to a room only while a session runs.');
+}
+
+type Asked = { unit: string; id: string; step: string; file: string; tale: string | null; seen: string | null; reserve: boolean };
+/** The words of a step, or null if one is missing or doesn't belong to it. */
+function sessionWords([unit, id, step, ...rest]: string[]): Asked | null {
+  const STEPS: Record<string, { file: boolean; more: string[] }> = { check: { file: false, more: ['--tale'] }, setup: { file: false, more: ['--tale', '--reserve'] }, start: { file: false, more: [] }, return: { file: false, more: ['--seen'] }, record: { file: true, more: [] } };
+  if (!Object.hasOwn(STEPS, step ?? '')) return null;
+  const { file, more } = STEPS[step];
+  const asked: Asked = { unit, id, step, file: '', tale: null, seen: null, reserve: false };
+  if (file && !(asked.file = rest.shift() ?? '')) return null;
+  while (rest.length) {
+    const word = rest.shift()!;
+    if (!more.includes(word)) return null;
+    if (word === '--reserve') { asked.reserve = true; continue; }
+    const value = rest.shift();
+    if (!value) return null;
+    asked[word === '--tale' ? 'tale' : 'seen'] = value;
+  }
+  return asked;
+}
+
+async function session({ unit, id, step, file, tale, seen, reserve }: Asked): Promise<unknown> {
+  const on = stage();
+  if (step === 'record') return publish(on, unit, id, file);
+  if (step === 'return') { await giveBack(on, unit, id, seen); return; }
+  if (roleOf({ clone: on.machine.clone, unit, id }) === 'writing') return step === 'check' ? checkWriting(on, unit, id, { tale }) : step === 'setup' ? setUpWriting(on, unit, id, { tale, reserve }) : startWriting(on, unit, id);
+  if (tale || reserve) throw new Stop('a reading has no tale, and its reserve needs a room that you have put aside yourself');
+  return step === 'check' ? check(on, unit, id) : step === 'setup' ? setUp(on, unit, id) : start(on, unit, id);
 }
 
 async function main([what, ...words]: string[]): Promise<number> {
@@ -95,26 +128,25 @@ async function main([what, ...words]: string[]): Promise<number> {
   const wrong = () => { console.error(HELP); return 2; };
   if (what === 'machine' && words.length % 2 === 0 && words.every((word, at) => at % 2 || ['--clone', '--rooms', '--programs'].includes(word))) { needNode24(process.versions.node); return machine(words) ? 0 : 1; }
   if (what === 'login' && words.length === 1 && adapterFor(words[0])) { needNode24(process.versions.node); await login(adapterFor(words[0])!); return 0; }
-  if (what === 'try' && words.length === 2 && adapterFor(words[0])) {
+  const forAuthor = words.at(-1) === 'writing';
+  const plain = forAuthor ? words.slice(0, -1) : words;
+  if (what === 'try' && plain.length === 2 && adapterFor(plain[0])) {
     needNode24(process.versions.node);
-    const adapter = adapterFor(words[0])!;
-    const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: words[1], minutes: 1, instructions: null, layout: 'texts', message: [] };
+    const adapter = adapterFor(plain[0])!;
+    const session: Session = { id: 'T1', model: adapter.trial.model, effort: 'medium', program: adapter.name, version: plain[1], minutes: 1, instructions: null, layout: 'texts', message: [] };
+    if (forAuthor) return await tryWriting(stage(), adapter, session, invented(NEUTRAL), say) ? 0 : 1;
     return await tryOut(stage(), adapter, session, asMessage('Læs teksten, og skriv, hvad du ser.\n\n# Et hus\n\nHuset er åbent til søndag. «Kom ind!»\n')) ? 0 : 1;
   }
-  if (what === 'dry-run' && words.length === 4 && adapterFor(words[0]) && EFFORTS.includes(words[3])) {
+  if (what === 'dry-run' && plain.length === 4 && adapterFor(plain[0]) && EFFORTS.includes(plain[3])) {
     needNode24(process.versions.node);
-    const [, version, model, effort] = words;
-    return await dryRun(stage(), adapterFor(words[0])!, { version, model, effort }) ? 0 : 1;
+    const [, version, model, effort] = plain;
+    return await (forAuthor ? dryRunForWriting : dryRun)(stage(), adapterFor(plain[0])!, { version, model, effort }) ? 0 : 1;
   }
   if (what === 'session') {
-    const [unit, id, step, ...more] = words;
-    if (more.length !== (step === 'record' ? 1 : 0)) return wrong();
-    const steps: Record<string, () => unknown> = {
-      check: () => check(stage(), unit, id), setup: () => setUp(stage(), unit, id), start: () => start(stage(), unit, id), record: () => publish(stage(), unit, id, more[0]),
-    };
-    if (!Object.hasOwn(steps, step ?? '')) return wrong();
+    const asked = sessionWords(words);
+    if (!asked) return wrong();
     needNode24(process.versions.node);
-    return await steps[step]() === false ? 1 : 0;
+    return await session(asked) === false ? 1 : 0;
   }
   return wrong();
 }

@@ -20,6 +20,9 @@ function open({ path, bytes }: AcceptedFile): { front: Record<string, unknown>; 
   return { front, body };
 }
 
+/** The first message to an author: the file as it stands, without its front matter. */
+export const firstMessage = (file: AcceptedFile): Message => asMessage(`${open(file).body}\n`);
+
 /** As long as the texts with which the readers were tested, of which the shortest had 51 words. */
 const LONG_ENOUGH = 50;
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
