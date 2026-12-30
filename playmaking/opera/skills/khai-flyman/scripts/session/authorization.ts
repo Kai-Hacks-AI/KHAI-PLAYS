@@ -5,7 +5,9 @@ import { parse } from 'yaml';
 export class Stop extends Error {}
 
 export type Listed = { path: string; sha256: string };
-export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[] };
+/** Answers of earlier sessions, by the number of their authorization, and the names under which a reader finds them. Which is which, only the hashes say. */
+export type Earlier = { of: string[]; under: string[] };
+export type Session = { id: string; model: string; effort: string; program: 'Claude Code' | 'Codex'; version: string; minutes: number; instructions: Listed | null; layout: 'texts' | 'passages'; message: Listed[]; answers?: Earlier | null };
 /** One text that an author is asked for, or a folder of them, which ends with a slash. `says` holds the technical lines whose value the Owner decides. */
 export type Made = { path: string; type: string; says: Record<string, string | null> };
 /** A session in which an author writes: the brief, everything else that lies in the folder, and the first message. */
@@ -105,7 +107,7 @@ function mayBeMade(path: string, unit: string, commission: string): boolean {
 }
 
 type Fields = (value: unknown, names: string[], where: string) => Record<string, unknown>;
-type Given = { one: Record<string, unknown>; unit: string; commission: string; reserve: 0 | 1; check(good: boolean, problem: string): void; fields: Fields; listed(value: unknown, where: string): Listed[] };
+type Given = { one: Record<string, unknown>; id: string; unit: string; commission: string; reserve: 0 | 1; check(good: boolean, problem: string): void; fields: Fields; listed(value: unknown, where: string): Listed[] };
 
 /** Everything that all roles have in common, and then what the one role asks for. */
 function readAll<S>(text: string, role: Role, own: (given: Given) => S): Common & { session: S & Pick<Session, 'id' | 'model' | 'effort' | 'program' | 'version' | 'minutes'> } {
@@ -148,7 +150,8 @@ function readAll<S>(text: string, role: Role, own: (given: Given) => S): Common 
   check(sessions.length === 1, `the authorization of a ${role} holds exactly one session`);
   const its = (sessions[0] as { role?: unknown } | undefined)?.role;
   if (its !== undefined && its !== role) throw new Stop([...problems, role === 'reading' ? 'the session: only the role reading is meant here' : `the session: this is no ${role}, its role is another one`].join('\n'));
-  const one = fields(sessions[0], SESSION[role], 'the session');
+  const more = role === 'reading' && sessions[0] !== null && typeof sessions[0] === 'object' && Object.hasOwn(sessions[0], 'answers') ? ['answers'] : [];
+  const one = fields(sessions[0], [...SESSION[role], ...more], 'the session');
   check(typeof one.id === 'string' && /^[A-Z]\d{1,2}$/.test(one.id), 'the session: id is no letter with a number');
   check(typeof one.model === 'string' && /^(claude-[a-z]+-\d+(-\d+)*|gpt-\d+(\.\d+)*(-[a-z]+)*)$/.test(one.model) && !one.model.endsWith('-latest'), 'the session: model has no exact version');
   check(EFFORTS.includes(one.effort as string), 'the session: effort is unknown');
@@ -158,7 +161,7 @@ function readAll<S>(text: string, role: Role, own: (given: Given) => S): Common 
   const reserve = fields(all.reserve, [role], 'reserve')[role];
   check(reserve === 0 || reserve === 1, `reserve: a ${role} has one in reserve or none`);
   check(all.ceiling === 1 + Number(reserve), `ceiling is not the ${role} and its reserve`);
-  const session = own({ one, unit: String(all.unit), commission: String(all.commission), reserve: Number(reserve) as 0 | 1, check, fields, listed });
+  const session = own({ one, id: String(all.id), unit: String(all.unit), commission: String(all.commission), reserve: Number(reserve) as 0 | 1, check, fields, listed });
 
   if (problems.length) throw new Stop(problems.join('\n'));
   return {
@@ -178,7 +181,20 @@ function openingIn(value: unknown, { unit, commission, check, fields }: Pick<Giv
   return { path: String(path), sha256: String(sha256) };
 }
 
-export const readAuthorization = (text: string): Authorization => readAll(text, 'reading', ({ one, unit, commission, check, fields, listed }) => {
+const MOST_ANSWERS = 4;
+function earlierIn(value: unknown, own: string, { check, fields }: Pick<Given, 'check' | 'fields'>): Earlier {
+  const { of, under } = fields(value, ['of', 'under'], 'answers');
+  const ids = Array.isArray(of) ? of : [];
+  const names = Array.isArray(under) ? under : [];
+  check(ids.length >= 1 && ids.length <= MOST_ANSWERS && ids.every(one => typeof one === 'string' && AUTHORIZATION_ID.test(one)), `answers: of names no authorization, or more than ${MOST_ANSWERS}`);
+  check(new Set(ids).size === ids.length, 'answers: of names one twice');
+  check(!ids.includes(own), 'answers: of names this one');
+  check(names.length === ids.length && new Set(names).size === names.length && names.every(name => typeof name === 'string' && name.trim() === name && name !== '' && !/[\r\n#]/.test(name)), 'answers: under has not one name for each, in one line and different from the others');
+  check(!names.some(name => /auth-\d/i.test(String(name))), 'answers: under gives away whose answer it is');
+  return { of: ids as string[], under: names as string[] };
+}
+
+export const readAuthorization = (text: string): Authorization => readAll(text, 'reading', ({ one, id, unit, commission, check, fields, listed }) => {
   check(Array.isArray(one.tools) && one.tools.length === 0, 'the session: a reading has no tool');
   check(one.layout === 'texts' || one.layout === 'passages', 'the session: layout is neither texts nor passages');
   const instructions = openingIn(one.instructions, { unit, commission, check, fields });
@@ -187,10 +203,12 @@ export const readAuthorization = (text: string): Authorization => readAll(text, 
   const kinds = message.map(({ path }) => kindOf(path, unit, commission));
   message.forEach(({ path }, at) => { check(kinds[at] !== null, `${path} must not reach this reader`); });
   check(kinds.filter(kind => kind === 'question').length === 1, 'the message needs exactly one question, a file reading-<name>.md of this commission');
-  check(kinds.includes('text'), 'the message holds no text');
+  const answers = one.answers === undefined ? null : earlierIn(one.answers, id, { check, fields });
+  check(kinds.includes('text') || answers !== null, 'the message holds no text');
+  check(answers === null || one.layout === 'texts', "answers can't be cut into passages");
   check(one.layout !== 'passages' || kinds[0] === 'question', 'before passages the question has to stand first');
   check(kinds[0] === 'question' || kinds.at(-1) === 'question', 'the question has to stand first or last');
-  return { instructions, layout: one.layout as Session['layout'], message };
+  return { instructions, layout: one.layout as Session['layout'], message, answers };
 });
 
 export const readWriting = (text: string): WritingAuthorization => readAll(text, 'writing', ({ one, unit, commission, reserve, check, fields, listed }) => {

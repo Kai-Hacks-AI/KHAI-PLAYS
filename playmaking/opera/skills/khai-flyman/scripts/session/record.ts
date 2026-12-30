@@ -55,7 +55,7 @@ export function lookThrough(text: string, secrets: string[]): void {
 }
 
 export function recordOf(accepted: Accepted, message: Message, reading: Reading): { path: string; text: string } {
-  const { authorization: { id, pin, harness, session }, acceptedIn, path, files, opening } = accepted;
+  const { authorization: { id, pin, harness, session }, acceptedIn, path, files, opening, answers = [] } = accepted;
   const { began, milliseconds, end, exitCode, ran, answer, said, secrets } = reading;
   const answered = end === 'answered';
   if (answered && !(began && exitCode === 0 && ran && !differences(accepted, ran).length && said?.length && answer?.toString('utf8').trim())) {
@@ -94,7 +94,11 @@ Before the message stood ${opening ? `our opening text ${code(opening.path)}, SH
 One message of ${message.characters} characters, SHA-256 ${code(message.sha256)}, ${session.layout === 'passages' ? 'in passages from these files. They were numbered and stood in another order' : 'from these files in this order'}:
 
 ${table(['File', 'SHA-256'], files.map(file => [code(file.path), code(file.sha256)]))}
+${answers.length ? `
+And the answers of earlier sessions, in the order of their hashes, under the names ${answers.map(({ under }) => JSON.stringify(under)).join(', ')}. The reader wasn't told whose they are:
 
+${table(['Authorization', 'SHA-256 of the answer'], answers.map(one => [code(one.id), code(one.sha256)]))}
+` : ''}
 ## What stays private
 
 Neither the answer nor anything else that was said stands here. While they exist, they can be recognized by this:

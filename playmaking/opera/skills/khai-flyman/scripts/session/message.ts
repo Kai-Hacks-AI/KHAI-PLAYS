@@ -68,10 +68,15 @@ export function passagesOf(body: string, language: string): string[] {
  * The question arrives without a heading. Each text stands under its title, followed by its voice if it has one, as the author wrote them.
  * The rest of the front matter stays out, because it tells the reader how our folders are built.
  */
-export function layOut({ commissionFolder, files, opening, authorization }: Pick<Accepted, 'commissionFolder' | 'files'> & Partial<Pick<Accepted, 'opening'>> & { authorization?: { id: string; session: Pick<Session, 'layout'> } }): Message {
+export function layOut({ commissionFolder, files, opening, authorization, answers = [] }: Pick<Accepted, 'commissionFolder' | 'files' | 'answers'> & Partial<Pick<Accepted, 'opening'>> & { authorization?: { id: string; session: Pick<Session, 'layout'> } }): Message {
   const before = opening ? open(opening).body : null;
   if (authorization?.session.layout === 'passages') return asMessage(inPassages(files, authorization.id), before);
-  return asMessage(asTexts(files, `${commissionFolder}/reading-`), before);
+  const asks = `${commissionFolder}/reading-`;
+  if (!answers.length) return asMessage(asTexts(files, asks), before);
+  // The question stands first or last, and the answers beside it.
+  const given = `${answers.map(({ under, text }) => `# ${under}\n\n${text.trim()}`).join('\n\n')}\n`;
+  const last = files.length > 0 && files.at(-1)!.path.startsWith(asks) ? files.length - 1 : files.length;
+  return asMessage([files.slice(0, last), null, files.slice(last)].flatMap(part => part === null ? [given] : part.length ? [asTexts(part, asks)] : []).join('\n'), before);
 }
 
 /** One text under the other. Only the page that begins with `asks` stands without its title. */

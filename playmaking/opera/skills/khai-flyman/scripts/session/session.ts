@@ -1,14 +1,14 @@
 // One reading from the accepted yes to its public page. The rules stand here once, for every program.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { findAccepted, type Accepted } from './accepted.ts';
+import { findAccepted, type Accepted, type EarlierAnswer } from './accepted.ts';
 import type { Adapter } from './adapter.ts';
 import { AUTHORIZATION_ID, isUnit, Stop, type Session } from './authorization.ts';
 import { filesWith, lend, refuseBilledKeys, storeOf } from './login.ts';
 import type { Environment, Machine } from './machine.ts';
 import { layOut, type Message } from './message.ts';
 import { differences, recordOf, type End, type Reading } from './record.ts';
-import { everything, expectUntouched, makeRoom, refusePlace, roomOf, type Room } from './room.ts';
+import { everything, expectUntouched, makeRoom, refusePlace, roomOf, sha256, type Room } from './room.ts';
 import { fewVariables, run } from './run.ts';
 import { apart, type Sent } from './sent.ts';
 import { expectation, tryOut } from './try-out.ts';
@@ -36,11 +36,33 @@ export function roomFor({ machine }: Stage, unit: string, id: string, more = '')
   return roomOf(machine.rooms, `${unit.replaceAll('/', '-')}-${id}${more}`);
 }
 
+/**
+ * The answers of earlier sessions of this commission, from their rooms. Each has to be the one that its record names, and its session has to count.
+ * They come in the order of their hashes, so nobody chooses it, and neither the reader nor whoever starts the reading is told which is which.
+ */
+function earlierAnswers(stage: Stage, { authorization: { unit, session: { answers } }, commissionFolder }: Accepted): EarlierAnswer[] {
+  if (!answers) return [];
+  const found = answers.of.map(id => {
+    const room = roomFor(stage, unit, id);
+    const record = join(room.record, commissionFolder, 'authorizations', `${id}-record.md`);
+    if (!existsSync(record)) throw new Stop(`${id} has no answer here. Its session has to be over, on this computer`);
+    const page = readFileSync(record, 'utf8');
+    if (!/^It answered\.$/m.test(page) || !existsSync(room.answer)) throw new Stop(`${id} doesn't count, so nobody reads its answer`);
+    const bytes = readFileSync(room.answer);
+    const hash = sha256(bytes);
+    if (!page.includes(`| The answer | \`${hash}\` |`)) throw new Stop(`the answer of ${id} has changed since its record was written`);
+    return { id, sha256: hash, text: bytes.toString('utf8') };
+  }).sort((one, other) => one.sha256 < other.sha256 ? -1 : 1);
+  if (new Set(found.map(one => one.sha256)).size < found.length) throw new Stop('two of the sessions gave the same answer, so there is nothing to compare');
+  return found.map((one, at) => ({ ...one, under: answers.under[at] }));
+}
+
 /** Everything that has to be clear before a room is made, and again before the program starts. */
 function prepare(stage: Stage, unit: string, id: string) {
   const room = roomFor(stage, unit, id);
   refusePlace(room.folder, stage.profile);
-  const accepted = findAccepted({ clone: stage.machine.clone, unit, id, ...(stage.runner ? { runner: stage.runner } : {}) });
+  const found = findAccepted({ clone: stage.machine.clone, unit, id, ...(stage.runner ? { runner: stage.runner } : {}) });
+  const accepted: Accepted = { ...found, answers: earlierAnswers(stage, found) };
   const { session } = accepted.authorization;
   const adapter = stage.adapters[session.program];
   if (!adapter) throw new Stop(`this runner can't start ${session.program} yet`);
@@ -55,6 +77,7 @@ function show(stage: Stage, { authorization: { id, session }, files, opening }: 
   stage.say(`Before it stands ${opening ? `our text ${opening.path}, in place of the program's own words` : "what the program says by itself"}`);
   stage.say(`One message of ${message.characters} characters, ${session.layout === 'passages' ? 'in numbered passages from these files' : 'from these files in this order'}:`);
   for (const { path } of files) stage.say(`  ${path}`);
+  if (session.answers) stage.say(`And the answers of ${session.answers.of.join(', ')}, under other names and in an order that nobody chose`);
 }
 
 export function setUp(stage: Stage, unit: string, id: string): void {

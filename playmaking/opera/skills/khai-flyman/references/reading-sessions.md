@@ -106,9 +106,25 @@ cost_ceiling: null
 - **An opening text stands in place of the program’s own words.** It is a file `<name>-opening.md` of the same commission, and the Owner has accepted its wording. Without its front matter it is what the model hears before the message. The program still adds one line about itself and a note on the day and the surroundings, which it can’t leave out.
 - **`layout: texts` is for a reader who meets a whole work.** The texts arrive one after the other and unbroken.
 - **`layout: passages` is for a reader who checks a language,** in the form in which such readers were tested. The runner cuts the texts at their sentences into numbered passages of at least 50 words, except where a section is shorter, and puts them in an order that comes from the authorization. Headings are left out. The question stands first and names the number of passages in its first line. If the number isn’t right, the runner stops and says the right one.
+- **Answers of earlier sessions** can reach a reader without passing through the repository. See below.
 - **An authorization that was changed after it was accepted no longer counts.** A new one replaces it.
 - **Claude Code takes some signs for more than text.** After an `@` it would open the file of that name and send it along, although the reader has no tool. So a message with an `@`, one that begins with `/`, and one with the word *ultrathink* are refused.
 - **Claude Code brings Skills of its own.** They are switched off. Two stay, for its own care, and a reader has no tool to open them, so not even their names reach the model. If any other Skill is there, or if the program doesn’t say which it has, the reading doesn’t count, and the public page names the Skill.
+
+## Answers of earlier sessions
+
+A reader can compare what others have answered, without being told who they were. Beside `layout: texts` the session then has:
+
+```yaml
+    answers:
+      of: [auth-012, auth-014]
+      under: ["The first", "The second"]
+```
+
+- **They come from the rooms of this computer.** Each session has to be a reading of the same commission, over, and one that counts. Its answer has to have the hash that its record names. Until then `check` and `setup` say what is missing.
+- **They stand under the names of the authorization, in the order of their hashes.** So nobody chooses the order, and neither the reader nor whoever starts the reading is told which is which. The record names the hash of each, and with it anybody can tell afterwards.
+- **They stand beside the question,** after the other texts if the question comes last. A reading may also have no text but them.
+- **Nothing of them becomes public.** The runner can’t see whether an answer gives away by its own words where it comes from. Who writes the question has to think of that.
 
 ## What decides whether a reading counts
 
