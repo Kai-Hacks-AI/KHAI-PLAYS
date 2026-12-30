@@ -1,6 +1,6 @@
 # An author rewrites a text that is there already
 
-*company/124, second part, for the Impresario and the Owner. State of 30 December 2026, @T@ Copenhagen. Not raised. No session starts with it. [The first part, a play in turns](8-a-play-in-turns.md). How it is run stands in the Skill's own page, `references/writing-sessions.md`.*
+*company/124, second part, for the Impresario and the Owner. State of 30 December 2026, 13:57 Copenhagen. Not raised. No session starts with it. [The first part, a play in turns](8-a-play-in-turns.md). How it is run stands in the Skill's own page, `references/writing-sessions.md`.*
 
 **An author can now be given a finished file and write it anew.** Until now the runner refused: an author made new texts only, and a changed file ended the session.
 
@@ -54,7 +54,7 @@
 
 ## Checked
 
-- **The tests:** @N@ The new ones were written first. The type check and the delivery check pass.
+- **The tests:** 302, of which 299 pass and 3 are for Windows only. The new ones were written first. The type check and the delivery check pass.
 - **With small programs in place of the model and of the Skill.** The real Claude Code wasn't tried again: it gets the same tools, room and messages as in every writing session.
 
 **Not checked:** Windows, and a real login. No model was asked.

@@ -13,7 +13,7 @@
 
 ## For the Owner
 
-**You said yes on 30 December to preparing the first session, Bare, of all five.** You get each as you got the Propsmaster's: the material, the letter, the fingerprint of the key and an authorization. Each session keeps a yes of its own.
+**You said yes on 30 December to preparing the first session, Bare, of all five.** You get each as you got the Propsmaster's: the material, the letter, the fingerprint of the key and an authorization. Each session keeps a yes of its own. **[Here they are.](first-sessions/README.md)**
 
 ## What is the same in all of them
 
