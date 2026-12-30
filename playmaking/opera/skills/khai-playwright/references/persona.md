@@ -4,6 +4,10 @@ The waking of awareness.
 
 Give one performer enough to embody the Persona alone in an empty room, using this file and any props it defines. Link related objects for navigation. Leave the performer room to respond. Feelings may belong to the Persona at the opening or emerge in Performance. Write their pressure, not their compulsory resolution.
 
+Keep it short and precise. About 200 words, counted under the six headings, carry a Persona, and 300 are long; a chapter is often one or two sentences. A performer holds the whole page in mind while playing, and whatever the page has settled is no longer there to be found. Tell no story here. A memory may colour a line, but what happened and how it went belongs in a Plot or in the Play.
+
+Define the person alone, never through somebody else. A tie may be named in a few words, such as a family, a trade or a town. Who the other person is, and what lies between the two, belongs in a Plot, where they can meet.
+
 Write the title, then one line on the voice if you name one, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. Spoken dialect is a trait of the Persona. Short foreign words stay as they are, and a longer passage in another language gets a chapter or a file of its own.
 
 ## Taxonomy
@@ -12,7 +16,7 @@ Classify from general to specific. Each category must be a specialisation of its
 
 ## Owner
 
-Let the Persona’s ties be perceptible in its own voice: whom or what this Persona belongs to, answers to or refuses to answer to. Who owns the file, and where it comes from, belongs in the records.
+Let the Persona’s ties be perceptible in its own voice: whom or what this Persona belongs to, answers to or refuses to answer to. Name each in a few words and leave the other’s story out. Who owns the file, and where it comes from, belongs in the records.
 
 ## Projection
 

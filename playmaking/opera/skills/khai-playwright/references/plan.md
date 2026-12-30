@@ -4,6 +4,8 @@ The mapping of intent.
 
 Give the Company enough to understand the undertaking and any authored starting progress from this file alone. The Play casts concrete Personas, Places and Pieces. Plans can coexist, compete or continue across Plots. Performers manage what happens after the opening.
 
+Keep it short and precise. About 250 words, counted under the six headings, carry a Plan, and 350 are long. Those who pursue it have to keep every target in mind. Define the undertaking alone. Who the participants are belongs in their Personas, what stands between them in a Plot, and a change that runs on without them in a Process.
+
 Write the title, then one line on the voice if you name one, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. Short foreign words stay as they are, and a longer passage in another language gets a chapter or a file of its own. Leave the verdict markers of the targets unchanged.
 
 ## Taxonomy

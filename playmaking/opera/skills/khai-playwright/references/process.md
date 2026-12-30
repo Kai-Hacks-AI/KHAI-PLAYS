@@ -6,6 +6,8 @@ Define a change and the forces that shape it. Give the Company enough to recogni
 
 Link related objects for navigation. The casting supplies the concrete conditions and establishes the state and any effects already present at the opening. Performers carry these forward across Plots and Scenes. A Process may begin before the Play or remain active after it ends. The authored Process remains the account of how the change works.
 
+Keep it short and precise. About 200 words, counted under the six headings, carry a Process, and 300 are long. The Company carries the change along while it plays something else. Define the change alone. Whom it strikes and what they make of it belongs in a Plot, where it happens in a Place, and what somebody undertakes against it in a Plan.
+
 Write the title, then one line on the voice if you name one, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs.
 
 ## Taxonomy

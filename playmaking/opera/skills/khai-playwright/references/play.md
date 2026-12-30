@@ -4,6 +4,8 @@ The staging of tales.
 
 Bring independently defined material into one telling. Establish what the performers inherit and leave what follows in their hands.
 
+Keep it short and precise. About 800 words, counted under the six headings, carry a Play with a full Company, a small one needs far fewer, and 1,200 are long. The Play links, casts and sets the opening, and the Company has to see the whole at a glance. It repeats nothing that a linked file already says: who somebody is belongs in the Persona, and what a situation holds in the Plot. Say only what this telling adds. It stands alone in this sense, that a reader who follows no link still knows what is brought together and what is at stake.
+
 Write the title, then one line on the voice if you name one, then these chapters in this order under their English headings. Keep the body plain prose without HTML, and place any link around words the sentence already needs. A Play may select another Play without acquiring its ownership or prescribing its enactment. Whether and how that Play enters the telling remains an artistic choice.
 
 ## Estate

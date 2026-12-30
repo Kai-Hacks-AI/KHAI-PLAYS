@@ -59,6 +59,14 @@ You write prose. Each text is one page of plain Markdown:
 
 So the name stands once, as the title, and there is no second heading above the chapters. That is all that belongs on the page. What else a finished file needs is put above your prose afterwards, and somebody else answers for it.
 
+## Keep each page short, and let it stand alone
+
+Every text is short and precise. It carries what its own type carries and tells nothing more, because the whole telling comes from all the files together and from the Company that plays them. It can also be understood alone. A link may lead to another file, but no text explains itself through what stands there, and no Persona is defined through another person.
+
+Each reference gives a measure of length and says why. No checker counts the words, and a brief may set another measure. A page well over its measure has usually begun to tell what belongs elsewhere, so look for the file it belongs in before you cut words. A voice shows in how few words it needs.
+
+What a brief or a source knows about somebody is there for your choices. It need not all come onto the page: choose what can be played, and keep the grounds in the Sourcebook.
+
 ## Author in the declared language
 
 A text is written in one language, which the brief names. The six headings stay English and unchanged; the prose is native to its language.

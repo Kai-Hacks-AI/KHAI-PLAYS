@@ -800,3 +800,15 @@ test('what an author reads speaks of prose and of no technical line', () => {
   for (const path of pages) assert.doesNotMatch(page(path), /front.matter|YAML|metadata|BCP 47|\bguid\b|`(?:owner|uses|lenders|language|sections|voice|kind|source|titles)\b|check-object|npm |\.ts\b/iu, path);
   assert.match(page('SKILL.md'), /\[Delivering the files\]\(delivering\.md\)/u);
 });
+
+test('every type tells its author how long it is, that it stands alone, and where the rest belongs', () => {
+  for (const type of ['persona', 'position', 'place', 'piece', 'process', 'plot', 'plan', 'pitch', 'play']) {
+    const intro = readFileSync(new URL('../references/' + type + '.md', import.meta.url), 'utf8').split('\n## ')[0];
+    const measure = intro.match(/Keep it short and precise\. About ([\d,]+) words, counted under the six headings, carry a (\w+).*? ([\d,]+) are long/u);
+    assert.ok(measure, type);
+    assert.equal(measure[2].toLowerCase(), type);
+    assert.ok(Number(measure[1].replace(',', '')) < Number(measure[3].replace(',', '')), type);
+    assert.match(intro, /\balone\b/u, type);
+    assert.match(intro, /belongs? in/u, type);
+  }
+});

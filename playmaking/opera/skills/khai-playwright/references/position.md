@@ -6,6 +6,8 @@ Define the standing that can be held, apart from the identity of its holder. Any
 
 Link related objects for navigation. The casting establishes the opening holders or vacancy, the concrete remit and any counterparts or conditions that matter. Performers carry forward changes in holding and their consequences during Performance. The authored Position continues to define the same standing.
 
+Keep it short and precise. About 200 words, counted under the six headings, carry a Position, and 300 are long. Whoever takes it on has to know at any moment what it grants, asks and costs. Define the standing alone. Who holds it belongs in a Persona and in the casting, what a holder has set out to do in a Plan, and what happens between holders in a Plot.
+
 Write the title, then one line on the voice if you name one, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. Standing does not imply linguistic competence or cultural belonging.
 
 ## Taxonomy
