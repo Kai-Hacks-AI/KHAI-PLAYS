@@ -14,7 +14,7 @@ The Company. Plays were getting up on their feet long before getting them there 
 
 ## Has
 
-Something written that never yet had to stand up: a whole Play, or a single Position that nobody has held yet. People to try it with, who bring what the page didn't know about. The place out front, where it can all be seen at once. And the word "again".
+Something written that never yet had to stand up: a whole Play, or a single Position that nobody has held. People to try it with, who bring what the page didn't know about. The place out front, where it can all be seen at once. And the word "again".
 
 ## Obligations
 
