@@ -781,6 +781,76 @@ function checkPost(route, paths) {
   return 'Post';
 }
 
+// A seat in a cloud session may push only to a branch of its own, and each session has another one. It sends by pull
+// request into the letter queue or the engagement queue, from any branch of this repository, and the pull request lands
+// by itself when this check passes (.github/workflows/sending.yml). The rules are those of a direct push. Nothing else gets
+// in, and one pull request speaks for one seat.
+const sendingRoute = `A seat that can push only to a branch of its own sends by pull request: new letters into ${postQueue}, or new lines at the end of files in ${engagementQueue}, from one seat, and nothing else.`;
+
+function checkSent(route, paths) {
+  const { to, sameRepository, baseFiles, mergeFiles } = route;
+  if (!sameRepository) reject(`Only a branch of this repository sends into ${to}.`, sendingRoute);
+  if (!paths.length) reject(`There is nothing new for ${to}.`, 'Close the pull request.');
+  const own = to === postQueue ? isPostPath : isEngagementPath;
+  const foreign = paths.find(path => !own(path));
+  if (foreign) reject(`${JSON.stringify(foreign)} is no ${to === postQueue ? 'letter' : 'engagement'}, and nothing else gets into ${to}.`, sendingRoute);
+  const bytes = path => {
+    const entry = mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '')) reject(`${JSON.stringify(path)} is not a plain file.`, sendingRoute);
+    return blob(oid(entry));
+  };
+  if (to === postQueue) {
+    const changed = paths.find(path => baseFiles.has(path));
+    if (changed) reject(`The letter ${JSON.stringify(changed)} is already in ${postQueue}, and a pull request only brings new ones.`, 'A letter that was sent stays as it is. Write a new one with "Replaces:".');
+    const senders = new Set();
+    const fresh = new Map();
+    for (const path of paths) {
+      const text = bytes(path);
+      const problem = letterProblem(path, text, other => mergeFiles.has(other));
+      if (problem) reject(`The letter ${JSON.stringify(path)} can't be sent. ${problem}`, 'Repair it on your branch and push again.');
+      senders.add(letterAt(path).sender);
+      fresh.set(letterAt(path).name, readLetter(text.toString()).refers);
+    }
+    if (senders.size > 1) reject(`One pull request sends for one seat, and these letters are from ${[...senders].join(' and ')}.`, 'Send each seat\'s letters in a pull request of their own.');
+    for (let before = Infinity; fresh.size && fresh.size < before;) {
+      before = fresh.size;
+      for (const [name, refers] of fresh) if (!refers.some(refer => fresh.has(refer.name))) fresh.delete(name);
+    }
+    if (fresh.size) reject(`These letters refer to each other in a circle: ${[...fresh.keys()].join(', ')}.`, 'An answer names the earlier letter.');
+    return 'Sending';
+  }
+  const rules = createRequire(import.meta.url)('./queue/engagements.ts');
+  const { Refused } = createRequire(import.meta.url)('./queue/envelope.ts');
+  const pages = filesAt(requiredDefaultTip(route));
+  const known = ({ scope, role }) => scope === 'company' ? Object.hasOwn(seats, role) || pages.has(`company/${role}.md`) : true;
+  const writers = new Set();
+  const ids = new Map();
+  try {
+    for (const [path] of mergeFiles) {
+      if (!isEngagementPath(path) || paths.includes(path)) continue;
+      for (const { id } of rules.readFile(path, blob(oid(mergeFiles.get(path))))) ids.set(id, path);
+    }
+    for (const path of paths) {
+      const now = bytes(path);
+      const lines = rules.expectFile(path, now, known);
+      const was = baseFiles.has(path) ? blob(oid(baseFiles.get(path))) : undefined;
+      if (was) rules.expectGrowth(path, was, now);
+      const before = new Set(was ? rules.readFile(path, was).map(({ id }) => id) : []);
+      for (const line of lines) {
+        const elsewhere = ids.get(line.id);
+        if (elsewhere && elsewhere !== path) throw new Refused(`Line ${line.number}: the identity ${line.id} stands already in ${elsewhere}.`, path);
+        ids.set(line.id, path);
+        if (!before.has(line.id)) writers.add(line.by);
+      }
+    }
+  } catch (error) {
+    if (error?.constructor?.name !== 'Refused') throw error;
+    reject(`${JSON.stringify(error.path)} can't be sent. ${error.message}`, `Put it right on your branch. \`node delivery/engagements.ts check <file>\` says the same before the push.`);
+  }
+  if (writers.size > 1) reject(`One pull request writes for one seat, and these lines are by ${[...writers].join(' and ')}.`, 'Send each seat\'s lines in a pull request of their own.');
+  return 'Sending';
+}
+
 function checkItems(route, paths) {
   const records = openQueue(route, paths, { queue: itemQueue, one: 'record', own: isItemPath, way: itemRoute,
     correction: 'A record that has arrived stays as it is. What happens next is the next record.' });
@@ -1968,7 +2038,8 @@ function judgeRoute(route, paths, retirementPaths) {
   refuseOldCollector(to);
   if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
   if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
-  if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a letter to ${postQueue} and a record to ${itemQueue}. There are no other queues.`);
+  if (to === postQueue || to === engagementQueue) return checkSent(route, paths);
+  if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a record to ${itemQueue} directly. Only letters and lines of ${engagementQueue} may also come by pull request.`);
   if (from === postQueue) return checkPost(route, paths);
   if (from === itemQueue) return checkItems(route, paths);
   if (from === engagementQueue) reject(`${engagementQueue} never lands.`, engagementRoute);
