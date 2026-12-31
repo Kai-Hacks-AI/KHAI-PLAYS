@@ -536,7 +536,7 @@ const postDirectory = 'company/post';
 export const seats = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
-  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing',
+  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager',
 };
 const seatSlugs = Object.keys(seats).join('|');
 const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
