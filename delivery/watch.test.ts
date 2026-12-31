@@ -76,13 +76,17 @@ test('the watch says nothing until a letter arrives, then names it and, with --o
   assert.ok(!asked.some(url => url.includes('/git/trees/other')), 'it never looks into another seat\'s folder');
 });
 
-test('a name that is no seat is refused', async () => {
-  const child = spawn(process.execPath, [join(here, 'watch.ts'), 'colombina', '--once', '--repo', 'kai/plays'], { env: { ...process.env, MAILBOX_API: 'http://127.0.0.1:9' } });
-  let stderr = '';
-  child.stderr.on('data', chunk => { stderr += chunk; });
-  const code = await new Promise<number | null>(done => child.on('close', done));
-  assert.equal(code, 2);
-  assert.match(stderr, /no seat "colombina"/);
+test('a name that is no seat is refused before it goes into a path, also outside a clone', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'mailbox-watch-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const name of ['colombina', '../critic']) {
+    const child = spawn(process.execPath, [join(here, 'watch.ts'), name, '--once', '--repo', 'kai/plays'], { cwd: dir, env: { ...process.env, MAILBOX_API: 'http://127.0.0.1:9' } });
+    let stderr = '';
+    child.stderr.on('data', chunk => { stderr += chunk; });
+    const code = await new Promise<number | null>(done => child.on('close', done));
+    assert.equal(code, 2);
+    assert.match(stderr, new RegExp(`no seat ${JSON.stringify(name).replace(/[.]/g, '\\.')}`));
+  }
 });
 
 test('a watch stopped while a letter arrives names that letter at once when it is started again', async t => {

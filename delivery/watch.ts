@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
+import { seats } from './queue/envelope.ts';
 import { watchMailbox, type Api } from './queue/mailbox.ts';
 
 const usage = `usage: node delivery/watch.ts <seat> [--every <seconds>] [--once] [--since <yyyy-mm-dd>] [--state <file>] [--repo <owner>/<repo>]
@@ -50,6 +51,8 @@ async function main(): Promise<void> {
   const every = Number(v.every ?? 300);
   if (positionals.length !== 1 || !(every > 0)) throw new Error(usage);
   const seat = positionals[0];
+  // Checked before the name goes into the path of the record.
+  if (!Object.hasOwn(seats, seat)) throw new Error(`There is no seat ${JSON.stringify(seat)}. A mailbox belongs to a seat: ${Object.keys(seats).join(', ')}.`);
   const record = v.state ?? recordInClone(seat);
   const seen = readRecord(record);
   const repo = v.repo ?? repositoryOfClone();
