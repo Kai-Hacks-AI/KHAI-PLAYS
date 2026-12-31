@@ -69,7 +69,13 @@ New and changed unit digests must be regular blobs of at most 1 MiB. Use UTF-8 S
 
 Every Solution route checks added and changed paths and their directory prefixes against the proposed merge tree. For Sync, this applies to in-unit changes relative to the Rehearsal tip. The collision key is NFC → lower → upper → lower → NFC, using JavaScript case conversion. Distinct spellings that produce the same key cause a refusal naming both paths. Names that differ only by `ß` and `SS`, or `ı` and `i`, collide by design. A case-only rename leaves a single spelling and follows the ordinary preservation rules for deleting the old path.
 
-**One active Opening.** Keep at most one Opening open at a time. Rigging and commission registration PRs have their own routes. The strict up-to-date rule applies to the Opening.
+**From writing to Opening.**
+
+1. **The Casting is open.** The Writing Wing writes, the Preview Panel plays and brings findings, and the writer answers them. That goes round until nothing is left to change. Then the Intendant reviews, the Owner approves, and it lands in the Rehearsal.
+2. **The Opening is raised early, as a draft.** The Generalprobe plays exactly this text, driven by the Stage Manager. Then the Critic reads exactly this text. Then the Rehearsal is closed, the Owner approves, and it opens.
+3. **From the Generalprobe on, the text is fixed.** If it doesn't hold, it goes back to a new Casting, through the preview again.
+
+**One active Opening.** Keep at most one ready (non-draft) Opening open at a time. Draft Openings do not count against this limit, and ready Openings still land one after another. Rigging and commission registration PRs have their own routes. The strict up-to-date rule applies to the Opening.
 
 GitHub is configured to delete merged PR head branches. The Workshop head should be deleted after Casting and the Rehearsal after Opening. For the next commission, register a fresh Rehearsal and establish it at the current default branch tip.
 
