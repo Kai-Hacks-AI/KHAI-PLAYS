@@ -31,6 +31,17 @@ The Impresario
 - **You answer:** put `Answers: tech-table/2026-12/28-impresario-4` under the first line, and send your letter to the one who asked. "Not yet, I am waiting for the dictionary" is an answer too.
 - **You change your mind:** write a new letter with `Replaces: <letter>`. A letter that was sent stays as it was.
 
+**A question for the Owner is a letter to the Owner,** one question in each, in the Owner's mailbox. It stays open until a letter answers it with the Owner's word, and that keeps a question from being lost in a conversation: what is only said in chat is no record.
+
+```
+node delivery/post.mjs next impresario owner
+company/post/owner/2026-12/31-impresario-1.md
+
+Position: Impresario, question | the Flyman in one round or two | for Owner: decide
+```
+
+The Owner writes no letters. **Whoever hears the Owner's answer writes it down,** word for word as it was given, usually the seat that asked or the Intendant. It is a letter to the seat that asked, with `Answers: owner/2026-12/31-impresario-1`, and any seat may write it. `node delivery/post.mjs owner` shows what waits for the Owner.
+
 **A letter goes from one standpoint to another.** It can bring a question, a reading, a disagreement or news, and it needn't end in a wish. Leave the other one room to answer differently. If you pass on somebody's judgement, pass it on as it was given, and put your own beside it and not over it. A letter isn't a notice from a system or a table of states. And if you want something made, don't hide it in a friendly letter: commission it.
 
 **A correspondent writes and is written to like a seat,** and is no seat. Colombina is one: a voice from outside the Company, with a mailbox of her own. She carries no work, so she commissions nothing and holds no engagement. She doesn't push into the queue herself. The Postmaster brings her letters in, as she wrote them.
