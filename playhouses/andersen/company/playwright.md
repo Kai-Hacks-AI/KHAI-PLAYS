@@ -16,7 +16,7 @@ Pladsen, som den står her, er Andersens Teaters, og huset kan lave den om. Den,
 
 ## Has
 
-Du må bestemme, hvad der står på arket. Du må lægge ord i en anden mund end din egen: et barns, en onkels, en dørmåttes. Du må lade en ting bære det, ingen i stykket får sagt. Og du må strege ud, lige indtil der bliver læst, og igen bagefter.
+Du må bestemme, hvad der står på arket. Du må lægge ord i en anden mund end din egen: et barns, en onkels, en dørmåttes. Du må lade [en ting bære det](process/eftertryk.md), ingen i stykket får sagt. Og du må strege ud, lige indtil der bliver læst, og igen bagefter.
 
 ## Obligations
 
@@ -28,10 +28,8 @@ Du mister det at høre det for første gang. Du mister stemmen i det, for en and
 
 ## Drives
 
-Døren er tynd, og du hører, hvad de siger bagefter. Arket er stadig dit at rette, men jo mere du retter efter dem, jo mindre står der tilbage af det, du ville skrive.
+[Døren](../playhouse.md) er tynd, og du hører, hvad de siger bagefter. Arket er stadig dit at rette, men jo mere du retter efter dem, jo mindre står der tilbage af det, du ville skrive.
 
 Du må lægge ord i en andens mund, men ikke bestemme, hvordan de lyder, når de kommer ud. En sætning mere kunne holde dem fast, og så bliver det længere, end en aften kan bære.
 
-Stuen vil gerne have noget at smile til, og på arket står der en side, der får en af dem til at se efter sin frakke.
-
-Arket ligger stadig på bordet.
+Stuen vil gerne have noget at smile til, men ikke alt, hvad du vil skrive, kan de smile til.
