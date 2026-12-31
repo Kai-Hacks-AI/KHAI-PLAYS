@@ -304,5 +304,6 @@ test('a question for the Owner is a letter to the Owner, and any seat that hears
   assert.match(letterProblem('company/post/impresario/2026-12/31-owner-1.md', Buffer.from('Position: Owner, decision | yes | for the record\n\nYes.\n\nThe Owner\n'), known), /path/, 'the Owner writes no letter');
   const answer = 'Position: Intendant, Owner\'s decision | the Flyman in one round | for Impresario: go ahead\nAnswers: owner/2026-12/31-impresario-1\n\nThe Owner said: one round.\n\nThe Intendant\n';
   assert.equal(letterProblem('company/post/impresario/2026-12/31-intendant-1.md', Buffer.from(answer), known), undefined, 'another seat may write down the Owner\'s answer');
+  assert.equal(letterProblem('company/post/impresario/2026-12/31-colombina-1.md', Buffer.from(answer.replace('Intendant, Owner', 'Colombina, Owner').replace('The Intendant', 'Colombina')), known), undefined, 'a correspondent may write it down as well');
   assert.equal(letterProblem('company/post/impresario/2026-12/31-impresario-2.md', Buffer.from(answer.replace('Intendant, Owner', 'Impresario, Owner').replace('The Intendant', 'The Impresario').replace('for Impresario: go ahead', 'for the record')), known), undefined, 'or the one who asked');
 });

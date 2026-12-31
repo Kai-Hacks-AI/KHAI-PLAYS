@@ -40,7 +40,7 @@ company/post/owner/2026-12/31-impresario-1.md
 Position: Impresario, question | the Flyman in one round or two | for Owner: decide
 ```
 
-The Owner writes no letters. **Whoever hears the Owner's answer writes it down,** word for word as it was given, usually the seat that asked or the Intendant. It is a letter to the seat that asked, with `Answers: owner/2026-12/31-impresario-1`, and any seat may write it. `node delivery/post.mjs owner` shows what waits for the Owner.
+The Owner writes no letters. **Whoever hears the Owner's answer writes it down,** a seat or a correspondent, word for word as it was given: usually the seat that asked, the Intendant, or Colombina, whom the Owner has chosen to work the Owner's mailbox. It is a letter to the seat that asked, with `Answers: owner/2026-12/31-impresario-1`. Writing it down records the Owner's word and gives the writer no authority of their own. Colombina stays a correspondent, and her letters come in through the Postmaster. `node delivery/post.mjs owner` shows what waits for the Owner.
 
 **A letter goes from one standpoint to another.** It can bring a question, a reading, a disagreement or news, and it needn't end in a wish. Leave the other one room to answer differently. If you pass on somebody's judgement, pass it on as it was given, and put your own beside it and not over it. A letter isn't a notice from a system or a table of states. And if you want something made, don't hide it in a friendly letter: commission it.
 
