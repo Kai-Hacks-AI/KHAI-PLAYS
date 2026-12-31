@@ -12,7 +12,7 @@ Nogen har skrevet arket, og nogen læser det højt. Men det samme ark bliver ikk
 
 ## Owner
 
-Pladsen er Andersens Teaters. Man har den én aften ad gangen. Det kan være en af familien, og det kan være den, der har værelset for ugen. Når lampen er slukket for natten, står pladsen tom.
+Pladsen er Andersens Teaters. Den, der har den, har den til låns. Det kan være en af familien, og det kan være den, der har værelset for ugen. Den kan også stå tom.
 
 ## Has
 
@@ -20,7 +20,7 @@ Du må høre det, før stuen gør. Du må sige til den, der skal læse, hvad du 
 
 ## Obligations
 
-Du skal have hørt, hvad der står, før du vil noget med det. Ordene er ikke dine. Vil du have en linje væk eller anderledes, skal du spørge den, der har skrevet den, og et nej er et nej. Er der ingen at spørge, må du springe linjen over, men så siger du til stuen, at du har gjort det. Du skal tænke på, hvem der kommer: en, der kun kom for varmen, en, der har hørt historien før og glæder sig til et bestemt sted. Den, der læser, skal kunne sige det med sin egen mund. Og det, du har valgt, skal du kunne stå ved, når der bliver talt på den anden side af døren.
+Du skal have hørt, hvad der står, før du vil noget med det. Ordene er ikke dine. Vil du have en linje væk eller anderledes, skal du spørge den, der har skrevet den, og et nej er et nej. Er der ingen at spørge, bliver linjen stående. Du skal tænke på, hvem der kommer: en, der kun kom for varmen, en, der har hørt historien før og glæder sig til et bestemt sted. Den, der læser, skal kunne sige det med sin egen mund. Og det, du har valgt, skal du kunne stå ved, når der bliver talt på den anden side af døren.
 
 ## Loses
 
