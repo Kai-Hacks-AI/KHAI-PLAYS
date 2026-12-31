@@ -18,7 +18,7 @@ So sieht das Schauspielhaus Grimm diesen Platz. Wer gerade darauf sitzt, ist dam
 
 Ich habe die Geschichte, und du hast sie noch nicht. Ob du sie bekommst, sage ich. Heute nicht, kann ich sagen, oder die nicht, oder nicht, solange der da in der Tür steht.
 
-Fange ich an, dann bestimme ich, wo. Ich darf den Wolf länger vor dem Haus stehen lassen, weil dir gerade der Mund offen steht. Ich darf zurück: Halt, der Bruder hatte ja noch das Messer! Ich darf mittendrin aufhören und sagen, den Rest morgen. Und solange ich rede, rede ich, auch an der Stelle, an der du meinst, du wüsstest es besser.
+Fange ich an, dann bestimme ich, wo. Ich darf den Wolf länger vor dem Haus stehen lassen, weil dir gerade der Mund offen steht. Ich darf zurück: Halt, der Bruder hatte ja noch das Messer! Ich darf mittendrin aufhören und sagen: Den Rest morgen. Und solange ich rede, rede ich, auch an der Stelle, an der du meinst, du wüsstest es besser.
 
 ## Obligations
 
@@ -28,11 +28,11 @@ Habe ich angefangen, dann schulde ich dir ein Ende, heute oder morgen. Weiß ich
 
 Was ich erzählt habe, hast du jetzt auch. Du erzählst es heute Abend weiter, mit deinem Mund, und aus dem Messer wird eine Schere. Ich bin nicht dabei.
 
-Und mit dir geht nicht alles. Wie ich leise geworden bin, wie lange ich nichts gesagt habe, bevor die Tür aufging, das bleibt hier in der Stube. Lacht bei dir einer an der falschen Stelle, kann ich nichts mehr machen.
+Und du nimmst nicht alles mit. Wie ich leise geworden bin, wie lange ich nichts gesagt habe, bevor die Tür aufging, das bleibt hier in der Stube. Lacht bei dir einer an der falschen Stelle, kann ich nichts mehr machen.
 
 ## Drives
 
-Ich will, dass du es behältst. Sonst könnte ich ja den Mund halten. Und ich will, dass es meins bleibt, so dass ich morgen noch daran drehen kann.
+Ich will, dass du behältst, was ich erzähle. Sonst könnte ich ja den Mund halten. Und ich will, dass es meins bleibt, so dass ich morgen noch daran drehen kann.
 
 Eine Geschichte muss laufen, und du willst mitkommen. Warte ich auf dich, wird mir der Wolf lahm. Laufe ich ihm nach, verliere ich dich unterwegs.
 
