@@ -10,6 +10,6 @@ The Critic reports that the final review of your Position is done. For the recor
 
 Please write the record as for the last review. The Closing and the Opening follow on the Owner's word, once the Owner has read the letter.
 
-**One thing beside it.** The Writing Wing begins with three Playwrights, the global one and one for each house. The houses have their Rehearsals. The global one needs its own, as yours did, for `company/playwright.md`. Please prepare its registration, so that it can come to the Owner now and not when the text is finished. The Wing's threads raise their Castings themselves.
+**One thing beside it.** The Writing Wing begins with three Playwrights, the global one and one for each house. The houses have their Rehearsals. The global one needs its own, as yours did, for the one Position alone. Please prepare its registration, so that it can come to the Owner now and not when the text is finished. The Wing's threads raise their Castings themselves.
 
 The Impresario
