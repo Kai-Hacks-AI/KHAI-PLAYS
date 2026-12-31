@@ -1,11 +1,11 @@
-// The files of the post on one machine, under the clone's common Git folder: never in the repository, shared by its
+// The files of the post in one clone, under its common Git folder: never in the repository, shared by its
 // worktrees. The fetcher writes them; each seat's waiter reads its own inbox and keeps its own place in it.
 //
 //   khai-post/inbox/<seat>   one line per letter for the seat: identity, commit, path
-//   khai-post/read/<seat>    how many lines of the inbox the seat has been told of
+//   khai-post/read/<seat>    the identity of the last letter the seat was told of (empty: none yet)
 //   khai-post/sorted         the identities dealt with, one per line
 //   khai-post/alive          the fetcher's sign of life: the time of its last good round, then what it couldn't read
-//   khai-post/fetcher.lock   the process number of the one fetcher that runs
+//   khai-post/fetcher.lock   the process number of the one fetcher that runs, and until when it holds the lock
 import { execFileSync } from 'node:child_process';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync, writeSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -20,12 +20,24 @@ export function postFolder(cwd = process.cwd()): string {
   }
 }
 
-const text = (file: string): string | undefined => existsSync(file) ? readFileSync(file, 'utf8') : undefined;
+// Windows refuses for a moment to replace or read a file that another process has open. Then it is tried again.
+const busy = (error: unknown) => ['EBUSY', 'EPERM', 'EACCES'].includes((error as NodeJS.ErrnoException).code ?? '');
+function patiently<T>(act: () => T): T {
+  for (let attempt = 1; ; attempt++) {
+    try { return act(); } catch (error) {
+      if (!busy(error) || attempt === 20) throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+    }
+  }
+}
+const text = (file: string): string | undefined => patiently(() => {
+  try { return readFileSync(file, 'utf8'); } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined; throw error; }
+});
 /** Written whole or not at all. */
 function replace(file: string, content: string): void {
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(`${file}.new`, content);
-  renameSync(`${file}.new`, file);
+  writeFileSync(`${file}.${process.pid}.new`, content);
+  patiently(() => renameSync(`${file}.${process.pid}.new`, file));
 }
 
 export const inboxOf = (folder: string, seat: string): Entry[] => readEntries(text(join(folder, 'inbox', seat)) ?? '');
@@ -57,27 +69,41 @@ export function lastAlive(folder: string): Date | undefined {
   return first ? new Date(first) : undefined;
 }
 
-export const placeOf = (folder: string, seat: string): number => Number(text(join(folder, 'read', seat)) ?? 'NaN');
-export const keepPlace = (folder: string, seat: string, place: number): void => replace(join(folder, 'read', seat), `${place}\n`);
+/** The identity of the last letter the seat was told of here: '' for none yet, undefined if it never waited here. */
+export const placeOf = (folder: string, seat: string): string | undefined => text(join(folder, 'read', seat))?.trim();
+export const keepPlace = (folder: string, seat: string, id: string): void => replace(join(folder, 'read', seat), `${id}\n`);
 
 const running = (pid: number): boolean => {
   try { process.kill(pid, 0); return true; } catch (error) { return (error as NodeJS.ErrnoException).code === 'EPERM'; }
 };
 
-/** Takes the lock for the one fetcher of this machine, or names the process that holds it. A lock left by a dead one is taken over. */
-export function lockFetcher(folder: string): { release: () => void } | { heldBy: number } {
+export type Lock = { renew: () => boolean; release: () => void };
+
+/**
+ * Takes the lock for the one fetcher of this clone, or names the process that holds it. The holder renews it each round
+ * for `holdFor` milliseconds. A lock whose process is gone, or that wasn't renewed in time, is taken over, whatever
+ * process now has its number.
+ */
+export function lockFetcher(folder: string, holdFor: number, now = () => Date.now()): Lock | { heldBy: number } {
   const file = join(folder, 'fetcher.lock');
+  const mine = () => `${process.pid}\t${new Date(now() + holdFor).toISOString()}\n`;
+  const held = () => text(file)?.split('\t')[0] === String(process.pid);
   mkdirSync(folder, { recursive: true });
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const handle = openSync(file, 'wx');
-      writeSync(handle, `${process.pid}\n`);
+      writeSync(handle, mine());
       closeSync(handle);
-      return { release: () => { if (text(file)?.trim() === String(process.pid)) rmSync(file, { force: true }); } };
+      return {
+        // False when another fetcher has taken the lock over: then this one ends.
+        renew: () => { if (!held()) return false; replace(file, mine()); return true; },
+        release: () => { if (held()) rmSync(file, { force: true }); },
+      };
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
-      const pid = Number(text(file)?.trim());
-      if (Number.isInteger(pid) && pid > 0 && running(pid)) return { heldBy: pid };
+      const [pid, until] = (text(file) ?? '').trim().split('\t');
+      const number = Number(pid);
+      if (Number.isInteger(number) && number > 0 && running(number) && Date.parse(until) > now()) return { heldBy: number };
       rmSync(file, { force: true });
     }
   }

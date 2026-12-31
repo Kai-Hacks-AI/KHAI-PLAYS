@@ -11,7 +11,7 @@ import { inboxOf, keepPlace, lastAlive, placeOf, postFolder } from './queue/post
 const usage = `usage: node delivery/inbox.ts <seat> [--once] [--stale <minutes>]
   Says nothing until a letter for the seat arrives in its inbox, then names it: its path, and the commit to read it at
   (git show <commit>:<path>). Started again, it first names what came while it was stopped.
-  The inbox is filled by the fetcher of this machine: node delivery/fetcher.ts
+  The inbox is filled by the fetcher of this clone: node delivery/fetcher.ts
   --once   end after the first letters named
   --stale  warn when the fetcher hasn't been seen for this many minutes (default 15)`;
 
@@ -25,18 +25,22 @@ async function main(): Promise<void> {
   if (!Object.hasOwn(seats, seat)) throw new Error(`There is no seat ${JSON.stringify(seat)}. An inbox belongs to a seat: ${Object.keys(seats).join(', ')}.`);
   const folder = postFolder();
   let warned = false;
+  if (placeOf(folder, seat) === undefined) console.error(`${seats[seat]} hasn't waited in this clone before: only the letters that still want your answer are named, not the news before now. Read your post once.`);
   for (;;) {
     const seen = lastAlive(folder);
     const quiet = !seen || Date.now() - seen.getTime() > stale * 60_000;
-    if (quiet && !warned) console.error(seen ? `The fetcher of this machine was last seen at ${seen.toISOString()}. Is it still running? node delivery/fetcher.ts` : 'No fetcher has run on this machine yet. Start one: node delivery/fetcher.ts');
+    if (quiet && !warned) console.error(seen ? `The fetcher of this clone was last seen at ${seen.toISOString()}. Is it still running? node delivery/fetcher.ts` : 'No fetcher has run for this clone yet. Start one: node delivery/fetcher.ts');
     warned = quiet;
     const entries = inboxOf(folder, seat);
-    // A seat that was never told of anything here gets its whole inbox: the fetcher put only what is due from it there.
+    // The place is the last letter told. A seat that never waited here gets its whole inbox: the fetcher put only what
+    // is due from it there. An inbox made anew, without that letter, is told again from its start.
     const place = placeOf(folder, seat);
-    const fresh = entries.slice(Number.isNaN(place) ? 0 : Math.min(place, entries.length));
+    const at = place ? entries.findIndex(({ id }) => id === place) : -1;
+    const fresh = entries.slice(at + 1);
     // Named first, the place kept after: a stop in between names a letter twice rather than never.
     for (const { path, commit } of fresh) console.log(`${path} ${commit}`);
-    if (fresh.length || Number.isNaN(place)) keepPlace(folder, seat, entries.length);
+    if (fresh.length) keepPlace(folder, seat, fresh.at(-1)!.id);
+    else if (place === undefined) keepPlace(folder, seat, '');
     if (fresh.length && v.once) return;
     await sleep(every * 1000);
   }

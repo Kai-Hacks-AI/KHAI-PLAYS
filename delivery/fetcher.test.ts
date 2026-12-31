@@ -12,7 +12,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const ids = 'abcdefgh'.split('').map(sign => `${sign.repeat(8)}-0000-4000-8000-000000000000`);
 
 /** An origin with the default branch and the letter queue, a writer's clone that pushes to it, and a seat's clone that only reads. */
-function post(t: TestContext) {
+function post(t: TestContext, clone: string[] = []) {
   const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'post-fetcher-')));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const env = { ...process.env, GIT_CONFIG_GLOBAL: join(root, 'none'), GIT_CONFIG_NOSYSTEM: '1',
@@ -28,7 +28,7 @@ function post(t: TestContext) {
   git(writer, 'commit', '-q', '-m', 'start');
   git(writer, 'remote', 'add', 'origin', origin);
   git(writer, 'push', '-q', 'origin', 'HEAD:refs/heads/repertoire', 'HEAD:refs/heads/queue/communication');
-  git(root, 'clone', '-q', origin, seat);
+  git(root, 'clone', '-q', ...clone, origin, seat);
   /** Puts files on a branch of the origin, on top of what it has. */
   const push = (branch: string, files: Record<string, string>) => {
     git(writer, 'fetch', '-q', 'origin');
@@ -53,7 +53,7 @@ function post(t: TestContext) {
     return { status, stdout, stderr };
   };
   const box = join(seat, '.git', 'khai-post');
-  return { push, land, run, box, seat };
+  return { push, land, run, box, seat, git: (...args: string[]) => git(seat, ...args) };
 }
 
 /** A letter: its path and its text. */
@@ -120,17 +120,51 @@ test('one bad letter is named by the fetcher and in its sign of life, and the ot
   assert.equal(readFileSync(join(box, 'inbox', 'critic'), 'utf8').split('\t')[0], ids[0]);
 });
 
-test('one fetcher per machine: a second ends at once; a lock left by a dead one is taken over', t => {
+test('one fetcher per clone: a second ends at once; a lock of a dead one, or one not renewed in time, is taken over', t => {
   const { push, run, box } = post(t);
   push('repertoire', {});
   mkdirSync(box, { recursive: true });
-  writeFileSync(join(box, 'fetcher.lock'), `${process.pid}\n`);
+  const later = new Date(Date.now() + 3_600_000).toISOString();
+  writeFileSync(join(box, 'fetcher.lock'), `${process.pid}\t${later}\n`);
   const second = run('fetcher', '--once');
   assert.equal(second.status, 3);
   assert.match(second.stderr, new RegExp(`already runs.*${process.pid}`));
-  writeFileSync(join(box, 'fetcher.lock'), '2147483646\n');
-  assert.equal(run('fetcher', '--once').status, 0);
+  writeFileSync(join(box, 'fetcher.lock'), `2147483646\t${later}\n`);
+  assert.equal(run('fetcher', '--once').status, 0, 'its process is gone');
   assert.ok(!existsSync(join(box, 'fetcher.lock')), 'it leaves no lock behind');
+  // A living process that only happens to have the number: the lock wasn't renewed, so it belongs to nobody.
+  writeFileSync(join(box, 'fetcher.lock'), `${process.pid}\t${new Date(Date.now() - 1000).toISOString()}\n`);
+  assert.equal(run('fetcher', '--once').status, 0, 'not renewed in time');
+});
+
+test('a clone of one branch hears the queue all the same, also where it holds an old copy of it', t => {
+  const { push, run, box, git } = post(t, ['--single-branch', '--branch', 'repertoire']);
+  // The first sorting of a new clone; it has never seen the queue.
+  assert.equal(run('fetcher', '--once').status, 0);
+  const first = letter(0);
+  push('queue/communication', first);
+  assert.equal(run('fetcher', '--once').status, 0);
+  assert.equal(readFileSync(join(box, 'inbox', 'critic'), 'utf8').split('\t')[0], ids[0]);
+  // Its copy of the queue is now old; a fetch that brought only what the clone follows would sort that again.
+  const second = letter(1);
+  push('queue/communication', second);
+  assert.equal(run('fetcher', '--once').status, 0);
+  assert.deepEqual(readFileSync(join(box, 'inbox', 'critic'), 'utf8').trim().split('\n').map(line => line.split('\t')[0]), [ids[0], ids[1]]);
+  assert.equal(git('rev-parse', 'refs/remotes/origin/queue/communication'), git('ls-remote', 'origin', 'refs/heads/queue/communication').split('\t')[0]);
+});
+
+test('the place is the last letter told: an inbox made anew and shorter is told from its start, not left silent', t => {
+  const { run, box } = post(t);
+  mkdirSync(join(box, 'inbox'), { recursive: true });
+  mkdirSync(join(box, 'read'), { recursive: true });
+  writeFileSync(join(box, 'alive'), `${new Date().toISOString()}\n`);
+  const line = (n: number) => `${ids[n]}\t${'a'.repeat(40)}\tcompany/post/26/12/31/090${n}-matter-${n}.md\n`;
+  writeFileSync(join(box, 'inbox', 'critic'), line(0) + line(1));
+  writeFileSync(join(box, 'read', 'critic'), `${ids[7]}\n`);
+  const told = run('inbox', 'critic', '--once', '--every', '0.05');
+  assert.equal(told.stdout.trim().split('\n').length, 2);
+  assert.equal(readFileSync(join(box, 'read', 'critic'), 'utf8'), `${ids[1]}\n`);
+  assert.equal(told.stderr, '');
 });
 
 test('a waiter warns once when no fetcher is seen, and refuses a name that is no seat', t => {
@@ -140,7 +174,8 @@ test('a waiter warns once when no fetcher is seen, and refuses a name that is no
   const told = run('inbox', 'critic', '--once', '--every', '0.05');
   assert.equal(told.status, 0);
   assert.equal(told.stdout, `company/post/26/12/31/0900-matter-0.md ${'a'.repeat(40)}\n`);
-  assert.match(told.stderr, /No fetcher has run on this machine yet/);
+  assert.match(told.stderr, /No fetcher has run for this clone yet/);
+  assert.match(told.stderr, /hasn't waited in this clone before.*Read your post once/);
   for (const name of ['colombina', '../critic']) {
     const refused = run('inbox', name, '--once');
     assert.equal(refused.status, 2);
