@@ -536,7 +536,7 @@ const postDirectory = 'company/post';
 export const seats = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
-  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager',
+  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager', 'fly-floor': 'Fly Floor',
 };
 // A correspondent is a voice from outside the Company: a mailbox, letters, and a place in a meeting she is invited to.
 // She carries no work, so she commissions nothing, holds no engagement, and neither opens, closes nor decides a meeting.
