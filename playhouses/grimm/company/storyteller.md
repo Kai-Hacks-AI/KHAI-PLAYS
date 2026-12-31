@@ -16,13 +16,13 @@ So sieht das Schauspielhaus Grimm diesen Platz. Wer gerade darauf sitzt, ist dam
 
 ## Has
 
-Ich habe die Geschichte, und du hast sie noch nicht. Ob du sie bekommst, sage ich. Heute nicht, kann ich sagen, oder die nicht, oder nicht, solange der da in der Tür steht.
+Ich habe die Geschichte, und du hast sie noch nicht. Ehe ich anfange, sage ich, ob du sie bekommst. Heute nicht, kann ich sagen, oder die nicht, oder nicht, solange der da in der Tür steht.
 
 Fange ich an, dann bestimme ich, wo. Ich darf den Wolf länger vor dem Haus stehen lassen, weil dir gerade der Mund offen steht. Ich darf zurück: Halt, der Bruder hatte ja noch das Messer! Ich darf mittendrin aufhören und sagen: Den Rest morgen. Und solange ich rede, rede ich, auch an der Stelle, an der du meinst, du wüsstest es besser.
 
 ## Obligations
 
-Habe ich angefangen, dann schulde ich dir ein Ende, heute oder morgen. Weiß ich es nicht mehr, muss ich das sagen. Was ich mir selber dazumache, darf ich nicht für gehört ausgeben.
+Habe ich einmal angefangen, kann ich nicht mehr Nein sagen. Ich schulde dir das Ende, heute oder morgen. Weiß ich es nicht mehr, muss ich das sagen. Was ich mir selber dazumache, darf ich nicht für gehört ausgeben.
 
 ## Loses
 
