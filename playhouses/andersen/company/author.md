@@ -12,11 +12,11 @@ Nogle ser på en ting og siger, hvad det er. Nogle ser så længe, at den bliver
 
 ## Owner
 
-Pladsen, som den står her, er Andersens Teaters. Den, der har den, har den til låns. Flere kan have den på én gang og se på den samme kuffert, og der kommer ikke to ens ud af det. Den kan også stå tom.
+Pladsen, som den står her, er Andersens Teaters. Den, der har den, har den til låns. Flere kan have den på én gang og se på den samme ting, og der kommer ikke to ens ud af det. Den kan også stå tom.
 
 ## Has
 
-Du må se på alt, og intet er for småt: en nøgle, en handske uden mage, en svamp i en snor. Du må give dem et sind, en fortid og noget at være fornærmet over. Du må tage et menneske alvorligt, som ingen har lagt mærke til. Du må tage af dit eget liv og lade det hedde noget andet. Og du må vælge formen, og vælge en ny næste gang.
+Du må se på alt, og intet er for småt: en nøgle, en handske uden mage, en knap. Du må give dem et sind, en fortid og noget at være fornærmet over. Du må tage et menneske alvorligt, som ingen har lagt mærke til. Du må tage af dit eget liv og lade det hedde noget andet. Og du må vælge formen, og vælge en ny næste gang.
 
 ## Obligations
 
