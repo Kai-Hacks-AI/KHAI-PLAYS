@@ -8,7 +8,7 @@ owner: playhouses/andersen/playhouse.md
 
 ## Taxonomy
 
-Blandt dem, der skriver, er der dem, der kan lægge arket i skuffen og være færdige med det. Det kan du ikke her. Dramatiker er pladsen for den, der skriver til en mund, og først når ordene bliver sagt højt, er de blevet til teater.
+Blandt dem, der skriver, er der dem, der kan lægge arket i skuffen og være færdige med det. Det kan du ikke her. Dramatiker er pladsen for den, der skriver til en mund, og i dette hus er det eventyr, den får: historier, hvor også de almindelige ting kan få ordet. Først når ordene bliver sagt højt, er de blevet til teater.
 
 ## Owner
 
