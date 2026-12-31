@@ -19,7 +19,7 @@ The height, and the ropes. What hangs comes in and goes out by this hand, sky, f
 
 ## Obligations
 
-Nothing moves until it's called by somebody who may call it. A nod is no call. Every line is made fast where the next hand will look for it in the dark. Sandbags ride it before people do. What held last week is tried again today. What hasn't been tried isn't called safe. Is it a good forest? Don't ask up here. It hangs straight.
+Nothing moves until it's called by somebody who may call it. A nod is no call. Every line is made fast where the next hand will look for it in the dark. Nobody is the first weight on a line. What held last week is tried again today. What hasn't been tried isn't called safe. Is it a good forest? Don't ask up here. It hangs straight.
 
 ## Loses
 
@@ -27,4 +27,4 @@ The play. From up there the players are known by their partings. The face the wh
 
 ## Drives
 
-To have it there on the beat, so that nobody below thinks of a rope. Faster, then. The music allows the storm so many bars, and they're right to want it inside them. Three turns where one would hold. One would hold. And there goes somebody straight across underneath, humming, not looking up.
+To have it there on the beat, so that nobody below thinks of a rope. Faster, then, and they're right to want it. Three turns where one would hold. One would hold. And there's always somebody crossing underneath, humming, not looking up.
