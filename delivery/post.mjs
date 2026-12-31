@@ -5,7 +5,7 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { letterAt, letterProblem, postQueue, readLetter, seats } from './check.mjs';
+import { letterAt, letterProblem, postQueue, readLetter, voices as seats } from './check.mjs';
 
 export const home = 'repertoire';
 
@@ -14,7 +14,7 @@ const usage = `usage: node delivery/post.mjs <seat>                 what waits f
        node delivery/post.mjs queue                   what the next pull request brings
        node delivery/post.mjs next <sender> <seat>    the path for a new letter
        node delivery/post.mjs check <file>...         whether letters can be delivered
-Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
+Seats and correspondents: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
 export const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
 
 /** Every letter that has arrived or waits in the queue, as last fetched, and the names that stand for two different letters. */
