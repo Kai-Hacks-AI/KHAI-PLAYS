@@ -27,6 +27,8 @@ Content in context and the plans for correspondents are not in it.
 
 ## The watch on a mailbox (added on 31 December)
 
+> **Not going in.** The Owner decided on 31 December that the post is watched through files: one fetch for each machine, and every agent waits on its own local inbox. The Postmaster builds that as company/151. The patch below stays here only for its reading of envelopes. What it says about starting every watch again after the switch still holds.
+
 The Postmaster's watch on one seat's mailbox is in review. It looks at a folder for each seat, and the new post has none: letters lie by their day, and whom they are for stands in the envelope. **[`watch-after-switch.patch`](watch-after-switch.patch) adapts it.** It fits on top of the switch and the watch together, as the watch stands at `9849ca3d`. It goes in when the switch is brought current, once the watch has landed.
 
 - The command stays the same: `node delivery/watch.ts critic`.
