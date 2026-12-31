@@ -17,8 +17,8 @@ test('queue/engagement never lands, and no route brings an engagement into conte
   assert.match(judge(engaged, { from: 'queue/communication' }), /is no letter/);
   assert.match(judge(commit({ 'playhouses/grimm/engagements/the-wolf.md': line }, base), { from: 'rigging/x' }), /is an engagement/);
   assert.match(judge(commit({ 'company/engagements': 'x\n' }, base), { from: 'rigging/x' }), /is an engagement/);
-  // Nothing goes into it by pull request, and other names under queue/ are still no queue.
-  assert.match(judge(engaged, { from: 'rigging/x', to: 'queue/engagement' }), /Nothing goes into/);
+  // A pull request into it is judged by the rules of sending (sending.test.mjs); other names under queue/ are still no queue.
+  assert.match(judge(engaged, { from: 'rigging/x', to: 'queue/commission' }), /Nothing goes into/);
   assert.match(judge(engaged, { from: 'queue/engagements' }), /is no queue[\s\S]*exactly three/);
   // A push to it is told where it goes.
   git('symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/repertoire');
