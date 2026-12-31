@@ -160,3 +160,18 @@ test('a kind of agent may be named without a number: the scope is approved, not 
   assert.deepEqual(round('claude-sonnet-5-5 low none'), { counts: false, why: 'it doesn\'t say how many agents on claude-sonnet-5-5 ran, and 3 were approved.' });
   assert.deepEqual(round('claude-opus-5-6 high web'), { counts: false, why: 'claude-opus-5-6 at high was not approved.' }, 'model, effort and allowances stay named and bind');
 });
+
+test('a line may be sent with fractions of a second, as a program writes it, and is read as that instant', () => {
+  const fine = { ...approved, sent: '2026-12-30T14:04:00.718Z' };
+  const lines = judge(opened, applied, accepted, fine);
+  assert.equal(lines.length, 4);
+  assert.deepEqual(ids(heldAt(lines, '2026-12-30T14:04:00.718Z')), [id(3)], 'held from that very instant');
+  assert.deepEqual(ids(heldAt(lines, '2026-12-30T14:04:00.717Z')), [], 'and not a millisecond before');
+  for (const wrong of ['2026-12-30T14:04:00.Z', '2026-12-30T14:04:00.1234567890Z', '2026-12-30T24:00:00.5Z'])
+    assert.throws(() => judge(opened, applied, accepted, { ...approved, sent: wrong }), refused(/is no time/), wrong);
+});
+
+test('a time names a real moment: 24:00 and days that don\'t exist are refused, also in whole seconds', () => {
+  for (const wrong of ['2026-12-30T24:00:00Z', '2026-02-31T10:00:00Z'])
+    assert.throws(() => judge(opened, applied, accepted, { ...approved, sent: wrong }), refused(/is no time/), wrong);
+});
