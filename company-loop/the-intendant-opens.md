@@ -2,6 +2,8 @@
 
 *company/150, for the Owner, through the Impresario. 31 December 2026. Nothing is raised or started by us. Not for the Critic, or for anybody who performs, writes or reads in a round.*
 
+> **State of 31 December, 10:46 Copenhagen.** The Position has landed in its Rehearsal, and the Critic's final review has been held. Its record is ready to raise: `4246ca492a4121e69ef9abbc079af84dab391a9c`, from `workshop/company/intendant/final-review-record` into `rehearsal/company/intendant`. The Closing and the Opening wait for the Owner's word. What follows is the plan as it was before that.
+
 **The Position is cut and ready to raise.** One phrase is gone, and every other word stays as it was played. [Read it as it would open](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/0cec8ac99503bf5cbf54235fd8fdaafed5034413/company/intendant.md). It replaces the Position of the same name that stands in `company/` today.
 
 | As played | As it would open |
