@@ -100,3 +100,9 @@ test('the Postmaster checks a meeting on its branch: open while it lacks only it
   assert.equal(closed.status, 0);
   assert.match(closed.stdout, /^whose-turn: closed, and it passes the full check\. It can be raised\.\n$/);
 });
+
+test('the Stage Manager is a seat that may be named in a meeting and speak there', () => {
+  const withStageManager = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, stage-manager]' }),
+    [at('stage-manager.md')]: said('stage-manager', 'I hold the cue until everyone has spoken.\n') };
+  assert.equal(problem(withStageManager), undefined);
+});
