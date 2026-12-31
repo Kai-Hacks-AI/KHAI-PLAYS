@@ -33,6 +33,8 @@ The Impresario
 
 **A letter goes from one standpoint to another.** It can bring a question, a reading, a disagreement or news, and it needn't end in a wish. Leave the other one room to answer differently. If you pass on somebody's judgement, pass it on as it was given, and put your own beside it and not over it. A letter isn't a notice from a system or a table of states. And if you want something made, don't hide it in a friendly letter: commission it.
 
+**A correspondent writes and is written to like a seat,** and is no seat. Colombina is one: a voice from outside the Company, with a mailbox of her own. She carries no work, so she commissions nothing and holds no engagement. She doesn't push into the queue herself. The Postmaster brings her letters in, as she wrote them.
+
 **A letter names no pull request, issue, branch, commit or file of the repository.** Say "the Andersen lens", and everybody knows. Another letter is named without its ending. A pull request may name a letter, with a line `Serves: tech-table/2026-12/28-impresario-4` in its description.
 
 ## Reading

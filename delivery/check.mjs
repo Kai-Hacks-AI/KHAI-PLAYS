@@ -538,7 +538,12 @@ export const seats = {
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
   postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager',
 };
-const seatSlugs = Object.keys(seats).join('|');
+// A correspondent is a voice from outside the Company: a mailbox, letters, and a place in a meeting she is invited to.
+// She carries no work, so she commissions nothing, holds no engagement, and neither opens, closes nor decides a meeting.
+export const correspondents = { colombina: 'Colombina' };
+/** Everybody the post and the meetings know by name: the seats and the correspondents. */
+export const voices = { ...seats, ...correspondents };
+const seatSlugs = Object.keys(voices).join('|');
 const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
 const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
 const letterLimit = 16 * 1024;
@@ -665,8 +670,8 @@ export function letterProblem(path, bytes, known) {
   if (!sender || (!asks && !news)) {
     return 'Its first line isn\'t "Position: <sender>, <what> | <result> | for <seat>: <next action>", or "for the record" at the end.';
   }
-  if (sender !== seats[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(seats[letter.sender])}.`;
-  if (asks && asks !== seats[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(seats[letter.seat])}.`;
+  if (sender !== voices[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(voices[letter.sender])}.`;
+  if (asks && asks !== voices[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(voices[letter.seat])}.`;
   if (stray) return `${JSON.stringify(stray)} is not read there. "Answers: <letter>" and "Replaces: <letter>" stand under the first line, each on a line of its own.`;
   for (const { kind, name } of refers) {
     const target = letterAt(`${postDirectory}/${name}.md`);
@@ -920,7 +925,7 @@ export function meetingProblem(name, files) {
   for (const [path, bytes] of files) {
     const file = path.slice(at('').length);
     const [, apart, seat] = /^(?:(apart)-)?([a-z]+(?:-[a-z]+)*)\.md$/.exec(file) ?? [];
-    const kind = file === 'question.md' ? 'question' : file === 'conclusion.md' ? 'conclusion' : apart ? 'apart' : seat && Object.hasOwn(seats, seat) ? 'contribution' : undefined;
+    const kind = file === 'question.md' ? 'question' : file === 'conclusion.md' ? 'conclusion' : apart ? 'apart' : seat && Object.hasOwn(voices, seat) ? 'contribution' : undefined;
     if (!path.startsWith(at('')) || !kind) return { path, problem: `It isn't question.md, conclusion.md, <seat>.md or apart-<seat>.md in ${at('')}.` };
     const { text, problem } = readPlain(bytes);
     if (problem) return { path, problem };
@@ -928,8 +933,9 @@ export function meetingProblem(name, files) {
     if (wrong) return { path, problem: wrong };
     const expected = meetingFields[kind];
     if (Object.keys(fields).join() !== expected.join()) return { path, problem: `Its fields are ${expected.join(', ')}, in this order.` };
-    if (!Object.hasOwn(seats, fields.from)) return { path, problem: `There is no seat ${JSON.stringify(fields.from)}.` };
-    if ((kind === 'contribution' || kind === 'apart') && fields.from !== seat) return { path, problem: `It is the file of ${seats[seat]}, so it is from ${seat}.` };
+    if (!Object.hasOwn(voices, fields.from)) return { path, problem: `There is no seat ${JSON.stringify(fields.from)}.` };
+    if ((kind === 'question' || kind === 'conclusion') && !Object.hasOwn(seats, fields.from)) return { path, problem: 'Only a seat opens a meeting and closes it.' };
+    if ((kind === 'contribution' || kind === 'apart') && fields.from !== seat) return { path, problem: `It is the file of ${voices[seat]}, so it is from ${seat}.` };
     if (!body.trim()) return { path, problem: 'It says nothing.' };
     const reference = wrongReference([fields.subject, fields.closes, body].filter(Boolean).join('\n\n'));
     if (reference) return { path, problem: reference };
@@ -938,13 +944,13 @@ export function meetingProblem(name, files) {
   const question = read.get('question');
   if (!question) return { path: at('question.md'), problem: 'A meeting begins with its question.' };
   const { from: convenor, with: taking, decides } = question;
-  if (!Array.isArray(taking) || taking.some(seat => !Object.hasOwn(seats, seat))) return { path: at('question.md'), problem: '"with" names the seats that take part, as [a, list].' };
+  if (!Array.isArray(taking) || taking.some(seat => !Object.hasOwn(voices, seat))) return { path: at('question.md'), problem: '"with" names the seats that take part, as [a, list].' };
   if (taking.includes(convenor)) return { path: at('question.md'), problem: 'Whoever opens the meeting takes part anyway, and isn\'t named in "with".' };
   if (new Set(taking).size < taking.length) return { path: at('question.md'), problem: '"with" names each seat once.' };
-  if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !taking.includes(decides)) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
+  if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !(taking.includes(decides) && Object.hasOwn(seats, decides))) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
   for (const [key, fields] of read) {
     const seat = key.replace(/^apart-/, '');
-    if (key !== 'question' && key !== 'conclusion' && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${seats[seat]} doesn't take part in this meeting.` };
+    if (key !== 'question' && key !== 'conclusion' && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${voices[seat]} doesn't take part in this meeting.` };
     if (key.startsWith('apart-') && !read.has(seat)) return { path: at(`${key}.md`), problem: 'Only a seat that spoke can stand apart from the conclusion.' };
     if (key === 'conclusion' && fields.from !== convenor) return { path: at('conclusion.md'), problem: `Whoever opens a meeting closes it: the conclusion is from ${convenor}.` };
   }

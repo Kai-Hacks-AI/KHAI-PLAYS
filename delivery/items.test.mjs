@@ -170,3 +170,9 @@ test('items.mjs shows a seat its work, and the first claim counts', t => {
   assert.equal(run('read', 'company/99').status, 2);
   assert.equal(run('nothing').status, 2);
 });
+
+test('a correspondent commissions nothing and is commissioned nothing', () => {
+  const stand = text => itemStanding('company/7', [{ number: 1, bytes: Buffer.from(text) }], () => true);
+  assert.match(stand('Position: Colombina, commissioned | a song | for Writing Wing: write it\n\nWords.\n\nColombina\n').problem.text, /There is no seat "Colombina"/);
+  assert.match(stand('Position: Impresario, commissioned | a song | for Colombina: write it\n\nWords.\n\nThe Impresario\n').problem.text, /There is no seat "Colombina"/);
+});
