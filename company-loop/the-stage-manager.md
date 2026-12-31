@@ -2,6 +2,10 @@
 
 *company/156, for the Owner, through the Impresario. 31 December 2026. Nobody is cast, nothing is accepted, raised or started. Not for the Critic, or for anybody who performs, writes or reads in a round.*
 
+> **State of 31 December, 17:50 Copenhagen (company/157).** The Owner has decided that the draft is played in one round before it opens. The round is ready for the Owner's one yes: `827399b7c08bbab7eabea1ed32c871c60766e80b`, from `workshop/company/positions/stage-manager-round` into `rehearsal/company/positions`. [Read what the yes covers](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/blob/827399b7c08bbab7eabea1ed32c871c60766e80b/company/commissions/company-positions/round-stage-manager-standing.md).
+>
+> Yes to the round of the Position Stage Manager, `round-stage-manager-standing.md` of `company-positions`, with SHA-256 `c650a9c384e6c7577207144ea36356af03574e38ca4d8311e184ad3a60374b8d`. It covers four sessions, `auth-066` to `auth-069`.
+
 The text lies in [`positions/stage-manager.md`](positions/stage-manager.md). Here it is to read:
 
 > **Taxonomy**
