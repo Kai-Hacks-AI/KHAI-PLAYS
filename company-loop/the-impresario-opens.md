@@ -8,9 +8,9 @@
 |---:|---|---|
 | 1 | Registration | `8922e1049f31e8826c97fcb60609f7226998921c`, alone, from `commission/company-impresario` |
 | 2 | Casting | `e4f73ac5997872aa1a2234d2623531a7ac9dd796`, the Position alone, from `workshop/company/impresario/as-played` into `rehearsal/company/impresario` |
-| 3 | The Critic's final review | by the Critic in the cloud, once, requested by the Impresario. *What do you make of this Position as it stands?* |
-| 4 | The record of the review | without a word of the letter |
-| 5 | Closing | adds `,"spent":true` to the registration and nothing else, on the Owner's word |
+| 3 | The Critic's final review | by the Critic in the cloud, once, requested by the Impresario. **Held on 31 December.** *What do you make of this Position as it stands?* |
+| 4 | The record of the review | **ready:** `ce754308fb3cf267f257fdf134a902146ed4ed7a`, one file, from `workshop/company/impresario/final-review` into `rehearsal/company/impresario`. Without a word of the letter |
+| 5 | Closing, after the record has landed | adds `,"spent":true` to the registration and nothing else, on the Owner's word |
 | 6 | Opening | the Owner's yes |
 
 It gets a Rehearsal of its own, as the other two offices did. The record of the rounds stays where it is. One Opening at a time: if the Intendant's Position opens first, this Rehearsal takes in the new default tip by a Sync before its own.
@@ -24,3 +24,5 @@ It gets a Rehearsal of its own, as the other two offices did. The record of the 
 - **Not checked:** Windows and GitHub itself.
 
 SHA-256 of `company/impresario.md`: `2f34f0931b613c55a4e31534ad3c9265ec0c934402fcac5fabbf2590f330870a`
+
+**The record:** SHA-256 of `final-review-record.md`: `260e025eef3698f3e0394e029ef024b85518ef5c1f5f0e014562e7257a921984`. The delivery check passes as a Casting, the template check and the language check pass.
