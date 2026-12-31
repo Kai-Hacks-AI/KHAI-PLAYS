@@ -29,7 +29,7 @@ test('what can\'t be delivered isn\'t written', t => {
   for (const [args, text, why] of [
     [write('critic', 'intendant', 'A house'), 'See delivery/post.md.\n', /It names a file/],
     [write('critic', 'somebody', 'A house'), 'Words.\n', /no seat "somebody"/],
-    [write('critic', 'critic', 'A house'), 'Words.\n', /same seat/],
+    [[...write('critic', 'critic', 'A house'), '--wants', 'read it'], 'Words.\n', /same seat/],
     [write('critic', 'intendant', 'A house', '--answers', '12345678'), 'Words.\n', /Nothing here has the identity/],
     [write('critic', 'intendant', 'A house'), '\n', /says nothing/],
     [['write', '--from', 'critic'], 'Words.\n', /usage/],

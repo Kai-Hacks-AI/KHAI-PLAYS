@@ -25,6 +25,9 @@ test('a letter lies by its day and hour, under a name for people', () => {
 test('subject and wish are words of the letter too', () => {
   for (const fields of [{ subject: 'about #641' }, { wants: 'read delivery/post.md' }] as Envelope[]) assert.throws(() => make(0, fields), refused(/It names/));
   assert.throws(() => make(0, { to: ['critic', 'impresario'] }), refused(/same seat/));
+  // One holder of a seat hands it over to the next.
+  assert.throws(() => make(0, { to: ['impresario'], wants: 'look after the book' }), refused(/same seat/));
+  assert.deepEqual(due(make(0, { to: ['impresario'], subject: 'the outgoing holder stands down' }), []), []);
   assert.throws(() => make(0, {}, 'See 9c44c4c.\n'), refused(/a commit/));
   assert.throws(() => make(0, {}, 'x'.repeat(17000)), refused(/larger/));
   assert.throws(() => make(0, {}, 'Words'), refused(/no end/));

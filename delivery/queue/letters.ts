@@ -23,7 +23,8 @@ export function readLetter(path: string, bytes: Uint8Array, isCommit: IsCommit):
     const { envelope, body } = read('letter', plainText(bytes));
     const { id, from, to, sent, subject, wants, answers = [], replaces = [], carried, formerly } = envelope as Envelope & Letter;
     if (folder !== folderOf(sent) || minute !== minuteOf(sent)) throw new Refused(`It was sent at ${sent}, so its path begins with ${letterFolder}/${folderOf(sent)}/${minuteOf(sent)}-.`);
-    if (to.includes(from)) throw new Refused(`It is from ${JSON.stringify(from)} and to the same seat.`);
+    // Whoever leaves a seat may hand it over to the next one there. Nothing else goes from a seat to itself, because it could never be answered.
+    if (to.includes(from) && (wants || to.length > 1)) throw new Refused(`It is from ${JSON.stringify(from)} and to the same seat. Only a handover to the next holder goes there, alone and without a wish.`);
     expectLetterWords([subject, wants, body].filter(Boolean).join('\n\n'), isCommit);
     return { path, id, from, to, sent, subject, wants, answers, replaces, carried, formerly, body };
   } catch (error) {

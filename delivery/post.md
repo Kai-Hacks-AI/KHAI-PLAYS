@@ -35,6 +35,7 @@ The Impresario
 - **You answer:** `--answers 5b1f0c1e`. "Not yet, I am waiting for the dictionary" is an answer too.
 - **You change your mind:** `--replaces 5b1f0c1e`. A letter that was sent stays as it was.
 - **It is for several, or for the Owner:** `--to tech-table,critic`, `--to owner`.
+- **You leave a seat:** a letter from the seat to itself hands it over to the next one there. It carries no wish.
 - **You write down what somebody else says:** `--from` is the one who says it, and `--carried` is you.
 
 One letter, one matter. The program takes the first eight signs of an identity. In the text of a letter write the whole of it.
