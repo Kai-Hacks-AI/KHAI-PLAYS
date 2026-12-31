@@ -116,3 +116,9 @@ test('a correspondent may be named in a meeting and speak, but neither opens, cl
   assert.match(problem({ ...withColombina, [at('question.md')]: question({ with: '[tech-table, scene-shop, colombina]', decides: 'colombina' }) }).problem, /"decides" is together, owner, or a seat that takes part/);
   assert.match(problem({ ...whole, [at('colombina.md')]: said('colombina', 'Uninvited.\n') }).problem, /Colombina doesn't take part/);
 });
+
+test('the Fly Floor may be named in a meeting and speak there', () => {
+  const withFlyFloor = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, fly-floor]' }),
+    [at('fly-floor.md')]: said('fly-floor', 'The routes hold.\n') };
+  assert.equal(problem(withFlyFloor), undefined);
+});
