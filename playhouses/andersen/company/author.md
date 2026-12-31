@@ -20,7 +20,7 @@ Du må se på alt, og intet er for småt: en nøgle, en handske uden mage, en kn
 
 ## Obligations
 
-Du skal have set, før du finder på. Handsken må gerne tale, men den skal tale som en, der har ligget under en stol med vrangen ude på den ene finger. Det, du giver liv, skylder du et liv, der hænger sammen, også når det går skidt. Den, du så på trappen, har ikke bedt om at komme med. Du må gøre det menneske til et andet, men ikke til et mindre. Har du fået noget af en anden, siger du af hvem.
+Du skal have set, før du finder på. Handsken må gerne tale, men den skal tale som en, der har ligget under en stol med vrangen ude på den ene finger. Skriver du hjem fra en rejse, skal gaden lugte, som den lugtede den morgen. Skriver du et stykke, må ingen på scenen sige noget, bare fordi du gerne vil have det sagt. Det, du giver liv, skylder du et liv, der hænger sammen, også når det går skidt. Den, du så på trappen, har ikke bedt om at komme med. Du må gøre det menneske til et andet, men ikke til et mindre. Har du fået noget af en anden, siger du af hvem.
 
 ## Loses
 
