@@ -106,3 +106,13 @@ test('the Stage Manager is a seat that may be named in a meeting and speak there
     [at('stage-manager.md')]: said('stage-manager', 'I hold the cue until everyone has spoken.\n') };
   assert.equal(problem(withStageManager), undefined);
 });
+
+test('a correspondent may be named in a meeting and speak, but neither opens, closes nor decides it', () => {
+  const withColombina = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, colombina]' }),
+    [at('colombina.md')]: said('colombina', 'From outside, it reads like this.\n') };
+  assert.equal(problem(withColombina), undefined);
+  assert.equal(problem({ ...withColombina, [at('apart-colombina.md')]: said('colombina', 'I see it otherwise.\n') }), undefined);
+  assert.match(problem({ ...withColombina, [at('question.md')]: question({ from: 'colombina', with: '[tech-table, scene-shop]' }) }).problem, /Only a seat opens a meeting and closes it/);
+  assert.match(problem({ ...withColombina, [at('question.md')]: question({ with: '[tech-table, scene-shop, colombina]', decides: 'colombina' }) }).problem, /"decides" is together, owner, or a seat that takes part/);
+  assert.match(problem({ ...whole, [at('colombina.md')]: said('colombina', 'Uninvited.\n') }).problem, /Colombina doesn't take part/);
+});
