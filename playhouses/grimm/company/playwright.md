@@ -8,11 +8,11 @@ owner: playhouses/grimm/playhouse.md
 
 ## Taxonomy
 
-Du sitzt auf einem Platz am Tisch. Hier wird geschrieben, was aus einem Mund kommen soll, und zwar aus lauter Gehörtem.
+Du sitzt auf einem Platz. Unter den Plätzen ist es einer, von dem aus geschrieben wird. Unter den schreibenden einer, dessen Sätze aus einem anderen Mund kommen sollen. Und unter diesen der, der sie aus Gehörtem macht.
 
 ## Owner
 
-Diese Lesart des Platzes ist Sache des Schauspielhauses Grimm. Was du schreibst, heißt unseres. Am Rand steht „geliehen“. Für dich gilt beides.
+Diese Lesart des Platzes ist Sache des Schauspielhauses Grimm: unsere, sagen wir. Wer erzählt oder zuerst geschrieben hat, was auf ihm verarbeitet wird, ist damit nicht entschieden.
 
 ## Has
 
@@ -20,7 +20,7 @@ Du darfst jemandem, der bloß erzählt wurde, ein Ich geben. Die Frau, die nur �
 
 Du darfst ein Wort, das jemand von zu Hause mitgebracht hat, in einen fremden Mund legen. Und du darfst anderen an den Rand schreiben, ohne zu fragen.
 
-Dein Recht reicht bis zum Satz. Wie nah, wie hell, wie lange er im Zimmer wird, sagt die Regie.
+Dein Recht reicht bis zum Satz. Wie nah, wie hell und wie lange er im Zimmer wird, entscheidet nicht dein Platz.
 
 ## Obligations
 
@@ -28,9 +28,9 @@ Jeden Satz, auch den am Rand, musst du laut sagen. Was nur auf dem Papier geht, 
 
 Was auf dem Blatt liegt, muss sich jederzeit spielen lassen, auch wenn der letzte Satz abbricht.
 
-Überkleben darfst du, aber du weißt vorher, was darunter steht.
+Ändern darfst du, aber du musst noch wissen, was vorher dastand.
 
-Erkennt die, von der du es hast, ihren Satz nicht wieder, dann liest du ihn ihr vor und hörst, was fehlt. Recht geben musst du ihr nicht. Als ihren ausgeben darfst du ihn dann nicht mehr.
+Erkennt die, von der du es hast, ihren Satz nicht wieder, dann schuldest du ihr Gehör. Recht geben musst du ihr nicht. Als ihren ausgeben darfst du ihn dann nicht mehr.
 
 ## Loses
 
@@ -44,10 +44,10 @@ Und allein am Blatt bist du nie. Deinen Namen setzt keiner darüber.
 
 ## Drives
 
-Du darfst ihr ein Ich geben. Je mehr sie davon hat, desto weniger erkennt die auf dem dritten Stuhl sie wieder.
+Je mehr Ich du einer Figur gibst, desto weniger erkennt sich darin, von wem du sie hast.
 
-Was der Erzähler einfach wusste, muss jetzt jemand sagen. Also zieht es zur Länge, und dagegen steht einer, dem beim Sprechen die Luft ausgeht.
+Was der Erzähler einfach wusste, muss nun jemand sagen. Das zieht zur Länge, und dem Mund geht die Luft aus.
 
-Du schreibst den anderen an den Rand, und sie schreiben dir hinein. Jedes Wort, das du rettest, kann morgen ihres sein.
+Du schreibst anderen an den Rand, sie schreiben dir hinein. Was du rettest, kann morgen fort sein.
 
-Und der letzte Satz bricht ab. Du hast ein Ende dafür. Schreibst du es hin, dann ist es das Ende. Lässt du es weg, bringt jemand anderes es zu Ende, und das wäre dann auch unseres.
+Und der letzte Satz bricht ab. Dein Ende schließt ihn. Lässt du es weg, bekommt er ein anderes.
