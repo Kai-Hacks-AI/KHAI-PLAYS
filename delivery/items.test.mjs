@@ -176,3 +176,9 @@ test('a correspondent commissions nothing and is commissioned nothing', () => {
   assert.match(stand('Position: Colombina, commissioned | a song | for Writing Wing: write it\n\nWords.\n\nColombina\n').problem.text, /There is no seat "Colombina"/);
   assert.match(stand('Position: Impresario, commissioned | a song | for Colombina: write it\n\nWords.\n\nThe Impresario\n').problem.text, /There is no seat "Colombina"/);
 });
+
+test('the Fly Floor commissions and is commissioned, as a seat', () => {
+  const stand = text => itemStanding('company/7', [{ number: 1, bytes: Buffer.from(text) }], () => true);
+  assert.equal(stand('Position: Impresario, commissioned | a route | for Fly Floor: build it\n\nWords.\n\nThe Impresario\n').problem, undefined);
+  assert.equal(stand('Position: Fly Floor, commissioned | a word | for Postmaster: say it\n\nWords.\n\nThe Fly Floor\n').problem, undefined);
+});
