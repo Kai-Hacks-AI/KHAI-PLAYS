@@ -288,3 +288,9 @@ test('Colombina is a correspondent: she has a mailbox and writes letters, as no 
   assert.equal(letterProblem(from, Buffer.from('Position: Colombina, news | I would like to take part | for the record\n\nI read along.\n\nColombina\n'), known), undefined);
   assert.match(letterProblem(from, Buffer.from('Position: Impresario, news | not hers | for the record\n\nWords.\n\nThe Impresario\n'), known), /names "Impresario", its path "Colombina"/);
 });
+
+test('the Fly Floor has a mailbox and sends letters', () => {
+  const known = () => true;
+  assert.equal(letterProblem('company/post/fly-floor/2026-12/31-impresario-1.md', Buffer.from('Position: Impresario, news | the floor is open | for the record\n\nIt is open.\n\nThe Impresario\n'), known), undefined);
+  assert.equal(letterProblem('company/post/postmaster/2026-12/31-fly-floor-1.md', Buffer.from('Position: Fly Floor, news | the rigging is checked | for the record\n\nAll routes pass.\n\nThe Fly Floor\n'), known), undefined);
+});
