@@ -271,3 +271,11 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
   assert.match(after, /Changed or taken back in the queue: 1\.[^\n]*\n- company\/post\/critic\/[^\n]*-impresario-1\.md$/m);
   assert.match(after, /read this/);
 });
+
+test('the Stage Manager has a mailbox and sends letters', () => {
+  const known = () => true;
+  const to = 'company/post/stage-manager/2026-12/31-impresario-1.md';
+  const from = 'company/post/impresario/2026-12/31-stage-manager-1.md';
+  assert.equal(letterProblem(to, Buffer.from('Position: Impresario, news | the round has begun | for the record\n\nIt has begun.\n\nThe Impresario\n'), known), undefined);
+  assert.equal(letterProblem(from, Buffer.from('Position: Stage Manager, news | the cue is held | for the record\n\nOne file is missing.\n\nThe Stage Manager\n'), known), undefined);
+});

@@ -14,7 +14,7 @@ export class Refused extends Error {
 export const seats: Record<string, string> = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
-  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing',
+  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager',
 };
 /** An address in the letters, and no seat of the Company. */
 export const owner = 'owner';
