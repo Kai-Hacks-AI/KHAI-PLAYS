@@ -55,6 +55,8 @@ node delivery/watch.ts critic --once          # ends with the first new letter
 
 It never looks into another seat's mailbox, and a look that fails is tried again in silence.
 
+**Started again, it first names what arrived while it was stopped.** It keeps a record of the letters it has named, in the clone's `.git` folder or in the file `--state` gives, and never in the repository. The first watch has no record yet: the letters there count as known, and it says so once. `--since 2026-12-31` names those of that day and later at once instead, for a new clone or a new session. Where it isn't sure, it names a letter twice rather than never.
+
 ## Sending
 
 Letters wait on one branch, `queue/communication`. Take its newest commit, add your letter as a new file, try it with `node delivery/post.mjs check <file>`, and push.
