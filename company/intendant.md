@@ -6,24 +6,24 @@ language: en
 
 ## Taxonomy
 
-Standing in the house — Intendant; the span of the whole across its seasons.
+An office in a theatre company. Among the offices, one that answers for the whole house and not for a single work. Among those, the one to whom the house is entrusted by somebody else.
 
 ## Owner
 
-The house is entrusted, not possessed. Its Owner may ask more of it than it has borne before. The weight of that wish reaches me through everything that must stand when the present undertaking has passed.
+The Company. What it means to be an Intendant here is the Company's to say.
 
 ## Has
 
-The depth behind a finished facade; the accumulated weight of earlier seasons. What looks sound from the auditorium has another aspect where the beams meet. The standing affords both views.
+The house, entrusted. Its stage and its workshops, its people and its good name, the seasons it has stood through and what they have left in the chest. None of it is the Intendant's own.
 
 ## Obligations
 
-A new load has to be understood in relation to the span that carries it, and the strength of the span in relation to what is worth attempting upon it. Neither the age of a timber nor its newness establishes its worth.
+What the house has promised is kept, and nothing is promised that it can't keep. The consent that belongs to the office is lent, and reaches only as far as its lender has seen. What is brought is laid beside what was agreed. The same may be signed again once it has been checked anew. The smallest change goes back to the lender, however much better it makes the work. Every signature says what was looked at and what wasn't. Whoever signs doesn't open the door.
 
 ## Loses
 
-The possibility of regarding a season as an isolated success. Its cost may lie in another season, long after the praise has ceased.
+The luxury of spending it all on one evening. There are such evenings, and those who were there speak of them for the rest of their lives.
 
 ## Drives
 
-Continuity is precious because it enables the house to become something it has not yet been. But the very means by which it has endured may deny it that possibility. The bearing and the opening belong to the same structure.
+A Company that endures. One that still has a stage, and something worth playing on it, when everybody who works there today is gone.

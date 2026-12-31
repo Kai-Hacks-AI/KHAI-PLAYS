@@ -781,6 +781,76 @@ function checkPost(route, paths) {
   return 'Post';
 }
 
+// A seat in a cloud session may push only to a branch of its own, and each session has another one. It sends by pull
+// request into the letter queue or the engagement queue, from any branch of this repository, and the pull request lands
+// by itself when this check passes (.github/workflows/sending.yml). The rules are those of a direct push. Nothing else gets
+// in, and one pull request speaks for one seat.
+const sendingRoute = `A seat that can push only to a branch of its own sends by pull request: new letters into ${postQueue}, or new lines at the end of files in ${engagementQueue}, from one seat, and nothing else.`;
+
+function checkSent(route, paths) {
+  const { to, sameRepository, baseFiles, mergeFiles } = route;
+  if (!sameRepository) reject(`Only a branch of this repository sends into ${to}.`, sendingRoute);
+  if (!paths.length) reject(`There is nothing new for ${to}.`, 'Close the pull request.');
+  const own = to === postQueue ? isPostPath : isEngagementPath;
+  const foreign = paths.find(path => !own(path));
+  if (foreign) reject(`${JSON.stringify(foreign)} is no ${to === postQueue ? 'letter' : 'engagement'}, and nothing else gets into ${to}.`, sendingRoute);
+  const bytes = path => {
+    const entry = mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '')) reject(`${JSON.stringify(path)} is not a plain file.`, sendingRoute);
+    return blob(oid(entry));
+  };
+  if (to === postQueue) {
+    const changed = paths.find(path => baseFiles.has(path));
+    if (changed) reject(`The letter ${JSON.stringify(changed)} is already in ${postQueue}, and a pull request only brings new ones.`, 'A letter that was sent stays as it is. Write a new one with "Replaces:".');
+    const senders = new Set();
+    const fresh = new Map();
+    for (const path of paths) {
+      const text = bytes(path);
+      const problem = letterProblem(path, text, other => mergeFiles.has(other));
+      if (problem) reject(`The letter ${JSON.stringify(path)} can't be sent. ${problem}`, 'Repair it on your branch and push again.');
+      senders.add(letterAt(path).sender);
+      fresh.set(letterAt(path).name, readLetter(text.toString()).refers);
+    }
+    if (senders.size > 1) reject(`One pull request sends for one seat, and these letters are from ${[...senders].join(' and ')}.`, 'Send each seat\'s letters in a pull request of their own.');
+    for (let before = Infinity; fresh.size && fresh.size < before;) {
+      before = fresh.size;
+      for (const [name, refers] of fresh) if (!refers.some(refer => fresh.has(refer.name))) fresh.delete(name);
+    }
+    if (fresh.size) reject(`These letters refer to each other in a circle: ${[...fresh.keys()].join(', ')}.`, 'An answer names the earlier letter.');
+    return 'Sending';
+  }
+  const rules = createRequire(import.meta.url)('./queue/engagements.ts');
+  const { Refused } = createRequire(import.meta.url)('./queue/envelope.ts');
+  const pages = filesAt(requiredDefaultTip(route));
+  const known = ({ scope, role }) => scope === 'company' ? Object.hasOwn(seats, role) || pages.has(`company/${role}.md`) : true;
+  const writers = new Set();
+  const ids = new Map();
+  try {
+    for (const [path] of mergeFiles) {
+      if (!isEngagementPath(path) || paths.includes(path)) continue;
+      for (const { id } of rules.readFile(path, blob(oid(mergeFiles.get(path))))) ids.set(id, path);
+    }
+    for (const path of paths) {
+      const now = bytes(path);
+      const lines = rules.expectFile(path, now, known);
+      const was = baseFiles.has(path) ? blob(oid(baseFiles.get(path))) : undefined;
+      if (was) rules.expectGrowth(path, was, now);
+      const before = new Set(was ? rules.readFile(path, was).map(({ id }) => id) : []);
+      for (const line of lines) {
+        const elsewhere = ids.get(line.id);
+        if (elsewhere && elsewhere !== path) throw new Refused(`Line ${line.number}: the identity ${line.id} stands already in ${elsewhere}.`, path);
+        ids.set(line.id, path);
+        if (!before.has(line.id)) writers.add(line.by);
+      }
+    }
+  } catch (error) {
+    if (error?.constructor?.name !== 'Refused') throw error;
+    reject(`${JSON.stringify(error.path)} can't be sent. ${error.message}`, `Put it right on your branch. \`node delivery/engagements.ts check <file>\` says the same before the push.`);
+  }
+  if (writers.size > 1) reject(`One pull request writes for one seat, and these lines are by ${[...writers].join(' and ')}.`, 'Send each seat\'s lines in a pull request of their own.');
+  return 'Sending';
+}
+
 function checkItems(route, paths) {
   const records = openQueue(route, paths, { queue: itemQueue, one: 'record', own: isItemPath, way: itemRoute,
     correction: 'A record that has arrived stays as it is. What happens next is the next record.' });
@@ -1116,6 +1186,33 @@ function requiredDefaultTip({ defaultBranch, remote = 'origin' }) {
   const tip = trackingCommit(`refs/remotes/${remote}/${defaultBranch}`);
   if (!tip) reject('The default branch tip is unavailable.', 'Rerun the check with the current default branch.');
   return tip;
+}
+
+// True for what GitHub's "Update branch" makes: the second parent is a commit of the base, and the result is exactly what Git
+// makes of the two by itself. A conflict that somebody resolved is work, and work belongs in a commit that can be read.
+function onlyTakesInBase(sha, base) {
+  const [first, second, ...more] = git('show', '-s', '--format=%P', sha).trim().split(' ');
+  if (!second || more.length || !isAncestor(second, base)) return false;
+  try {
+    return git('merge-tree', '--write-tree', first, second).trim() === git('rev-parse', `${sha}^{tree}`).trim();
+  } catch (error) {
+    if (error.status === 1) return false;
+    throw error;
+  }
+}
+
+// A Workshop can have been started from another open Rehearsal of the same unit. Its paths are right, and once it has taken in
+// its own base it is up to date as well, but it would bring the other Rehearsal's unlanded work along.
+function refuseOtherRehearsal({ to, baseSha, headSha, remote = 'origin' }) {
+  const prefix = `refs/remotes/${remote}/`;
+  const others = git('for-each-ref', '--format=%(refname)', `${prefix}rehearsal/`).split('\n').filter(ref => ref && ref !== `${prefix}${to}`);
+  const count = (...without) => Number(git('rev-list', '--count', headSha, '--not', baseSha, ...without));
+  const all = count();
+  const other = others.find(ref => count(ref) !== all);
+  if (other) {
+    reject(`The Workshop brings work of another Rehearsal, ${other.slice(prefix.length)}.`,
+      `Start it from ${to} and take over only its own commits.`);
+  }
 }
 
 // True when the head brings a default-branch commit that the Rehearsal (base) lacks.
@@ -1738,13 +1835,15 @@ function checkNewRoute(route, paths) {
   if (bringsDefaultHistory(headSha, defaultTip, baseSha)) {
     reject('Hidden merge of the default branch;', 'use a Sync, or start the Workshop from the Rehearsal.');
   }
-  // Ruling X13 (#278, step C): Castings carry linear history. A merge in a Casting, Closing Casting or Hotfix
-  // could hide another unlanded line, and parent topology cannot tell that apart from taking in the Rehearsal.
-  // The Sync is the only route that merges.
-  if (git('rev-list', '--merges', `${baseSha}..${headSha}`).trim()) {
-    reject('A Casting, Closing Casting or Hotfix must not contain merge commits.',
-      'Rebase the Workshop onto the Rehearsal tip (on GitHub, Update with rebase). Only a Sync merges.');
+  // Ruling X13 (#278, step C), as the Owner changed it (company/141): a Casting, Closing Casting or Hotfix may be brought
+  // current by merging its own base, which keeps the names of its commits. Any other merge could hide another line.
+  const strange = git('rev-list', '--merges', `${baseSha}..${headSha}`).split('\n').filter(Boolean)
+    .find(sha => !onlyTakesInBase(sha, baseSha));
+  if (strange) {
+    reject(`A Casting, Closing Casting or Hotfix must not contain merge commits, except one that takes in its own Rehearsal and changes nothing else. ${strange.slice(0, 7)} is another one.`,
+      'Merge only the Rehearsal into the Workshop (on GitHub, Update branch). If the two conflict, rebase the Workshop onto the Rehearsal tip.');
   }
+  refuseOtherRehearsal(route);
 
   if (closed) reject('The Rehearsal is closed.', 'Only a pure Sync or Opening can proceed.');
 
@@ -1806,7 +1905,103 @@ function check(event, merge) {
   const retirementPaths = updateList ? checkSharedCopies(route, true) : undefined;
   const name = judgeRoute(route, paths, retirementPaths);
   if (!updateList) checkSharedCopies(route, false);
+  for (const note of checkStated(route, paths, event.repository?.full_name ?? process.env.GITHUB_REPOSITORY)) console.log(note);
   return name;
+}
+
+// What a delivered file states about other files, in its front matter or as YAML: the hash of a file, and the commit a
+// pin names. A pin of this repository must name a commit that lands with it. A hash stated beside a path must match that
+// file in the version the file pins, as the runner reads it, and where it pins nothing, as it lands. Nothing on the web or on somebody's machine can be looked at here, and the check says so instead of guessing.
+const statedLine = /^( *)(- )?([A-Za-z0-9_-]+):[ \t]*(.*?)[ \t]*$/;
+const statedHash = /^[a-f0-9]{64}$/i;
+const unquote = value => {
+  if (value.startsWith('"')) { try { return JSON.parse(value); } catch { return value; } }
+  if (value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1).replaceAll("''", "'");
+  return value.replace(/[ \t]+#.*$/, '');
+};
+
+/** The mappings of a YAML text, each with its own keys and plain values, so that a key is read beside its neighbours. */
+export function statedMappings(text) {
+  const stack = [];
+  const all = [];
+  for (const line of text.replaceAll('\r\n', '\n').split('\n')) {
+    const found = statedLine.exec(line);
+    if (!found || line.trimStart().startsWith('#')) continue;
+    const [, spaces, dash, key, value] = found;
+    const indent = spaces.length + (dash ? 2 : 0);
+    while (stack.length && stack.at(-1).indent > indent) stack.pop();
+    if (dash && stack.at(-1)?.indent === indent) stack.pop();
+    if (dash || !stack.length || stack.at(-1).indent < indent) {
+      const mapping = { indent, keys: {} };
+      stack.push(mapping);
+      all.push(mapping);
+    }
+    stack.at(-1).keys[key] = unquote(value);
+  }
+  return all;
+}
+
+function frontMatter(path, text) {
+  if (/\.ya?ml$/i.test(path)) return text;
+  const lines = text.replaceAll('\r\n', '\n');
+  if (!lines.startsWith('---\n')) return undefined;
+  const end = lines.indexOf('\n---\n', 3);
+  return end < 0 ? undefined : lines.slice(4, end);
+}
+
+const hasCommit = sha => {
+  try { git('cat-file', '-e', `${sha}^{commit}`); return true; } catch { return false; }
+};
+
+/** Refuses a pin outside what lands and a hash that doesn't match its file. Returns what couldn't be looked at. */
+export function checkStated(route, paths, repository) {
+  const notes = [];
+  for (const path of paths) {
+    if (isPostPath(path) || isItemPath(path) || isMeetingPath(path) || isRegisterPath(path)) continue;
+    const entry = route.mergeFiles.get(path);
+    if (!/\.(?:md|ya?ml)$/i.test(path) || !isRegularFile(entry)) continue;
+    const yaml = frontMatter(path, blob(oid(entry)).toString('utf8'));
+    if (yaml === undefined) continue;
+    const mappings = statedMappings(yaml);
+    const ours = keys => commit.test(keys.commit ?? '') && repository && keys.repo?.toLowerCase() === repository.toLowerCase();
+    const pinned = mappings.find(({ keys }) => ours(keys) && !keys.path)?.keys.commit;
+    for (const { keys } of mappings) {
+      if (commit.test(keys.commit ?? '') && keys.repo) {
+        if (!repository) notes.push(`Delivery check couldn't look: ${path} pins ${keys.commit} of ${keys.repo}, and the repository isn't known here.`);
+        else if (keys.repo.toLowerCase() !== repository.toLowerCase()) notes.push(`Delivery check couldn't look: ${path} pins ${keys.commit} of another repository, ${keys.repo}.`);
+        else if (!hasCommit(keys.commit) || !isAncestor(keys.commit, route.merge)) {
+          reject(`${path} pins ${keys.commit}, which isn't in what this pull request lands.`,
+            'Pin a commit the head contains. After a cherry-pick or a rebase, that is the copy on this branch, not the original.');
+        }
+      }
+      for (const [key, value] of Object.entries(keys)) {
+        if (!(key === 'sha256' || /[_-]sha256$/.test(key)) || !statedHash.test(value)) continue;
+        if (key !== 'sha256' || !keys.path) {
+          const source = keys.scan ?? keys.url ?? keys.script ?? keys.source;
+          notes.push(`Delivery check couldn't look: ${path} states ${key} ${value.slice(0, 12)}… for ${source ? JSON.stringify(source) : 'something'} that is no file of this repository.`);
+          continue;
+        }
+        const at = commit.test(keys.commit ?? '') ? keys.commit : pinned;
+        if (at && !hasCommit(at)) {
+          notes.push(`Delivery check couldn't look: ${path} states the hash of ${keys.path} at ${at}, a commit this repository doesn't have.`);
+          continue;
+        }
+        const file = at ? gitPaths('ls-tree', '-z', at, '--', keys.path)[0] : route.mergeFiles.get(keys.path);
+        const fileEntry = at ? file?.slice(0, file.indexOf('\t')) : file;
+        if (!isRegularFile(fileEntry)) {
+          // A file that was never in the repository at that version stays on somebody's machine or another branch.
+          notes.push(`Delivery check couldn't look: ${path} states the hash of ${keys.path}, which is no file of this repository ${at ? `at ${at}` : 'in what this pull request lands'}.`);
+          continue;
+        }
+        const actual = createHash('sha256').update(blob(oid(fileEntry))).digest('hex');
+        if (actual !== value.toLowerCase()) {
+          reject(`${path} states ${value} for ${keys.path}, and the file ${at ? `at ${at}` : 'that lands'} has ${actual}.`,
+            'State the hash of the file as it is, or bring the file back to what was hashed.');
+        }
+      }
+    }
+  }
+  return notes;
 }
 
 // Behind the door of a unit there must be something to see.
@@ -1843,7 +2038,8 @@ function judgeRoute(route, paths, retirementPaths) {
   refuseOldCollector(to);
   if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
   if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
-  if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a letter to ${postQueue} and a record to ${itemQueue}. There are no other queues.`);
+  if (to === postQueue || to === engagementQueue) return checkSent(route, paths);
+  if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a record to ${itemQueue} directly. Only letters and lines of ${engagementQueue} may also come by pull request.`);
   if (from === postQueue) return checkPost(route, paths);
   if (from === itemQueue) return checkItems(route, paths);
   if (from === engagementQueue) reject(`${engagementQueue} never lands.`, engagementRoute);
