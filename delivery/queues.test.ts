@@ -47,7 +47,9 @@ test('each queue brings its own new files and nothing else', t => {
   assert.match(judge(commit({}, base), { from: post }), /no new letter/);
   assert.match(judge(letters, { from: post, fork: true }), /of this repository only/);
   assert.match(judge(letters, { from: post, to: 'rehearsal/company/standing' }), /of this repository only/);
-  assert.match(judge(letters, { from: 'rigging/x', to: post }), /Nothing goes into/);
+  // By pull request a seat sends new letters of its own (sending.test.ts), and nothing goes into the queue of commissions.
+  assert.match(judge(letters, { from: 'rigging/x', to: post }), /passed.*Sending/);
+  assert.match(judge(records, { from: 'rigging/x', to: items }), /Nothing goes into/);
   for (const from of ['queue/other', 'QUEUE/commission', 'queue']) assert.match(judge(letters, { from }), /is no queue/, from);
   for (const from of ['rigging/x', 'commission/x', 'rehearsal/company/standing', 'box/x']) assert.match(judge(letters, { from }), /refused/, from);
   assert.match(judge(letters, { from: 'rigging/x' }), /is a letter/);

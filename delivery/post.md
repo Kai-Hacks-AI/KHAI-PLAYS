@@ -54,6 +54,20 @@ It shows what waits for you, whose answer you wait for, and the news since yeste
 
 **Here we see whether a letter has its answer, and nothing more.** A letter never creates a commission and never changes the state of one.
 
+**Waiting for a letter** costs nothing. One program for the whole clone fetches the post every five minutes and sorts each new letter into the inbox of every seat it is for. The seats wait on their inboxes, and ask nothing of GitHub:
+
+```
+node delivery/fetcher.ts                      # one for each clone, shared by its worktrees; a second one ends at once
+node delivery/inbox.ts critic                 # goes on, a line for each new letter
+node delivery/inbox.ts critic --once          # ends after the first letters it names
+```
+
+A line names the letter and the state at which it can be read: `git show <commit>:<path>`. The inboxes lie in the clone's `.git` folder, never in the repository. Nobody is shown another seat's letters.
+
+**Started again, it first names what came while it was stopped.** Where it isn't sure, it names a letter twice rather than never. It says so when the fetcher hasn't been seen for a quarter of an hour.
+
+**In a new clone, read your post once** with `node delivery/post.ts <seat>`. The inbox there begins with what still wants your answer. News from before isn't in it. The same goes for the day on which the post took its present form: the letters that were moved then are named by no inbox, so every seat reads its post once after it.
+
 ## Sending
 
 Letters wait on one branch, `queue/communication`. Take its newest commit, add your letter as a new file, and push.
@@ -62,7 +76,11 @@ Letters wait on one branch, `queue/communication`. Take its newest commit, add y
 - **Two seats push at the same moment:** Git takes the first and refuses the second. Fetch, put your commit on top, and push again.
 - **Nobody pushes with force.** You see a mistake after the push? Write a new letter with `--replaces`. Only a letter that the check refuses is repaired in its place, with a plain commit.
 
-**That push is all.** The only pull request is the one that takes `queue/communication` into the default branch.
+**That push is all.** The only pull request that lands the queue is the one that takes `queue/communication` into the default branch.
+
+**A seat that may push only to a branch of its own,** as in a cloud session, sends by pull request instead. Commit the letter on the branch the session has, on top of the newest `queue/communication`, and open a pull request into `queue/communication`. It lands by itself when the delivery check passes, with nobody's approval: the check holds it to the same rules as a push. It brings new letters of one seat and nothing else. If the check refuses it, repair the letter on your branch and push again; the pull request stays open until then.
+
+**The check sees that the letters agree with each other, not who wrote them.** The seats share accounts, so neither a push nor a pull request proves which seat sent a letter. "One seat" means that every letter claims the same sender, and nothing more. Sending gives no permission that a push didn't give: it reaches the queue and nothing beyond it, and taking the letters home still needs the Owner's approval.
 
 ## Taking the letters home
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { judgeMove, judgeQueue, type File } from './check.ts';
+import { judgeMove, judgeQueue, judgeSent, type File } from './check.ts';
 import { Refused, write, type Envelope } from './envelope.ts';
 
 const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`;
@@ -47,4 +47,33 @@ test('a move changes the place and nothing else', () => {
   const second: File = { path: 'delivery/items/company/songs-1/2.md', fresh: false, bytes: Buffer.from(write('record', { id: id(9), commission: id(501), follows: id(1), step: 'claimed', from: 'critic', sent: '2026-12-29T09:00:00Z' }, 'Mine.\n')) };
   assert.throws(() => judgeMove([...before, second], [to(before[0], place), before[1], second]), refused(/missing|begins/));
   judgeMove([...before, second], [to(before[0], place), before[1], to(second, 'delivery/items/playhouses/grimm/songs-1/2.md')]);
+});
+
+test('what a seat sends by itself: new letters of one seat, judged with those that are there', () => {
+  const sent = (...files: File[]) => judgeSent(files, () => false);
+  const there = letter(1, { wants: 'say who sings them' }, false);
+  const mine = (n: number, more: Envelope = {}) => letter(n, { from: 'critic', to: ['impresario'], ...more });
+  sent(there, mine(2, { answers: [id(1)] }), mine(3, { answers: [id(2)] }));
+  assert.throws(() => sent(there, mine(2, { answers: [id(7)] })), refused(/no letter/));
+  assert.throws(() => sent(there, mine(2), letter(3, { from: 'intendant' })), refused(/one seat.*critic and intendant/));
+  assert.throws(() => sent(there, mine(2, { id: id(1) })), refused(/identity/));
+  assert.throws(() => sent(wanted(3, {}, false), mine(2, { id: id(503) })), refused(/identity/));
+  assert.throws(() => sent(mine(2, { answers: [id(3)] }), mine(3, { answers: [id(2)] })), refused(/circle/));
+  assert.throws(() => sent(mine(2, { formerly: 'impresario/2026-12/28-critic-1' })), refused(/"formerly"/));
+  assert.throws(() => sent({ path: 'company/post/README.md', bytes: Buffer.from('Hello.\n'), fresh: true }), refused(/path/));
+});
+
+test('who carries a letter is the one who sends it, and the Owner is no seat that sends', () => {
+  const carried = (n: number) => letter(n, { from: 'owner', to: ['impresario'], carried: 'critic' });
+  judgeSent([carried(1), letter(2, { from: 'critic', to: ['impresario'] })], () => false);
+  assert.throws(() => judgeSent([carried(1), letter(2, { from: 'intendant' })], () => false), refused(/one seat/));
+  assert.throws(() => judgeSent([letter(1, { from: 'owner', to: ['impresario'] })], () => false), refused(/carried/));
+});
+
+test('a letter that waits in the queue and can\'t be read stops nobody else from sending', () => {
+  const broken: File = { path: 'company/post/26/12/29/0801-songs.md', bytes: Buffer.from('no envelope\n'), fresh: false };
+  const old: File = { path: 'company/post/critic/2026-12/29-owner-1.md', bytes: Buffer.from('Position: Owner, news | a | for the record\n'), fresh: false };
+  const astray = letter(4, { answers: [id(9)] }, false);
+  judgeSent([broken, old, astray, letter(2)], () => false);
+  assert.throws(() => judgeSent([broken, letter(2, { answers: [id(1)] })], () => false), refused(/no letter/));
 });

@@ -1,6 +1,6 @@
 // What the delivery check asks of a queue as a whole. delivery/check.mjs finds the files, and this says whether they fit.
 import { expectCommissions, itemFolder, readRecord, type Entry } from './commissions.ts';
-import { Refused } from './envelope.ts';
+import { isSeat, Refused } from './envelope.ts';
 import { expectReferences, letterFolder, readLetter, type Letter } from './letters.ts';
 import type { IsCommit } from './text.ts';
 
@@ -38,6 +38,39 @@ export function judgeQueue(kind: 'letters' | 'commissions', files: File[], isCom
     if (names.has(formerly)) throw new Refused(`The old name ${JSON.stringify(formerly)} stands for two.`, path);
     names.add(formerly);
   }
+}
+
+/**
+ * Judges the new letters that one seat sends by pull request into the queue. The rules are those of the letters there, and
+ * they are asked of the new ones only: a letter of somebody else that can't be read stops nobody from sending.
+ */
+export function judgeSent(files: File[], isCommit: IsCommit): void {
+  const readable = <T>(read: () => T): T[] => {
+    try {
+      return [read()];
+    } catch (error) {
+      if (error instanceof Refused) return [];
+      throw error;
+    }
+  };
+  const there = files.filter(({ fresh }) => !fresh);
+  const known = there.filter(isUnder(letterFolder)).flatMap(({ path, bytes }) => readable(() => readLetter(path, bytes, isCommit)));
+  const records = there.filter(isUnder(itemFolder)).flatMap(({ path, bytes }) => readable(() => readRecord(path, bytes)));
+  const letters = files.filter(({ fresh }) => fresh).map(({ path, bytes }) => readLetter(path, bytes, isCommit));
+  const taken = new Map([...records.map(({ commission, path }) => [commission, path] as const), ...[...known, ...records].map(({ id, path }) => [id, path] as const)]);
+  const senders = new Set<string>();
+  for (const { id, path, from, carried, formerly } of letters) {
+    const other = taken.get(id);
+    if (other) throw new Refused(`Its identity ${id} already stands for something else, in ${other}. A program makes a new one for each.`, path);
+    taken.set(id, path);
+    if (formerly) throw new Refused('Nothing new has the field "formerly". It belongs to what was moved into the new form.', path);
+    const sender = carried ?? from;
+    if (!isSeat(sender)) throw new Refused('The Owner is no seat that sends. A seat that writes down the Owner\'s words is named under "carried".', path);
+    senders.add(sender);
+    if (senders.size > 1) throw new Refused(`One pull request sends for one seat, and these letters are from ${[...senders].join(' and ')}.`, path);
+  }
+  // Those that are there count as what a new one may lead to. Where they lead themselves was judged before.
+  expectReferences([...known.map(letter => ({ ...letter, answers: [], replaces: [] })), ...letters]);
 }
 
 /** Judges a move of what has arrived: the same identities with the same bytes, in places that exist. */
