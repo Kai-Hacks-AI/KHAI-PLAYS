@@ -1,6 +1,6 @@
 # The trial of the move
 
-Copied: `repertoire` at `587e37c0be7c3d92621f684325a0cf89f5784ad1`, `queue/communication` at `842baac4f8a10238126046fd850e9b9257366589`, `queue/commission` at `32d21c20e24393a81f7b213eb54a330f2b82227f`. The switch has the tree `11ef79483da853b4c2421c472d27e040ee3e8596`. Node v24.24.0 on linux.
+Copied: `repertoire` at `a78116ca34e4702c52e4cde009ab5b949ec5d0fd`, `queue/communication` at `0f2e722f1b13c990c1ff30faf690e7545fb97e83`, `queue/commission` at `66ed1bb664aaea7e54dc203aaccc8a6326328e8b`. The switch has the tree `e2e0f456e67bfcfa6f591f3c9dbdd9c62b2c3c8f`. Node v24.24.0 on linux.
 
 ## 1. The switch lands, and the old form can't
 
@@ -10,23 +10,24 @@ Copied: `repertoire` at `587e37c0be7c3d92621f684325a0cf89f5784ad1`, `queue/commu
 ## 2. The letters move, and two late ones come in between
 
 - A letter in the old form was pushed after the program had run. Git refused the moved state, and nothing was overwritten.
-- A second run took it in: 386 letters moved, none left.
+- A second run took it in: 445 letters moved, none left.
 - An answer in the old form came after the move. A third run moved only that one, and it leads to the letter it answers.
 - A fourth run found nothing to do.
-- Made again from its parent: `The same tree and the same account, c37a071196a4c6f3a13d2eef09d09861f37e652b.`
+- Made again from its parent: `The same tree and the same account, a96ce6cc2dcaa2ce76f9b8c651c5c2361f68185c.`
 
 ## 3. The commissions move
 
-- 496 records moved, none left. New, for open registrations: 24.
-- Made again from its parent: `The same tree and the same account, bf9e141215a244e28a31b8c9fb722197c2d10afa.`
-- queue/communication: all 385 old texts are there word for word, no other file differs from `repertoire`, and the old commits are still in its history.
-- queue/commission: all 496 old texts are there word for word, no other file differs from `repertoire`, and the old commits are still in its history.
+- 530 records moved, none left. New, for open registrations: 25.
+- Made again from its parent: `The same tree and the same account, a748baf846f13f6a5da2f92721c3a9d88c8d652e.`
+- queue/communication: all 444 old texts are there word for word, no other file differs from `repertoire`, and the old commits are still in its history.
+- queue/commission: all 530 old texts are there word for word, no other file differs from `repertoire`, and the old commits are still in its history.
 
 ## 4. First proof: two registrations with one issue number
 
 | Registration | Issue | Its commission | Identity | formerly |
 |---|---:|---|---|---|
 | company-dramaturg | 581 | `company/registered-dramaturg` | `5867def1-0922-4741-a469-b8fdaf986d3a` | "issue 581, registration company-dramaturg" |
+| company-impresario | 613 | `company/registered-impresario` | `3c2fd5cc-ef8e-487a-b640-547efbc416f2` | "issue 613, registration company-impresario" |
 | company-personas | 581 | `company/registered-personas` | `417b4583-3029-47fa-8922-79f7b460b3ff` | "issue 581, registration company-personas" |
 | company-positions | 613 | `company/registered-positions` | `8c70e3b5-4862-43e4-9b0e-54783a276575` | "issue 613, registration company-positions" |
 | critic-first-look | 613 | `company/registered-first-look` | `99c1be38-ad58-4072-b387-27c6ffe4275f` | "issue 613, registration critic-first-look" |
@@ -51,7 +52,7 @@ Copied: `repertoire` at `587e37c0be7c3d92621f684325a0cf89f5784ad1`, `queue/commu
 | plays-meeting-1845 | 505 | `plays/meeting-1845/the-play` | `c80e443a-3862-4eea-82c9-a0903f8f0792` | "issue 505, registration plays-meeting-1845" |
 | session-runner | 613 | `playmaking/opera/skills/khai-flyman/session-runner` | `4a5ed621-f04c-4b54-98cd-7177400aaafc` | "issue 613, registration session-runner" |
 
-24 open registrations, 13 issues, 24 commissions. The two of issue 500 have one commission each, and both keep the number in `formerly`.
+25 open registrations, 13 issues, 25 commissions. The two of issue 500 have one commission each, and both keep the number in `formerly`.
 
 ## 5. Second proof: the letters land, and the commissions stall
 
@@ -60,7 +61,7 @@ Copied: `repertoire` at `587e37c0be7c3d92621f684325a0cf89f5784ad1`, `queue/commu
 - A letter in the old form came after the landing. It was moved without `formerly`, which the check now refuses, and the commit and the account keep its old name.
 - A claim and a new commission in the old form came as well. The claim was moved to its commission. The new one was named and stayed, because nobody had chosen its place:
 
-  `- delivery/items/company/148/1.md: It needs a place. Add "company/148" to the names.`
+  `- delivery/items/company/158/1.md: It needs a place. Add "company/158" to the names.`
 - With a place for it the program went on where it had stopped, and moved only that one.
 - The same step once more, with a number that was taken:
 
@@ -71,6 +72,6 @@ Copied: `repertoire` at `587e37c0be7c3d92621f684325a0cf89f5784ad1`, `queue/commu
 
 ## 6. Everything is accounted for
 
-- letters: 391 texts: 388 moved, 0 still in the old form, 3 changed or taken out before.
-- commissions: 500 texts: 498 moved, 0 still in the old form, 2 changed or taken out before.
-- The board, twice the same: | Commissioned (26) | Claimed (2) | Created (136) | Closed (6) |
+- letters: 450 texts: 447 moved, 0 still in the old form, 3 changed or taken out before.
+- commissions: 534 texts: 532 moved, 0 still in the old form, 2 changed or taken out before.
+- The board, twice the same: | Commissioned (27) | Claimed (1) | Created (146) | Closed (7) |

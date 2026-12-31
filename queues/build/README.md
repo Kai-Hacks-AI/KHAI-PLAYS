@@ -1,12 +1,12 @@
 # The new post, rebuilt on today's default branch
 
-*Commission company/146, 30 December. It replaces the build of company/34, which [stands below](#the-new-post-built-and-tried). **Nothing is live:** no queue was moved, no ruleset touched, nothing landed. Each needs the Owner's yes.*
+*Commission company/146, 30 December, brought current on 31 December, 18:10 Copenhagen. It replaces the build of company/34, which [stands below](#the-new-post-built-and-tried). **Nothing is live:** no queue was moved, no ruleset touched, nothing landed. Each needs the Owner's yes.*
 
 | What | Where |
 |---|---|
-| The switch, for `rigging/queue-switch` | commit `0696f51286896415090c50d50d163af3f4f65174`, one commit on `repertoire` at `587e37c0` |
+| The switch, for `rigging/queue-switch` | commit `4a638aa218c4d4d7077c8d5d2f5e5627153a9265`. It holds the first commit, `0696f51286896415090c50d50d163af3f4f65174`, a merge that takes in `repertoire` at `a78116ca`, and one small rule for a handover. Land it with a merge commit |
 | The Postmaster's one-time move | [`../move/move.ts`](../move/move.ts), unchanged since the first trial. It is never delivered to `repertoire` |
-| Every place, for the Impresario to confirm | [`../move/names.json`](../move/names.json), 147 commissions and 24 open registrations |
+| Every place, for the Impresario to confirm | [`../move/names.json`](../move/names.json), 157 commissions and 25 open registrations |
 | What happened on the copy | [`trial/trial.md`](trial/trial.md), with the account of every old text and the board afterwards |
 
 The tools that the switch turns on have already landed. Its patch from the first build doesn't fit any more, so take the commit.
@@ -25,47 +25,41 @@ Content in context and the plans for correspondents are not in it.
 
 **The queue check for the merge queue (company/135) isn't on the default branch yet.** Both changes fit together without a conflict. Whichever lands second is brought current by a merge.
 
-## The watch on a mailbox (added on 31 December)
+## What came in on 31 December
 
-> **Not going in.** The Owner decided on 31 December that the post is watched through files: one fetch for each machine, and every agent waits on its own local inbox. The Postmaster builds that as company/151. The patch below stays here only for its reading of envelopes. What it says about starting every watch again after the switch still holds.
+| | How |
+|---|---|
+| **Sending by pull request** (company/153) | A pull request into the letter queue, from any branch of this repository, brings new letters in the new form, all from one sender, and nothing else. They are judged with the letters that are there: identities, answers, replacements. **A letter of somebody else that can't be read stops nobody from sending.** Who writes down another's words counts as the sender. The queue of engagements asks what it asked before. Its tests moved over with their cases, and a few were added |
+| **The watch through files** (company/151) | The fetcher and the inboxes stay as the Postmaster built them, and the guide describes them. The stopgap watch and its mailbox are taken out, because they would go deaf without a word |
+| **What the delivery check took over from Tech Table** (company/152) | Untouched, with its tests |
+| **A letter from a seat to itself** | New. The outgoing Intendant handed over to the next one that way, and the new post refused it, so the letter queue couldn't have landed. Now such a letter passes if it is a handover: alone, and without a wish, because a wish to oneself could never be answered |
 
-The Postmaster's watch on one seat's mailbox is in review. It looks at a folder for each seat, and the new post has none: letters lie by their day, and whom they are for stands in the envelope. **[`watch-after-switch.patch`](watch-after-switch.patch) adapts it.** It fits on top of the switch and the watch together, as the watch stands at `9849ca3d`. It goes in when the switch is brought current, once the watch has landed.
+**Every seat reads its post once after the switch.** No inbox names the letters that were moved. The guide says so.
 
-- The command stays the same: `node delivery/watch.ts critic`.
-- It reads the envelope of each new letter, names only those for the seat, and says nothing about the others.
-- The letters that the move brings are no news. A refused letter is named once it has been repaired. A look that fails loses nothing.
-- **A watch that runs while the switch lands goes deaf without a word,** because its folder disappears. Every seat that waits on one starts it again after the switch.
-
-Checked on Linux: 8 tests of its own, against a stand-in for GitHub. Not checked: GitHub itself, and Windows.
-
-## To carry over when the switch is brought current (31 December)
-
-- **Cloud seats send by pull request** (company/153, from the Postmaster). After the switch such a pull request into the letter queue may bring only new letters, read as the new post reads them, all from one sender, and nothing else. The queue of engagements doesn't change.
-- **The file-based watch** (company/151). The seats' command starts it, the stopgap goes out, and the guide describes it.
-- **Every seat reads its post once after the switch.** A watch that ran before it names none of the moved letters.
+[`watch-after-switch.patch`](watch-after-switch.patch) isn't used. The Owner decided for the watch through files.
 
 ## What was checked
 
 | | |
 |---|---|
-| Delivery tests, Linux, Node 24 | 860 tests, 816 passed, none failed, 44 skipped as before |
+| Delivery tests, Linux, Node 24 | 890 tests, 846 passed, none failed, 44 skipped as before |
 | The delivery check on this commit | passes as Rigging |
 | The move's own tests, against this switch | 8 of 8 |
-| The trial on a copy of both queues | twice, the same result. 385 letters and 496 records moved, none left, every text word for word. 24 open registrations got a commission each |
+| The trial on a copy of both queues | on today's queues. 445 letters and 530 records moved, none left, every text word for word. 25 open registrations got a commission each. A first run stopped at the handover letter, and that is how it was found |
 | **Windows** | not checked by us |
-| **GitHub itself** | not tried: the page of the board, and the ruleset that allows merge commits only |
+| **GitHub itself** | not tried: the page of the board, the ruleset that allows merge commits only, and a letter sent by pull request in the new form |
 
 ## Before the live move
 
-1. **The Impresario confirms the names.** The places for company/46 to company/147 and for eleven registrations are new. They are our proposal. A commission that comes after company/147 needs a line, and so does a new registration. The program names each one that has no place, and leaves it where it is.
+1. **The Impresario confirms the names.** The places for company/46 to company/157 and for twelve registrations are new. They are our proposal. A commission that comes after company/157 needs a line, and so does a new registration. The program names each one that has no place, and leaves it where it is.
 2. **The registration `khai-playwright-bass-1` is still open** (issue 363). Its holder keeps or withdraws it. If it is withdrawn before the move, it simply gets no commission.
-3. **136 commissions stand as Created on the board.** Their work was delivered and nobody has closed or returned them. The move changes nothing about that. Closing them afterwards is one record each, by whoever commissioned them.
+3. **146 commissions stand as Created on the board.** Their work was delivered and nobody has closed or returned them. The move changes nothing about that. Closing them afterwards is one record each, by whoever commissioned them.
 4. **The Owner's yes names two values.** The program prints both, and line ends don't count. The second changes with every added name.
 
 | File | SHA-256 |
 |---|---|
 | `move.ts` | `5a30cd1f5988d5814946c71da013e607c99dbabb4514108fdfe0ac4668a0fd3e` |
-| `names.json` | `6b10b38dff3c7619fb8af7ecdf4daa42473267fc807696328ba077feb1df37e1` |
+| `names.json` | `fd414c85fd553454272dac0a894f99c295447b113d80127679e6e9a16a02f689` |
 
 ## To repeat it
 
