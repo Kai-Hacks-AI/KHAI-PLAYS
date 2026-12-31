@@ -146,10 +146,21 @@
     "company/144": "company/intendant-and-impresario-on-chosen-forces",
     "company/145": "company/one-more-visit-for-the-critic",
     "company/146": "delivery/rebuild-the-switch",
-    "company/147": "company/call-a-position-a-position"
+    "company/147": "company/call-a-position-a-position",
+    "company/148": "company/the-critic-opens",
+    "company/149": "company/two-edits-for-the-critic",
+    "company/150": "company/the-intendant-opens",
+    "company/151": "delivery/file-based-watch",
+    "company/152": "delivery/what-only-tech-table-caught",
+    "company/153": "delivery/send-by-pull-request",
+    "company/154": "company/the-impresario-opens",
+    "company/155": "delivery/meetings-apart",
+    "company/156": "company/draft-of-the-stage-manager",
+    "company/157": "company/one-round-of-the-stage-manager"
   },
   "registrations": {
     "company-dramaturg": { "place": "company/registered-dramaturg", "subject": "the Position of the Company's Dramaturg" },
+    "company-impresario": { "place": "company/registered-impresario", "subject": "the Position of the Impresario" },
     "company-personas": { "place": "company/registered-personas", "subject": "the Personas of the Company" },
     "company-positions": { "place": "company/registered-positions", "subject": "the Positions of the Company" },
     "critic-first-look": { "place": "company/registered-first-look", "subject": "the Critic's first look" },
