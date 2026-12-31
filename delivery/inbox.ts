@@ -25,7 +25,7 @@ async function main(): Promise<void> {
   if (!Object.hasOwn(seats, seat)) throw new Error(`There is no seat ${JSON.stringify(seat)}. An inbox belongs to a seat: ${Object.keys(seats).join(', ')}.`);
   const folder = postFolder();
   let warned = false;
-  if (placeOf(folder, seat) === undefined) console.error(`${seats[seat]} hasn't waited in this clone before: only the letters that still want your answer are named, not the news before now. Read your post once.`);
+  if (placeOf(folder, seat) === undefined) console.error(`${seats[seat]} hasn't waited in this clone before: all its inbox here is named now, and news from before this clone first fetched isn't in it. Read your post once.`);
   for (;;) {
     const seen = lastAlive(folder);
     const quiet = !seen || Date.now() - seen.getTime() > stale * 60_000;

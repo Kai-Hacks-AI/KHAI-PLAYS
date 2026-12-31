@@ -175,7 +175,7 @@ test('a waiter warns once when no fetcher is seen, and refuses a name that is no
   assert.equal(told.status, 0);
   assert.equal(told.stdout, `company/post/26/12/31/0900-matter-0.md ${'a'.repeat(40)}\n`);
   assert.match(told.stderr, /No fetcher has run for this clone yet/);
-  assert.match(told.stderr, /hasn't waited in this clone before.*Read your post once/);
+  assert.match(told.stderr, /hasn't waited in this clone before: all its inbox here is named now.*Read your post once/);
   for (const name of ['colombina', '../critic']) {
     const refused = run('inbox', name, '--once');
     assert.equal(refused.status, 2);
