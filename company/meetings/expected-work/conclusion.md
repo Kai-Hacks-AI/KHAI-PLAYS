@@ -29,11 +29,11 @@ Nearly everything can be computed from what is already written: a commission's l
 
 5. **The Board is built by the learning steps.** First it is computed by hand, for the Owner's page and a few real cases, each line checked against the authority and the action that are really due. Then it is written down, made part of the Postmaster's Skill, and only then given a read-only command. The Postmaster drives it, and asks the Fly Floor where the Board reads the state of requests on GitHub.
 
-6. **Whoever raised a request into the default branch lands it,** once the Owner's approval stands at its present head and its checks are green. Where the required checks are good enough to trust, GitHub's auto-merge lands it. When landings would make each other stale, the Impresario settles their order. Whoever signs for the Owner lands nothing they signed. Leveling up the checks is its own work, by the learning steps and through the seats' Skills: a check becomes required only once a seat has learned it by hand, written it into its Skill and made it a script. The Board never takes a green check for permission.
+6. **Whoever raised a request into the default branch lands it,** once the Owner's approval stands at its present head and its checks are green. Where the required checks are good enough to trust, GitHub's auto-merge lands it. When landings would make each other stale, the Impresario settles their order. Whoever signs for the Owner lands nothing they signed. Leveling up the checks is its own work, by the learning steps and through the seats' Skills. A check becomes required only once a seat has learned it by hand, written it into its Skill, made it a script and run it beside its own judgement, and the Owner trusts it. Required checks are the goal, reached one check at a time. That holds for every Skill, each at its own pace, and it will take a while. The Board never takes a green check for permission.
 
 ## What is still pending, and with whom
 
-- **Which checks are required, so that auto-merge may be trusted,** stays with the Owner. A change to the rules of the default branch needs the Owner's grant.
+- **When a check becomes required** stays with the Owner, one check at a time, once it is trusted. Each change to the rules of the default branch needs the Owner's grant.
 - **Where sealed answers wait privately** stays with the Owner, as the last meeting left it.
 - **The work that follows** is commissioned separately and names this meeting:
   - the Board, by the learning steps;
