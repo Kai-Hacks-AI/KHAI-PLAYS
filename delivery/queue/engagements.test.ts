@@ -51,11 +51,11 @@ test('the acceptance binds the application: it names it, adds nothing of its own
   assert.deepEqual(heldAt(lines).map(({ agents }) => agents), ['1 claude-opus-5-6 high web']);
 });
 
-test('an application names the unit, and each kind of agent with count, model, effort and allowances', () => {
+test('an application names the unit, and each kind of agent with model, effort, allowances and any count', () => {
   assert.deepEqual(readAgents('1 claude-opus-5-6 medium web,files; 3 claude-sonnet-5-5 low none'), [{ count: 1, model: 'claude-opus-5-6', effort: 'medium', allowances: ['web', 'files'] }, { count: 3, model: 'claude-sonnet-5-5', effort: 'low', allowances: [] }]);
-  for (const wrong of ['', 'claude-opus-5-6 medium none', '0 claude-opus-5-6 medium none', '1 claude-opus-5-6 medium', '1 claude opus medium none', '1 claude-opus-5-6 medium web, files', '1 claude-opus-5-6 medium none; 2 claude-opus-5-6 medium web'])
+  for (const wrong of ['', '0 claude-opus-5-6 medium none', '1 claude-opus-5-6 medium', '1 claude opus medium none', '1 claude-opus-5-6 medium web, files', '1 claude-opus-5-6 medium none; 2 claude-opus-5-6 medium web'])
     assert.equal(readAgents(wrong), undefined, wrong);
-  for (const [more, why] of [[{ unit: undefined }, /names the unit/], [{ agents: '1 claude-opus-5-6 medium' }, /"agents" proposes each kind of agent with how many, its model, its effort and its allowances/]] as const)
+  for (const [more, why] of [[{ unit: undefined }, /names the unit/], [{ agents: '1 claude-opus-5-6 medium' }, /"agents" proposes each kind of agent with its model, its effort and its allowances/]] as const)
     assert.throws(() => judge(opened, row(2, 'applied', 'unit', { ...claude, ...more })), refused(why), JSON.stringify(more));
   assert.throws(() => judge(opened, applied, accepted, row(4, 'approved', 'intendant', { line: id(3), unit: claude.unit })), refused(/"approved" names no unit/));
 });
@@ -145,4 +145,18 @@ test('a file is a plain table that grows at its end, and says nothing that must 
   assert.throws(() => judge(opened, row(2, 'applied', 'unit', { ...claude, words: '' })), refused(/says nothing/));
   assert.throws(() => judge(opened, { ...applied, sent: at(0) }), refused(/earlier than the line before it/));
   assert.throws(() => judge(opened, { ...applied, id: id(1) }), refused(/identity .* twice/));
+});
+
+test('a kind of agent may be named without a number: the scope is approved, not how many', () => {
+  assert.deepEqual(readAgents('claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none'), [{ count: undefined, model: 'claude-opus-5-6', effort: 'medium', allowances: ['web'] }, { count: 3, model: 'claude-sonnet-5-5', effort: 'low', allowances: [] }]);
+  assert.equal(readAgents('claude-opus-5-6 medium none; 2 claude-opus-5-6 medium web'), undefined, 'each kind once, with or without a number');
+  const open = { unit: claude.unit, agents: 'claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none' };
+  const lines = judge(opened, row(2, 'applied', 'unit', open), accepted, approved);
+  const [one] = engagements(lines);
+  const round = (ran: string) => roundFits({ unit: claude.unit, ran, at: at(4) }, one, lines);
+  assert.equal(round('12 claude-opus-5-6 medium web').counts, true, 'no number approved, so any number may run');
+  assert.equal(round('claude-opus-5-6 medium web').counts, true, 'and the round need not count them');
+  assert.deepEqual(round('4 claude-sonnet-5-5 low none'), { counts: false, why: '4 agents on claude-sonnet-5-5 ran, and 3 were approved.' }, 'a number that is given still binds');
+  assert.deepEqual(round('claude-sonnet-5-5 low none'), { counts: false, why: 'it doesn\'t say how many agents on claude-sonnet-5-5 ran, and 3 were approved.' });
+  assert.deepEqual(round('claude-opus-5-6 high web'), { counts: false, why: 'claude-opus-5-6 at high was not approved.' }, 'model, effort and allowances stay named and bind');
 });
