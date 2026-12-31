@@ -49,6 +49,8 @@ It is a table, and it only grows at its end. **Earlier lines never change.** The
 - **A replacement names its successor,** an approved engagement of the same role that holds it at that moment. Without a successor it is `ended`.
 - **A role is vacant** while nobody holds it.
 - Everything here is public for good. The check refuses mail addresses, accounts, the addresses of sessions and keys.
+- **A time is in UTC,** in whole seconds or with a fraction, as programs write it: `2026-12-31T21:32:28Z` or `2026-12-31T21:32:28.718Z`. It must be a moment that exists, and no line may be earlier than the one before it.
+- **A line that is already in the queue is never changed, not even to mend it.** The check reads the whole file, so a line it can't read stops every new line, whoever writes it. Then nobody touches the line: tell the Postmaster, and the check is mended so that it reads what was meant. Try every line with the check before you push it. A plain push isn't stopped by anything, so trying it is yours to do.
 
 ## Who held a role, and when
 
