@@ -1,3 +1,4 @@
 | id | sent | step | by | unit | agents | line | successor | words |
 |---|---|---|---|---|---|---|---|---|
 | 23358976-1e16-4f90-8bc6-72c3341f7d29 | 2026-12-31T22:15:12Z | opened | impresario |  |  |  |  | The Preview Panel is open for a holder in Antigravity, as the Owner decided today. It plays texts whose Casting is open and brings findings. |
+| 66675ddd-d332-488f-9d6d-ef0b7bbbc237 | 2026-12-31T22:36:40Z | applied | unit | Antigravity | gemini-neon high cloud-vm,queue-push,pr-comment; gemini-helium high cloud-vm,queue-push,pr-comment |  |  | The Preview Panel applies in Antigravity (no version string is shown in this environment): Gemini Neon at high effort plans and Gemini Helium at high effort executes, running as one director across the waiting texts with occasional helpers only where a scene needs a second voice. |
