@@ -20,7 +20,7 @@ The Position *Stage Manager* is new, and nobody has played it. This round plays 
 
 | Fixed file | SHA-256 |
 |---|---|
-| the Position, `text-stage-manager-standing.md` | `d4446f50c872247e354b2b41fa0d177782228a13bf4c7fcbc2f0461c0e510c47` |
+| the Position, `text-stage-manager-standing.md` | `ca67080c27db9ceec1a8928b6b2dd791a29fc1bcd5fc710a459aa7fa6e369ba0` |
 | the first question, `reading-position-two-visitors.md` | `efdea1c951c08cbb988a5da8f210e595025225db6ae72b2933e2a016487852a5` |
 | the assignment, `reading-position-in-the-chair.md` | `9a1789893e029551496ec5b3a5f51ed8ecfef52f2ae7c071693352d1f3fd2327` |
 | the second question, `reading-position-marks.md` | `db61e4b8cabe014a214cb08e3802e8f6a99fef22e4faaf15721ae4e3b8054394` |
