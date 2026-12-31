@@ -50,10 +50,17 @@ test('the queue brings letters only, and letters travel in no other way', t => {
   for (const from of ['rigging/post', 'commission/post', 'workshop/company/standing/post', 'rehearsal/company/standing', 'box/communication', 'queue', 'queue/communication/more', 'Queue/communication', 'queue/other', 'queue/commission', 'queue/communication-2', 'post/queue', 'post/2026-12-28-1']) {
     assert.match(judge(one, { from }), /refused/, from);
   }
-  // Exactly two queues. Whatever such a branch holds, no other name gets anywhere, and nothing goes into a queue.
-  for (const content of [one, commit({ 'README.md': 'New.\n' }, base), commit({}, base)]) {
+  // Exactly two queues. Whatever such a branch holds, no other name gets anywhere. Into the letter queue a pull request
+  // brings new letters of one seat and nothing else (sending.test.mjs); into the others nothing goes by pull request.
+  const [readme, empty] = [commit({ 'README.md': 'New.\n' }, base), commit({}, base)];
+  for (const content of [one, readme, empty]) {
     for (const to of ['repertoire', 'rehearsal/company/standing']) assert.match(judge(content, { from: 'queue/other', to }), /is no queue[\s\S]*no other queues/, to);
-    for (const to of [queue, 'queue/commission', 'queue/other']) for (const from of ['rigging/post', 'workshop/company/standing/x', 'repertoire', queue]) assert.match(judge(content, { from, to }), /Nothing goes into/, `${from} into ${to}`);
+    for (const to of ['queue/commission', 'queue/other']) for (const from of ['rigging/post', 'workshop/company/standing/x', 'repertoire', queue]) assert.match(judge(content, { from, to }), /Nothing goes into/, `${from} into ${to}`);
+  }
+  for (const from of ['rigging/post', 'workshop/company/standing/x', 'repertoire']) {
+    assert.equal(judge(one, { from, to: queue }), 'Delivery route passed: Sending.', from);
+    assert.match(judge(readme, { from, to: queue }), /is no letter, and nothing else gets into/, from);
+    assert.match(judge(empty, { from, to: queue }), /nothing new/, from);
   }
   assert.match(judge(one, { fork: true }), /of this repository only/);
   assert.match(judge(one, { to: 'rehearsal/company/standing' }), /Target repertoire/);
