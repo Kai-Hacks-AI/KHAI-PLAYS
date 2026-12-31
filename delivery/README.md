@@ -71,7 +71,7 @@ Every Solution route checks added and changed paths and their directory prefixes
 
 **From writing to Opening.**
 
-1. **The Casting is open.** The Writing Wing writes, the Preview Panel plays and brings findings, and the writer answers them. That goes round until nothing is left to change. Then the Intendant reviews, the Owner approves, and it lands in the Rehearsal.
+1. **The Casting is open.** The Writing Wing writes, the Preview Panel plays and brings findings, and the writer answers them. Each finding names the words it is about, what happened, and why that matters, and never proposes other wording; the writer decides on the words. That goes round until nothing is left to change. Then the Intendant reviews, the Owner approves, and it lands in the Rehearsal.
 2. **The Opening is raised early, as a draft.** The Generalprobe plays exactly this text, driven by the Stage Manager. After the Generalprobe, the Critic judges twice: the text as written, and what became of it on the stage, getting nothing about how the work was made. The judgement goes to the Owner first, and then word for word onto the draft of the Opening as a comment; every one is published. It is neither an approval nor a bar, and no check may read it as one. Then the Rehearsal is closed, the Owner approves, and it opens.
 3. **From the Generalprobe on, the text is fixed.** If it doesn't hold, it goes back to a new Casting, through the preview again.
 
