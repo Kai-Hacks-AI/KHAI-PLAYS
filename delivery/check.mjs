@@ -1835,7 +1835,103 @@ function check(event, merge) {
   const retirementPaths = updateList ? checkSharedCopies(route, true) : undefined;
   const name = judgeRoute(route, paths, retirementPaths);
   if (!updateList) checkSharedCopies(route, false);
+  for (const note of checkStated(route, paths, event.repository?.full_name ?? process.env.GITHUB_REPOSITORY)) console.log(note);
   return name;
+}
+
+// What a delivered file states about other files, in its front matter or as YAML: the hash of a file, and the commit a
+// pin names. A pin of this repository must name a commit that lands with it. A hash stated beside a path must match that
+// file in the version the file pins, as the runner reads it, and where it pins nothing, as it lands. Nothing on the web or on somebody's machine can be looked at here, and the check says so instead of guessing.
+const statedLine = /^( *)(- )?([A-Za-z0-9_-]+):[ \t]*(.*?)[ \t]*$/;
+const statedHash = /^[a-f0-9]{64}$/i;
+const unquote = value => {
+  if (value.startsWith('"')) { try { return JSON.parse(value); } catch { return value; } }
+  if (value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1).replaceAll("''", "'");
+  return value.replace(/[ \t]+#.*$/, '');
+};
+
+/** The mappings of a YAML text, each with its own keys and plain values, so that a key is read beside its neighbours. */
+export function statedMappings(text) {
+  const stack = [];
+  const all = [];
+  for (const line of text.replaceAll('\r\n', '\n').split('\n')) {
+    const found = statedLine.exec(line);
+    if (!found || line.trimStart().startsWith('#')) continue;
+    const [, spaces, dash, key, value] = found;
+    const indent = spaces.length + (dash ? 2 : 0);
+    while (stack.length && stack.at(-1).indent > indent) stack.pop();
+    if (dash && stack.at(-1)?.indent === indent) stack.pop();
+    if (dash || !stack.length || stack.at(-1).indent < indent) {
+      const mapping = { indent, keys: {} };
+      stack.push(mapping);
+      all.push(mapping);
+    }
+    stack.at(-1).keys[key] = unquote(value);
+  }
+  return all;
+}
+
+function frontMatter(path, text) {
+  if (/\.ya?ml$/i.test(path)) return text;
+  const lines = text.replaceAll('\r\n', '\n');
+  if (!lines.startsWith('---\n')) return undefined;
+  const end = lines.indexOf('\n---\n', 3);
+  return end < 0 ? undefined : lines.slice(4, end);
+}
+
+const hasCommit = sha => {
+  try { git('cat-file', '-e', `${sha}^{commit}`); return true; } catch { return false; }
+};
+
+/** Refuses a pin outside what lands and a hash that doesn't match its file. Returns what couldn't be looked at. */
+export function checkStated(route, paths, repository) {
+  const notes = [];
+  for (const path of paths) {
+    if (isPostPath(path) || isItemPath(path) || isMeetingPath(path) || isRegisterPath(path)) continue;
+    const entry = route.mergeFiles.get(path);
+    if (!/\.(?:md|ya?ml)$/i.test(path) || !isRegularFile(entry)) continue;
+    const yaml = frontMatter(path, blob(oid(entry)).toString('utf8'));
+    if (yaml === undefined) continue;
+    const mappings = statedMappings(yaml);
+    const ours = keys => commit.test(keys.commit ?? '') && repository && keys.repo?.toLowerCase() === repository.toLowerCase();
+    const pinned = mappings.find(({ keys }) => ours(keys) && !keys.path)?.keys.commit;
+    for (const { keys } of mappings) {
+      if (commit.test(keys.commit ?? '') && keys.repo) {
+        if (!repository) notes.push(`Delivery check couldn't look: ${path} pins ${keys.commit} of ${keys.repo}, and the repository isn't known here.`);
+        else if (keys.repo.toLowerCase() !== repository.toLowerCase()) notes.push(`Delivery check couldn't look: ${path} pins ${keys.commit} of another repository, ${keys.repo}.`);
+        else if (!hasCommit(keys.commit) || !isAncestor(keys.commit, route.merge)) {
+          reject(`${path} pins ${keys.commit}, which isn't in what this pull request lands.`,
+            'Pin a commit the head contains. After a cherry-pick or a rebase, that is the copy on this branch, not the original.');
+        }
+      }
+      for (const [key, value] of Object.entries(keys)) {
+        if (!(key === 'sha256' || /[_-]sha256$/.test(key)) || !statedHash.test(value)) continue;
+        if (key !== 'sha256' || !keys.path) {
+          const source = keys.scan ?? keys.url ?? keys.script ?? keys.source;
+          notes.push(`Delivery check couldn't look: ${path} states ${key} ${value.slice(0, 12)}… for ${source ? JSON.stringify(source) : 'something'} that is no file of this repository.`);
+          continue;
+        }
+        const at = commit.test(keys.commit ?? '') ? keys.commit : pinned;
+        if (at && !hasCommit(at)) {
+          notes.push(`Delivery check couldn't look: ${path} states the hash of ${keys.path} at ${at}, a commit this repository doesn't have.`);
+          continue;
+        }
+        const file = at ? gitPaths('ls-tree', '-z', at, '--', keys.path)[0] : route.mergeFiles.get(keys.path);
+        const fileEntry = at ? file?.slice(0, file.indexOf('\t')) : file;
+        if (!isRegularFile(fileEntry)) {
+          // A file that was never in the repository at that version stays on somebody's machine or another branch.
+          notes.push(`Delivery check couldn't look: ${path} states the hash of ${keys.path}, which is no file of this repository ${at ? `at ${at}` : 'in what this pull request lands'}.`);
+          continue;
+        }
+        const actual = createHash('sha256').update(blob(oid(fileEntry))).digest('hex');
+        if (actual !== value.toLowerCase()) {
+          reject(`${path} states ${value} for ${keys.path}, and the file ${at ? `at ${at}` : 'that lands'} has ${actual}.`,
+            'State the hash of the file as it is, or bring the file back to what was hashed.');
+        }
+      }
+    }
+  }
+  return notes;
 }
 
 // Behind the door of a unit there must be something to see.
