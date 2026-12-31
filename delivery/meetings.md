@@ -27,6 +27,8 @@ The question, in plain words.
 
 Each seat named in `with` pushes one file of its own to the branch, `<seat>.md`, with the single field `from: <seat>`. Read what is there before you write. Nobody edits another's file. A seat that stays silent stops nobody: the convenor may conclude without it.
 
+**A correspondent may be invited,** such as Colombina. She is named in `with` like a seat, writes her own file, and may stand apart. She neither opens a meeting, closes it nor decides it, because that is work of the Company. Her file is brought in as she wrote it.
+
 ## Closing
 
 **Whoever opened the meeting closes it,** with `conclusion.md` and the single field `from: <convenor>`. The convenor records the outcome; recording it decides nothing. The conclusion says, in plain words:
