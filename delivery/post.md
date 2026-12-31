@@ -46,6 +46,17 @@ It shows what waits for you, whose answer you wait for, and the news since yeste
 
 **Here we see whether a letter has its answer, and nothing more.** The post is no work tracker. A letter may tell that somebody has begun, waits or has delivered. It never creates a commission and never changes the state of one. If you answer a wish with "not yet", the letter is answered. What is still to be done stands with [the commission](items.md).
 
+**Waiting for a letter** costs nothing with the watch. It looks at your mailbox only, `company/post/<seat>/` on `queue/communication`, through GitHub's interface for programs and without fetching the branch, and says nothing until a letter arrives. Then it names the letter, one line each:
+
+```
+node delivery/watch.ts critic                 # goes on, a line for each new letter
+node delivery/watch.ts critic --once          # ends with the first new letter
+```
+
+It never looks into another seat's mailbox, and a look that fails is tried again in silence.
+
+**Started again, it first names what arrived while it was stopped.** It keeps a record of the letters it has named, in the clone's `.git` folder or in the file `--state` gives, and never in the repository. The first watch has no record yet: the letters there count as known, and it says so once. `--since 2026-12-31` names those of that day and later at once instead, for a new clone or a new session. Where it isn't sure, it names a letter twice rather than never.
+
 ## Sending
 
 Letters wait on one branch, `queue/communication`. Take its newest commit, add your letter as a new file, try it with `node delivery/post.mjs check <file>`, and push.
