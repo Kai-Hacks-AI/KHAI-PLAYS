@@ -16,7 +16,8 @@ export type Row = { id: string; sent: string; step: string; by: string; unit?: s
 export type Line = Row & { path: string; number: number };
 export type Role = { scope: string; role: string };
 /** One kind of agent a unit may start: how many at once, on which model, at which effort, allowed what. */
-export type Agents = { count: number; model: string; effort: string; allowances: string[] };
+/** A kind of agent. Without a count, its scope is approved and not how many: the unit starts as many as the work needs. */
+export type Agents = { count: number | undefined; model: string; effort: string; allowances: string[] };
 /** One engagement: an accepted line, bound to its application, with the approval that names it and the line that ends it. */
 export type Engagement = Line & { application: Line; unit: string; agents: string; approved?: Line; ended?: Line };
 
@@ -74,19 +75,20 @@ export function readFile(path: string, bytes: Uint8Array): Line[] {
 }
 
 /**
- * The agents of an application or a round: "<count> <model> <effort> <allowances>", several separated by "; ". The
- * allowances are words such as web, joined by commas without spaces, or none. Each kind, by model and effort, once.
+ * The agents of an application or a round: "[<count>] <model> <effort> <allowances>", several separated by "; ". The
+ * count may be left out where the work needs no fixed number. The allowances are words such as web, joined by commas
+ * without spaces, or none. Each kind, by model and effort, once.
  */
 export function readAgents(text: string): Agents[] | undefined {
   const parts = text.split(';').map(part => part.trim());
-  const agents = parts.map(part => /^([1-9]\d{0,2}) ([a-z\d][\w.:-]*) ([a-z]+) (none|[a-z][a-z-]*(?:,[a-z][a-z-]*)*)$/i.exec(part))
-    .map(found => found && { count: Number(found[1]), model: found[2], effort: found[3].toLowerCase(), allowances: found[4] === 'none' ? [] : found[4].split(',') });
+  const agents = parts.map(part => /^(?:([1-9]\d{0,2}) )?([a-z\d][\w.:-]*) ([a-z]+) (none|[a-z][a-z-]*(?:,[a-z][a-z-]*)*)$/i.exec(part))
+    .map(found => found && { count: found[1] === undefined ? undefined : Number(found[1]), model: found[2], effort: found[3].toLowerCase(), allowances: found[4] === 'none' ? [] : found[4].split(',') });
   return agents.every(Boolean) && new Set(agents.map(one => `${one!.model} ${one!.effort}`)).size === agents.length ? agents as Agents[] : undefined;
 }
 
 /** What a unit applies with: the agents it proposes to start, each kind with its model, effort, allowances and count. */
 function expectTerms({ agents }: Row, fail: (message: string) => never): void {
-  if (!readAgents(agents ?? '')) fail('"agents" proposes each kind of agent with how many, its model, its effort and its allowances, such as "1 claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none", each kind once.');
+  if (!readAgents(agents ?? '')) fail('"agents" proposes each kind of agent with its model, its effort and its allowances, and how many only where the work needs a fixed number, such as "claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none", each kind once.');
 }
 
 /** What a round's record says of how it was played: "unit:", "ran:" and "at:", each on a line of its own. */
@@ -112,12 +114,13 @@ export function roundFits(round: Round, engagement: Engagement, lines: Line[]): 
   if (round.unit !== engagement.unit) return no(`${round.unit} ran it, and ${engagement.unit} was approved.`);
   const ran = round.ran ?? '';
   const used = readAgents(ran);
-  if (!used) return no(round.ran ? `"${ran}" doesn't say what ran as "<count> <model> <effort> <allowances>".` : 'it doesn\'t say what ran, as "ran: …".');
+  if (!used) return no(round.ran ? `"${ran}" doesn't say what ran as "[<count>] <model> <effort> <allowances>".` : 'it doesn\'t say what ran, as "ran: …".');
   const allowed = readAgents(engagement.agents)!;
   for (const one of used) {
     const match = allowed.find(({ model, effort }) => model === one.model && effort === one.effort);
     if (!match) return no(`${one.model} at ${one.effort} was not approved.`);
-    if (one.count > match.count) return no(`${one.count} agents on ${one.model} ran, and ${match.count} were approved.`);
+    if (match.count !== undefined && one.count === undefined) return no(`it doesn't say how many agents on ${one.model} ran, and ${match.count} were approved.`);
+    if (match.count !== undefined && one.count! > match.count) return no(`${one.count} agents on ${one.model} ran, and ${match.count} were approved.`);
     const beyond = one.allowances.find(allowance => !match.allowances.includes(allowance));
     if (beyond) return no(`${one.model} at ${one.effort} used ${beyond}, which was not approved for it.`);
   }
