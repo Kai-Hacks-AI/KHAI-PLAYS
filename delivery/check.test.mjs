@@ -1,6 +1,8 @@
 // Case delivery/T1 tests: delivery/CTL2
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { statedMappings } from './check.mjs';
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -17,6 +19,7 @@ copyFileSync(fileURLToPath(registryURL), join(pinnedDir, 'units.json'));
 process.on('exit', () => rmSync(pinnedDir, { force: true, recursive: true }));
 const checker = join(pinnedDir, 'check.mjs');
 const installedChecker = checker;
+const { GITHUB_REPOSITORY: _repository, ...withoutRepository } = process.env;
 const liveChecker = fileURLToPath(new URL('./check.mjs', import.meta.url));
 const retired = /Old-form collectors.*commission\/<commission>.*workshop\/<area>\/<scope>\/<change>.*rehearsal\/<area>\/<scope>/;
 const alpha = 'plays/alpha/fixture.txt';
@@ -82,7 +85,7 @@ function runFixture(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   checker = installedChecker,
   existing = [], moved, fork = false, staleEvent = false, missingMerge = false,
   number = 2, advice = false, collectors = [], adviceDivergence = false, advicePreload = [],
-  onPassedMerge, registrations = {} }) {
+  onPassedMerge, registrations = {}, repository }) {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-delivery-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
@@ -119,6 +122,10 @@ function runFixture(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   stage(baseIndexFiles);
   git('commit', '-qm', 'base', '--allow-empty');
   const base = git('rev-parse', 'HEAD');
+  // {{base}} is a commit the head contains; {{side}} one it doesn't, as the original of a cherry-pick.
+  const side = git('commit-tree', 'HEAD^{tree}', '-p', base, '-m', 'side');
+  headFiles = Object.fromEntries(Object.entries(headFiles).map(([path, text]) => [path,
+    typeof text === 'string' ? text.replaceAll('{{base}}', base).replaceAll('{{side}}', side) : text]));
   if (!incomingFiles) {
     git('update-ref', `refs/remotes/origin/${defaultBranch ?? 'main'}`, base);
   }
@@ -172,12 +179,14 @@ function runFixture(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   };
   const eventPath = join(cwd, 'event.json');
   if (defaultBranch) event.repository = { default_branch: defaultBranch };
+  if (repository) event.repository = { ...event.repository, full_name: repository };
   if (syncTopic) event.pull_request.head.ref = `${from}/${syncTopic === true ? `sync-${incoming.slice(0, 7)}` : syncTopic}`;
   writeFileSync(eventPath, JSON.stringify(event));
   const result = spawnSync(process.execPath, [checker], {
     cwd,
     encoding: 'utf8',
-    env: { ...process.env, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: missingMerge ? '' : merge },
+    // The repository comes from the event alone, never from the runner that runs these tests.
+    env: { ...withoutRepository, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: missingMerge ? '' : merge },
   });
   if (result.status === 0 && onPassedMerge) {
     onPassedMerge(path => git('show', `${merge}:${path}`));
@@ -1496,3 +1505,97 @@ for (const [label, content, replacement] of [
     ...bomRepair, baseIndexFiles: { [alphaDigest]: content }, headIndexFiles: replacement,
   }, /drops|missing or non-regular file|exceeds 16 MiB/));
 }
+
+// company/152: what only Tech Table still caught. The two cases as they stood: an authorization's definition pin that
+// named the commit from before a cherry-pick (#710), and a brief that stated a hash for its source (#649).
+const repository = 'Kai-Hacks-AI/KHAI-PLAYS';
+const authorization = pin => `---
+title: Authorization of the Director's first session, Bare
+type: run-authorization
+id: auth-001
+definition_pin:
+  repo: Kai-Hacks-AI/KHAI-PLAYS
+  commit: "${pin}"
+evidence_pins:
+  promptbook_sha256: null
+  harness_commit: "9932639fafa53c3f3cf050087d5fe85a30b7f27d"
+sessions:
+  - id: B1
+    role: reading
+    message:
+      - path: plays/alpha/fixture.txt
+        sha256: "${createHash('sha256').update('proposed fixture').digest('hex')}"
+---
+
+# Authorization of the Director's first session, Bare
+`;
+const authorizationPath = 'plays/alpha/commissions/try/authorizations/auth-001.md';
+const statedCase = (headFiles, extra = {}) => ({ from: 'workshop/any/scope/change', to: 'rehearsal/plays/alpha/scene', headFiles, repository, ...extra });
+
+test('a definition pin from before a cherry-pick is refused: the runner would refuse it too (#710)', t => {
+  const result = run(t, statedCase({ [authorizationPath]: authorization('{{side}}') }));
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /auth-001\.md pins [0-9a-f]{40}, which isn't in what this pull request lands\..*cherry-pick/s);
+});
+
+test('a pin of a commit this repository never had is refused, and one the head contains passes', t => {
+  const missing = run(t, statedCase({ [authorizationPath]: authorization('4279b03ba3136f0f02755a20dcfa523557007acc') }));
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /pins 4279b03ba3136f0f02755a20dcfa523557007acc, which isn't in what this pull request lands/);
+  const pinned = authorization('{{base}}').replace(/sha256: "[0-9a-f]{64}"/, `sha256: "${createHash('sha256').update('accepted fixture').digest('hex')}"`);
+  const contained = run(t, statedCase({ [authorizationPath]: pinned }, { existing: [alpha] }));
+  assert.equal(contained.status, 0, contained.stderr);
+  assert.equal(contained.stdout.trim().split('\n').at(-1), 'Delivery route passed: Casting.');
+});
+
+test('a hash stated beside a path must match that file as it lands; a path that is no file there is named, not judged', t => {
+  const wrong = authorization('{{base}}').replace(/definition_pin:\n  repo: .*\n  commit: .*\n/, '').replace(/sha256: "[0-9a-f]{64}"/, `sha256: "${'3e8792e2'.padEnd(64, '0')}"`);
+  const result = run(t, statedCase({ [authorizationPath]: wrong }));
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /auth-001\.md states 3e8792e20+ for plays\/alpha\/fixture\.txt, and the file that lands has [0-9a-f]{64}\./);
+  const gone = authorization('{{base}}').replace(/definition_pin:\n  repo: .*\n  commit: .*\n/, '').replace('path: plays/alpha/fixture.txt', 'path: plays/alpha/not-there.txt');
+  const elsewhere = run(t, statedCase({ [authorizationPath]: gone }));
+  assert.equal(elsewhere.status, 0, elsewhere.stderr);
+  assert.match(elsewhere.stdout, /couldn't look: .*states the hash of plays\/alpha\/not-there\.txt, which is no file of this repository in what this pull request lands/);
+});
+
+test('in a file with a pin, a hash is of the file as pinned, not as it lands: an older authorization stays true', t => {
+  // The pinned version of the fixture was 'accepted fixture'; the head changes it to 'proposed fixture'.
+  const old = createHash('sha256').update('accepted fixture').digest('hex');
+  const atPin = authorization('{{base}}').replace(/sha256: "[0-9a-f]{64}"/, `sha256: "${old}"`);
+  const result = run(t, statedCase({ [authorizationPath]: atPin }, { existing: [alpha] }));
+  assert.equal(result.status, 0, result.stderr);
+  const asLanded = run(t, statedCase({ [authorizationPath]: authorization('{{base}}') }, { existing: [alpha] }));
+  assert.equal(asLanded.status, 1);
+  assert.match(asLanded.stderr, /states [0-9a-f]{64} for plays\/alpha\/fixture\.txt, and the file at [0-9a-f]{40} has/);
+});
+
+test('a hash of a scan on the web can\'t be looked at here, and the check says so instead of passing it in silence (#649)', t => {
+  const brief = `---
+title: Operator brief
+tale_source:
+  scan: "https://www.kb.dk/e-mat/dod/130014824392.pdf"
+  sha256: "3e8792e22eb72ebb4c6ab08dbbadc708040d8938049443ab3fbf63df8458dbad"
+  pages: "42–44, PDF pages 59 to 61, page 42 cut above the title"
+---
+
+# Operator brief
+`;
+  const result = run(t, statedCase({ 'plays/alpha/commissions/brief/operator-brief.md': brief }));
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Delivery check couldn't look: plays\/alpha\/commissions\/brief\/operator-brief\.md states sha256 3e8792e22eb7… for "https:\/\/www\.kb\.dk\/e-mat\/dod\/130014824392\.pdf" that is no file of this repository\./);
+});
+
+test('a pin of another repository, or where the repository isn\'t known, is named as not looked at', t => {
+  const other = run(t, statedCase({ [authorizationPath]: authorization('{{side}}').replace('repo: Kai-Hacks-AI/KHAI-PLAYS', 'repo: someone/else') }));
+  assert.equal(other.status, 0, other.stderr);
+  assert.match(other.stdout, /couldn't look: .*pins [0-9a-f]{40} of another repository, someone\/else/);
+  const unknown = run(t, statedCase({ [authorizationPath]: authorization('{{side}}') }, { repository: undefined }));
+  assert.equal(unknown.status, 0, unknown.stderr);
+  assert.match(unknown.stdout, /couldn't look: .*the repository isn't known here/);
+});
+
+test('the mappings of a front matter are read with their neighbours, list items each on their own', () => {
+  const found = statedMappings('a: 1\nb:\n  repo: x\n  commit: "y"\nlist:\n  - path: p1\n    sha256: h1\n  - path: p2\n    sha256: \'h2\'\nc: z # note\n');
+  assert.deepEqual(found.map(({ keys }) => keys), [{ a: '1', b: '', list: '', c: 'z' }, { repo: 'x', commit: 'y' }, { path: 'p1', sha256: 'h1' }, { path: 'p2', sha256: 'h2' }]);
+});
