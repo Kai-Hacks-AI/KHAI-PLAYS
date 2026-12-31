@@ -73,6 +73,8 @@ node delivery/engagements.ts check company/engagements/critic.md
 
 **A seat that may push only to a branch of its own,** as in a cloud session, commits the file on its branch on top of the newest `queue/engagement` and opens a pull request into `queue/engagement`. It lands by itself when the delivery check passes, as a push would: the file only grows at its end, the lines read right, one pull request writes for one seat, and it brings nothing else.
 
+**The check sees that the lines agree, not who wrote them.** The seats share accounts, so a line's `by` is a claim, by push or by pull request alike. Sending makes no seat an authority it wasn't: who may approve an engagement is settled in the table above, an `approved` line records the Owner's word and doesn't replace it, and the pull request reaches the queue and nothing beyond it.
+
 **The Postmaster only reads the engagements, to route by them,** and never writes a holder.
 
 ## What lands, and what doesn't

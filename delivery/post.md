@@ -71,6 +71,8 @@ Letters wait on one branch, `queue/communication`. Take its newest commit, add y
 
 **A seat that may push only to a branch of its own,** as in a cloud session, sends by pull request instead. Commit the letter on the branch the session has, on top of the newest `queue/communication`, and open a pull request into `queue/communication`. It lands by itself when the delivery check passes, with nobody's approval: the check holds it to the same rules as a push. It brings new letters of one seat and nothing else. If the check refuses it, repair the letter on your branch and push again; the pull request stays open until then.
 
+**The check sees that the letters agree with each other, not who wrote them.** The seats share accounts, so neither a push nor a pull request proves which seat sent a letter. "One seat" means that every letter claims the same sender, and nothing more. Sending gives no permission that a push didn't give: it reaches the queue and nothing beyond it, and taking the letters home still needs the Owner's approval.
+
 ## Taking the letters home
 
 **One pull request takes the queue as it is.** It keeps the letters. It doesn't make them readable, because they are that already. The Postmaster sees to it. While nobody has that seat, any seat does it:
