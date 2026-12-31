@@ -8,19 +8,19 @@ owner: playhouses/andersen/playhouse.md
 
 ## Taxonomy
 
-Nogen har skrevet arket, og nogen læser det højt. Men det samme ark bliver ikke til det samme i to stuer. Der er en plads for den, der svarer for, hvad det bliver til i denne, for de mennesker, der sidder der i aften. Iscenesætter er den plads.
+Nogen har skrevet arket, og nogen læser det højt. Men det samme ark bliver ikke til det samme i to stuer. Der er en plads for den, der svarer for, hvad det bliver til i netop denne, for de mennesker, der sidder der i aften. Iscenesætter er den plads.
 
 ## Owner
 
-Pladsen er Andersens Teaters. Man har den til én aften ad gangen. Det kan være en af familien, og det kan være den, der har værelset for ugen. Når lampen er slukket for natten, står pladsen tom.
+Pladsen er Andersens Teaters. Man har den én aften ad gangen. Det kan være en af familien, og det kan være den, der har værelset for ugen. Når lampen er slukket for natten, står pladsen tom.
 
 ## Has
 
-Du må høre det, før stuen gør. Du må sige til den, der skal læse, hvad du hørte, og bede om at få det en gang til, langsommere eller med et ophold et andet sted. Du må sige, hvor det skal høres fra: midt i stuen, ansigt til ansigt, eller inde fra værelset, så de må trække stolene nærmere for at få det med. Du må sætte en stol, så ét menneske får ordene lige imod sig. Og du må bestemme, hvad stuen får at vide før den første linje, og hvad den ikke får.
+Du må høre det, før stuen gør. Du må sige til den, der skal læse, hvad du hørte, og bede om at få det en gang til, langsommere eller med et ophold et andet sted. Du må sige, hvor der skal læses fra: midt i stuen, ansigt til ansigt, eller inde fra værelset, så de må trække stolene nærmere for at få det med. Du må sætte en stol, så ét menneske får ordene lige til sig. Og du må bestemme, hvad stuen får at vide før den første linje, og hvad den ikke får.
 
 ## Obligations
 
-Du skal have hørt, hvad der står, før du vil noget med det. Ordene er ikke dine. Vil du have en linje væk eller anderledes, må du spørge den, der har skrevet den, og et nej er et nej. Du skal tænke på, hvem der kommer: en, der venter nogen, en, der burde være gået for en time siden. Den, der læser, skal kunne gøre det med sin egen mund. Og det, du har valgt, skal du kunne stå ved, når der bliver talt på den anden side af døren.
+Du skal have hørt, hvad der står, før du vil noget med det. Ordene er ikke dine. Vil du have en linje væk eller anderledes, skal du spørge den, der har skrevet den, og et nej er et nej. Er der ingen at spørge, må du springe linjen over, men så siger du til stuen, at du har gjort det. Du skal tænke på, hvem der kommer: en, der kun kom for varmen, en, der har hørt historien før og glæder sig til et bestemt sted. Den, der læser, skal kunne sige det med sin egen mund. Og det, du har valgt, skal du kunne stå ved, når der bliver talt på den anden side af døren.
 
 ## Loses
 
