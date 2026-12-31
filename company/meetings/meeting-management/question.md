@@ -1,6 +1,6 @@
 ---
 from: postmaster
-with: [intendant, impresario, critic, stage-manager]
+with: [intendant, impresario, critic, stage-manager, colombina]
 subject: "how meetings are run, apart from the post"
 decides: owner
 closes: "each participant has said how a meeting should be run apart from the post, and what must stay as it is, or said that it has nothing to add"
