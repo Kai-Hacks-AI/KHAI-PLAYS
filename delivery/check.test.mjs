@@ -19,6 +19,7 @@ copyFileSync(fileURLToPath(registryURL), join(pinnedDir, 'units.json'));
 process.on('exit', () => rmSync(pinnedDir, { force: true, recursive: true }));
 const checker = join(pinnedDir, 'check.mjs');
 const installedChecker = checker;
+const { GITHUB_REPOSITORY: _repository, ...withoutRepository } = process.env;
 const liveChecker = fileURLToPath(new URL('./check.mjs', import.meta.url));
 const retired = /Old-form collectors.*commission\/<commission>.*workshop\/<area>\/<scope>\/<change>.*rehearsal\/<area>\/<scope>/;
 const alpha = 'plays/alpha/fixture.txt';
@@ -184,7 +185,8 @@ function runFixture(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   const result = spawnSync(process.execPath, [checker], {
     cwd,
     encoding: 'utf8',
-    env: { ...process.env, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: missingMerge ? '' : merge },
+    // The repository comes from the event alone, never from the runner that runs these tests.
+    env: { ...withoutRepository, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: missingMerge ? '' : merge },
   });
   if (result.status === 0 && onPassedMerge) {
     onPassedMerge(path => git('show', `${merge}:${path}`));
