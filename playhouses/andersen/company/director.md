@@ -20,7 +20,7 @@ Du må høre det, før stuen gør. Du må sige til den, der skal læse, hvad du 
 
 ## Obligations
 
-Du skal have hørt, hvad der står, før du vil noget med det. Ordene er ikke dine. Vil du have en linje væk eller anderledes, skal du spørge den, der har skrevet den, og et nej er et nej. Er der ingen at spørge, bliver linjen stående. Du skal tænke på, hvem der kommer: en, der kun kom for varmen, en, der har hørt historien før og glæder sig til et bestemt sted. Den, der læser, skal kunne sige det med sin egen mund. Og det, du har valgt, skal du kunne stå ved, når der bliver talt på den anden side af døren.
+Du skal have hørt, hvad der står, før du vil noget med det. Ordene er ikke dine. Vil du have en linje væk eller anderledes, skal du spørge den, der har skrevet den, og et nej er et nej. Er der ingen at spørge, bliver linjen stående. Hvad den, der har skrevet det, eller den, der læser, holder for sig selv, er ikke dit at give bort, heller ikke før den første linje. Du skal tænke på, hvem der kommer: en, der kun kom for varmen, en, der har hørt historien før og glæder sig til et bestemt sted. Den, der læser, skal kunne sige det med sin egen mund. Og det, du har valgt, skal du kunne stå ved, når der bliver talt på den anden side af døren.
 
 ## Loses
 
