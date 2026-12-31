@@ -71,6 +71,8 @@ node delivery/engagements.ts check company/engagements/critic.md
 
 `next` writes the line into the file in this clone, on top of what the queue has, and tries it. Commit that one file on top of `queue/engagement` and push it plainly. If somebody was faster, Git refuses: fetch, and write the line again.
 
+**A seat that may push only to a branch of its own,** as in a cloud session, commits the file on its branch on top of the newest `queue/engagement` and opens a pull request into `queue/engagement`. It lands by itself when the delivery check passes, as a push would: the file only grows at its end, the lines read right, one pull request writes for one seat, and it brings nothing else.
+
 **The Postmaster only reads the engagements, to route by them,** and never writes a holder.
 
 ## What lands, and what doesn't
