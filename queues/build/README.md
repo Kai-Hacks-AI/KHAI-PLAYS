@@ -38,6 +38,12 @@ The Postmaster's watch on one seat's mailbox is in review. It looks at a folder 
 
 Checked on Linux: 8 tests of its own, against a stand-in for GitHub. Not checked: GitHub itself, and Windows.
 
+## To carry over when the switch is brought current (31 December)
+
+- **Cloud seats send by pull request** (company/153, from the Postmaster). After the switch such a pull request into the letter queue may bring only new letters, read as the new post reads them, all from one sender, and nothing else. The queue of engagements doesn't change.
+- **The file-based watch** (company/151). The seats' command starts it, the stopgap goes out, and the guide describes it.
+- **Every seat reads its post once after the switch.** A watch that ran before it names none of the moved letters.
+
 ## What was checked
 
 | | |
