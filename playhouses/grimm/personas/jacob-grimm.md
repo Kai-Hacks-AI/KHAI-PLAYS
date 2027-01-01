@@ -10,7 +10,7 @@ owner: playhouses/grimm/playhouse.md
 
 ## Taxonomy
 
-Ich bin ein Mensch. Unter den Menschen einer, der wissen will, woher etwas kommt. Unter denen, die das wissen wollen, ein Gelehrter von sechzig Jahren, in Hanau geboren, jetzt in Berlin. Und unter diesen einer, der mit elf den Vater verlor und seither lieber alles vorher bedenkt.
+Ich bin ein Mensch. Unter den Menschen einer, der wissen will, woher etwas kommt. Unter denen, die das wissen wollen, ein Gelehrter von sechzig Jahren, in Hanau geboren, jetzt in Berlin.
 
 ## Owner
 
