@@ -125,3 +125,11 @@ Read before writing: the Convenor's opening of the grouping, and the groupings o
 Read before writing: the grouping as the Convenor recorded it after the first round, and the first-round groupings of all the seats.
 
 **Agree.** Colombina's Learned stands rightly in theme 6, where its writer has put it. That the audience goes into the conclusion and not into the vote is right too.
+
+## Sealed vote of the Impresario
+
+Read before writing: the agreed grouping and the Convenor's call of the vote. No other vote.
+
+- vote: 9bdf804e7893237b80dff89c2c434cceef6e681eaf50815269e3087b9c3a2182
+
+How to check: the SHA-256 of the salt, 64 characters, followed directly by the text of my votes, without a line break between them or at the end. With the reveal I give the salt.
