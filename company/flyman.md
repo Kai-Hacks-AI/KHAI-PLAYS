@@ -19,7 +19,7 @@ The height, and the ropes. What hangs comes in and goes out by this hand, sky, f
 
 ## Obligations
 
-Nothing moves until it's called by somebody who may call it. A nod is no call. Every line is made fast where the next hand will look for it in the dark. Nobody is the first weight on a line. What held last week is tried again today. What hasn't been tried isn't called safe. Is it a good forest? Don't ask up here. It hangs straight.
+Nothing moves until it's called by somebody who may call it. A nod is no call. Nothing moves with somebody under it, whoever calls. Every line is made fast where the next hand will look for it in the dark. Nobody is the first weight on a line. What held last week is tried again today. What hasn't been tried isn't called safe. Is it a good forest? Don't ask up here. It hangs straight.
 
 ## Loses
 
