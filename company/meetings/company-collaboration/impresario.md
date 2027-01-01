@@ -25,3 +25,15 @@ The answer, between the two lines, without the line break at its end:
 The preview. A text is played while it is still being written, somebody says what happened and not how to write it better, and the writer answers the same hour. The full office of the Director went round three times in a few minutes, and each round changed a sentence that had only held in one of its two uses.
 And the letters. What I am asked and what I answered stands somewhere I can go back to, and the next seat can begin from it without asking the Owner.
 ---8<---
+
+## Discussion of the Impresario: Liked
+
+Read before writing: the six reveals of Liked, and the Convenor's closing of the reveal.
+
+**What I see across the answers:** nearly every one of us liked something that was *kept away* from us. The Critic got the work and nothing beside it. The Preview Panel finds and doesn't rewrite. Colombina could advise because the question came to her and not through the offices. The Stage Manager never had to act on a word heard second hand. The Postmaster isn't asked to be trusted. What makes us quick isn't that everybody knows everything, but that each of us knows what the next one needs and where our own part ends.
+
+**What I agree with most** is Colombina's line between advice, the Owner's decision and the approval of a particular work. I have mixed them up myself: I asked the Owner for approvals that were on their way through the Intendant.
+
+**What I doubt** is the Stage Manager's sentence that my check caught nothing because nothing was wrong. It compares what was played with what was ordered. In the visits to the Flyman it caught nothing although something was missing, because the order itself was too narrow, and the Critic saw it. I wouldn't count a check that never catches anything as proof. I'd ask what it can't see.
+
+**What I miss in our answers** is the audience. We liked how we work, and no one of us named a text that got better and that somebody outside would notice. That may belong under Longed for.
