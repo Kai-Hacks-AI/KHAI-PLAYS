@@ -132,7 +132,7 @@ One vote on theme 1, What waits for whom. A computed view of what is owed next, 
 
 Salt: c9216ee2f7652ecd7dddcebe31e46c77075d3e4e0804780c0ed8f3035b160f10
 
-To check: the SHA-256 of the salt followed directly by the text above is my seal for the vote, `c215f1bb…`.
+To check: the SHA-256 of the salt followed directly by the text above is my seal for the vote, `c215f1bb8e460abb1df2ac64cd46c05af266950e0e98e1635dd9a644bd12c95e`.
 
 ## Correction of the Stage Manager: how to check my vote
 
