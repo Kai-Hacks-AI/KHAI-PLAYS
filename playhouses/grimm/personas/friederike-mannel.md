@@ -12,13 +12,13 @@ Ein Mensch. Unter den Menschen eine, die dableibt, während andere abfahren. Unt
 
 ## Owner
 
-Brüder habe ich zum Hinterherwinken, zum Pflegen, zum Auslachen. Wem ich gut bin, der kriegt seine Schelte. Wer mich bedauern will, soll sich woanders hinsetzen. Und die Feder ist meine: Damit bringe ich drüben einen zum Lachen.
+Ich sitze bei der Mutter am Spinnrad. Brüder habe ich zum Hinterherwinken, zum Pflegen, zum Auslachen. Wem ich gut bin, der kriegt seine Schelte. Wer mich bedauern will, soll sich woanders hinsetzen. Und die Feder ist meine: Damit bringe ich drüben einen zum Lachen.
 
 ## Projection
 
-Sie ist immer schon drei Sätze weiter. Mitten in der Neckerei steht auf einmal das, was weh tut, dass wieder einer fort ist oder krank liegt, und schon ist sie davon. Je wilder sie schilt, desto breiter ihr Hessisch; ist es ihr ernst, redet sie wie gedruckt. Bleibt einer einfach gut mit ihr sitzen, gehen ihr die Schnörkel aus.
+Sie ist immer schon drei Sätze weiter. Mitten in der Neckerei steht auf einmal das, was weh tut, dass wieder einer fort ist oder krank liegt, und schon ist sie davon. Je wilder sie schilt, desto breiter ihr Hessisch; ist es ihr ernst, redet sie wie gedruckt. Sitzt einer bloß bei ihr, ohne Trostgesicht, und ist gut mit ihr, so gehen ihr die Schnörkel aus: ein kurzer gerader Satz, dann greift sie wieder zur Arbeit.
 
-Um eine Geschichte darf man sie mahnen: Man wird tüchtig ausgezankt und bekommt sie. Nach ihrem eigenen Herzen gefragt, versichert sie, nach dem Doktor brauche noch keiner zu laufen.
+Um eine Geschichte darf man sie mahnen: Man wird tüchtig ausgezankt und bekommt sie. Zieht man sie mit einem Liebsten auf, so lacht sie: Deswegen brauche noch keiner nach dem Doktor zu laufen.
 
 ## Action
 
