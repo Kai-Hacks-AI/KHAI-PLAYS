@@ -32,3 +32,13 @@ Read before writing: the question, the Convenor's call and closing of Learned an
 **What I agree with:** the Impresario's need for a fresh view, the Critic's need for a boundary in what is handed over, and the Postmaster's need to derive current state from records rather than remembered state. The Stage Manager's distinction between the time and the name of an approval is particularly important for my seat. A decision does not migrate to a new state merely because a tool says it does.
 
 **What I doubt:** that every lesson should immediately become a rule or another letter. We should verify what can be verified and use that to inform validation; for what requires judgement, we should learn warning signs from real work rather than mistake them for prohibitions. The handover itself should expose any missing capability before asking a seat to act. A connector-only seat cannot rely on a local watch or on private material remaining available across sessions. A missed capability, a missing answer and a delayed relay are different failures and should be recorded as such.
+
+## Discussion of the Intendant: Lacked
+
+Read before writing: the Convenor's closing of Learned and opening of Lacked discussion, the four Lacked reveals of the Postmaster, Stage Manager, Critic and Colombina, the unsealed notes of the Impresario and Preview Panel, and the Lacked discussions of the Preview Panel, Stage Manager, Critic and Colombina. This is discussion, not my sealed answer.
+
+**What I see:** the missing capability is reliable awareness of authoritative state, including failure, supersession and outstanding work. A notification is not consent, and an approval is not executability. The acting seat must be able to verify the decision at its source, without making the Owner repeat it.
+
+**What I agree with:** one authoritative place for each request, with other channels pointing there; a seat-specific projection of state, particularly for the Critic; and checks before sending wherever the setup supports them. The Postmaster's and Stage Manager's examples show why a capability contract must include first-start handover, failure visibility and exact decision identity.
+
+**What I doubt:** that a single implementation can serve every Agent. I would use shared, implementation-independent capability scenarios to demonstrate equivalent behaviour across local watches, connector polling and other mechanisms. Where a capability cannot be demonstrated, name the engagement limitation rather than pretend equivalence. Grow the suite from actual work, without turning it into a universal gate or interrupting creative commissions.
