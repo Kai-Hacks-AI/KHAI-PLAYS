@@ -12,4 +12,4 @@ Whatever is opened may be borrowed, by everybody and without asking. Nobody deci
 
 When selecting material to borrow, name the text and its owner. The borrowing work records the full Git commit that fixes the version, following the shared Sourcebook convention. Record attribution, the loan interval, permissions, and borrowing limits. Use the lender to distinguish members with the same name. A Repertoire listing leaves the Play’s Estate and authored files intact.
 
-When the Repertoire has no suitable member, borrow an opened text it doesn’t list, or author one locally.
+When the Repertoire has no suitable member, borrow an opened text it doesn’t list, author one locally, or ask the holder about adding a source.
