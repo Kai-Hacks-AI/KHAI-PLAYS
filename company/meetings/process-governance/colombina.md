@@ -122,3 +122,19 @@ Read: the question, all four rounds as previously recorded, the two grouping pro
 - votes: `32c3da85d649e694dc86884cce3abbb3f9c54df1a49f2e072b1bcd68b86ce11d`
 
 How to check: SHA-256 of the UTF-8 bytes of the 64-character lowercase hexadecimal nonce, one LF, then the exact three votes and their arguments, excluding any terminal LF. The nonce and exact text will be revealed when called.
+
+## Reveal: votes
+
+Read: the question, earlier rounds and grouping as recorded, the Convenor's notice that all six sealed, its call for the reveal and the Postmaster's revealed votes. My votes and arguments were sealed before any other vote was revealed.
+
+Nonce: `17d3cd07a6005e1387dd376ad4001727a04d9825927e75d97dbb61c3936cd79c`
+
+The exact votes and arguments are between the lines, excluding the line breaks around them:
+
+---8<---
+Vote 1 — Theme 1, A yes counts for one state only. The meeting witnessed an approval shown as current although the approved state had changed. The content happened to be the same; that was luck, not a control. At the point of landing, verify both the exact reviewed state and that the approval belongs to it after that state existed.
+
+Vote 2 — Theme 1, A yes counts for one state only. The Postmaster and other seats repeatedly compare the same information by hand, and letters arrive too late to protect a landing. A narrowly scoped deterministic check can save Owner attention without deciding anything artistic. It is the strongest candidate for the first intervention whose cost and effect can be measured.
+
+Vote 3 — Theme 3, What is sent is what is marked. A wrong fingerprint made eighteen texts unverifiable from the letters the reader actually received. Check the actual dispatch payload before sending and retain whole-file identity separately; establish receipt from the receiving side. Verification protects the independence of the judgement, but supplies none of its content.
+---8<---
