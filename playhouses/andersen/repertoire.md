@@ -16,7 +16,7 @@ Hvor langt hvert af dem er, står på [husets forside](README.md).
 
 ## Det, der kan lånes
 
-Alt, hvad teatret har åbnet, må lånes af alle og uden at spørge. Repertoiret er et katalog og ingen liste over tilladelser. Teatret kan undtage en tekst ved navn, og ingen af teksterne nedenfor er undtaget. Det, der kun er i prøve, er ikke åbnet og lånes ikke ud efter den regel endnu. Repertoiret, Sourcebook og oversigten over selskabet er protokoller og lånes ikke ud.
+Alt, hvad teatret har åbnet, må lånes af alle. Selve lånet kræver ingen spørgen. Repertoiret er et katalog og ingen liste over tilladelser. Teatret kan undtage en tekst ved navn, og ingen er undtaget. Det, der endnu er i prøve, er ikke omfattet af reglen. [Forsiden](README.md) viser, hvad der er åbnet. Repertoiret, Sourcebook og oversigten over selskabet er protokoller og lånes ikke ud.
 
 - [Andersens Teater](playhouse.md), et sted
 - [Fortæller](company/narrator.md), en position
@@ -27,7 +27,7 @@ Alt, hvad teatret har åbnet, må lånes af alle og uden at spørge. Repertoiret
 - [Hans Christian Andersen](personas/hans-christian-andersen.md), en figur. Han besætter ingen plads og hører ikke til noget stykke.
 - [Henriette Wulff](personas/henriette-wulff.md), en figur
 
-At låne en tekst giver ingen ret til at skrive i den. Det bliver hos det selskab, den hører til.
+At låne en tekst giver ingen ret til at skrive i den. Retten til at skrive i den bliver hos teatret og dets selskab.
 
 Teksterne er skrevet på dansk og beholder deres sprog og deres stemme, hvor de end lånes. Den, der låner én, får ingen anden med, og intet værk behøver at låne noget.
 
