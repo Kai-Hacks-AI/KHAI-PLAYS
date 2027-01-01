@@ -21,14 +21,13 @@ Was eröffnet ist, darf jeder leihen, ohne zu fragen. In diesem Haus ist noch ni
 - [Schauspielhaus Grimm](playhouse.md), ein Ort
 - [Herausgeber](company/teller.md), eine Position
 - [Erzähler](company/storyteller.md), eine Position
+- [Regie](company/director.md), eine Position
 - [Von Hand zu Hand](company/process/von-hand-zu-hand.md), ein Vorgang
 - [Ludwig Emil Grimm](personas/ludwig-emil-grimm.md), eine Figur
 - [Jacob Grimm](personas/jacob-grimm.md), eine Figur, deutsch. Für sich geschrieben und von diesem Blatt allein zu spielen. Er ist in keiner Position und in keinem Stück besetzt.
 - [Wilhelm Grimm](personas/wilhelm-grimm.md), eine Figur, deutsch. Geschrieben, um allein und von diesem Blatt gespielt zu werden. Er ist in keiner Position und in keinem Stück besetzt.
 
 Die Texte sind auf Deutsch geschrieben und behalten ihre Sprache und ihre Stimme, wo immer man sie leiht. Wer einen leiht, bekommt keinen anderen mit, und kein Werk muss einen leihen.
-
-Ausgenommen ist [Regie](company/director.md): Sie gehört zur Gesellschaft, doch das Haus behält sie für seine eigenen Proben und verleiht sie nicht.
 
 Am 27. Dezember 2026, noch vor den heutigen Blättern, [hat der Inhaber entschieden](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505), dass Jacob und Wilhelm an *The Meeting* und seine Aufführungen verliehen sein sollen, solange es das Stück gibt.
 
