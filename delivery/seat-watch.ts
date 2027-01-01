@@ -27,7 +27,11 @@ const usage = `usage: node delivery/seat-watch.ts <seat> [--every <seconds>] [--
                 never for the Critic
   --api-every   seconds between two looks at GitHub (default 900), because a review can come without a push
   --no-api      leave out the seat's pull requests, and ask GitHub nothing
-  GitHub is reached through a signed-in gh, or a token in GITHUB_TOKEN or GH_TOKEN; without either, it is left out.
+  --state       where to keep the record of what it named (default: seat-watch/<seat> in the clone's Git folder);
+                outside the clone, it outlives a clone that a cloud session loses
+  --older-state where the older mailbox watch keeps its record, if not in the clone's Git folder
+  GitHub is reached through a token in GITHUB_TOKEN or GH_TOKEN, or a signed-in gh; without either, it is left out.
+  When nothing it reads has moved and GitHub isn't due, a look ends at once.
   Started for the first time, it takes over what the older mailbox watch has named; without that, the letters already
   in the mailbox count as known, and it says how many. All else it names.
   Behind a proxy, as in a cloud session, start it with NODE_USE_ENV_PROXY=1 in front.`;
@@ -72,22 +76,23 @@ function meetings(): { branch: string; tip: string; from: string; with: string[]
 
 type Api = (path: string) => Promise<any>;
 /**
- * The way to GitHub's interface for programs: the gh tool where it is signed in, else a token from the environment, else
- * none. Unauthenticated requests share a small limit, and in some cloud sessions a plain request can't use the session's
- * token, so no way at all is better than a way that fails every round.
+ * The way to GitHub's interface for programs: a token from the environment, else the gh tool where it is signed in, else
+ * none. The token comes first because it costs nothing to try, and in some cloud sessions gh reports itself wrongly.
+ * Unauthenticated requests share a small limit, so no way at all is better than a way that fails every round.
  */
 function github(repo: string): Api | undefined {
-  try {
-    execFileSync('gh', ['auth', 'status'], { stdio: 'ignore', timeout: 20_000 });
-    return async path => JSON.parse(execFileSync('gh', ['api', `repos/${repo}/${path}`], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 60_000 }));
-  } catch { /* no gh, or not signed in */ }
   const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
-  if (!token) return undefined;
-  return async path => {
+  if (token) return async path => {
     const response = await fetch(`https://api.github.com/repos/${repo}/${path}`, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'khai-plays-seat-watch', authorization: `Bearer ${token}` } });
     if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${path}`);
     return response.json();
   };
+  try {
+    execFileSync('gh', ['auth', 'status'], { stdio: 'ignore', timeout: 20_000 });
+    return async path => JSON.parse(execFileSync('gh', ['api', `repos/${repo}/${path}`], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 60_000 }));
+  } catch {
+    return undefined;
+  }
 }
 
 /** The line of a description that says who raised it, wherever it stands: after a Serves line or a comment too. */
@@ -169,7 +174,7 @@ function writeRecord(file: string, record: unknown): void {
 }
 
 async function main(): Promise<void> {
-  const { values: v, positionals } = parseArgs({ allowPositionals: true, options: { every: { type: 'string' }, 'api-every': { type: 'string' }, once: { type: 'boolean' }, rounds: { type: 'string' }, postmaster: { type: 'boolean' }, addressed: { type: 'boolean' }, 'no-api': { type: 'boolean' } } });
+  const { values: v, positionals } = parseArgs({ allowPositionals: true, options: { every: { type: 'string' }, 'api-every': { type: 'string' }, once: { type: 'boolean' }, rounds: { type: 'string' }, postmaster: { type: 'boolean' }, addressed: { type: 'boolean' }, 'no-api': { type: 'boolean' }, state: { type: 'string' }, 'older-state': { type: 'string' } } });
   const every = Number(v.every ?? 300) * 1000;
   const apiEvery = Number(v['api-every'] ?? 900) * 1000;
   const rounds = Number(v.rounds ?? Infinity);
@@ -179,20 +184,30 @@ async function main(): Promise<void> {
   if (!Object.hasOwn(voices, seat)) throw new Error(`There is no seat ${JSON.stringify(seat)}: ${Object.keys(voices).join(', ')}.`);
   if (seat === 'critic' && v.addressed) throw new Error('The Critic follows no pull request but its own: what happens to a work around its reading is never named to it.');
   const name = voices[seat];
-  const file = recordFile(seat);
+  // A cloud session may lose its clone, so a seat may keep the record elsewhere, and name where the older watch keeps its own.
+  const file = v.state ?? recordFile(seat);
+  const older = v['older-state'] ?? olderRecord(seat);
   const record = readRecord(file) ?? { remembered: undefined, pulls: [] };
   const cache = new Map<number, Known>(record.pulls);
   const origin = tryGit('remote', 'get-url', 'origin') ?? '';
   const repo = /github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?$/.exec(origin)?.[1];
   const api = !v['no-api'] && repo ? github(repo) : undefined;
   if (!v['no-api'] && !api) console.error(`No way to GitHub here, neither a signed-in gh nor a token: ${name}'s pull requests are left out.`);
-  let lastAsked = 0;
+  let lastAsked = Number(record.asked ?? 0);
   for (let round = 1; ; round++) {
     const fetched = fetchOnce(every, Boolean(v.postmaster));
+    // Nothing that a seat reads has moved, and GitHub isn't due: the look ends here, without working anything out again.
+    const tips = tryGit('for-each-ref', '--format=%(refname) %(objectname)', ...v.postmaster ? ['refs/remotes/origin/'] : [home, postQueue, itemQueue, engagementQueue].map(branch => `refs/remotes/origin/${branch}`).concat('refs/remotes/origin/meeting/')) ?? '';
+    const due = Boolean(api) && Date.now() - lastAsked >= apiEvery;
+    if (record.remembered !== undefined && record.tips === tips && !due) {
+      if (round >= rounds) return;
+      await sleep(every);
+      continue;
+    }
     const signals: Signal[] = [...letterSignals(collect().letters, seat), ...itemSignals(standingsNow().values(), name), ...meetingSignals(meetings(), seat)];
     // GitHub is asked on a rhythm of its own, because a review can come without any push.
     const followed = () => [...cache].map(([number, known]) => ({ number, open: true, ...known }));
-    if (api && Date.now() - lastAsked >= apiEvery) {
+    if (due) {
       try { signals.push(...pullSignals(await pulls(api, name, Boolean(v.addressed), cache), name)); lastAsked = Date.now(); } catch (error: any) {
         console.error(`${name}'s pull requests can't be read now: ${error.message}`);
         signals.push(...pullSignals(followed(), name));
@@ -203,10 +218,10 @@ async function main(): Promise<void> {
     if (record.remembered === undefined) {
       // A watch started for the first time takes over what the older mailbox watch has named, so that a letter that
       // comes while one is changed for the other is named by this one. Without that record, the mailbox counts as known.
-      const older = existsSync(olderRecord(seat)) ? new Set(lines(readFileSync(olderRecord(seat), 'utf8'))) : undefined;
-      const mailbox = signals.filter(({ key }) => key.startsWith('letter ') && (!older || older.has(key.split(' ')[1])));
+      const named = existsSync(older) ? new Set(lines(readFileSync(older, 'utf8'))) : undefined;
+      const mailbox = signals.filter(({ key }) => key.startsWith('letter ') && (!named || named.has(key.split(' ')[1])));
       remembered = new Set(mailbox.map(({ key }) => key));
-      console.error(older
+      console.error(named
         ? `${name} hasn't watched in this clone before: it takes over the older watch's record, and names what that one hasn't.`
         : `${name} hasn't watched in this clone before: the ${mailbox.length} letter(s) already in its mailbox count as known.`);
     }
@@ -214,6 +229,8 @@ async function main(): Promise<void> {
     if (record.remembered === undefined && news.length) console.log(`${news.length} new at the first look:`);
     for (const { line } of news) console.log(line);
     record.remembered = remember;
+    record.tips = tips;
+    record.asked = lastAsked;
     record.pulls = [...cache].filter(([number]) => signals.some(({ key }) => key.startsWith(`pull ${number} `) && !key.endsWith('closed')));
     writeRecord(file, record);
     if (fetched !== 'fetched' && process.env.SEAT_WATCH_VERBOSE) console.error(fetched);

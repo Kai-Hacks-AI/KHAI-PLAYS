@@ -115,3 +115,27 @@ test('the Critic follows no pull request but its own, not even one addressed to 
   assert.equal(status, 2);
   assert.match(err, /The Critic follows no pull request but its own/);
 });
+
+test('the record may be kept outside the clone, and so may the older watch\'s, so a new clone forgets nothing', t => {
+  const { push, look, seat } = company(t);
+  const outside = join(dirname(seat), 'kept');
+  mkdirSync(outside, { recursive: true });
+  writeFileSync(join(outside, 'older'), 'company/post/critic/2027-01/01-impresario-1.md\n');
+  push('queue/communication', { 'company/post/critic/2027-01/01-impresario-1.md': letter('Impresario', 'Critic', 'seen'),
+    'company/post/critic/2027-01/01-impresario-2.md': letter('Impresario', 'Critic', 'not seen') });
+  const first = look('critic', '--state', join(outside, 'record'), '--older-state', join(outside, 'older'));
+  assert.match(first.out, /01-impresario-2\.md/);
+  assert.doesNotMatch(first.out, /01-impresario-1\.md/);
+  assert.equal(look('critic', '--state', join(outside, 'record')).out, '', 'the record outside is read again');
+  assert.match(look('critic').err, /hasn't watched in this clone before/, 'and the clone itself keeps none');
+});
+
+test('a look after which nothing it reads has moved ends without naming anything again', t => {
+  const { push, look } = company(t);
+  look('critic');
+  push('queue/communication', { 'company/post/critic/2027-01/01-impresario-3.md': letter('Impresario', 'Critic', 'one') });
+  assert.match(look('critic').out, /01-impresario-3\.md/);
+  assert.equal(look('critic').out, '');
+  push('queue/communication', { 'company/post/critic/2027-01/01-impresario-4.md': letter('Impresario', 'Critic', 'two') });
+  assert.match(look('critic').out, /01-impresario-4\.md/, 'and once something moves, it works it out again');
+});
