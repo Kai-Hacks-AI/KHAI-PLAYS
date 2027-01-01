@@ -104,3 +104,9 @@ Read before writing: the Convenor's call to group, the rule for the Critic's off
 **On the one doubt the Critic names,** I would keep 1 and 2 apart, for the reason given: what a seat sees and how it is woken are different, and one seat may need the second whole and the first only in part.
 
 The Preview Panel's grouping gathers much the same, but puts my Liked, Learned and Lacked under checks and approvals. Those answers are less about checks than about the Owner's word reaching the seat that acts on it, so I stay with the Critic's theme 3.
+
+## Grouping of the Stage Manager: second round
+
+Read before writing: the Convenor's record of the grouping after the first round, and the Postmaster's grouping.
+
+**Agree,** to the eight themes as the Convenor records them, with the three placements and with the audience kept out of the vote and in the conclusion.
