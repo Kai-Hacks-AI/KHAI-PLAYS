@@ -2091,3 +2091,221 @@ test('company/188 uses only the last delivery after a return (delivered and clos
   assert.equal(staleClosed.status, 1, staleClosed.stdout);
   assert.match(staleClosed.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for company\\/critic\\.md \\(SHA-256 ${sha256(oldText)}\\)`));
 });
+
+// company/188 Request 2: Opening Generalprobe and Critic final-review check.
+function runOpeningCase(t, { unit = 'company', files = {}, number = 188, draft = false, standingSkill = false } = {}) {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-opening-gate-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
+  const put = (filePath, content) => {
+    const file = join(cwd, filePath);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, content);
+  };
+  const area = unit.replaceAll('/', '-');
+  const rehearsal = `rehearsal/${area}/open`;
+  const regPath = 'delivery/commissions/open-test.json';
+  const reg = JSON.stringify({ rehearsal, unit, issue: 188 });
+  git('init', '-q', '--initial-branch=main');
+  put(regPath, reg);
+  git('add', '.');
+  git('commit', '-qm', 'main');
+  const mainTip = git('rev-parse', 'HEAD');
+  git('update-ref', 'refs/remotes/origin/main', mainTip);
+
+  git('switch', '-qc', rehearsal, mainTip);
+  if (!standingSkill) {
+    const regOid = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, encoding: 'utf8', input: reg.replace(/}$/, ',"spent":true}') }).trim();
+    git('update-index', '--add', '--cacheinfo', '100644', regOid, regPath);
+  }
+  for (const [entryPath, value] of Object.entries(files)) {
+    const mode = typeof value === 'string' ? '100644' : value.mode;
+    const text = typeof value === 'string' ? value : value.text;
+    const oid = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, encoding: 'utf8', input: text }).trim();
+    git('update-index', '--add', '--cacheinfo', mode, oid, entryPath);
+  }
+  git('commit', '-qm', 'rehearsal opening');
+  const head = git('rev-parse', 'HEAD');
+  const merge = git('commit-tree', 'HEAD^{tree}', '-p', mainTip, '-p', head, '-m', 'test merge');
+  const eventPath = join(cwd, 'event.json');
+  writeFileSync(eventPath, JSON.stringify({
+    number,
+    repository: { default_branch: 'main' },
+    pull_request: {
+      draft,
+      base: { ref: 'main', sha: mainTip, repo: { id: 1 } },
+      head: { ref: rehearsal, sha: head, repo: { id: 1 } },
+    },
+  }));
+  return spawnSync(process.execPath, [livePinnedChecker], {
+    cwd,
+    encoding: 'utf8',
+    env: { ...withoutRepository, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: merge },
+  });
+}
+
+const gpRecord = (entries, { ending = 'It answered.', extra = '' } = {}) => [
+  '# Record of the reading under auth-001',
+  '',
+  ending,
+  extra,
+  '| File | SHA-256 |',
+  '| --- | --- |',
+  ...entries.map(([path, text]) => `| \`${path}\` | \`${sha256(text)}\` |`),
+  '',
+].join('\n');
+
+const reviewRecord = (entries, { pull = 188, textComment = 201, stageComment = 202, kinds = ['text', 'stage'] } = {}) => [
+  '# Final review',
+  '',
+  ...entries.flatMap(([path, text]) =>
+    kinds.map(kind => `Final review: ${kind} ${path} ${sha256(text)} pull ${pull} comment ${kind === 'text' ? textComment : stageComment}`)),
+  '',
+].join('\n');
+
+test('company/188 Request 2 allows a Company Position Opening with valid Generalprobe and final-review records', t => {
+  const path = 'company/director.md';
+  const text = '# Director\n\nPlayed words.\n';
+  const result = runOpeningCase(t, {
+    unit: 'company',
+    files: {
+      [path]: text,
+      'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([[path, text]]),
+      'company/commissions/r1/final-review-record.md': reviewRecord([[path, text]]),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+test('company/188 Request 2 allows a multi-text Playhouse Opening without Preview Panel records using one Generalprobe and one judgement pair', t => {
+  const unit = 'playhouses/probe';
+  const texts = [
+    [`${unit}/playhouse.md`, '# Probe Playhouse\n'],
+    [`${unit}/company/author.md`, '# Author\n'],
+    [`${unit}/personas/role.md`, '# Persona\n'],
+  ];
+  const result = runOpeningCase(t, {
+    unit,
+    files: {
+      ...Object.fromEntries(texts),
+      [`${unit}/company/README.md`]: '# House Company\n',
+      [`${unit}/commissions/r1/authorizations/auth-010-record.md`]: gpRecord(texts),
+      [`${unit}/commissions/r1/final-review-record.md`]: reviewRecord(texts, { textComment: 501, stageComment: 502 }),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+test('company/188 Request 2 accepts a reserve playing record and our opening text binding', t => {
+  const path = 'company/director.md';
+  const text = '# Director\n\nReserve play.\n';
+  const reserve = [
+    '# Record of the reserve play under auth-002',
+    '',
+    'This is the reserve. The first attempt timed out. It was played to the end.',
+    '',
+    `The program read our opening text \`${path}\`, SHA-256 \`${sha256(text)}\`.`,
+    '',
+  ].join('\n');
+  const result = runOpeningCase(t, {
+    unit: 'company',
+    files: {
+      [path]: text,
+      'company/commissions/r1/authorizations/auth-002-record-reserve.md': reserve,
+      'company/commissions/r1/final-review-record-house.md': reviewRecord([[path, text]]),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+for (const [label, files, pattern, opts] of [
+  ['text changed after Generalprobe and final review', {
+    'company/director.md': '# Director\n\nChanged word.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nOriginal word.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nOriginal word.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['missing Generalprobe record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['failed reading (**This reading doesn\'t count.**)', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']], { extra: "\n**This reading doesn't count.**\n" }),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['failed play (**This play doesn\'t count.**)', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']], { ending: 'It was played to the end.', extra: "\n**This play doesn't count.**\n" }),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['missing final-review record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing valid Critic final-review record/],
+  ['missing stage judgement line', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']], { kinds: ['text'] }),
+  }, /Missing valid Critic final-review record/],
+  ['missing text judgement line', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']], { kinds: ['stage'] }),
+  }, /Missing valid Critic final-review record/],
+  ['same comment ID for text and stage', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']], { textComment: 201, stageComment: 201 }),
+  }, /Missing valid Critic final-review record/],
+  ['wrong Opening PR number (pull 999 on PR 188)', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']], { pull: 999 }),
+  }, /Missing valid Critic final-review record/],
+  ['executable (100755) Generalprobe record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': { mode: '100755', text: gpRecord([['company/director.md', '# Director\n\nText.\n']]) },
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['symlink (120000) Generalprobe record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': { mode: '120000', text: 'target.md' },
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['executable (100755) final-review record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': { mode: '100755', text: reviewRecord([['company/director.md', '# Director\n\nText.\n']]) },
+  }, /Missing valid Critic final-review record/],
+  ['symlink (120000) final-review record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': { mode: '120000', text: 'other.md' },
+  }, /Missing valid Critic final-review record/],
+  ['draft Opening missing Generalprobe and final review', {
+    'company/director.md': '# Director\n\nDraft text.\n',
+  }, /Missing counting Generalprobe session record/, { draft: true }],
+]) {
+  test(`company/188 Request 2 refuses ${label}`, t => {
+    const result = runOpeningCase(t, { unit: 'company', files, ...opts });
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, pattern);
+  });
+}
+
+for (const [label, opts] of [
+  ['Skill Opening', { unit: 'playmaking/opera/skills/voice', standingSkill: true, files: { 'playmaking/opera/skills/voice/SKILL.md': '# Voice\n' } }],
+  ['Playhouse repertoire.md Opening', { unit: 'playhouses/probe', files: { 'playhouses/probe/repertoire.md': '# Repertoire\n' } }],
+  ['Playhouse sourcebook.md Opening', { unit: 'playhouses/probe', files: { 'playhouses/probe/sourcebook.md': '# Sourcebook\n' } }],
+  ['Playhouse README.md Opening', { unit: 'playhouses/probe', files: { 'playhouses/probe/README.md': '# Probe\n' } }],
+  ['Playhouse commissions record Opening', { unit: 'playhouses/probe', files: { 'playhouses/probe/commissions/r1/note.md': '# Note\n' } }],
+]) {
+  test(`company/188 Request 2 does not block unaffected ${label}`, t => {
+    const result = runOpeningCase(t, opts);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+  });
+}
