@@ -14,7 +14,7 @@ Work with the Human to author the material they request. The Playwright is the s
 - **Y, created:** freely invented, with no named work behind it. It is judged by its own forces.
 - **Z, created after a named work:** that work sets it off, and the Play invents another world with a title of its own. It is judged by what the transformation is worth as art, not by truth to that work.
 
-**An X takes no artistic loans.** What it needs comes out of its original, taken over or adapted, and what is invented serves that original. Others may borrow from it afterwards, under the rules for ownership, licence and loans. The Skills it is written with, the Positions in which people work on it and the Personas who perform it are no loans.
+**An X takes no artistic loans,** even where this Skill says to select, reuse or link another owner’s material. What it needs comes out of its original, taken over or adapted, and what is invented serves that original. Others may borrow from it afterwards, under the rules for ownership, licence and loans. The Skills it is written with, the Positions in which people work on it and the Personas who perform it are not loans.
 
 If a commission names a work and doesn’t say whether that work’s title and world stay, ask before you write. “Original”, “out of” or “not a retelling” don’t say it. Where nobody can answer, say which of the three you took it for when you hand it in.
 
