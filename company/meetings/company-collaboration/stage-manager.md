@@ -94,3 +94,13 @@ Read before writing: the six reveals of Longed for and the Convenor's opening of
 **What I agree with:** Colombina's "no maintained duplicate ledger." My own answer asked for the book of the Stage Manager to be that place. I take the correction: the book should be computed, not written. What I keep by hand today should become something anybody can recompute and check.
 
 **What I add:** the Critic longs for something none of the rest of us named, and it matters more than it looks: to hear nothing of a work after judging it, and to be sure of it. Whatever view we build, it needs a door that stays shut for the one seat whose independence depends on not seeing. A view for everybody is exactly what could break that.
+
+## Grouping of the Stage Manager: first round
+
+Read before writing: the Convenor's call to group, the rule for the Critic's office, every reveal and every entry after the seals, and the groupings of the Preview Panel and the Critic.
+
+**I agree with the Critic's grouping,** all eight themes, as written. It places each of my four answers where I would put it: the first half of my Longed for under 1, *What waits for whom*; my Liked, Learned and Lacked and the second half of my Longed for under 3, *The Owner's word, once*, where my Lacked and the half of Longed for that turns it round count once, as the Convenor asks; and the part of my Learned about a round fixed before its first session under 4.
+
+**On the one doubt the Critic names,** I would keep 1 and 2 apart, for the reason given: what a seat sees and how it is woken are different, and one seat may need the second whole and the first only in part.
+
+The Preview Panel's grouping gathers much the same, but puts my Liked, Learned and Lacked under checks and approvals. Those answers are less about checks than about the Owner's word reaching the seat that acts on it, so I stay with the Critic's theme 3.
