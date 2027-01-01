@@ -1,6 +1,8 @@
 ---
 lore: 1
-language: en
+language: da
+sections:
+  Encoding: en
 sources:
   - section: "til-de-ældre-læsere"
     id: "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=12"
@@ -82,13 +84,15 @@ publications:
       - name: "Jonas Collin"
 ---
 
-# Andersen Playhouse: Sourcebook
+# Andersens Teater: Sourcebook
 
 ## Line of Work
 
-This book says where the texts of the Andersen Playhouse come from, what was read for them, what stays open and what was invented. **The accounts below are the words of the authors,** each written in the session that made the text and put here unchanged. "The brief" in them is the commission of that one session, and what an author says about format checks or about sources in the front matter speaks of the account as it was handed in. The programs were run afterwards, and the witnesses under Origin were added when the house was put together.
+Denne bog siger, hvor teksterne i Andersens Teater kommer fra, hvad der er læst til dem, hvad der står åbent, og hvad der er opfundet. **Beretningerne på engelsk nedenfor er forfatternes egne ord,** hver skrevet i den session, der lavede teksten, og sat ind her uændret. Når en beretning siger »the brief«, mener den opgaven til netop den session, og hvad en forfatter siger om formatprøver eller om kilder i filens hoved, gælder beretningen, som den blev afleveret. Programmerne blev kørt bagefter, og vidnesbyrdene under Origin blev føjet til, da huset blev sat sammen.
 
-An older bundle of this house's texts, made for any work that wanted to tell in this way, stays where it was: [patterns/andersen at `dc51c90`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/dc51c901f4b98ee9d03855b4dbc121a14d79317e/patterns/andersen). Its test came to no result, *not established*, and says nothing for or against the texts here.
+Afsnittene om *Hans Christian Andersen*, *Digter* og *Iscenesætter* kom til den 1. januar 2027 under company/204. De er ikke forfatternes beretninger, men bygger på det, Writing Wing afleverede (company/167, 175, 183 og 195).
+
+Et ældre bundt af husets tekster, lavet til et hvilket som helst værk, der ville fortælle på denne måde, ligger, hvor det lå: [patterns/andersen ved `dc51c90`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/dc51c901f4b98ee9d03855b4dbc121a14d79317e/patterns/andersen). Dets prøve gav intet resultat, *not established*, og siger intet for eller imod teksterne her.
 
 ### Andersens Teater
 
@@ -100,11 +104,63 @@ The commission asked which of three older texts, a Position, a Process and a Pit
 
 ### Henriette Wulff
 
+*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
+
 The Persona at `playhouses/andersen/personas/henriette-wulff.md` is an original interpretation, written in Danish from the first word. It does not claim to be a portrait of the real Henriette Wulff. Her knowledge ends with 26 December 1845. The Persona does not mention the date, and nothing in it is meant to point beyond it.
+
+### Hans Christian Andersen (Persona)
+
+Ordene her er dem, Writing Wing afleverede til huset under company/195.
+
+Personaen er en ny, fri fortolkning og intet portræt. Teksten er skrevet af en model (claude-sonnet-5-6). Intet er kopieret eller bearbejdet fra ejerens private eller tidligere arbejde. Hans viden slutter den 26. december 1845. Kilderne er ikke åbnet på ny til denne tekst; vidnesbyrdene bygger på husets opgavebrev fra december og på Scene Shops læsninger (company/99 og company/102).
+
+**Stemmen:** jeg-form og nutid, ivrig; stort og småt får samme vægt.
+
+**Bevidnet**
+
+- Fra Odense; rejste alene til København som fjortenårig for at komme på teatret (Lex, H.C. Andersen; H.C. Andersen Institutet, Biografi).
+- Fest for hans skyld i Weimar, klappen fra et chatol på næsen i Dresden, og at sprogene går bedre ude end hjemme (brev til Edvard Collin, 2. og 6. juli 1844, SDU 3288, redigeret digital tekst, slutningen mangler).
+- At han går en andens fremstilling af sit liv igennem side for side (brev til Heinrich Zeise, 3. november 1845, SDU 3830, udskrift læst, ikke autografen).
+
+**Sluttet**
+
+- At han skriver dansk og tysk og rejser meget, overføres til, at han taler begge og hører til de rejsende. Hvordan han talte, vides ikke.
+- At han takker for en rettelse og holder sin ærgrelse for sig selv, bygger på Zeise-brevet og på dagbogen 8. december 1845 (Det Kgl. Bibliotek, Collin 7 kvart, 1, 27, s. 17-18). Dagbogen nævner tyske fejl; Personaen gør det til en vane.
+
+**Opfundet**
+
+- Taxonomy: at han vil ses, når han kommer frem.
+- Owner: at han ikke er færdig med at komme ind; takken, der varer længe.
+- Projection: arme og ben, der kommer efter resten, og at han taler hurtigt. Højden er ikke efterprøvet mod nogen kilde her. At han fortæller festen og næsen i samme åndedrag mundtligt (i kilden står de i samme brev).
+- Action: det nyeste i inderlommen, lyset, højtlæsningen før folk har sat sig. At det er et eventyr eller en scene til teatret, bygger på, at han udgiver eventyr fra 1835 og skriver skuespil (husets opgavebrev); at han bærer det på sig, er opfundet.
+- Shadow: hele afsnittet.
+- Tell: tungen mod kindtanden.
+
+Brevet fra juli 1844 og dagbogen giver ikke hans temperament; det er digtet.
+
+### Digter
+
+[Digter](company/author.md) er en position, skrevet på dansk af en model (claude-sonnet-5-6) i den globale Playwrights position med dramatikerens Skill og uden Persona (company/167). Ejerens retning, sådan som Intendanten bragte den videre, var at se på Andersens hele værk og ambition og ikke kun på det, eftertiden husker: skuespil, romaner, digte, rejsebøger, hans eget liv og eventyr. Derfor *Digter* i den brede danske betydning. Opgaven sagde også, at positionen ikke er Andersen.
+
+Efter prøven fik teksten to sætninger til under *Obligations*, en til et brev og en til et stykke, og to vendinger blev rettet (company/183). Prøven spillede den endelige udgave og fandt intet nyt.
+
+Efter forfatterens vurdering skilles den fra *Fortæller* sådan: *Fortæller* har ordet, tager de andre med gennem noget, de ikke har set, og mister det, man så før. *Digter* gør det sete til noget, der går videre alene, og mister tingen, som den var, og rådigheden over, hvordan den bliver taget imod.
+
+Der er ingen beretning fra forfatteren om, hvad i teksten der er set, sluttet og opfundet.
+
+### Iscenesætter
+
+[Iscenesætter](company/director.md) er en position, skrevet på dansk af en model (claude-sonnet-5-6) i den globale Playwrights position med Skill og uden Persona (company/175). Arbejdstitlen blev beholdt. Fra et tidligt udkast fra Preview Panel tog forfatteren den ene lånte aften, en tid til at give stuen tilbage, pladsen, der står tom, når lampen går ud, og den mistede første gang. Det, der er tilbage af det efter gennemgangen, står i teksten.
+
+Intendanten holdt den første udgave tilbage. Siden da svarer pladsen for, hvordan et skrevet ark bliver til aftenens møde med dem, der hører det, og husholdningen i stuen er taget ud. Hvor længe nogen har pladsen, afgøres, når den bliver besat, og ingen linje bliver strøget uden den, der har skrevet den. Prøven gav fire fund i første omgang. Et ændrede teksten: hvad den, der skriver eller læser, holder for sig selv, er ikke *Iscenesætterens* at give bort. Tre blev ladt stå, hver med sin grund, og anden omgang gav intet nyt.
+
+Efter forfatterens vurdering har pladsen, i modsætning til *Digter* og *Fortæller*, aldrig ordet. To steder trækker: *Fortæller* må begynde, før alle har sat sig, og det kortere giver mindre tid til at lægge til rette; og en læsning inde fra værelset gør det svært for *Fortæller* at give alle de samme ord. Det sidste har forfatteren ladet stå med vilje.
+
+Der er ingen beretning fra forfatteren om, hvad i teksten der er set, sluttet og opfundet.
 
 ## Origin
 
-The authors opened no source. What their briefs reported rests on witnesses that Scene Shop looked for and read. They stand after the accounts, and each says how closely it was read and what it can't show.
+Forfatterne åbnede ingen kilde. Det, deres opgaver berettede, hviler på vidnesbyrd, som Scene Shop søgte frem og læste. De står efter beretningerne, og hvert af dem siger, hvor nøje det blev læst, og hvad det ikke kan vise.
 
 ### Andersens Teater
 
@@ -122,6 +178,8 @@ No private or earlier work of the Owner was copied or adapted, apart from the ol
 
 ### Henriette Wulff
 
+*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
+
 #### Basis
 
 The author worked from the commission's brief and the Playwright Skill. The three letters (SDU 458, 2199 and 3097) and the Museum Odense account were not opened. What is called attested here is attested as the brief summarises it, and no wording from the letters was available or quoted.
@@ -136,51 +194,49 @@ These traits come from letters to one person on three days, and the Persona exte
 
 ### Til de ældre Læsere
 
-Scene Shop read the text of the preface and made no new visual collation of all its pages. Andersen distinguishes between known story material and independent invention. He describes a way of writing for children that seeks to imitate telling aloud, and the preface turns to older readers at the same time. That is attested. It establishes neither how Andersen actually spoke nor two separate voices in every tale.
+Scene Shop læste forordets tekst og foretog ingen ny visuel sammenligning af alle dets sider. Andersen skelner mellem kendt fortællestof og egen opfindelse. Han beskriver en måde at skrive for børn på, som søger at efterligne den mundtlige fortælling, og forordet vender sig samtidig til ældre læsere. Det er bevidnet. Det fastslår hverken, hvordan Andersen faktisk talte, eller to adskilte stemmer i hvert eventyr.
 
 ### Første Hefte
 
-Scene Shop saw the title page and read selected passages, not all the tales. The title names children directly. The selected passages show a printed narrator's voice with speeches, interjections and concrete situations. Nothing was counted across the whole body of work.
+Scene Shop så titelbladet og læste udvalgte steder, ikke alle eventyrene. Titlen nævner børnene direkte. De udvalgte steder viser en trykt fortællerstemme med replikker, udråb og konkrete situationer. Intet er talt op på tværs af hele værket.
 
 ### H. C. Andersens Dagbøger III, 1845–1850
 
-Scene Shop read the edited entries from 8 November to 8 December 1845, not the manuscript. Andersen writes that he read tales aloud in private homes and at a court, and tells of listeners who listened and laughed. These are his own reports. The listeners' own words are hardly known, though on 8 December he mentions a letter in which a listener told of the reception. The entries don't show how he sounded.
+Scene Shop læste de udgivne optegnelser fra 8. november til 8. december 1845, ikke manuskriptet. Andersen skriver, at han læste eventyr højt i private hjem og ved et hof, og fortæller om tilhørere, der lyttede og lo. Det er hans egne beretninger. Tilhørernes egne ord er næsten ukendte, dog nævner han den 8. december et brev, hvori en tilhører fortalte om modtagelsen. Optegnelserne viser ikke, hvordan han lød.
 
 ### Andersen lodging — Berlin, December 1845
 
-Scene Shop and Preview Panel consulted the edited diary for 19 December 1845, which reports the arrival at the hotel. Scene Shop consulted the edited letters to Ludwig Ross of 20 December and to Jonas Collin the elder of 22 December 1845. They support the address on Unter den Linden. No autograph and no inventory of the room was inspected. The room, who could enter it and what stood in it aren't attested.
+Scene Shop og Preview Panel slog op i den udgivne dagbog for 19. december 1845, som melder ankomsten til hotellet. Scene Shop slog op i de udgivne breve til Ludwig Ross af 20. december og til Jonas Collin den ældre af 22. december 1845. De bærer adressen på Unter den Linden. Hverken nogen autograf eller nogen fortegnelse over værelset blev set. Værelset, hvem der kunne komme ind, og hvad der stod i det, er ikke bevidnet.
 
 ### Den lille Idas Blomster
 
-The work is HCA-9 in the register of the H.C. Andersen Centre. Scene Shop read transcribed passages and the description of the text, and made no new visual collation of all pages. A child's question, a student's fanciful explanation of the life of flowers and a grown-up's sceptical reaction show different ways of understanding the same thing. The tale gives meaning to things and plants of the home by taking a perspective that resembles a human one. This holds for that tale and is no demand on any other work.
+Værket er HCA-9 i værkregistret fra H.C. Andersen Centret. Scene Shop læste udskrevne steder og beskrivelsen af teksten og foretog ingen ny visuel sammenligning af alle siderne. Et barns spørgsmål, en students fantasifulde forklaring på blomsternes liv og en voksens skeptiske reaktion viser forskellige måder at forstå det samme på. Eventyret giver hjemmets ting og planter mening ved at tage et synspunkt, der ligner menneskets. Det gælder dette eventyr og er intet krav til noget andet værk.
 
 ### Den lille Havfrue
 
-The work is HCA-16 in the register of the H.C. Andersen Centre. Scene Shop read the edited digital text. The narrator corrects a notion that the reader might have, and compares the strange with something familiar at home. This is an address in print and no witness of a conversation. The distance between near and far changes in this passage. The text doesn't show how often that happens elsewhere.
+Værket er HCA-16 i værkregistret fra H.C. Andersen Centret. Scene Shop læste den udgivne digitale tekst. Fortælleren retter en forestilling, som læseren kunne have, og sammenligner det fremmede med noget kendt derhjemme. Det er en henvendelse på tryk og intet vidnesbyrd om en samtale. Afstanden mellem nær og fjern ændrer sig i dette sted. Teksten viser ikke, hvor ofte det sker andre steder.
 
 ### Dansk Litteratur-Tidende
 
-Scene Shop read the edited digital text of the review. The reviewer finds that the printed tales imitate the livelier and less orderly delivery of telling aloud, and prefers a calmer manner. Both booklets amused him all the same. So the same trait could be met as life and as disorder.
+Scene Shop læste den udgivne digitale tekst til anmeldelsen. Anmelderen finder, at de trykte eventyr efterligner den mundtlige fortællings livligere og mindre ordnede foredrag, og foretrækker en roligere måde. Begge hefter morede ham alligevel. Det samme træk kunne altså mødes som liv og som uorden.
 
 ### Brevet til Heinrich Zeise
 
-Scene Shop read the edited letter, not the manuscript. Andersen complains that a German translation has been given an affected tone, which goes against the tone of his tales. That is his own judgement of a translation and no witness of how he himself sounded.
+Scene Shop læste det udgivne brev, ikke manuskriptet. Andersen klager over, at en tysk oversættelse har fået en affekteret tone, som går imod tonen i hans eventyr. Det er hans egen bedømmelse af en oversættelse og intet vidnesbyrd om, hvordan han selv lød.
 
 ### Henriette Wulff in letters of 1832, 1841 and 1844
 
-Three letters to Hans Christian Andersen were read for the brief of her author, in the edited digital text of the Hans Christian Andersen Centre and not in the manuscripts. Scene Shop read them, and Preview Panel read them again. The heading of the first letter says 1831, and the editors correct it to 1832. The letters show how she wrote to one person on three days. They don't show how she spoke or how she met other people, and no temperament can be concluded from them. The letter of 1841 doesn't say whether her invitation settled the quarrel.
+Tre breve til Hans Christian Andersen blev læst til opgaven for hendes forfatter, i den udgivne digitale tekst fra H.C. Andersen Centret og ikke i manuskripterne. Scene Shop læste dem, og Preview Panel læste dem igen. Det første brev er dateret 1831 øverst, og udgiverne retter det til 1832. Brevene viser, hvordan hun skrev til ét menneske på tre dage. De viser ikke, hvordan hun talte, eller hvordan hun mødte andre, og intet temperament kan sluttes af dem. Brevet fra 1841 siger ikke, om hendes indbydelse bilagde striden.
 
 ### Museum Odense on the Wulff family
 
-The article gives her full name, the year of her birth, her sister and two brothers, her father's post at the naval cadet academy and the year of her mother's death. It says that she liked to travel, and that Andersen wrote to her in Rome in March 1835. That she was in Lisbon in January 1844 rests on her own letter. The brief also says that she was abroad in December 1845. None of the witnesses named here shows that, and the Persona doesn't use it. The article tells of her later life too, and nothing of that went to the author.
+Artiklen giver hendes fulde navn, fødselsåret, hendes søster og to brødre, faderens stilling ved søkadetakademiet og året for moderens død. Den siger, at hun holdt af at rejse, og at Andersen skrev til hende i Rom i marts 1835. At hun var i Lissabon i januar 1844, hviler på hendes eget brev. Opgaven siger også, at hun var udenlands i december 1845. Ingen af de her nævnte vidnesbyrd viser det, og Personaen bruger det ikke. Artiklen fortæller også om hendes senere liv, og intet af det nåede forfatteren.
 
 ## Restrictions
 
-**What the witnesses don't reach.** They say something about single passages in print and about single days in a diary. They don't say how all the tales are told, and none of them lets us hear Andersen's voice. Nothing taken from them is his alone, and nothing is something a telling must have. Whether there are two voices in every tale, one for the child and one for the grown-up, is disputed, and so is whether everything is meant ironically. No text of this house relies on either.
+**Hvad vidnesbyrdene ikke når.** De siger noget om enkelte steder på tryk og om enkelte dage i en dagbog. De siger ikke, hvordan alle eventyrene er fortalt, og ingen af dem lader os høre Andersens stemme. Intet, der er taget fra dem, er hans alene, og intet er noget, en fortælling skal have. Om der er to stemmer i hvert eventyr, en til barnet og en til den voksne, er omstridt, og det er også, om alt er ment ironisk. Ingen tekst i huset bygger på det ene eller det andet.
 
-**The Danish.** Two models read the Danish for errors, each on its own and in single passages out of order. In an earlier test neither of them was established as a finder of Danish errors. Their marks were checked against the text, and the Owner decided one correction: in the Place, under *Offers*, one word is now *ledig* where the author had written *fri*. That the readings led to nothing else doesn't show that the Danish is free of errors. No native Danish literary reader has read these texts.
-
-The Persona of Henriette Wulff was written after these readings, and neither model has read it. The Owner read it and accepted it as written.
+**Dansken.** Ingen litterær læser med dansk som modersmål har læst husets tekster. De er læst af modeller. To modeller læste i december Stedet og de første tekster fra selskabet for fejl, hver for sig og i enkelte stykker uden rækkefølge. I en tidligere prøve var ingen af dem godtgjort som finder af danske fejl. Deres mærker blev holdt op mod teksten, og ejeren besluttede én rettelse: i Stedet, under *Offers*, står der nu *ledig*, hvor forfatteren havde skrevet *fri*. At læsningerne ikke førte til andet, viser ikke, at dansken er fri for fejl. De tekster, der er skrevet eller ændret siden, herunder figurerne, *Digter*, *Iscenesætter* og husets protokoller, har de to modeller ikke læst. De er læst af en model. Ejeren læste den første udgave af Henriette Wulff og godkendte den, som den var skrevet; den reviderede side har ejeren godkendt under company/207.
 
 ### Andersens Teater
 
@@ -195,6 +251,8 @@ The three texts make no historical statement. The idea of a guest whose voice is
 No tale was knowingly retold, quoted or drawn on. This rests on the author's general knowledge, and no search through the tales was made. The texts haven't been tried by a Company, and the format and language checks weren't run in this session.
 
 ### Henriette Wulff
+
+*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
 
 #### Limits and omissions
 
@@ -247,6 +305,8 @@ The group photograph is an invention. The person who is asked to take it is need
 Looking from another place, and what that costs, belongs to the Position alone. The weight that an absent person leaves on a thing belongs to the Process alone. How something sounds belongs to the Pitch alone. The person left out in the Pitch is present and close by, and the person in the Process is away, so the two don't repeat each other. No text was left out, because each of these would be lost with its text.
 
 ### Henriette Wulff
+
+*Note, 1 January 2027: this account was written for the first version of the page. The page was revised under company/207 and the Owner has approved the revised page. The Portuguese, the tin, the courtyard, the hill and the painting are no longer on it.*
 
 #### The voice
 

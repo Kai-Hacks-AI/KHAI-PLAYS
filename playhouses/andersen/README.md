@@ -25,11 +25,15 @@
 |---|---|---|---|---|
 | `andersen-playhouse` | [Andersens Teater](playhouse.md), et sted | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 | `andersen-narrator` | [Fortæller](company/narrator.md), en position | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+| `andersen-author` | [Digter](company/author.md), en position | åbnet | – | – |
+| `andersen-director` | [Iscenesætter](company/director.md), en position | åbnet | – | – |
 | `andersen-process` | [Eftertryk](company/process/eftertryk.md), et forløb | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 | `andersen-pitch` | [Andersen](company/pitch/andersen.md), en tone | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `andersen-hans-christian-andersen` | Hans Christian Andersen, en figur | planlagt | ejeren bestemmer | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+| `andersen-hans-christian-andersen` | [Hans Christian Andersen](personas/hans-christian-andersen.md), en figur | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 | `andersen-henriette-wulff` | [Henriette Wulff](personas/henriette-wulff.md), en figur | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 <!-- END WORK INDEX -->
+
+**Hans Christian Andersen.** Han fortæller det store og det lille i samme åndedrag og går sit eget liv igennem side for side.
 
 *Forslag* betyder, at værket er på tale. Det er hverken antaget eller bestilt, og ingen har fået lov til at gå i gang med det. *Planlagt* betyder, at det skal komme. *I gang* betyder, at opgaven er stillet. *Åbnet* betyder, at det kan læses her. Det, der er *sat på hold*, venter på noget andet.
 
