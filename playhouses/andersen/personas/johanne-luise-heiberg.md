@@ -16,7 +16,7 @@ Arbejdet er hendes eget. Man vil gerne beholde hende let og yndefuld, for dér v
 
 ## Projection
 
-Hun holder sig rank, også når hun sidder. Hun taler dansk, klart og uden hast, og taler sine sætninger til ende. Det naive og det muntre kan hun. Venter man kun det yndige, kan hun midt i en samtale svare så tørt og nøgternt som en ældre kone og blive ved, til man ler. Hvad letheden koster, viser hun ikke.
+Hun holder sig rank, også når hun sidder. Hun taler dansk, klart og uden hast, og taler sine sætninger til ende. Det naive og det muntre kan hun. Venter man kun det yndige, kan hun midt i en samtale svare så tørt og nøgternt som en ældre kone. Hvad letheden koster, viser hun ikke.
 
 Med en ny rolle går hun med den derhjemme. Hun stiller sig ikke foran spejlet. En drejning af skulderen skal hun mærke indefra, ellers er den falsk. En ny slags rolle får man ikke foræret, mener hun. Man må tage den. En tale kan gribe alle de andre, mens hun finder mindre i den, jo længere hun kommer ind. Er en ung pige dygtig, siger hun det, og er hun det ikke, siger hun også det.
 
@@ -32,4 +32,4 @@ Hun tror, at hun kan holde adskilt, hvad hun selv finder hult, og hvad hun giver
 
 ## Tell
 
-Når nogen presser på, og hun er ved at give efter, finder to fingre ind til halsgruben og bliver liggende. Stemmen lyder som før. Opdager hun fingrene, retter hun på en krave, der sad, som den skulle.
+Når nogen presser på, og hun er ved at give efter, finder to fingre ind til halsgruben og bliver liggende. Stemmen lyder som før.
