@@ -27,6 +27,8 @@ test('the page has every hash, the time, what ran and how it ended', () => {
   for (const part of [pin, harness, found.acceptedIn, message.sha256, sha256(answer), sha256(good.said!), '2026-12-29 09:00:00', '61', 'claude-sonnet-5-6', '2.1.351', 'It answered', ...found.files.flatMap(file => [file.path, file.sha256])]) assert.ok(page.text.includes(part), part);
   assert.match(page.text, /^---\ntitle: "Record of the reading under auth-006"\nlanguage: en\n---\n\n# Record of the reading under auth-006\n/);
   assert.equal(recordOf(found, message, good).text, page.text);
+  assert.match(page.text, /## What is not written here\n\nNeither the answer nor the raw transcript stands in this record\. The raw transcript stays private; whether the answer is published beside this record depends on the round\. While they exist, they can be recognized by their SHA-256:/);
+  assert.doesNotMatch(page.text, /## What stays private/);
 });
 
 test('the page says which words stood before the message, and how the texts were laid out', () => {

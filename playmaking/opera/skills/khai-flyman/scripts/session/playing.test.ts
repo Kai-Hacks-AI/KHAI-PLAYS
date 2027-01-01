@@ -60,6 +60,8 @@ test('a play from the yes to the record: each hears exactly what the other said'
   assert.match(record, /\| Turns \| 3 of 3 \|/);
   assert.equal([...record.matchAll(/as in the trial/g)].length, 6);
   assert.ok(record.includes(sha256(one.inRoom('scene.md'))));
+  assert.match(record, /## What is not written here\n\nNeither the scene nor the raw transcript stands in this record\. The raw transcript stays private; whether the scene is published beside this record depends on the round\. While the scene exists, it can be recognized by its SHA-256:/);
+  assert.doesNotMatch(record, /## What stays private/);
   assert.ok(!/Scene 1|Svar 1|1111111-2222/.test(record + one.lines.join('\n')), 'what they say is private');
   for (const part of ['director', 'performer']) assert.equal(existsSync(join(one.room, part, 'config', '.credentials.json')), false);
 

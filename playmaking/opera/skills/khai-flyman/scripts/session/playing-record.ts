@@ -68,9 +68,9 @@ ${inOrder.length ? table(['Turn', 'Who', 'Began (UTC)', 'Seconds', 'What the pro
   String(turn.number), part, turn.began ? turn.began.slice(0, 19).replace('T', ' ') : 'never', turn.milliseconds === null ? 'unknown' : String(Math.round(turn.milliseconds / 1000)), turn.told || 'not compared', code(turn.message), turn.said ? code(turn.said) : 'none',
 ])) : 'None.'}
 
-## What stays private
+## What is not written here
 
-The scene itself and everything else that was said. While the scene exists, it can be recognized by its SHA-256: ${scene ? code(scene) : 'there is none'}.
+Neither the scene nor the raw transcript stands in this record. The raw transcript stays private; whether the scene is published beside this record depends on the round. While the scene exists, it can be recognized by its SHA-256: ${scene ? code(scene) : 'there is none'}.
 `;
   lookThrough(text, secrets);
   return { path: path.replace(/\.md$/, isReserve ? '-record-reserve.md' : '-record.md'), text };

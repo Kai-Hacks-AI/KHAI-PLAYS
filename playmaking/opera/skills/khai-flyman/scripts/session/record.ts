@@ -95,9 +95,9 @@ One message of ${message.characters} characters, SHA-256 ${code(message.sha256)}
 
 ${table(['File', 'SHA-256'], files.map(file => [code(file.path), code(file.sha256)]))}
 
-## What stays private
+## What is not written here
 
-Neither the answer nor anything else that was said stands here. While they exist, they can be recognized by this:
+Neither the answer nor the raw transcript stands in this record. The raw transcript stays private; whether the answer is published beside this record depends on the round. While they exist, they can be recognized by their SHA-256:
 
 ${table(['', 'SHA-256'], [['The answer', answer ? code(sha256(answer)) : 'none'], ['Everything that was said', said ? code(sha256(said)) : 'none']])}
 `;
