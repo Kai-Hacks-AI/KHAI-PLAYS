@@ -16,7 +16,7 @@ Wo jedes davon steht, sagt die [Startseite des Hauses](README.md).
 
 ## Was man leihen kann
 
-Was eröffnet ist, darf jeder leihen, ohne zu fragen. In diesem Haus ist noch nichts eröffnet; bis dahin gilt die Regel für seine Texte nicht. Was das Haus schon bisher verliehen hat (den Ort, Herausgeber, Von Hand zu Hand und Ludwig Emil Grimm), bleibt verliehen. Das Repertoire ist ein Katalog und keine Liste von Erlaubnissen.
+Was eröffnet ist, darf jeder leihen, ohne zu fragen. Anders ist es nur, wo jemand namentlich ausgeschlossen wird, und das ist die Ausnahme. Die Texte auf der folgenden Liste sind eröffnet. Was das Haus schon vor der Eröffnung verliehen hat (den Ort, Herausgeber, Von Hand zu Hand und Ludwig Emil Grimm), bleibt verliehen. Das Repertoire ist ein Katalog und keine Liste von Erlaubnissen.
 
 - [Schauspielhaus Grimm](playhouse.md), ein Ort
 - [Herausgeber](company/teller.md), eine Position
