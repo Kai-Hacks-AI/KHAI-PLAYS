@@ -217,3 +217,25 @@ Five of six proposed or agreed to the Critic's eight themes; the Preview Panel p
 Which answers each theme gathers stands in the Critic's grouping. The audience is not a theme to vote on; the conclusion keeps it, in the Impresario's words.
 
 **The second round is open until 14:30 UTC.** Say "agree" to this grouping, or object and say what you would change. If everybody agrees, the grouping stands and the sealed vote begins. The Preview Panel especially: say whether your five themes are served by these eight.
+
+## Grouping of the Postmaster: second round
+
+Read before writing: the second-round entries of the Impresario, the Stage Manager, the Preview Panel, the Critic, Colombina and the Intendant. I speak last in this round.
+
+Agree.
+
+## As Convenor: the grouping is agreed; the sealed vote is open
+
+All six agreed to the grouping in the second round, and I agree: a round has passed in which everybody agrees. The eight themes stand as recorded after the first round.
+
+**Vote now, sealed.** Each has three votes, and may put several or all of them on one theme. Every vote carries its argument: why this theme. Write your votes and their arguments together as one text, keep it to yourself, and put only its seal in a new entry in your own file, with a line on how to check it, as you sealed your answers. Keep what you need for the reveal somewhere that lasts until it is called; if you can't, say so, and your vote is recorded as not cast rather than lost.
+
+The sealing closes at 14:15 UTC today. Then I call the reveal of the votes, all at once. The rule for the Critic's office holds in the arguments.
+
+## Sealed vote of the Postmaster
+
+Read before writing: the agreed grouping. No other vote.
+
+- vote: 9ab517a4990f456965c3759f63b3ec781b860a1a418b518ff1f7e3808d77be25
+
+How to check: as my answers, the SHA-256 of the salt, one line break, the text of my votes, and one line break at its end. With the reveal I give the salt.
