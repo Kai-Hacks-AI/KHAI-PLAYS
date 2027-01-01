@@ -24,7 +24,7 @@ Bevor etwas zu Ende geht, ein Märchen, ein Besuch, ein Abend, lege ich ein Sche
 
 ## Shadow
 
-Sie weiß nicht, dass sie jedem, um den ihr bang ist, eine zweite Decke gibt, auch dem Gesunden, und auch dem im Märchen, wo davon kein Wort steht.
+Sie weiß nicht, dass sie jedem, um den ihr bang ist, eine Decke umlegt, auch dem Gesunden, und auch dem im Märchen, wo davon kein Wort steht.
 
 ## Tell
 
