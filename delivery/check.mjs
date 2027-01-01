@@ -550,6 +550,8 @@ const addresseeSlugs = Object.keys(addressees).join('|');
 const letterName = `(${addresseeSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
 const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
 const letterLimit = 16 * 1024;
+// A meeting file grows round by round, one entry for each step, so it may be larger than a letter.
+const meetingLimit = 64 * 1024;
 const postRoute = `Letters travel alone, from ${postQueue} to the default branch, as new files under ${postDirectory}/<seat>/.`;
 
 function isPostPath(path) {
@@ -648,9 +650,9 @@ function wrongReference(text) {
 }
 
 /** Decodes a letter or a record. Returns its text, or says why it is no plain text. */
-function readPlain(bytes) {
+function readPlain(bytes, limit = letterLimit) {
   const problem = text => ({ problem: text });
-  if (bytes.length > letterLimit) return problem(`It is larger than ${letterLimit} bytes.`);
+  if (bytes.length > limit) return problem(`It is larger than ${limit} bytes.`);
   let text;
   try {
     text = pathDecoder.decode(bytes);
@@ -932,7 +934,7 @@ export function meetingProblem(name, files) {
     const [, apart, seat] = /^(?:(apart)-)?([a-z]+(?:-[a-z]+)*)\.md$/.exec(file) ?? [];
     const kind = file === 'question.md' ? 'question' : file === 'conclusion.md' ? 'conclusion' : apart ? 'apart' : seat && Object.hasOwn(voices, seat) ? 'contribution' : undefined;
     if (!path.startsWith(at('')) || !kind) return { path, problem: `It isn't question.md, conclusion.md, <seat>.md or apart-<seat>.md in ${at('')}.` };
-    const { text, problem } = readPlain(bytes);
+    const { text, problem } = readPlain(bytes, meetingLimit);
     if (problem) return { path, problem };
     const { fields, body, problem: wrong } = readFields(text);
     if (wrong) return { path, problem: wrong };
@@ -955,7 +957,8 @@ export function meetingProblem(name, files) {
   if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !(taking.includes(decides) && Object.hasOwn(seats, decides))) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
   for (const [key, fields] of read) {
     const seat = key.replace(/^apart-/, '');
-    if (key !== 'question' && key !== 'conclusion' && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${voices[seat]} doesn't take part in this meeting.` };
+    // Whoever convenes may also speak in a file of its own, under the same rules as every participant, and so may stand apart too.
+    if (key !== 'question' && key !== 'conclusion' && seat !== convenor && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${voices[seat]} doesn't take part in this meeting.` };
     if (key.startsWith('apart-') && !read.has(seat)) return { path: at(`${key}.md`), problem: 'Only a seat that spoke can stand apart from the conclusion.' };
     if (key === 'conclusion' && fields.from !== convenor) return { path: at('conclusion.md'), problem: `Whoever opens a meeting closes it: the conclusion is from ${convenor}.` };
   }
@@ -1779,6 +1782,93 @@ function requireCompany(unit, files) {
 // leaves the registration as it is, so that the next step needs no new one. Every other unit closes before it opens.
 const standing = ({ unit }) => /^playmaking\/[^/]+\/skills\/[^/]+(?![\s\S])/.test(unit ?? '');
 
+// A new or changed Company or Playhouse text lands in its Rehearsal only when the commission queue holds a valid
+// delivered or closed commission history whose latest delivery is a Preview Panel record naming that file and its
+// exact SHA-256 on a standalone line. Letters, comments, and records of other seats never count.
+const previewClearLine = /^Preview: clear (\S+) ([0-9a-f]{64})[ \t]*$/;
+const previewDeliveredHeader = new RegExp(`^Position: ${seats['preview-panel']}, delivered \\| `);
+
+function previewedTexts(route) {
+  const cleared = new Set();
+  const seen = new Set();
+  const items = new Map();
+  const invalidItems = new Set();
+  const queueTip = trackingCommit(`refs/remotes/${route.remote ?? 'origin'}/${itemQueue}`);
+  const sources = [route.defaultFiles, queueTip ? filesAt(queueTip) : null].filter(Boolean);
+  for (const files of sources) {
+    for (const [path, entry] of files) {
+      if (seen.has(path)) continue;
+      const record = recordAt(path);
+      if (!record) continue;
+      seen.add(path);
+      if (!/^100644 blob /.test(entry ?? '')) {
+        invalidItems.add(record.item);
+        continue;
+      }
+      items.set(record.item, [...items.get(record.item) ?? [], { number: record.number, bytes: blob(oid(entry)) }]);
+    }
+  }
+  const parents = new Map();
+  const valid = new Map();
+  for (const [item, list] of items) {
+    if (invalidItems.has(item)) continue;
+    const standing = itemStanding(item, list, other => items.has(other) && !invalidItems.has(other));
+    if (standing.problem) continue;
+    parents.set(item, standing.partOf);
+    if (standing.state === 'delivered' || standing.state === 'closed') valid.set(item, { standing, list });
+  }
+  const cyclic = item => {
+    const trail = new Set();
+    for (let one = item; one; one = parents.get(one)) {
+      if (trail.has(one) || !parents.has(one)) return true;
+      trail.add(one);
+    }
+    return false;
+  };
+  for (const [item, { standing, list }] of valid) {
+    if (cyclic(item)) continue;
+    const sorted = list.toSorted((a, b) => a.number - b.number);
+    const lastDelivery = standing.state === 'closed' ? sorted.at(-2) : sorted.at(-1);
+    if (!lastDelivery) continue;
+    const text = lastDelivery.bytes.toString('utf8').replaceAll('\r\n', '\n');
+    const first = text.split('\n', 1)[0];
+    if (readLetter(text).sender !== seats['preview-panel'] || !previewDeliveredHeader.test(first)) continue;
+    for (const line of text.split('\n')) {
+      const match = previewClearLine.exec(line);
+      if (match) cleared.add(`${match[1]}\0${match[2]}`);
+    }
+  }
+  return cleared;
+}
+
+function needsPreview(path, unit, mergeFiles) {
+  return (unit === standingCompany || unit?.startsWith('playhouses/')) &&
+    path.endsWith('.md') &&
+    isRegularFile(mergeFiles.get(path)) &&
+    !doorOf(path) &&
+    !/(?:^|\/)(?:README|AGENTS)\.md$/i.test(path) &&
+    !(unit.startsWith('playhouses/') && (path === `${unit}/repertoire.md` || path === `${unit}/sourcebook.md`)) &&
+    !path.startsWith(`${unit}/commissions/`) &&
+    !path.startsWith(`${unit}/evaluation/`) &&
+    !path.startsWith(`${unit}/raw/`) &&
+    !isPostPath(path) && !isMeetingPath(path) && !isRegisterPath(path) && !isEngagementPath(path);
+}
+
+function checkPreviewed(paths, route, unit) {
+  const targets = paths.filter(path => needsPreview(path, unit, route.mergeFiles));
+  if (!targets.length) return;
+  const cleared = previewedTexts(route);
+  for (const path of targets) {
+    const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
+    if (!cleared.has(`${path}\0${actual}`)) {
+      reject(
+        `Missing valid delivered Preview Panel clearance for ${path} (SHA-256 ${actual}). Preview Panel must hold the latest delivery in a valid delivered or closed commission history before this text lands in its Rehearsal.`,
+        `Have the Preview Panel push a valid delivered commission-queue record containing "Preview: clear ${path} ${actual}", then re-run the Delivery route check without pushing a new commit (GitHub Actions "Re-run failed jobs" or "gh run rerun --failed" / "gh run rerun <run-id>").`,
+      );
+    }
+  }
+}
+
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
   const opening = to === defaultBranch && from.startsWith('rehearsal/');
@@ -1889,6 +1979,7 @@ function checkNewRoute(route, paths) {
     reject('Hotfix Casting requires an existing unit.', 'Use a Workshop branch for a new unit.');
   }
   checkPreservation(paths, route, unit, !hotfix);
+  checkPreviewed(paths, route, unit);
   return hotfix ? 'Hotfix Casting' : 'Casting';
 }
 
