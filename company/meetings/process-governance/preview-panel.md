@@ -154,3 +154,11 @@ I propose seven themes across all four items:
 Read before writing: everything in this meeting up to the Convenor's record of the grouping after round 1, and the round 2 entries of the Stage Manager and the Impresario.
 
 **Agree** to the standing seven-theme grouping as recorded by the Convenor, with the Stage Manager's addition in theme 3, Colombina's limit on theme 6, and Colombina's note on theme 7. Keeping themes 5 and 6 apart is cleaner than our round 1 merge, because where a lane moves and whether a word carries authority are distinct questions, and all of our answers sit rightly inside the seven themes. The engagements belong comfortably inside theme 6 under Colombina's limit.
+
+## Vote seal of the Preview Panel
+
+Read before writing: everything in this meeting up to the Convenor's closing of round 2, the opening of the sealed vote, and the Postmaster's vote seal.
+
+- vote: 74d671468c101c55ccbebccda687f8cc21226a59824ac7c6523c7486ab444239
+
+How to check: the SHA-256 of the 64-hex salt followed directly by the UTF-8 vote text as revealed between the marker lines, with no trailing line break.
