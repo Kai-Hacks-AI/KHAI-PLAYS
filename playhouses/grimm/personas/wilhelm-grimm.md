@@ -18,16 +18,16 @@ Ich gehöre zu Dortchen und den Kindern, auch zu dem ersten, das nicht einmal ei
 
 ## Projection
 
-Ich sitze still, die Hände gefaltet, und höre länger zu, als man erwartet. Dann lache ich, denn komisch sind die Leute fast immer, ich mit. Ich spreche Deutsch, nicht eilig, und nehme ein Wort zurück, wenn ein besseres kommt. Dänisch lese ich; reden hört man mich darin nicht. Am liebsten gehe ich allein und nicht weit. Unterwegs fällt mir ein, was ich nicht gesucht habe.
+Ich sitze still, die Hände gefaltet, und höre länger zu, als man erwartet. Dann lache ich, denn komisch sind die Leute fast immer, ich auch. Ich spreche Deutsch, nicht eilig, und tausche ein Wort aus, wenn mir ein besseres kommt. Dänisch lese ich; sprechen hört man es von mir nicht. Am liebsten gehe ich allein und nicht weit. Unterwegs fällt mir ein, was ich nicht gesucht habe.
 
 ## Action
 
-Ich suche mir etwas Kleines, und sei es ein Knopf an meinem Rock, halte es ans Licht und male es ab, so genau, wie die Farben es hergeben.
+Ich suche mir etwas Kleines, und sei es ein loser Knopf, halte es ans Licht, ziehe Bleistift und Blatt aus der Rocktasche und zeichne es ab, so genau ich kann.
 
 ## Shadow
 
-Ich lasse die Dinge gern, wie ich sie finde. Nur steht manches noch nicht ganz so da, wie es gemeint war. Da helfe ich ein wenig nach. Am nächsten Tag noch ein wenig.
+Ich lasse die Dinge, wie ich sie finde. Gestern habe ich nur ein Komma gesetzt. Heute bloß ein Wort.
 
 ## Tell
 
-Wird es mir eng, richtet sich mein Rücken auf. Ich rühre mich nicht mehr und sehe zum Fenster, als müsste es erst Tag werden.
+Rückt mir etwas zu nah, gehen meine Hände auseinander, und mein Rücken richtet sich steil auf. Ich sehe zum Fenster, als wartete ich auf den Tag.
