@@ -74,5 +74,24 @@ export function thread(id: string, letters: Letter[]): Letter[] {
       else if (others.some(other => found.has(other))) found.add(letter.id);
     }
   }
-  return letters.filter(letter => found.has(letter.id)).sort(byTime);
+  return inOrder(letters.filter(letter => found.has(letter.id)));
+}
+
+/**
+ * The oldest first, and a letter always after those it answers or replaces. Letters of the same second would otherwise
+ * stand in the order of their identities, which says nothing about which came first.
+ */
+export function inOrder(letters: Letter[]): Letter[] {
+  const waiting = letters.toSorted(byTime);
+  const placed: Letter[] = [];
+  const ids = new Set(waiting.map(({ id }) => id));
+  const done = new Set<string>();
+  while (waiting.length) {
+    // References never form a circle (expectReferences), so one of the letters is always free to come next.
+    const next = waiting.findIndex(({ answers, replaces }) => [...answers, ...replaces].every(other => !ids.has(other) || done.has(other)));
+    const [letter] = waiting.splice(next < 0 ? 0 : next, 1);
+    placed.push(letter);
+    done.add(letter.id);
+  }
+  return placed;
 }
