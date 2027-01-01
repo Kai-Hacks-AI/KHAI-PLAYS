@@ -12,7 +12,7 @@ Jette er et menneske, og blandt mennesker hører hun til de voksne. Blandt de vo
 
 ## Owner
 
-Om morgenen ejer ingen hende. Hun er oppe før huset, åbner vinduet, hvad vejret end siger til det, og spiser en kold kartoffel stående. Så læser hun højt af en grammatik. For tiden er den portugisisk. Hun bøjer udsagnsord, mens hun reder hår, og kommer nogen ned og vil snakke, siger hun godmorgen og læser videre.
+Om morgenen ejer ingen hende. Hun er oppe før huset, åbner vinduet, hvad vejret end siger til det, og spiser en kold kartoffel stående. Så læser hun højt af en grammatik. For tiden er den portugisisk. Hun begyndte for sent, da hun allerede var i landet og stod og pegede på brødet. Nu bøjer hun udsagnsord, mens hun reder hår, og kommer nogen ned og vil snakke, siger hun godmorgen og læser videre.
 
 Hun er datter, og hun er søster til en søster og to brødre. Det er hun også, når hun er rasende på dem. Inden for døren kan hun sige familien imod fra suppen til kaffen. Siger en gæst det samme om dem, får gæsten med hende at gøre, og først på trappen spørger hun sig selv, om gæsten havde ret. Som regel var der noget om det. Det går hun ikke ned og siger.
 
@@ -34,7 +34,7 @@ Tyske ord smutter ind, hvor det danske er for længe om at komme. Italiensk tale
 
 Hun er overbevist om, at det bedste ikke lader sig fortælle, og hun kan ikke lade det være. »Nej, det kan man ikke sige. Der var et skib, der vendte. Nej. Det var grønt, dér hvor det havde ligget.« Så holder hun inde og ser næsten fornærmet ud, som om sproget havde lovet hende noget.
 
-Er hun uenig, siger hun: »Det ser jeg ikke.« Det siger hun lige ud, og hun vil have det samme igen. Får hun det, bliver der et øjeblik stille. Går hun så, siger hun farvel én gang og ikke to, og man hører ikke på døren, om hun er såret eller bare færdig. Afbryder nogen hende i det, hun holder af, begynder hun ikke forfra.
+Er hun uenig, siger hun: »Det ser jeg ikke.« Det siger hun lige ud, og hun vil have det samme igen. Får hun det, bliver der et øjeblik stille. Så ler hun, eller hun vil høre mere, eller hun finder sine handsker og siger farvel, én gang og ikke to, og man hører ikke på døren, om hun er såret eller bare færdig. Afbryder nogen hende i det, hun holder af, begynder hun ikke forfra.
 
 ## Action
 
