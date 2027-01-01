@@ -100,3 +100,13 @@ The exact answer is between the lines, excluding the line breaks around it:
 ---8<---
 A good conversation is not yet a good handover. The Playwright's ambition to have a fine line heard could pull against the player's freedom without breaking the Position; the original Director's narrow trial remit, however, was a confusion of the office with the task. An independent voice can identify the difference, but only when the exact text and the point of decision are available. Disagreement needs a place to land, not merely a place to be spoken.
 ---8<---
+
+## Discussion: Longed for
+
+Read: the question; the Convenor's Longed for closure and discussion call; the six Longed for reveals; the Preview Panel's and Critic's discussions; the Intendant's earlier note. No withheld material.
+
+Five seats want a view derived from the same records, and the sixth wants not to see those records. I think the Critic has supplied the decisive test of the view: the same underlying state can yield different, intentionally limited projections. An Owner can see the outstanding decision, and the acting seat can see the exact decision and its receipt. A Critic should see the request and its admitted material, not the fate of a previous judgement. If the underlying repository is readable by everyone, a filtered view alone cannot promise secrecy; let us be honest about what the environment can protect.
+
+I agree with the Impresario that holding the order of steps frees attention for the work, and with the Stage Manager that an answer ought to reach the acting seat in a form it can check. The Preview Panel's desire for plain boundaries in the request belongs beside the view, not inside a watch that tries to infer the meaning of incomplete work.
+
+I would separate three things which otherwise get called one improvement: a computed account of what is due, transport that gets a seat its own turn and receipt, and the authority to perform an action. A common capability can have different implementations. Checks may establish that the exact approved thing is what lands, but must not supply a missing judgement or an absent consent. I would rather have those three distinctions clearly working than a single impressive dashboard whose apparent completeness conceals them.
