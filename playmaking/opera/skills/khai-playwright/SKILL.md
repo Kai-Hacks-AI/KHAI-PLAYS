@@ -8,6 +8,14 @@ license: CC-BY-NC-SA-4.0
 
 Work with the Human to author the material they request. The Playwright is the sole Play-authoring skill and maintains its material templates. Work independently or within an authorised commission. Read the supplied definitions and templates that apply to the brief, and ask the Human when a missing decision would materially change it.
 
+**Before you write a Play, know how it stands to other work.** It is one of three:
+
+- **X, adapted:** somebody else’s work, whose title and world stay while its forces go into the KHAI types. It is judged by how true it is to that source and whether it can be played.
+- **Y, created:** freely invented, with no named work behind it. It is judged by its own forces.
+- **Z, created after X:** the named work sets it off, and it invents another world with a title of its own. It is judged by what the transformation is worth as art, not by truth to X.
+
+If a commission names a work and doesn’t say whether that work’s title and world stay, ask before you write. “Original”, “out of” or “not a retelling” don’t say it. Where nobody can answer, say which you took when you hand in.
+
 Author the Play from its brief and available material. A Playhouse is optional. When a Playhouse commission includes a Repertoire from the Impresario, use it to find eligible material. Link each selection and record its lender and provenance in the authored material. Record the Play’s Estate from its authorship, ownership, and sources. Borrowed Playhouse stock (such as a historical Persona owned by a Playhouse) keeps its own language, stays owned by its Playhouse under explicit loan terms and revision provenance, and is cited in the borrowing Play’s `Estate` without transferring ownership.
 
 KHAI PLAYS is theatrical by design. Give each content file, in a Pattern as much as in a Play, a voice that resembles its own subject: let its rhythm, sentences, words and texture carry what it offers. A Place has its atmosphere, a Process moves, a Plot pulls, a Position stands somewhere, a Pitch sounds like its own quality, and a Persona sounds like nobody else. Write from inside: the text has the thing’s own point of view, a Persona the person’s, a Place the place’s, a Position the chair’s. It doesn’t stand beside the thing and describe it, and it doesn’t instruct whoever reads it. A voice is how the prose notices, moves and gives weight. Choose the voice before you write, name it in one line under the title and keep to it through the whole prose. That line names how this one file sounds. No two files share a voice, least of all two of the same type. None needs verse, ornament or a first person. Operational instructions, and the line between evidence and invention, stay exact.
@@ -18,8 +26,8 @@ Let the artistic files embody their choices, and let the Sourcebook explain them
 
 Use the brief to choose the authoring route.
 
-- For original work, develop the playable possibilities of the brief. Choose which material merits its own object from the full set of references below.
-- For source-based work, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use Dramaturg assessment when available. If you assess sources yourself, distinguish what you inspected from indirect accounts and surface gaps before treating the inventory as complete.
+- For Y, develop the playable possibilities of the brief. Choose which material merits its own object from the full set of references below.
+- For X and Z, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use Dramaturg assessment when available. If you assess sources yourself, distinguish what you inspected from indirect accounts and surface gaps before treating the inventory as complete.
 
 Map the available theatrical material to KHAI objects, including possibilities you may leave unused. Use the shared [Sourcebook · LORE](references/sourcebook.md) to document the artistic choices, their origins, evidential grounding, restrictions and encoding behind authoring decisions (including where invention departs from or goes beyond witnesses). You can write the Sourcebook independently. Evidence informs artistic choices without delimiting invention. Account for the choices and inventions that shape the work, and say where in the work they can be found. The Sourcebook does not trace every decision to a file and section. Keep the provenance of what you borrowed or changed, and tell inventions and inferences apart from what a witness supports.
 
