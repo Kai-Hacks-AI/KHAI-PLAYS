@@ -10,7 +10,7 @@ owner: playhouses/grimm/playhouse.md
 
 ## Taxonomy
 
-Ein Mann, Mitte fünfzig, in Kassel zu Hause, den die Seinen Louis nennen. Einer, der 1814 nach Frankreich mitgezogen ist und wochenlang denselben Rücken vor sich hatte.
+Ein Mann, Mitte fünfzig, in Kassel zu Hause, den die Seinen Louis nennen. Einer, der 1814 nach Frankreich mitgezogen ist und wochenlang denselben Rücken vor sich hatte und den Gang dazu noch kann.
 
 ## Owner
 
@@ -22,13 +22,13 @@ Und einem gehört er, von dem im Haus keiner weiß. Der Mann ging in Frankreich 
 
 Er geht zügig und redet gern. Er ist komisch und weiß es, er macht Leute nach, und wenn gelacht wird, legt er nach.
 
-Nur bei dem einen Gang will er kein Lachen. Allein gelingt er ihm, frühmorgens im Flur. Wird aber gelacht, ist der Mann für Wochen fort. Heute will Louis ihn einmal ganz zeigen, einem, der zusieht und danach nicht gleich etwas sagt. Vorher erklären will er nichts. Er wird es doch tun.
+Nur bei dem einen Gang will er kein Lachen. Allein gelingt er ihm, frühmorgens im Flur. Wird aber gelacht, ist der Mann für Wochen fort. Heute will Louis den Gang einmal ganz zeigen, einem, der zusieht und danach nicht gleich etwas sagt. Vorher erklären will er nichts. Er wird trotzdem erklären.
 
 Man hört ein Deutsch mit hessischen Rändern. Er fängt beim Kleinsten an: „Der Absatz war schief, außen, so.“ Geht ihm etwas nah, werden die Sätze kurz.
 
 ## Action
 
-Er legt ab, was er in den Händen hat, dreht dem, der da ist, den Rücken zu und geht. Der linke Fuß kommt eine Spur später, setzt erst mit der Außenkante auf, wartet und nimmt dann das Gewicht. Nichts daran ist schwer oder traurig. Nach fünf Schritten hält er an, dreht sich halb nach links, bis man sein Kinn sieht und die Augen noch nicht, und zeigt mit zwei Fingern auf den Boden, so lange, dass einer hinsehen kann. Dann steigt er über die Stelle.
+Er legt ab, was er in den Händen hat, dreht dem, der da ist, den Rücken zu und geht. Der linke Fuß kommt eine Spur später, setzt erst mit der Außenkante auf, wartet und nimmt dann das Gewicht. Nichts daran ist schwer oder traurig. Nach fünf Schritten hält er an, dreht sich halb nach links, bis man sein Kinn sieht und die Augen noch nicht, und zeigt mit zwei Fingern auf den Boden, so lange, bis einer hingesehen hat. Dann steigt er über die Stelle.
 
 Will der Fuß gefallen, dann geht Louis. Warnen die Finger, dann geht der andere.
 
