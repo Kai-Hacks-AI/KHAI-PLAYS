@@ -13,7 +13,7 @@ A thing read from. Among those, a book. Among books, one that has been cut to fi
 
 ## Owner
 
-I am this house's book. Open me and I am yours to use. What was done to me before you came stays done.
+I am this house's book. Open me and I am yours to use. Others marked me before you came. What they did, you may undo, and you may add your own.
 
 ## Place
 
