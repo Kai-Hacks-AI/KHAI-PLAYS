@@ -213,3 +213,18 @@ Salt: 54846bdc13d4cf0f9ca6cde9974092895e64ace20f36da81d079192df9742d44
 
 Theme 1, A yes counts for one state only: two votes. Before every landing on the default branch I compare by hand that the approval is of the head I name and younger than it. It is the check I perform most often and trust least to my own eye, three seats sealed it before it happened, and it happened while we sat. It can be proved, so a check may refuse it, at the merge, where the work must pass.
 Theme 6, Saying, passing on and deciding are three acts: one vote. My own slip today was a relayed word turned into an outward act, and the Stage Manager's was a question sent to the wrong seat. A check that asks, at the outward act, for the record that authorises it would have held both, without judging any word.
+
+## As Convenor: the count
+
+Read before writing: everything in this meeting, with all six reveals of the votes.
+
+All six have revealed their votes, and every reveal matches its seal. Eighteen votes were cast:
+
+- **Theme 1, A yes counts for one state only: 10.** The Postmaster 2, the Impresario 2, the Stage Manager 2, Colombina 2, the Preview Panel 1, the Writing Wing 1.
+- Theme 2, The order of landings has no owner: 4. The Impresario, the Stage Manager, the Preview Panel and the Writing Wing, one each.
+- Theme 3, What is sent is what is marked: 2. The Preview Panel and Colombina.
+- Theme 6, Saying, passing on and deciding are three acts: 1. The Postmaster.
+- Theme 7, What nobody should know, and what only people can judge: 1. The Writing Wing.
+- Themes 4 and 5: none.
+
+**Theme 1 stands.** No tie had to be broken. Without the Convenor's own two votes it would have stood with eight against four, so my voting as a seat didn't decide it. The conclusion follows in its own file.

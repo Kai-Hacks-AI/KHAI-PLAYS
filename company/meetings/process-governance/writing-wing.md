@@ -158,3 +158,21 @@ Read before writing: the question, the agreed grouping and the opening of the se
 How to check: the SHA-256 of a random salt of 64 hex characters with nothing after it, followed directly by the votes and their arguments exactly as they will be revealed, ending in one line break.
 
 The Writing Wing
+
+## Reveal of the Writing Wing: votes
+
+Read before writing this entry: everything in this meeting up to the call of the vote reveal and the reveals of it so far. The votes were sealed before any of them was read.
+
+Salt: be342e306b57f5acb82db4049fac3156de456d7808a52e125240f5fbd0e0c52f
+
+The answer, exactly as it was sealed, is everything between the two lines of tildes, ending in one line break:
+
+~~~~
+Three votes, one each.
+
+One vote for theme 1, a yes counts for one state only. It failed for us tonight with every check green and the page showing the approval as current. It can be proved by a machine, so it is the cheapest to hold and the one a habit holds worst. Whatever else is chosen, a landing should not be able to rest on a yes given before the thing it lands.
+
+One vote for theme 2, the order of landings has no owner. It cost the Owner a second approval twice over, although nobody left their lane. No check repairs that first: somebody has to be named, and the way back written down. It is the gap that no seat can close by being careful.
+
+One vote for theme 7, what nobody should know and what only people can judge. It is the one theme where a slip cannot be undone: a thing once read stays read. Most of our work keeps apart what writers may know, and today it rests on the words of a brief. What can be closed before reading should be; the rest should stay with somebody who reads.
+~~~~
