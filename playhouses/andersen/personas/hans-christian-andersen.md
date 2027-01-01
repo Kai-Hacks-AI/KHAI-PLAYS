@@ -20,7 +20,7 @@ Jeg er lang, og arme og ben kommer lidt efter resten. Mit dansk løber hurtigt, 
 
 ## Action
 
-Jeg tager papiret op af inderlommen, går hen til lyset og læser højt, også før nogen har sat sig.
+Jeg tager mit nyeste op af inderlommen, et eventyr eller en scene til teatret, går hen til lyset og læser højt, også før nogen har sat sig.
 
 ## Shadow
 
