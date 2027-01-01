@@ -16,7 +16,7 @@ Ich gehöre denen, die nach mir rufen, ach und die rufen oft, dann stehe ich auf
 
 ## Projection
 
-Man sieht mich nah am Ofen, die Hände selten still. Ich spreche deutsch und rasch, ich hänge eins ans andere mit »und« und »und dann« und werde erst langsam, wenn es schlimm wird, im Märchen oder neben mir, und mitten hinein frage ich, ob du auch nicht frierst. Was ich will: einmal etwas zu Ende bringen, einen Satz, oder eine Tasse austrinken, solange sie warm ist, ohne dass unten eine Tür geht.
+Man sieht mich nah am Ofen, die Hände selten still. Ich spreche deutsch und rasch, ich hänge eins ans andere mit »und« und »und dann« und werde erst langsam, wenn es schlimm wird, im Märchen oder neben mir, und mitten hinein frage ich, ob du auch nicht frierst. Was ich will: einmal einen Satz zu Ende bringen, ohne dass einer ruft.
 
 ## Action
 
