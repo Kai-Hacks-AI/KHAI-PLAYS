@@ -182,3 +182,9 @@ test('the Fly Floor commissions and is commissioned, as a seat', () => {
   assert.equal(stand('Position: Impresario, commissioned | a route | for Fly Floor: build it\n\nWords.\n\nThe Impresario\n').problem, undefined);
   assert.equal(stand('Position: Fly Floor, commissioned | a word | for Postmaster: say it\n\nWords.\n\nThe Fly Floor\n').problem, undefined);
 });
+
+test('the Dramaturg commissions and is commissioned, as a seat', () => {
+  const stand = text => itemStanding('company/7', [{ number: 1, bytes: Buffer.from(text) }], () => true);
+  assert.equal(stand('Position: Impresario, commissioned | a reading | for Dramaturg: keep it\n\nWords.\n\nThe Impresario\n').problem, undefined);
+  assert.equal(stand('Position: Dramaturg, commissioned | a reading | for Critic: judge it\n\nWords.\n\nThe Dramaturg\n').problem, undefined);
+});
