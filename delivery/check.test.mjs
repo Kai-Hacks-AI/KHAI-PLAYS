@@ -1919,3 +1919,108 @@ test('company/188 enforces Preview Panel clearance on Hotfix Casting of a Compan
   assert.equal(result.status, 1, result.stdout);
   assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
 });
+
+function runQueueModeCase(t, queueEntries, { path = 'company/critic.md', text = 'played' } = {}) {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-preview-mode-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
+  const put = (filePath, content) => {
+    const file = join(cwd, filePath);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, content);
+  };
+  const rehearsal = 'rehearsal/company/preview';
+  git('init', '-q', '--initial-branch=main');
+  put('delivery/commissions/preview-test.json', JSON.stringify({ rehearsal, unit: 'company', issue: 188 }));
+  git('add', '.');
+  git('commit', '-qm', 'main');
+  const mainTip = git('rev-parse', 'HEAD');
+  git('update-ref', 'refs/remotes/origin/main', mainTip);
+
+  git('switch', '-qc', 'queue-commission', mainTip);
+  for (const [entryPath, value] of Object.entries(queueEntries)) {
+    const mode = typeof value === 'string' ? '100644' : value.mode;
+    const oid = typeof value === 'string' || !value.oid
+      ? execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, encoding: 'utf8', input: typeof value === 'string' ? value : value.text }).trim()
+      : value.oid;
+    git('update-index', '--add', '--cacheinfo', mode, oid, entryPath);
+  }
+  git('commit', '-qm', 'queue records');
+  git('update-ref', 'refs/remotes/origin/queue/commission', git('rev-parse', 'HEAD'));
+
+  git('switch', '-qc', 'workshop/company/preview/change', mainTip);
+  put(path, text);
+  git('add', '.');
+  git('commit', '-qm', 'cast text');
+  const head = git('rev-parse', 'HEAD');
+  const merge = git('commit-tree', 'HEAD^{tree}', '-p', mainTip, '-p', head, '-m', 'test merge');
+  const eventPath = join(cwd, 'event.json');
+  writeFileSync(eventPath, JSON.stringify({
+    number: 188,
+    repository: { default_branch: 'main' },
+    pull_request: {
+      base: { ref: rehearsal, sha: mainTip, repo: { id: 1 } },
+      head: { ref: 'workshop/company/preview/change', sha: head, repo: { id: 1 } },
+    },
+  }));
+  return spawnSync(process.execPath, [livePinnedChecker], {
+    cwd,
+    encoding: 'utf8',
+    env: { ...withoutRepository, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: merge },
+  });
+}
+
+test('company/188 refuses an executable (100755) delivered Preview Panel record', t => {
+  const records = previewRecord('company/critic.md', 'played');
+  const result = runQueueModeCase(t, {
+    ...records,
+    'delivery/items/company/188/3.md': { mode: '100755', text: records['delivery/items/company/188/3.md'] },
+  });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+});
+
+test('company/188 refuses a history with a trailing symlink (120000) record', t => {
+  const result = runQueueModeCase(t, {
+    ...previewRecord('company/critic.md', 'played'),
+    'delivery/items/company/188/4.md': { mode: '120000', text: '3.md' },
+  });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+});
+
+for (const [label, parentEntries] of [
+  ['executable (100755) 1.md', {
+    'delivery/items/company/189/1.md': { mode: '100755', text: 'Position: Impresario, commissioned | parent | for Preview Panel: hold\n\nParent.\n' },
+  }],
+  ['symlink (120000) 2.md', {
+    'delivery/items/company/189/1.md': 'Position: Impresario, commissioned | parent | for Preview Panel: hold\n\nParent.\n',
+    'delivery/items/company/189/2.md': { mode: '120000', text: '1.md' },
+  }],
+]) {
+  test(`company/188 refuses a Part of child whose parent has a ${label}`, t => {
+    const result = runQueueModeCase(t, {
+      'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\nPart of: company/189\n\nPlease preview.\n',
+      'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+      'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+      ...parentEntries,
+    });
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+  });
+}
+
+for (const [label, unrelatedEntry] of [
+  ['executable (100755)', { mode: '100755', text: 'Position: Impresario, commissioned | unrelated | for the record\n\nOther.\n' }],
+  ['symlink (120000)', { mode: '120000', text: 'target.md' }],
+  ['gitlink (160000)', { mode: '160000', oid: '0123456789abcdef0123456789abcdef01234567' }],
+]) {
+  test(`company/188 isolates an unrelated item with a ${label} record on queue/commission`, t => {
+    const result = runQueueModeCase(t, {
+      ...previewRecord('company/critic.md', 'played'),
+      'delivery/items/company/900/1.md': unrelatedEntry,
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Casting.');
+  });
+}

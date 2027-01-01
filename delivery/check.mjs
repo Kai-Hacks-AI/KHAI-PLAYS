@@ -1789,21 +1789,27 @@ function previewedTexts(route) {
   const cleared = new Set();
   const seen = new Set();
   const items = new Map();
+  const invalidItems = new Set();
   const queueTip = trackingCommit(`refs/remotes/${route.remote ?? 'origin'}/${itemQueue}`);
   const sources = [route.defaultFiles, queueTip ? filesAt(queueTip) : null].filter(Boolean);
   for (const files of sources) {
     for (const [path, entry] of files) {
-      if (seen.has(path) || !isRegularFile(entry)) continue;
+      if (seen.has(path)) continue;
       const record = recordAt(path);
       if (!record) continue;
       seen.add(path);
+      if (!/^100644 blob /.test(entry ?? '')) {
+        invalidItems.add(record.item);
+        continue;
+      }
       items.set(record.item, [...items.get(record.item) ?? [], { number: record.number, bytes: blob(oid(entry)) }]);
     }
   }
   const parents = new Map();
   const valid = new Map();
   for (const [item, list] of items) {
-    const standing = itemStanding(item, list, other => items.has(other));
+    if (invalidItems.has(item)) continue;
+    const standing = itemStanding(item, list, other => items.has(other) && !invalidItems.has(other));
     if (standing.problem) continue;
     parents.set(item, standing.partOf);
     if (standing.state !== 'withdrawn') valid.set(item, list);
