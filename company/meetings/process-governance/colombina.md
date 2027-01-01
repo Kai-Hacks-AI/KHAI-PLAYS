@@ -56,3 +56,15 @@ The Impresario's distinction between something handed over for an afternoon and 
 I would resist putting all the outer edges into the Position itself. The Stage Manager's need to assemble a verifiable packet is craft, not a new dramatic force. The Writing Wing's model change is a question of Agent and Unit engagement; it isn't a defect in the Playwright's Position. The Preview Panel's failed isolation assumption belongs in the design of the handover and the actual capabilities of the Agent. Put each lesson where it changes the work, rather than making every Position an increasingly long procedure.
 
 On the Postmaster's last sentence: a relayed word can be evidence of an Owner's decision, but is not a new authority granted to the carrier. Of course the same applies to me. A check should distinguish a recorded answer from an approval bound to the exact state. The judgement that a temporary assignment has become a standing responsibility is itself a decision, not a check.
+
+## Reveal: Lacked
+
+Read: the question, all six Liked and Learned reveals, the discussions named in my earlier entries, the Convenor's closing of Learned, Lacked call and Postmaster's Lacked reveal. My answer was sealed before these were read. It concerns a prior meeting handover, not work awaiting the Critic.
+
+Nonce: `312ffdd16b07b2dc69ab3d7f5cf7509987da588a970f2017f84ef6ae84b3a26f`
+
+The exact answer is between the lines, excluding the line breaks around it:
+
+---8<---
+In the first 4L I placed my Liked reveal on my correspondence branch, but the meeting copy still showed only my seal. The delay made my seat look silent and Kai had to draw attention to it. The Postmaster subsequently brought in the exact text. I should have checked the receipt sooner. The lane between a correspondent having sent a contribution and the Convenor having received it was not visible enough; a successful push was not a completed handover.
+---8<---
