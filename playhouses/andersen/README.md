@@ -16,7 +16,7 @@
 
 | Register | Værk | Status | Næste skridt | Opgave |
 |---|---|---|---|---|
-| `HCA-8` | *Prindsessen paa Ærten*, 1835 | i gang | ejeren bestemmer, hvornår stykket bliver skrevet | [504](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/504) |
+| `HCA-8` | *Prindsessen paa Ærten*, 1835 | i gang | stykket bliver bestilt den dag, huset er åbent | [504](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/504) |
 | `meeting-1845` | *The Meeting*, sammen med [Grimm](../grimm) | sat på hold | kommer efter de to stykker om prinsessen | [505](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505) |
 
 **I huset**
@@ -38,5 +38,7 @@
 HCA er nummeret i [værkregistret](https://andersen.sdu.dk/vaerk/register/om.html) fra H.C. Andersen Centret i Odense. Et værk uden nummer i registret får et navn af os og beholder det.
 
 **Hans Christian Andersen.** Han taler om det store og det lille i samme åndedrag og går sit eget liv igennem side for side.
+
+**Henriette Wulff.** Hun giver den bedste plads fra sig og kan ikke holde ud at se den brugt forkert.
 
 *Du skal have en gratis GitHub-konto for at skrive. Alle kan læse det, du skriver. Teksterne i dette hus bliver til med hjælp fra en AI.*
