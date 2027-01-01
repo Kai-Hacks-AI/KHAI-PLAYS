@@ -5,14 +5,17 @@ import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { approved, canonical, checkedApproved, classify, install, knownLegacy, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
+import { engagementQueue, itemQueue, postQueue } from './check.mjs';
+import { approved, canonical, checkedApproved, classify, exclusions, install, knownLegacy, queueRules, live as listLive, normalize, policyErrors, same, targets } from './rulesets.mjs';
 
 const files = approved();
 const byName = Object.fromEntries(files.map(file => [file.name, file]));
+// The rulesets that let something in by pull request only.
+const gated = files.filter(({ name }) => !Object.hasOwn(queueRules, name));
 const rule = (ruleset, type) => ruleset.rules.find(entry => entry.type === type);
 
-test('the approved rulesets are opening, rehearsal and rehearsal-v2', () => {
-  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'rehearsal', 'rehearsal-v2']);
+test('the approved rulesets are opening, queue-names, queues, rehearsal and rehearsal-v2', () => {
+  assert.deepEqual(Object.keys(byName).sort(), ['opening', 'queue-names', 'queues', 'rehearsal', 'rehearsal-v2']);
 });
 
 for (const ruleset of files) {
@@ -33,6 +36,21 @@ test('rehearsal-v2 is rehearsal with only its name and target changed', () => {
   assert.ok(same(retarget, byName['rehearsal-v2']));
 });
 
+test('the three queues are kept from force pushes and from deletion, and no other name under queue/ can be created', () => {
+  const branches = names => names.map(name => `refs/heads/${name}`).sort();
+  assert.deepEqual(byName.queues.rules, [{ type: 'deletion' }, { type: 'non_fast_forward' }]);
+  assert.deepEqual(byName.queues.conditions.ref_name.include, branches([postQueue, itemQueue, engagementQueue]), 'the branches that the checker reads');
+  assert.deepEqual(byName['queue-names'].rules, [{ type: 'creation' }]);
+  assert.deepEqual(byName['queue-names'].conditions.ref_name.exclude, branches([postQueue, itemQueue, engagementQueue]));
+  for (const name of Object.keys(queueRules)) {
+    const { ref_name } = byName[name].conditions;
+    for (const exclude of [[...ref_name.exclude, 'refs/heads/queue/other'], ref_name.exclude.slice(1).concat('refs/heads/x')]) {
+      assert.match(policyErrors({ ...byName[name], conditions: { ref_name: { ...ref_name, exclude } } }).join(), /exclusions differ/);
+    }
+    for (const rules of [[], [...byName[name].rules, { type: 'update' }]]) assert.match(policyErrors({ ...byName[name], rules }).join(), /rules must be exactly/);
+  }
+});
+
 test('normalize ignores volatile API fields and rule order', () => {
   const api = { ...byName.rehearsal, id: 1, node_id: 'x', created_at: 'now', _links: {},
     rules: [...byName.rehearsal.rules].reverse().map(entry => ({ ...entry, ruleset_id: 1, ruleset_source: 'r' })) };
@@ -46,9 +64,9 @@ test('a weakened copy is detected', () => {
 });
 
 for (const [name, include] of Object.entries(targets)) {
-  test(`${name}: exact include target and no exclusions`, () => {
+  test(`${name}: exact include target and exact exclusions`, () => {
     assert.deepEqual(byName[name].conditions.ref_name.include, include);
-    assert.deepEqual(byName[name].conditions.ref_name.exclude, []);
+    assert.deepEqual(byName[name].conditions.ref_name.exclude, exclusions[name] ?? []);
   });
 }
 
@@ -98,8 +116,8 @@ for (const [description, edit] of [
   ['a check from another app', ruleset => { ruleset.rules.find(r => r.type === 'required_status_checks').parameters.required_status_checks[0].integration_id = 1; }],
   ['evaluate-only enforcement', ruleset => { ruleset.enforcement = 'evaluate'; }],
 ]) {
-  test(`policy: ${description} is caught in every approved ruleset`, () => {
-    for (const file of files) {
+  test(`policy: ${description} is caught in every ruleset with pull requests`, () => {
+    for (const file of gated) {
       const changed = structuredClone(file);
       edit(changed);
       assert.notDeepEqual(policyErrors(changed), [], `${file.name} with ${description}`);
@@ -148,7 +166,7 @@ const mutations = {
   'extra include': r => { r.conditions.ref_name.include.push('refs/heads/x'); },
   'an exclusion': r => { r.conditions.ref_name.exclude = ['refs/heads/x']; },
 };
-for (const ruleset of files) for (const [what, mutate] of Object.entries(mutations)) {
+for (const ruleset of gated) for (const [what, mutate] of Object.entries(mutations)) {
   test(`policy: ${ruleset.name} with ${what} is refused`, () => {
     const copy = structuredClone(ruleset); mutate(copy);
     assert.ok(policyErrors(copy).length > 0);
