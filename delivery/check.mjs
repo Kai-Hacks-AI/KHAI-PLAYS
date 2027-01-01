@@ -550,6 +550,8 @@ const addresseeSlugs = Object.keys(addressees).join('|');
 const letterName = `(${addresseeSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
 const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
 const letterLimit = 16 * 1024;
+// A meeting file grows round by round, one entry for each step, so it may be larger than a letter.
+const meetingLimit = 64 * 1024;
 const postRoute = `Letters travel alone, from ${postQueue} to the default branch, as new files under ${postDirectory}/<seat>/.`;
 
 function isPostPath(path) {
@@ -648,9 +650,9 @@ function wrongReference(text) {
 }
 
 /** Decodes a letter or a record. Returns its text, or says why it is no plain text. */
-function readPlain(bytes) {
+function readPlain(bytes, limit = letterLimit) {
   const problem = text => ({ problem: text });
-  if (bytes.length > letterLimit) return problem(`It is larger than ${letterLimit} bytes.`);
+  if (bytes.length > limit) return problem(`It is larger than ${limit} bytes.`);
   let text;
   try {
     text = pathDecoder.decode(bytes);
@@ -932,7 +934,7 @@ export function meetingProblem(name, files) {
     const [, apart, seat] = /^(?:(apart)-)?([a-z]+(?:-[a-z]+)*)\.md$/.exec(file) ?? [];
     const kind = file === 'question.md' ? 'question' : file === 'conclusion.md' ? 'conclusion' : apart ? 'apart' : seat && Object.hasOwn(voices, seat) ? 'contribution' : undefined;
     if (!path.startsWith(at('')) || !kind) return { path, problem: `It isn't question.md, conclusion.md, <seat>.md or apart-<seat>.md in ${at('')}.` };
-    const { text, problem } = readPlain(bytes);
+    const { text, problem } = readPlain(bytes, meetingLimit);
     if (problem) return { path, problem };
     const { fields, body, problem: wrong } = readFields(text);
     if (wrong) return { path, problem: wrong };
