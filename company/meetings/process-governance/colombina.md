@@ -114,3 +114,11 @@ Keep 5 and 6 apart. The first is about where responsibility for work lives; the 
 Read: the question, all four rounds as previously recorded, both round-one grouping proposals, the Stage Manager's response and the Convenor's account of the grouping after round one.
 
 Agree to the seven themes as recorded by the Convenor. The distinctions between responsibility, authority, declared versus observed execution, and access versus judgement are preserved. No objection.
+
+## Seal: votes
+
+Read: the question, all four rounds as previously recorded, the two grouping proposals, the Convenor's account of both grouping rounds and the call for the sealed vote. No votes or arguments of another seat.
+
+- votes: `32c3da85d649e694dc86884cce3abbb3f9c54df1a49f2e072b1bcd68b86ce11d`
+
+How to check: SHA-256 of the UTF-8 bytes of the 64-character lowercase hexadecimal nonce, one LF, then the exact three votes and their arguments, excluding any terminal LF. The nonce and exact text will be revealed when called.
