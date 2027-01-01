@@ -159,6 +159,12 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
   const col = parts[0];
   if (parts.length < 2 || !ACTIVE_COLLECTIONS.has(col)) return { check: false, reason: 'outside-active-collections' };
   if (parts.includes('commissions')) return { check: false, reason: 'commission-doc' };
+  // The letters of the Company are correspondence. delivery/check.mjs reads them, on the route post/.
+  if (rel.startsWith('company/post/')) return { check: false, reason: 'company-post' };
+  // A meeting is the record of one question settled by several seats. delivery/check.mjs reads it, on the route meeting/.
+  if (rel.startsWith('company/meetings/')) return { check: false, reason: 'company-meeting' };
+  // So is the register, line by line, on the route register/.
+  if (rel.startsWith('company/register/')) return { check: false, reason: 'company-register' };
   if (isHistorical(rel, evidencePatterns)) return { check: false, reason: 'historical-evidence' };
 
   const depths = opts.depths ?? {};
@@ -221,8 +227,8 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
     return { check: false, isRepertoire: true, reason: 'authoritative-repertoire', hasRelations: meta.hasRelations };
   }
 
-  // The overview of the standing Company, at this one path only. It may name its casting under uses and lenders, which the lore check reads.
-  if (rel === 'company/README.md' && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
+  // The overview of a Company: company/README.md at the root, and the same in each Playhouse. It may name its casting under uses and lenders, which the lore check reads.
+  if (/^(?:playhouses\/[^/]+\/)?company\/README\.md$/.test(rel) && meta.h1List.length > 0 && !/^(?:owner|kind|source)[ \t]*:/m.test(meta.fmBody)) {
     return { check: false, reason: 'authoritative-company-overview', hasRelations: meta.hasRelations };
   }
 
