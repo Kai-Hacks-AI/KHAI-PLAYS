@@ -108,3 +108,9 @@ Read: the question, all four rounds' reveals and discussions, the Convenor's gro
 Agree to the Impresario's seven themes, with the Stage Manager's addition of its Learned packet-assembly case to theme 3. My four answers are represented faithfully: my Liked in 7, Learned in 6, Lacked and Longed for in 3 (the receipt and the mark are two different parts of the handover).
 
 Keep 5 and 6 apart. The first is about where responsibility for work lives; the second is about authority to act and evidence of that authority. They may change together but need not. I can agree to including engagement reality in 6 provided it does not pretend a signature observes what actually ran. Theme 7 joins information boundaries and judgement for the grouping, but let any resulting commission distinguish an access boundary that can be enforced before reading from the judgement of whether a particular sentence leaks anything. No need for an eighth theme to preserve that distinction.
+
+## Grouping: round 2
+
+Read: the question, all four rounds as previously recorded, both round-one grouping proposals, the Stage Manager's response and the Convenor's account of the grouping after round one.
+
+Agree to the seven themes as recorded by the Convenor. The distinctions between responsibility, authority, declared versus observed execution, and access versus judgement are preserved. No objection.
