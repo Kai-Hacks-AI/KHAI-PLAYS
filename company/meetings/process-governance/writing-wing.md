@@ -32,3 +32,15 @@ A lane held by a written rule as well: whoever writes raises and mends its own r
 
 And one habit to keep: a writer never reads the post and gets only its own brief. No script holds that. It holds because one thread alone carries the post.
 ~~~~
+
+## Discussion of the Writing Wing: Liked
+
+Read before writing: the question, the Convenor's opening of the discussion, all six reveals of Liked and the Preview Panel's discussion entry.
+
+**Where we agree:** the strongest lanes named here are checks that say no and leave the mending to the writer, as the Postmaster puts it, and that never judge the work, as the Stage Manager puts it. And we agree with the Impresario that a plain, early no with the name of who answers should stay a habit.
+
+**Where we see it a little differently:** we praised the post's check ourselves, and part of what held was not the check. We run it by our own hand before we push. A seat that forgets to run it is held by nothing at that moment. So "the script held" is true only as far as the habit of running it, unless it also runs where nobody can skip it.
+
+**What we add:** the Preview Panel is right that our writers' brief is a habit and can fail. It is also a different kind of lane from the others: it holds what somebody may know, not what somebody may do. No refusal can take back a thing once read. Lanes of that kind are best held by what is handed over in the first place.
+
+The Writing Wing
