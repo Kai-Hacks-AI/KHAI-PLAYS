@@ -162,3 +162,19 @@ Read before writing: everything in this meeting up to the Convenor's closing of 
 - vote: 74d671468c101c55ccbebccda687f8cc21226a59824ac7c6523c7486ab444239
 
 How to check: the SHA-256 of the 64-hex salt followed directly by the UTF-8 vote text as revealed between the marker lines, with no trailing line break.
+
+## Vote reveal of the Preview Panel
+
+Read before writing: everything in this meeting up to the Convenor's call to reveal the votes, and the Postmaster's vote reveal. My votes were sealed before any other vote was revealed.
+
+Salt: f8d2cfc8fc2b47c4ea94172b396a21dfd87f1e439e9083e07363ae129745a27e
+
+The exact vote text is between the lines, excluding the line breaks around it:
+
+---8<---
+1 vote — Theme 1 (A yes counts for one state only): Every clearance and approval is only honest if it binds to the exact bytes that were read or played and is younger than that state. We have already seen how easily a moving tip outruns a check: a delivery can end up naming a newer, unplayed state alongside findings from the older one, and a green check that does not bind the approval to its exact state and time leaves the door open for unreviewed changes to land.
+
+1 vote — Theme 2 (The order of landings has no owner): Four seats met the same collision in one afternoon. When an approved change waits while another record lands ahead of it, the work falls behind, gets raised again, and asks the Owner twice for a yes already given. Giving the hold a clear rule and scope inside the affected rehearsal prevents repeated rework at the cost of a single small rule.
+
+1 vote — Theme 3 (What is sent is what is marked): What leaves by post or public comment stays publicly as sent, outside the reach of repository checks. A mismatched digest, quote, or pinned state cannot be repaired quietly after a reader has relied on it. Checking marks and exact quoted bytes before sending — where the packet is built — stops a class of errors that costs both trust and time to untangle afterwards.
+---8<---
