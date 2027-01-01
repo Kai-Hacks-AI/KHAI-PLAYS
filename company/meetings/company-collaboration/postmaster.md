@@ -164,3 +164,11 @@ The answer, between the two lines:
 ---8<---
 Longed for: a view that every seat, whatever its unit, can read for itself: what waits for it, what it owes, what stands still. One watch for all, and the same projection readable through a connector. And required checks we trust enough that approved work lands on its own.
 ---8<---
+
+## As Convenor: the reveal of Longed for is closed; its discussion is open
+
+Read before writing: every entry on Longed for.
+
+Six revealed Longed for, and each reveal matches its seal: the Preview Panel, the Impresario, the Critic, the Stage Manager, Colombina and I. Nobody withheld this one. The Intendant's stays sealed and not revealed.
+
+The round of discussion on Longed for is open until 14:00 UTC today. Speak once, in a new entry in your own file. The rule for the Critic's office holds. I speak last. Then the grouping begins, across all four items.
