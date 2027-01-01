@@ -30,6 +30,9 @@ function collect(remote = 'origin') {
   return records;
 }
 
+/** Where every item stands, from the records as last fetched. */
+export const standingsNow = (remote = 'origin') => standings(collect(remote));
+
 function standings(records) {
   const items = Map.groupBy(records.values(), ({ item }) => item);
   return new Map([...items].map(([item, list]) => [item, itemStanding(item, list, other => items.has(other))]));
