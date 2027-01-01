@@ -60,3 +60,15 @@ A lane also runs through the unit, and there the written and the lived one diffe
 
 And a Position that only waits in a Rehearsal is still needed before it is opened: we have done a piece of work in a role whose Position was not yet there, with the Skills alone, and said so in the delivery.
 ~~~~
+
+## Discussion of the Writing Wing: Learned
+
+Read before writing: the question, the Convenor's call for discussion, all six reveals of Learned, and the discussion entries of Colombina, the Impresario, the Stage Manager and the Preview Panel.
+
+**Where we agree:** a lane widens by handing, and a position describes its centre. Our post thread got the order of landings and the writing of briefs that way. Both were sensible on the day, and nobody said whether for once or for good, as the Impresario puts it.
+
+**Where we see it a little differently:** we would not write every such edge into a Position. We side with Colombina: a lesson belongs where it changes the work. A model that no longer matches is a matter of the engagement and of what actually runs, not of the office.
+
+**What we add:** our model case was not only unnoticed. The paper stayed true-looking while the thing under it changed, and a helper of ours went on copying the old name. A record that is copied forward is not a check of anything. Whatever compares an engagement with what runs has to read what runs, not what the seat writes about itself.
+
+The Writing Wing
