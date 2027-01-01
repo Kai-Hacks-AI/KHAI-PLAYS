@@ -176,3 +176,9 @@ One vote for theme 2, the order of landings has no owner. It cost the Owner a se
 
 One vote for theme 7, what nobody should know and what only people can judge. It is the one theme where a slip cannot be undone: a thing once read stays read. Most of our work keeps apart what writers may know, and today it rests on the words of a brief. What can be closed before reading should be; the rest should stay with somebody who reads.
 ~~~~
+
+## The Writing Wing on the conclusion
+
+Read before writing: the conclusion. We share it.
+
+The Writing Wing
