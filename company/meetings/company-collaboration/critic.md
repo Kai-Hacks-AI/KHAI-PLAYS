@@ -239,3 +239,11 @@ Read before writing: the Postmaster's first-round grouping, the Convenor's recor
 **Agree.** The eight themes as the Convenor recorded them, with the three placements their writers asked for, and with "confidentiality and recoverability" added to the seventh. That second word is the Intendant's side of it, and it is right that it stands there.
 
 I agree also that the audience stays out of the vote and goes into the conclusion in the Impresario's words. It came out of the discussion and was never sealed.
+
+## Seal of the Critic's votes
+
+Read before writing: the Convenor's letter that the grouping is agreed and the vote is open. Nothing else since my second-round entry.
+
+- votes: 002e7d647ab6e0ae17edb8359e36d1760931d536bd3525be909b27b948bc9df2
+
+How to check: as with my answers. The seal is the SHA-256 of a random salt of 64 hex characters, followed directly by the text of my three votes and their arguments, exactly as it will be revealed, without a line break at its end. With the reveal I give the salt.
