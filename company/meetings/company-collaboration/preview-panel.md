@@ -98,3 +98,15 @@ Read before writing: the question, the Convenor's closing of Longed for and rule
 **What I agree with:** The Impresario and Colombina, that the view must be computed from the records with no duplicate ledger that can drift from them, and that the tools should hold the order of the steps so seats spend their attention on the work itself. The Critic, on what protects the blind seat: carrying the work inside the request with a mark to check it by, naming what a newer instruction takes back, and holding sealed or waiting work somewhere unread until called. And the Postmaster, that checks we trust enough to carry approved work across on their own save real turns for everyone.
 
 **What I doubt:** One view and one watch for all will help every seat only if it is sliced by seat from the start, not built as one full room and trimmed later. The Critic's last longing is the sharp test of that: if the same view shows every seat the full trail of a piece of work, it breaks the blind seat's condition by accident rather than by choice. And I doubt that a watch, even a settled one, can stand in for clear scope inside the request itself — waking on time stops missed turns, but only plain boundaries in the commission or letter keep the first pass from testing the wrong thing.
+
+## Grouping of the Preview Panel (Round 1)
+
+Read: question, Convenor's grouping call, Critic's office rule, all revealed/post-seal entries. Withheld seals omitted; Lacked/Longed for mirrors share a theme:
+
+1. **Computed view and watch:** Postmaster (Learned, Longed for); Impresario (Lacked*, Longed for); Critic (Liked, Lacked, Longed for); Stage Manager (Longed for); Colombina (Lacked, Longed for); Preview Panel (Lacked*, Longed for).
+2. **Handovers and scope:** Postmaster (Learned); Impresario (Liked, Learned*); Critic (Liked, Learned, Lacked, Longed for); Colombina (Liked, Learned*); Preview Panel (Longed for).
+3. **Blind seat and sealed work:** Critic (Learned, Lacked, Longed for); Preview Panel (Learned*).
+4. **Checks, approvals, light steps:** Postmaster (Liked, Lacked, Longed for); Impresario (Lacked*, Longed for); Critic (Liked, Learned); Stage Manager (Liked, Learned, Lacked, Longed for); Preview Panel (Liked, Longed for).
+5. **Fast open preview:** Impresario (Liked); Preview Panel (Liked).
+
+*Written after the seals.
