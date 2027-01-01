@@ -1842,12 +1842,27 @@ for (const [label, unit, headFiles, extra] of [
   ['Playhouse door README.md', 'playhouses/probe', { 'playhouses/probe/README.md': '# Probe\n' }],
   ['Playhouse door AGENTS.md', 'playhouses/probe', { 'playhouses/probe/AGENTS.md': '# Probe\n' }],
   ['Playhouse Company overview README.md', 'playhouses/probe', { 'playhouses/probe/company/README.md': '# House Company\n' }],
+  ['Playhouse repertoire.md register', 'playhouses/probe', { 'playhouses/probe/repertoire.md': '# Repertoire\n' }],
+  ['Playhouse sourcebook.md register', 'playhouses/probe', { 'playhouses/probe/sourcebook.md': '# Sourcebook\n' }],
   ['Company non-markdown asset', 'company', { 'company/chart.svg': '<svg/>\n' }],
   ['deletion of a Company text', 'company', {}, { baseFiles: { 'company/old.md': 'old\n' }, removed: ['company/old.md'] }],
   ['Skill Casting', 'playmaking/opera/skills/voice', { 'playmaking/opera/skills/voice/SKILL.md': '# Voice\n' }],
 ]) {
   test(`company/188 does not require Preview Panel clearance for ${label}`, t => {
     expectRoute(t, previewCase(unit, 'unused', 'unused', { headFiles, ...extra }), 'Casting');
+  });
+}
+
+for (const [label, unit, path] of [
+  ['Playhouse Persona', 'playhouses/probe', 'playhouses/probe/personas/role.md'],
+  ['Playhouse Company object', 'playhouses/probe', 'playhouses/probe/company/process/object.md'],
+  ['company/repertoire.md', 'company', 'company/repertoire.md'],
+]) {
+  test(`company/188 still requires Preview Panel clearance for ${label}`, t => {
+    const text = '# Played\n\nNeeds preview.\n';
+    const result = runFixture(t, previewCase(unit, path, text));
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for ${path.replaceAll('/', '\\/')} \\(SHA-256 ${sha256(text)}\\)`));
   });
 }
 
