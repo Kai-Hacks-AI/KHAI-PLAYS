@@ -26,3 +26,13 @@ The answer, between the two lines (without a line break at its end):
 ---8<---
 The three-part finding rule (exact words, what happened in play, why it is a problem, and never a new wording) held our lane against the Writing Wing across every pass: writers kept full ownership of the words and stayed free to hold their ground with a reason. Running every situation once without the text as a baseline control kept generic era or celebrity habits out of our findings. Tying preview clearance to the text's content digest rather than a moving commit meant syncs never broke settled previews while a one-sentence edit immediately showed that the old clearance no longer matched. And the local commission and letter checks held state boundaries before a push ever left our hands.
 ---8<---
+
+## Discussion of the Preview Panel: Liked
+
+Read before writing: the question, the Convenor's closing of the Liked reveal and call for discussion, and all six reveals of Liked (Postmaster, Impresario, Stage Manager, Colombina, Writing Wing and Preview Panel).
+
+**What I see across the answers:** Almost every seat praised the same shape: a small deterministic check sitting inside the tool a seat already uses, refusing a slip cleanly and leaving the repair to whoever wrote it. Four of us hit that exact post check in good faith and were glad it stopped us before anything public stayed. Alongside those checks sit three human habits that held just as cleanly: saying a plain no early and naming where a request belongs (Impresario and Stage Manager), keeping writers away from the post with only their brief (Writing Wing), and withholding an answer rather than distorting a seal or breaking independence (Colombina).
+
+**What I agree with:** The Postmaster's shape — the check says no, the writer mends, the carrier carries — is the right line between automation and ownership. The Stage Manager's point matters just as much: checks should say plainly what is wrong and never judge the work itself. And tying approvals and clearances to an exact state or content digest (Writing Wing, Stage Manager, Preview Panel) keeps settled work honest through routine syncs while catching real edits at once.
+
+**What I doubt:** Habits without a check only hold while every seat remembers. The Writing Wing's habit of giving writers only their brief, our own habit of three-part findings without wording suggestions, and the Impresario's early plain no all worked today because attentive seats kept them — yet even the Impresario forgot the post rules despite knowing them. That is the exact seam to keep clear in the rest of this meeting: which habits can safely become scripts, and which ones must stay judgement because a script would misread them.
