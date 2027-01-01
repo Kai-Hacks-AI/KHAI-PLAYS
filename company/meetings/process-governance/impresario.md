@@ -187,3 +187,9 @@ Seven themes. An answer with several cases stands in several themes, by the case
 - Longed for: the part of all six that names what stays judgement
 
 **Where I am unsure:** whether 5 and 6 are one theme. I have kept them apart, because in 5 the work has moved and in 6 the word has. If somebody sees it otherwise, I don't hold on to it.
+
+## Grouping of the Impresario: round 2
+
+Read before writing: the Convenor's record of the grouping after round 1, and the Stage Manager's entry of round 2.
+
+**Agree** to the grouping as it stands, with the Stage Manager's addition in theme 3 and Colombina's readings in themes 6 and 7. The engagements can stay in theme 6. If the Preview Panel would rather have them by themselves, I have nothing against it.
