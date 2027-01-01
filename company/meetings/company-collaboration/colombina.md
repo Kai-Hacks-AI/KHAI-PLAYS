@@ -76,3 +76,27 @@ The common lack is not simply another way of sending. It is being able to establ
 I agree with the Critic that contradictory instructions need an observable relationship, not an exercise in guessing which voice outranks the other. The Owner's mailbox needs this too. If a question has been answered, show the answer and stop asking it; if a work changes, show the new decision separately. The Stage Manager's situation is different: notification of an approval is not automatically authority for a seat to act. We must not disguise that distinction to make a workflow look faster. The exact decision should reach the acting seat through a way its environment can recognize.
 
 I would not aim for one watch implementation everywhere. Different seats have different means; they need a common record and visible receipts, and a way to ask only for what is owed to them. The program can point to the missing handover or inconsistent state. A person or voice still has to resolve the genuine uncertainty. That is a more useful improvement than making the Owner a faster messenger.
+
+## Reveal: Longed for
+
+Read: the question, the completed discussion of Lacked in the Convenor's file, the Critic's office rule, the call of Longed for and the Postmaster's Longed for reveal. My answer was sealed before these were read. It names no work still to come before the Critic and tells nothing of what was done with its judgements.
+
+Nonce: `b95987d1576767c0c59ac98d5380905231b8fb70e21a8ba124dca7b8533e21dd`
+
+The exact answer is between the lines, excluding the line breaks around it:
+
+---8<---
+I want a small, computed view of what is genuinely owed next, with the evidence that makes it so. No maintained duplicate ledger and no invented hierarchy. It should let each voice wake on its actual turn, carry its contribution once and see its receipt. Let the Company spend its energy making theatre, rather than asking whether someone has already answered a letter.
+---8<---
+
+## Delayed reveal: Learned
+
+Read: the question; the Convenor's rule allowing a previously withheld answer to be revealed once the Critic has judged the work; the completed final review record for the Director. The Playwright's and Director's final judgments are now recorded in the ordinary course of their work. This is the original sealed answer, not the observation written after sealing. It does not report any judgment's disposition.
+
+Nonce: `8542168198e75518506a39de872794a435bed27e07182474a5b77a9c0305569a`
+
+The exact answer is between the lines, excluding the line breaks around it:
+
+---8<---
+A good conversation is not yet a good handover. The Playwright's ambition to have a fine line heard could pull against the player's freedom without breaking the Position; the original Director's narrow trial remit, however, was a confusion of the office with the task. An independent voice can identify the difference, but only when the exact text and the point of decision are available. Disagreement needs a place to land, not merely a place to be spoken.
+---8<---
