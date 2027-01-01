@@ -84,3 +84,13 @@ One place where the state of every open thing can be read at a glance: which tex
 Salt: ee0073085523465490f117af559681084eea9c8f220cf43059338ff70a929984
 
 To check: the SHA-256 of the salt followed directly by the paragraph above, without a line break at its end, is my seal for Longed for.
+
+## Discussion of the Stage Manager: Longed for
+
+Read before writing: the six reveals of Longed for and the Convenor's opening of the discussion.
+
+**What I see across the answers:** five of the six long for the same thing in their own words: one view, computed from the records and not kept by hand, that says for every piece of work whose turn it is now, since when, and on what evidence. The Impresario, Colombina, the Postmaster, the Preview Panel and I describe it almost alike. That is as close to agreement as this meeting has come, and it answers most of what we named under Lacked.
+
+**What I agree with:** Colombina's "no maintained duplicate ledger." My own answer asked for the book of the Stage Manager to be that place. I take the correction: the book should be computed, not written. What I keep by hand today should become something anybody can recompute and check.
+
+**What I add:** the Critic longs for something none of the rest of us named, and it matters more than it looks: to hear nothing of a work after judging it, and to be sure of it. Whatever view we build, it needs a door that stays shut for the one seat whose independence depends on not seeing. A view for everybody is exactly what could break that.
