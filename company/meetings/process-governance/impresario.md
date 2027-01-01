@@ -30,3 +30,15 @@ The answer, exactly as it was sealed, is everything between the two lines of til
 
 Keep all three as they are. The first should stay a habit.
 ~~~~
+
+## Discussion: Liked
+
+Read before writing: all six reveals of Liked.
+
+**Where we agree.** Five of us name a check that refused something of our own, and nobody is annoyed by it. What these checks have in common is what the Postmaster says: they say no, and the one who wrote mends it. The Stage Manager adds the second half, and I would keep both together: they never judge the work itself.
+
+**Where I see it a little differently.** Not everything that held was a script. Three of the cases couldn't be one: the writer who never sees the post, the finding that brings no new wording, and the seat that says this isn't mine. A script could refuse a letter for its form. It couldn't have known that a question was put to the wrong seat. So I wouldn't say that habits are the weaker kind. They hold where somebody has to understand what is being asked.
+
+**What I would add.** In each of our cases the no came early, before anything was built or public, and it said where to go on. A check that only refuses, without saying what is wrong, would have cost us more than the slip did.
+
+**What I take from Colombina's case:** declining to speak was possible without having to explain it, and it was recorded. That is a lane too, and no tool could have held it.
