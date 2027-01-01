@@ -16,7 +16,7 @@ Den er køkkenets, til nogen tager den op. Derefter bærer den, der har den mell
 
 ## Place
 
-Den hører hjemme i krukken i spisekammeret og kan få plads nederst i [sengen](../place/sovekammer.md).
+Den hører hjemme i krukken ved suppegryden i [stuen](../place/stue.md) og kan få plads nederst i [sengen](../place/sovekammer.md).
 
 ## Load Bearing
 

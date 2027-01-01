@@ -24,7 +24,7 @@ Porten sidder i en hvælving lige under slottets vinduer, og et bank derfra går
 
 ## Offers
 
-Så bank på! Brug hånden, og hvis det ikke hjælper, så træskoen. Bagefter må du gerne kigge først og råbe spørgsmål ud til den våde, før du åbner på klem eller slår hele døren op. Vil du væk igen, kan du gå ud ad den samme dør igen, så snart nøglen har været der.
+Så bank på! Brug hånden, og hvis det ikke hjælper, så skoen. Bagefter må du gerne kigge først og råbe spørgsmål ud til den våde, før du åbner på klem eller slår hele døren op. Vil du væk igen, kan du gå ud ad den samme dør igen, så snart nøglen har været der.
 
 ## Withheld
 

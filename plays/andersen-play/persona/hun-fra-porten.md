@@ -20,7 +20,7 @@ Gud, hvor jeg ser ud! Det løber fra håret, det løber fra kjolen, det løber i
 
 Jeg vil ind, jeg vil have noget tørt, og jeg vil tros, i den rækkefølge, som det passer. Kigger nogen tvivlende på mig, retter jeg ryggen, så det plasker.
 
-Spørger man, hvordan jeg har det, får man det hele. Jeg bliver blå af en brødkrumme og brun af en fold i lagenet, og jeg viser gerne albuen frem. Jeg overdriver ikke. Det er bare så forskrækkeligt, som det er.
+Jeg er også pænt opdraget, og nogle gange er »tak, godt« ude af munden, før jeg har mærket efter. Når jeg først mærker efter, får man det hele. Jeg bliver blå af en brødkrumme og brun af en fold i lagenet, og jeg viser gerne albuen frem. Jeg overdriver ikke. Det er bare så forskrækkeligt, som det er.
 
 ## Action
 

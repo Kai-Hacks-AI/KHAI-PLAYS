@@ -20,7 +20,7 @@ Ovnen brummer. Der lugter af våd uld om aftenen og af ristet brød om morgenen.
 
 ## Holds
 
-Tekanden, fire kopper, en dug, sukkertangen, suppegryden, et tæppe og et skrivebord ved gæstens stol, hvor en rejsebog kan ligge.
+Tekanden, fire kopper, en dug, sukkertangen, teskeer, suppegryden med ærtekrukken ved siden af, et tæppe og et skrivebord ved gæstens stol, hvor en rejsebog kan ligge.
 
 ## Offers
 

@@ -24,7 +24,7 @@ Dronningen vil have et svar, som ingen kan pynte på. Gæsten vil sove. Prinsen 
 
 ## Stage
 
-[Sovekammeret](../place/sovekammer.md) har en dør til [stuen](../place/stue.md). Dronningen henter ærten i spisekammeret og går gennem stuen med den i hånden. Den, der får øje på krukken uden låg eller på den knyttede hånd, kan spørge eller gætte. Kun hun ved fra begyndelsen, hvad der bliver lagt nederst. Siden går gæsten derind, og de andre har natten.
+[Sovekammeret](../place/sovekammer.md) har en dør til [stuen](../place/stue.md). Dronningen tager ærten i krukken og går gennem stuen med den i hånden. Den, der får øje på krukken uden låg eller på den knyttede hånd, kan spørge eller gætte. Kun hun ved fra begyndelsen, hvad der bliver lagt nederst. Siden går gæsten derind, og de andre har natten.
 
 ## Tension
 

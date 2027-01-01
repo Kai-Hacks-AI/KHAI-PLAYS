@@ -24,7 +24,7 @@ Jeg vil have en svigerdatter til drengen, og det skal være den rigtige vare. Je
 
 ## Action
 
-Jeg napper en ært i spisekammeret, går med den i hånden forbi min familie, som ingenting ved, lægger den på bunden af sengen og slæber madrasser og dyner op ovenpå, en for en, til stigen ikke rækker.
+Jeg napper en ært af krukken ved suppegryden, går med den i hånden forbi min familie, som ingenting ved, lægger den på bunden af sengen og slæber madrasser og dyner op ovenpå, en for en, til stigen ikke rækker.
 
 ## Shadow
 
