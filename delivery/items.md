@@ -57,7 +57,7 @@ Position: Scene Shop, claimed | the songs of the cook | for the record
 
 **A delivery says where the work is and what you checked.** It names the commit that holds the work. Say what really came of it, and also what couldn't be done.
 
-**No record names a pull request.** A pull request names the item it serves, with a line `Serves: company/1610`, and never the other way round. A bare number such as `#1610` is refused too, because it can stand for one. An older decision that lies in an issue is named by its full address.
+**No record names a pull request.** A pull request names the item it serves, with a line `Serves: company/1610`, and never the other way round. **Every pull request into the default branch names the commission it serves,** also a registration, a Sync or an Opening: they serve the commission of the work they belong to. Only a pull request that serves no commission, such as the minutes of a meeting, says so instead. A bare number such as `#1610` is refused too, because it can stand for one. An older decision that lies in an issue is named by its full address.
 
 **You wait for somebody?** Write them a letter. The item stays with you.
 
