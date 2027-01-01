@@ -955,8 +955,7 @@ export function meetingProblem(name, files) {
   if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !(taking.includes(decides) && Object.hasOwn(seats, decides))) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
   for (const [key, fields] of read) {
     const seat = key.replace(/^apart-/, '');
-    // The convenor takes part anyway, so it may also speak in a file of its own, but it closes the meeting and so stands apart from nothing.
-    if (key === `apart-${convenor}`) return { path: at(`${key}.md`), problem: `${seats[convenor]} closes this meeting, so it doesn't stand apart from the conclusion.` };
+    // Whoever convenes may also speak in a file of its own, under the same rules as every participant, and so may stand apart too.
     if (key !== 'question' && key !== 'conclusion' && seat !== convenor && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${voices[seat]} doesn't take part in this meeting.` };
     if (key.startsWith('apart-') && !read.has(seat)) return { path: at(`${key}.md`), problem: 'Only a seat that spoke can stand apart from the conclusion.' };
     if (key === 'conclusion' && fields.from !== convenor) return { path: at('conclusion.md'), problem: `Whoever opens a meeting closes it: the conclusion is from ${convenor}.` };
