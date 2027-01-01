@@ -104,3 +104,9 @@ Read before writing: everything in this meeting, with the Convenor's opening of 
 The two proposals are close, and I chose the Impresario's for one reason: it keeps "saying, passing on and deciding are three acts" as a theme of its own. The Preview Panel folds that into the written edges. I think it should stand apart, because it is the one place where a check can guard an act without judging a word: at the point of landing, it can ask for the record that authorises it. On whether 5 and 6 are one, I side with the Impresario: keep them apart.
 
 The Preview Panel's fifth theme, engagements checked against what actually ran, is fully held in the Impresario's sixth. I don't object if it is split out, but I wouldn't split it myself.
+
+## Grouping of the Stage Manager: round 2
+
+Read before writing: everything in this meeting, with the Convenor's record of the grouping after round 1.
+
+**Agree** to the grouping as it stands, with Colombina's two readings in themes 6 and 7.
