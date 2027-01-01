@@ -3,6 +3,7 @@ title: Gut gelegen?
 type: play
 description: Two strangers who share one bed in shifts and have never met learn that only one of them may stay.
 language: de
+license: CC-BY-NC-SA-4.0
 voice: "Gedämpft und in kurzen Sätzen, wie man redet, wenn nebenan einer schläft"
 source: "plays/grimm-play/sourcebook.md#origin"
 owner: plays/grimm-play/play.md
