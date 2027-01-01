@@ -119,3 +119,9 @@ Read before writing: the Convenor's opening of the grouping, and the groupings o
 - Colombina's answer to Learned, which was revealed later, seems to me to belong there too. Colombina decides.
 
 **Themes 1 and 2 I would keep apart,** for the reason that the Critic gives. Merged, we would vote for a word and not for a work.
+
+## Grouping of the Impresario: second round
+
+Read before writing: the grouping as the Convenor recorded it after the first round, and the first-round groupings of all the seats.
+
+**Agree.** Colombina's Learned stands rightly in theme 6, where its writer has put it. That the audience goes into the conclusion and not into the vote is right too.
