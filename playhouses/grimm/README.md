@@ -41,13 +41,13 @@
 | `grimm-jacob-grimm` | [Jacob Grimm](personas/jacob-grimm.md), eine Figur | eröffnet | – | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-wilhelm-grimm` | [Wilhelm Grimm](personas/wilhelm-grimm.md), eine Figur | eröffnet | – | [499](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/499) |
 | `grimm-keeper` | Bewahrer, eine Position | zurückgestellt | wird geschrieben, wenn das Haus sie braucht | – |
-| `grimm-dortchen-wild` | Dortchen Wild, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
+| `grimm-dortchen-wild` | Dortchen Wild, eine Figur | angenommen | kommt nach der Eröffnung ins Haus | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 | `grimm-marie-hassenpflug` | Marie Hassenpflug, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 | `grimm-dorothea-viehmann` | Dorothea Viehmann, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | – |
 | `grimm-johann-friedrich-krause` | Johann Friedrich Krause, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | – |
 <!-- END WORK INDEX -->
 
-*Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *In Arbeit* heißt: Der Auftrag steht. *Eröffnet* heißt: Der Text steht im Haus. Er ist zu lesen und darf geliehen werden. Was *zurückgestellt* ist, wartet auf anderes.
+*Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *In Arbeit* heißt: Der Auftrag steht. *Angenommen* heißt: Der Text ist geschrieben und vom Inhaber angenommen, steht aber noch nicht im Haus. *Eröffnet* heißt: Der Text steht im Haus. Er ist zu lesen und darf geliehen werden. Was *zurückgestellt* ist, wartet auf anderes.
 
 KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Eine Jahreszahl vor der Nummer nennt die Ausgabe, wenn später ein anderes Märchen unter dieser Nummer stand. Ein Werk ohne eine solche Nummer bekommt einen Namen von uns und behält ihn.
 
