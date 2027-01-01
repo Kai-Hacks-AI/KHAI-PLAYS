@@ -104,13 +104,13 @@ The commission asked which of three older texts, a Position, a Process and a Pit
 
 ### Henriette Wulff
 
-*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
+*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Blandt andet det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
 
 The Persona at `playhouses/andersen/personas/henriette-wulff.md` is an original interpretation, written in Danish from the first word. It does not claim to be a portrait of the real Henriette Wulff. Her knowledge ends with 26 December 1845. The Persona does not mention the date, and nothing in it is meant to point beyond it.
 
 ### Hans Christian Andersen (Persona)
 
-Ordene her er dem, Writing Wing afleverede til huset under company/195.
+Ordene her er dem, Writing Wing afleverede til huset under company/195, bortset fra sætningen om sproget, der står under Restrictions.
 
 Personaen er en ny, fri fortolkning og intet portræt. Teksten er skrevet af en model (claude-sonnet-5-6). Intet er kopieret eller bearbejdet fra ejerens private eller tidligere arbejde. Hans viden slutter den 26. december 1845. Kilderne er ikke åbnet på ny til denne tekst; vidnesbyrdene bygger på husets opgavebrev fra december og på Scene Shops læsninger (company/99 og company/102).
 
@@ -140,23 +140,23 @@ Brevet fra juli 1844 og dagbogen giver ikke hans temperament; det er digtet.
 
 ### Digter
 
-[Digter](company/author.md) er en position, skrevet på dansk af en model (claude-sonnet-5-6) i den globale Playwrights position med dramatikerens Skill og uden Persona (company/167). Ejerens retning, sådan som Intendanten bragte den videre, var at se på Andersens hele værk og ambition og ikke kun på det, eftertiden husker: skuespil, romaner, digte, rejsebøger, hans eget liv og eventyr. Derfor *Digter* i den brede danske betydning. Opgaven sagde også, at positionen ikke er Andersen.
+[Digter](company/author.md) er en position, skrevet på dansk af en model (claude-sonnet-5-6) i den globale Playwrights position med Playwrights Skill og uden Persona (company/167). Ejerens retning, sådan som Intendanten bragte den videre, var at se på Andersens hele værk og ambition og ikke kun på det, eftertiden husker: skuespil, romaner, digte, rejsebøger, hans eget liv og eventyr. Derfor *Digter* i den brede danske betydning. Opgaven sagde også, at positionen ikke er Andersen.
 
 Efter prøven fik teksten to sætninger til under *Obligations*, en til et brev og en til et stykke, og to vendinger blev rettet (company/183). Prøven spillede den endelige udgave og fandt intet nyt.
 
 Efter forfatterens vurdering skilles den fra *Fortæller* sådan: *Fortæller* har ordet, tager de andre med gennem noget, de ikke har set, og mister det, man så før. *Digter* gør det sete til noget, der går videre alene, og mister tingen, som den var, og rådigheden over, hvordan den bliver taget imod.
 
-Der er ingen beretning fra forfatteren om, hvad i teksten der er set, sluttet og opfundet.
+Der er ingen beretning fra forfatteren om, hvad i teksten der er bevidnet, sluttet og opfundet.
 
 ### Iscenesætter
 
-[Iscenesætter](company/director.md) er en position, skrevet på dansk af en model (claude-sonnet-5-6) i den globale Playwrights position med Skill og uden Persona (company/175). Arbejdstitlen blev beholdt. Fra et tidligt udkast fra Preview Panel tog forfatteren den ene lånte aften, en tid til at give stuen tilbage, pladsen, der står tom, når lampen går ud, og den mistede første gang. Det, der er tilbage af det efter gennemgangen, står i teksten.
+[Iscenesætter](company/director.md) er en position, skrevet på dansk af en model (claude-sonnet-5-6) i den globale Playwrights position med Playwrights Skill og uden Persona (company/175). Arbejdstitlen blev beholdt. Fra et tidligt udkast fra Preview Panel tog forfatteren den ene lånte aften, en tid til at give stuen tilbage, pladsen, der står tom, når lampen går ud, og den mistede første gang. Efter gennemgangen og prøven er meget af det ændret; den mistede første gang kan stadig læses i teksten.
 
-Intendanten holdt den første udgave tilbage. Siden da svarer pladsen for, hvordan et skrevet ark bliver til aftenens møde med dem, der hører det, og husholdningen i stuen er taget ud. Hvor længe nogen har pladsen, afgøres, når den bliver besat, og ingen linje bliver strøget uden den, der har skrevet den. Prøven gav fire fund i første omgang. Et ændrede teksten: hvad den, der skriver eller læser, holder for sig selv, er ikke *Iscenesætterens* at give bort. Tre blev ladt stå, hver med sin grund, og anden omgang gav intet nyt.
+Intendanten holdt den første udgave tilbage. Siden da svarer pladsen for, hvordan et skrevet ark bliver til aftenens møde med dem, der hører det, og det at holde hus med stuen er taget ud. Hvor længe nogen har pladsen, afgøres, når den bliver besat, og ingen linje bliver strøget uden at spørge den, der har skrevet den. Prøven gav fire fund i første omgang. Ét ændrede teksten: hvad den, der skriver eller læser, holder for sig selv, er ikke *Iscenesætterens* at give bort. Tre blev ladt stå, hver med sin grund, og anden omgang gav intet nyt.
 
-Efter forfatterens vurdering har pladsen, i modsætning til *Digter* og *Fortæller*, aldrig ordet. To steder trækker: *Fortæller* må begynde, før alle har sat sig, og det kortere giver mindre tid til at lægge til rette; og en læsning inde fra værelset gør det svært for *Fortæller* at give alle de samme ord. Det sidste har forfatteren ladet stå med vilje.
+Efter forfatterens vurdering har pladsen, i modsætning til *Digter* og *Fortæller*, aldrig ordet. To steder skurrer det: *Fortæller* må begynde, før alle har sat sig, og det giver mindre tid til at lægge til rette; og en læsning inde fra værelset gør det svært for *Fortæller* at give alle de samme ord. Det sidste har forfatteren ladet stå med vilje.
 
-Der er ingen beretning fra forfatteren om, hvad i teksten der er set, sluttet og opfundet.
+Der er ingen beretning fra forfatteren om, hvad i teksten der er bevidnet, sluttet og opfundet.
 
 ## Origin
 
@@ -178,7 +178,7 @@ No private or earlier work of the Owner was copied or adapted, apart from the ol
 
 ### Henriette Wulff
 
-*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
+*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Blandt andet det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
 
 #### Basis
 
@@ -236,7 +236,7 @@ Artiklen giver hendes fulde navn, fødselsåret, hendes søster og to brødre, f
 
 **Hvad vidnesbyrdene ikke når.** De siger noget om enkelte steder på tryk og om enkelte dage i en dagbog. De siger ikke, hvordan alle eventyrene er fortalt, og ingen af dem lader os høre Andersens stemme. Intet, der er taget fra dem, er hans alene, og intet er noget, en fortælling skal have. Om der er to stemmer i hvert eventyr, en til barnet og en til den voksne, er omstridt, og det er også, om alt er ment ironisk. Ingen tekst i huset bygger på det ene eller det andet.
 
-**Dansken.** Ingen litterær læser med dansk som modersmål har læst husets tekster. De er læst af modeller. To modeller læste i december Stedet og de første tekster fra selskabet for fejl, hver for sig og i enkelte stykker uden rækkefølge. I en tidligere prøve var ingen af dem godtgjort som finder af danske fejl. Deres mærker blev holdt op mod teksten, og ejeren besluttede én rettelse: i Stedet, under *Offers*, står der nu *ledig*, hvor forfatteren havde skrevet *fri*. At læsningerne ikke førte til andet, viser ikke, at dansken er fri for fejl. De tekster, der er skrevet eller ændret siden, herunder figurerne, *Digter*, *Iscenesætter* og husets protokoller, har de to modeller ikke læst. De er læst af en model. Ejeren læste den første udgave af Henriette Wulff og godkendte den, som den var skrevet; den reviderede side har ejeren godkendt under company/207.
+**Dansken.** Ingen litterær læser med dansk som modersmål har læst husets tekster. De er læst af modeller. To modeller læste i december Stedet og de første tekster fra selskabet for fejl, hver for sig og i enkelte stykker uden rækkefølge. I en tidligere prøve havde ingen af dem vist, at den kunne finde danske fejl. Deres mærker blev holdt op mod teksten, og ejeren besluttede én rettelse: i Stedet, under *Offers*, står der nu *ledig*, hvor forfatteren havde skrevet *fri*. At læsningerne ikke førte til andet, viser ikke, at dansken er fri for fejl. De tekster, der er skrevet eller ændret siden, herunder figurerne, *Digter*, *Iscenesætter* og husets protokoller, har de to modeller ikke læst. De er læst af en model. Ejeren læste den første udgave af Henriette Wulff og godkendte den, som den var skrevet; den reviderede side har ejeren godkendt under company/207.
 
 ### Andersens Teater
 
@@ -252,7 +252,7 @@ No tale was knowingly retold, quoted or drawn on. This rests on the author's gen
 
 ### Henriette Wulff
 
-*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
+*Note, 1. januar 2027: Beretningen her er skrevet til den første udgave af siden. Siden er revideret under company/207, og ejeren har godkendt den reviderede side. Blandt andet det portugisiske, dåsen, gården, bakken og maleriet står ikke længere på den.*
 
 #### Limits and omissions
 
@@ -306,7 +306,7 @@ Looking from another place, and what that costs, belongs to the Position alone. 
 
 ### Henriette Wulff
 
-*Note, 1 January 2027: this account was written for the first version of the page. The page was revised under company/207 and the Owner has approved the revised page. The Portuguese, the tin, the courtyard, the hill and the painting are no longer on it.*
+*Note, 1 January 2027: this account was written for the first version of the page. The page was revised under company/207 and the Owner has approved the revised page. Among other things, the Portuguese, the tin, the courtyard, the hill and the painting are no longer on it.*
 
 #### The voice
 

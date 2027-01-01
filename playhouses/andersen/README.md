@@ -33,10 +33,10 @@
 | `andersen-henriette-wulff` | [Henriette Wulff](personas/henriette-wulff.md), en figur | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 <!-- END WORK INDEX -->
 
-**Hans Christian Andersen.** Han fortæller det store og det lille i samme åndedrag og går sit eget liv igennem side for side.
-
 *Forslag* betyder, at værket er på tale. Det er hverken antaget eller bestilt, og ingen har fået lov til at gå i gang med det. *Planlagt* betyder, at det skal komme. *I gang* betyder, at opgaven er stillet. *Åbnet* betyder, at det kan læses her. Det, der er *sat på hold*, venter på noget andet.
 
 HCA er nummeret i [værkregistret](https://andersen.sdu.dk/vaerk/register/om.html) fra H.C. Andersen Centret i Odense. Et værk uden nummer i registret får et navn af os og beholder det.
+
+**Hans Christian Andersen.** Han taler om det store og det lille i samme åndedrag og går sit eget liv igennem side for side.
 
 *Du skal have en gratis GitHub-konto for at skrive. Alle kan læse det, du skriver. Teksterne i dette hus bliver til med hjælp fra en AI.*
