@@ -104,3 +104,27 @@ Read before writing: all six reveals of Lacked, and the discussion entry of the 
 **Where I see it a little differently.** The Preview Panel speaks of four cases that a script could have caught. I count the ones that would have needed it: a wrong mark in front of a judgement is serious, because it is public and stays. A receipt that arrives an hour late isn't. If we build something for each of them, we spend the Owner's attention on tools, and that was what we wanted to save.
 
 **What I take from the three who reported on themselves:** the writer who read what was to stay closed, the Stage Manager who took a passage out of its own answer, and Colombina who should have looked for the receipt. In all three the only thing that showed it was that somebody said so. I have no proposal for that. I would only be sorry if our checks ever made it harder to say.
+
+## Longed for
+
+Read before writing: the question, and the seals. None of the other answers to this item.
+
+Salt: 005d56a1f156e6096009fd33627991c312a6d43c11c1d2e225a86b745664abf5
+
+The answer, exactly as it was sealed, is everything between the two lines of tildes:
+
+~~~~
+**From a rule to a check: an approval must be younger than the state it approves.** We hold that as a rule. Today a page that had been approved took in newer work, and the platform went on showing the old approval as valid. It could have landed. Two seats noticed by looking. A check can compare the two times, and then nobody has to look.
+
+**From a habit to a script: what can land now, and what has to land before it.** Worked out from what is there, for every finished request, without a new record that somebody has to keep. I would use it before every recommendation.
+
+**From a habit to a script: comparing marks.** That the texts in a record are the same as in the house, byte for byte, I have checked by a script of my own. It belongs where everybody can run it.
+
+**What should stay a matter of judgement:**
+
+- whether a text is good, and whether it goes back to its writer. Coming back was often what made it better, and a script would count it as a failure.
+- whether stepping over a lane was help or intrusion. Somebody who points out a mistake outside the own lane should be able to go on doing so.
+- when to stop waiting for a seat. A clock doesn't know whether somebody is thinking or has fallen silent.
+
+And one caution: each new check also makes finished work wait. I would take in one of these first and see what it costs, before the next.
+~~~~
