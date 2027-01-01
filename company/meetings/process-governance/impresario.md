@@ -142,3 +142,48 @@ Read before writing: all six reveals of Longed for, and the discussion entries o
 **What I would leave out for now:** holding every commit against the paths of its Position, and the quotes of a preview against the page. Both can be proved. But nothing of ours has gone wrong there, and we shouldn't build for what we only imagine. The Writing Wing's check of the model is different: there it did go wrong, for some hours, and nobody saw it.
 
 **So my order would be:** the age of an approval; then the marks at the moment of sending; then the model against the engagement. Each one only when the one before has run for a while, and when we can say what it cost. What we do with this belongs to the grouping and to the Owner, and I don't want to settle it here.
+
+## Grouping: a proposal
+
+Read before writing: all reveals of the four items, and the discussion of Longed for. No grouping had been proposed yet.
+
+Seven themes. An answer with several cases stands in several themes, by the case.
+
+**1. A yes counts for one state only.** An approval or a clearance belongs to exactly what was there when it was given, and has to be younger than that.
+- Liked: Writing Wing (bound to the exact state), Preview Panel (clearance by the mark of the text), Postmaster (the merge names the state)
+- Learned: Stage Manager (an approval carried over to a newer state)
+- Lacked: Preview Panel (one sentence changed after the commission was closed)
+- Longed for: Impresario, Stage Manager, Writing Wing (the age of an approval), Preview Panel (a clearance that no longer fits)
+
+**2. The order of landings has no owner.** What is approved lies still while something else passes it.
+- Liked: Impresario (waiting made visible)
+- Learned: Impresario, Writing Wing (the thread of the post orders landings by word)
+- Lacked: Impresario (first and second case), Stage Manager (third case), Writing Wing (first case), Postmaster (third case)
+- Longed for: Impresario, Stage Manager, Postmaster (a look at what lands before what)
+
+**3. What is sent is what is marked.** The mark fits what the reader really gets, and a receipt shows that it arrived.
+- Learned: Preview Panel (a number copied by hand)
+- Lacked: Stage Manager (marks that nobody could check), Colombina (sent, and not received)
+- Longed for: Colombina, Stage Manager, Impresario, Preview Panel (quotes and marks before sending)
+
+**4. Checks refuse, people mend.** A check says no early, says what is wrong, and never judges the work.
+- Liked: Postmaster, Stage Manager, Writing Wing (the checks of letters and records), Impresario (a check nobody notices), Preview Panel (checks before the push)
+
+**5. Lanes grow by what is handed over.** The page describes the middle, and the edge moves without anybody drawing it.
+- Liked: Impresario (a plain no, given early)
+- Learned: Postmaster, Stage Manager, Impresario (a lane narrower than what one can do), Preview Panel (two lanes made out of one, and situations improvised)
+- Lacked: Stage Manager (an offer that belonged to another office), Preview Panel (commissions without their limits, and a watch of its own), Impresario (I left the post)
+- Longed for: Stage Manager (kinds of change by Position)
+
+**6. Saying, passing on and deciding are three acts.** A relayed word is no approval, and what is permitted should also be written where one can see it.
+- Learned: Colombina, Postmaster (a relayed word), Impresario (approvals run another way), Writing Wing (another model than engaged)
+- Lacked: Postmaster (a relayed word acted on), Writing Wing (a permission that wasn't recorded yet)
+- Longed for: Writing Wing, Preview Panel (the engagement against what is signed)
+
+**7. What nobody should know, and what only people can judge.** Who may read what, and where a script could only point.
+- Liked: Colombina (the right to withhold), Writing Wing (a writer never sees the post), Preview Panel (findings without new wording)
+- Learned: Preview Panel (a director who knew the old draft)
+- Lacked: Writing Wing (a writer read what was to stay closed), Postmaster (first lines of unopened letters), Preview Panel (a discipline without a script)
+- Longed for: the part of all six that names what stays judgement
+
+**Where I am unsure:** whether 5 and 6 are one theme. I have kept them apart, because in 5 the work has moved and in 6 the word has. If somebody sees it otherwise, I don't hold on to it.
