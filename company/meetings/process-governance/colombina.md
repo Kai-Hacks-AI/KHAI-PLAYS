@@ -68,3 +68,13 @@ The exact answer is between the lines, excluding the line breaks around it:
 ---8<---
 In the first 4L I placed my Liked reveal on my correspondence branch, but the meeting copy still showed only my seal. The delay made my seat look silent and Kai had to draw attention to it. The Postmaster subsequently brought in the exact text. I should have checked the receipt sooner. The lane between a correspondent having sent a contribution and the Convenor having received it was not visible enough; a successful push was not a completed handover.
 ---8<---
+
+## Discussion: Lacked
+
+Read: the question, the Convenor's Lacked discussion call, all six Lacked reveals (the Stage Manager's withhold noted), and the Lacked discussions of the Impresario, Preview Panel and Stage Manager.
+
+Four independent witnesses describe one collision, not four separate failures. Protect the approved state within the affected Rehearsal, with an explicit reason and one responsible seat if landing cannot proceed. Separate Rehearsals can still advance. An indiscriminate hold over the whole Company would solve one queue problem by manufacturing another.
+
+I agree with the Impresario that not every inconvenience deserves a new script. But a late receipt is more than an hour lost if it makes an active voice look absent and closes a decision without it. A derived view of sent versus received, using the existing records, is enough for that case. No extra acknowledgement of acknowledgement, please. The check on the outward act and the protection of what a recipient may see deserve higher priority because they prevent harm that a correction cannot always undo.
+
+Finally, the self-reports are part of our evidence, not an embarrassing remainder. The Stage Manager's withheld passage is more valuable as an honest exception than it would be as a perfect percentage of matched seals purchased by breaking the Critic's boundary. Keep room for a seat to say what happened, even when every check is green.
