@@ -20,7 +20,7 @@ In [Küche und Verschlag](../place/kueche-und-verschlag.md), auf dem Bettgestell
 
 ## Load Bearing
 
-Auf ihm schläft man oder eben nicht. Wer gut liegt, kommt wieder, und wer schlecht liegt, hat einen Grund, den er nennen oder verschweigen kann. Er behält, was der vorige an ihm getan hat: die Kuhle, die Wärme, einen harten Strang Stroh, wo einer das Lose zusammengeschoben hat. Wer ihn umschichtet, richtet dem Nächsten das Bett, gut oder schlecht, ohne ein Wort zu sagen. Ohne ihn wüssten die beiden nichts voneinander.
+Auf ihm schläft man oder eben nicht. Er behält, was der vorige an ihm getan hat: die Kuhle, die Wärme, einen harten Strang Stroh, wo einer das Lose zusammengeschoben hat. Wer ihn umschichtet, richtet dem Nächsten das Bett, gut oder schlecht, ohne ein Wort zu sagen. Durch ihn erfahren die beiden voneinander, was keiner hinschreibt.
 
 ## Apparent
 
@@ -28,4 +28,4 @@ Grobes Leinen, geflickt. Er raschelt, wenn man sich dreht. Man kann ihn aufschü
 
 ## Yearbook
 
-Früher schlief ein Kind darauf, und er war weich genug. Seit dem Frühjahr liegen zwei Erwachsene abwechselnd darauf, und er wird nie kalt. Im Sommer hat jemand ein Loch an der Seite mit blauem Faden geflickt. Seitdem weiß der andere, dass da jemand nähen kann.
+Früher schlief ein Kind darauf, und er war weich genug. Seit dem Frühjahr liegen zwei Erwachsene abwechselnd darauf, und er wird nie kalt. Im Sommer hat jemand ein Loch an der Seite mit blauem Faden geflickt. Seitdem weiß Anton, dass da jemand nähen kann.

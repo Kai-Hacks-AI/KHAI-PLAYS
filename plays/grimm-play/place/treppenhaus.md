@@ -20,11 +20,11 @@ Holzstufen, ausgetreten in der Mitte, die dritte knarrt. Unten die Tür des Verw
 
 ## Holds
 
-Hier stehen Eimer, Kohlenkasten, hin und wieder ein Paar Schuhe. Hier trifft man sich, ohne es zu wollen, und hier trifft man sich nicht, wenn man oben eine Minute wartet.
+Hier stehen Eimer, Kohlenkasten, hin und wieder ein Paar Schuhe.
 
 ## Offers
 
-Man kann jemanden abpassen. Man kann auf der Stufe sitzen und etwas sagen, das in der Küche nicht gesagt werden darf. Wer oben am Geländer steht, sieht die Hüte und Scheitel von denen, die kommen, und nicht ihre Gesichter.
+Man kann jemanden abpassen. Hier trifft man sich, ohne es zu wollen, und hier trifft man sich nicht, wenn man oben eine Minute wartet. Man kann auf der Stufe sitzen und etwas sagen, das in der Küche nicht gesagt werden darf. Wer oben am Geländer steht, sieht die Hüte und Scheitel von denen, die kommen, und nicht ihre Gesichter.
 
 ## Withheld
 

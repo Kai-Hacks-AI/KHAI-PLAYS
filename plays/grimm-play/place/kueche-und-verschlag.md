@@ -16,7 +16,7 @@ Die Küche gehört der Witwe, der Verschlag ist vermietet, zweimal. Wer gerade d
 
 ## Shown
 
-Warm ist es und riecht nach Kohl und nasser Wäsche. Der Herd, davor die Bank mit der Decke der Witwe. Zwei Stühle, von denen einer kippelt. Gleich neben dem Herd der Verschlag, eine Tür aus Brettern, die nicht bis zur Decke reicht, so dass man drinnen jedes Wort hört und draußen jeden Atemzug. Drinnen passt das Bett, und daneben passt ein Mensch, wenn er schräg steht. Über dem Kopfende ein Nagel.
+Es ist warm und riecht nach Kohl und nasser Wäsche. Der Herd, davor die Bank mit der Decke der Witwe. Zwei Stühle, von denen einer kippelt. Gleich neben dem Herd der Verschlag, eine Tür aus Brettern, die nicht bis zur Decke reicht, so dass man drinnen jedes Wort hört und draußen jeden Atemzug. Hinein passt das Bett, und daneben passt ein Mensch, wenn er schräg steht. Über dem Kopfende ein Nagel.
 
 ## Holds
 
@@ -24,8 +24,8 @@ Das Bett mit dem [Strohsack](../piece/strohsack.md). Am Nagel die [Schiefertafel
 
 ## Offers
 
-Am Herd kann man sitzen und reden, leise, solange drinnen einer schläft. Wer im Verschlag steht, ist allein und doch nicht, denn man sieht seine Füße unter der Tür. Auf dem Strohsack lässt sich liegen, das Stroh lässt sich aufschütteln und umschichten, und an der Tafel bleibt stehen, was man hinschreibt, bis einer mit dem Ärmel drankommt.
+Am Herd kann man sitzen und reden, leise, solange drinnen einer schläft. Wer im Verschlag steht, ist allein und doch nicht, denn man sieht seine Füße unter der Tür. Auf dem Bett lässt sich liegen, und am Nagel lässt sich etwas für den Nächsten hinterlassen.
 
 ## Withheld
 
-Für zwei Schlafende ist kein Raum. Wer den Verschlag für sich haben will, muss warten, bis die Uhr der Witwe es erlaubt. Die Tür schließt nicht. Das Fenster geht auf den Hof und lässt sich nur in der Küche öffnen, und wer dort lüftet, weckt den, der schläft.
+Für zwei Schlafende ist kein Raum. Wer den Verschlag für sich haben will, muss warten, bis die Uhr der Witwe es erlaubt. Die Tür schließt nicht. Das Fenster ist in der Küche und geht auf den Hof, und wer dort lüftet, weckt den, der schläft.

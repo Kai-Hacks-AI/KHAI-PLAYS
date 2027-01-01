@@ -30,4 +30,4 @@ Ich halte mich für eine, die niemanden hinauswirft. Dass meine Frage genau das 
 
 ## Tell
 
-Lügt jemand mich an, oder lüge ich selber, dann fängt mein linkes Augenlid an zu zucken, und ich drehe mich zum Herd.
+Lügt mich jemand an, oder lüge ich selber, dann fängt mein linkes Augenlid an zu zucken, und ich drehe mich zum Herd.

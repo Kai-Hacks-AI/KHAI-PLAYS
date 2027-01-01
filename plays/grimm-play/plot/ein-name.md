@@ -2,7 +2,7 @@
 title: Ein Name
 type: plot
 language: de
-voice: "Amtlich und drängend, mit jedem Absatz ein Tag weniger"
+voice: "Amtlich und drängend, mit jedem Absatz enger"
 owner: plays/grimm-play/play.md
 ---
 

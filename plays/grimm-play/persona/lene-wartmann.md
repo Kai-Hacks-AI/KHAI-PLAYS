@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Ich bin ein Mensch. Eine Frau von sechsundzwanzig. Eine Näherin, die nach dem Stück bezahlt wird.
+Ich bin ein Mensch. Eine Frau von sechsundzwanzig. Eine Näherin im Stücklohn.
 
 ## Owner
 
@@ -22,7 +22,7 @@ Ich sitze aufrecht, die Knie zusammen, und spreche leise und fertig, als hätte 
 
 ## Action
 
-Ehe ich mich hinlege, streiche ich das Laken von oben nach unten glatt und stopfe das Stroh darunter so zurecht, dass von der Kuhle des anderen nichts mehr zu fühlen ist, oder ich lasse sie, wie sie ist, und lege mich hinein.
+Ehe ich mich hinlege, streiche ich das Laken von oben nach unten glatt, langsam, mit beiden Händen, auch über die Kuhle des anderen.
 
 ## Shadow
 

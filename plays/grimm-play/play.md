@@ -29,7 +29,7 @@ uses:
 
 ## Estate
 
-Das Stück ist neu geschrieben, und woher sein Stoff kommt, was es daran verändert und was es erfunden hat, steht im [Sourcebook](sourcebook.md). Wie ein Ding beim Weitergeben ein anderes wird, hat es sich beim Schauspielhaus Grimm geliehen; der Text dafür, [Von Hand zu Hand](../../playhouses/grimm/company/process/von-hand-zu-hand.md), bleibt dort zu Hause und wird hier nicht angerührt.
+Das Stück ist neu geschrieben, und woher sein Stoff kommt, was es daran verändert und was es erfunden hat, steht im [Sourcebook](sourcebook.md). Beim Schauspielhaus Grimm hat es sich die Beschreibung geliehen, wie ein Ding beim Weitergeben ein anderes wird: [Von Hand zu Hand](../../playhouses/grimm/company/process/von-hand-zu-hand.md) bleibt dort zu Hause und wird hier nicht angerührt.
 
 ## Name
 
@@ -41,13 +41,13 @@ Jeden Tag steht jemand auf, und jemand anderes legt sich hin. Dazwischen fragt d
 
 Darunter läuft die Zeit bis zum Ersten, an dem der Verwalter [einen Namen](plot/ein-name.md) in sein Buch schreibt. Er kommt die Treppe herauf, wann es ihm passt, und jedes Mal ist die Frist kürzer.
 
-Und die beiden, die sich nie sehen, fangen an, [einander zu merken](plot/die-andere-schicht.md): an der Kuhle im Stroh, an der Wärme, an Kreide. Je mehr sie voneinander wissen, desto schwerer wird es, auf Kosten des anderen gut oder schlecht gelegen zu haben.
+Und die beiden, die sich nie sehen, fangen an, [einander zu merken](plot/die-andere-schicht.md): an der Kuhle im Stroh, an der Wärme, an Kreide. Je mehr sie voneinander wissen, desto schwerer wird es, gut oder schlecht gelegen zu haben, ohne an den anderen zu denken.
 
 ## Company
 
 Die [Witwe Pohl](persona/witwe-pohl.md) vermietet ein Bett zweimal. Ihre Tochter [Rike](persona/rike.md) hat früher darin geschlafen. Die Näherin [Lene Wartmann](persona/lene-wartmann.md) liegt nachts darin, der Heizer [Anton Reil](persona/anton-reil.md) am Tag. Im Erdgeschoss wohnt der Verwalter [Dobberke](persona/dobberke.md).
 
-Gespielt wird in [Küche und Verschlag](place/kueche-und-verschlag.md) und im [Treppenhaus](place/treppenhaus.md). Der [Strohsack](piece/strohsack.md) und die [Schiefertafel](piece/schiefertafel.md) sind immer dabei. Gegeben wird das Stück [leise](pitch/leise.md).
+Gespielt wird in [Küche und Verschlag](place/kueche-und-verschlag.md) und im [Treppenhaus](place/treppenhaus.md). Der [Strohsack](piece/strohsack.md) und die [Schiefertafel](piece/schiefertafel.md) sind immer dabei. Was mit dem Bett von einem zum anderen geschieht, geht [von Hand zu Hand](../../playhouses/grimm/company/process/von-hand-zu-hand.md). Gegeben wird das Stück [leise](pitch/leise.md).
 
 ## Triggers
 
@@ -55,7 +55,7 @@ Es ist ein Montagabend im Herbst, und am Sonnabend ist der Erste.
 
 Die Witwe Pohl hat zwei Schlafleute. Jedem hat sie gesagt, der andere sei ein ordentlicher Mensch, und mehr nicht. Dass die eine eine Frau ist und der andere ein Mann, wissen nur sie und Rike.
 
-Dobberke hat heute Nachmittag an der Tür gesagt, dass ab dem Ersten nur noch ein Schlafbursche oder ein Schlafmädchen im Buch stehen darf und dass die Miete steigt. Die Witwe hat genickt und sich vorgenommen, den zu behalten, der sich nicht beklagt. Gesagt hat sie es keinem. Rike stand hinter der Tür.
+Dobberke hat heute Nachmittag an der Tür gesagt, dass ab dem Ersten zu dem Bett ein Name im Buch stehen muss, nur einer, und dass die Miete steigt. Bisher steht dort bloß „Schlafgast“. Die Witwe hat genickt und sich vorgenommen, den zu behalten, der sich nicht beklagt. Sie hat es beim Zählen halblaut vor sich hin gesagt, und zu keinem. Rike stand hinter der Tür.
 
 Lene kommt gerade die Treppe herauf, und Anton zieht sich im Verschlag die Stiefel an. Bis heute hat es die Witwe so eingerichtet, dass sie einander nicht begegnen.
 
@@ -63,6 +63,6 @@ Lene kommt gerade die Treppe herauf, und Anton zieht sich im Verschlag die Stief
 
 Für Lene ist das Bett die Nacht, ohne die sie am Tag die Nadel nicht sieht. Für Anton ist es der Schlaf, ohne den er vor dem Kessel einnickt. Für die Witwe sind es zwei Schlafgelder, von denen eines wegfällt, und für Rike ist es ihr eigenes Bett, das in keinem der Pläne vorkommt. Dobberke hat eine Wohnung, die an seinem Amt hängt, und sein Amt hängt an der Ordnung im Buch.
 
-Wer sagt, dass er schlecht gelegen hat, gibt den Platz vielleicht her. Wer sagt, dass er gut gelegen hat, nimmt ihn vielleicht weg. Beides kann wahr oder gelogen sein, und die Witwe hat kein Mittel, es zu prüfen, als noch einmal zu fragen.
+Wer sagt, dass er schlecht gelegen hat, gibt den Platz vielleicht her. Wer sagt, dass er gut gelegen hat, nimmt ihn vielleicht weg. Beides kann wahr oder gelogen sein, und die Witwe hat kein anderes Mittel, es zu prüfen, als noch einmal zu fragen.
 
 Es endet, wenn Dobberke am Sonnabend mit der Feder an der Tür steht und nichts mehr aufgeschoben werden kann, oder früher, wenn einer geht und nicht wiederkommt.

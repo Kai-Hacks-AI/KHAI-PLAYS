@@ -28,4 +28,4 @@ Sie begegnen sich nur, wenn jemand zu früh kommt, zu spät geht oder auf der Tr
 
 ## Tension
 
-Jeder hat sich den anderen falsch gedacht. Erfährt Lene, dass ein Mann auf ihrem Strohsack liegt, kann ihr die Kammer zu dem werden, woraus sie fortgelaufen ist, oder nicht. Erfährt Anton, dass er mit dem Bleiben eine Frau auf die Straße setzt, muss er etwas damit anfangen. Rike kann beides früher oder später geschehen lassen.
+Jeder hat sich den anderen falsch gedacht. Erfährt Lene, dass ein Mann auf ihrem Strohsack liegt, kann ihr der Verschlag zu dem werden, woraus sie fortgelaufen ist, oder nicht. Erfährt Anton, dass er mit dem Bleiben eine Frau auf die Straße setzt, muss er etwas damit anfangen. Rike kann beides früher oder später geschehen lassen.
