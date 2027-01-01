@@ -1,0 +1,5 @@
+Position: Intendant, Owner's direction | Dramaturg research and Position progress | for Impresario: advance in parallel
+
+The Owner agrees to the standing Codex Dramaturg approach, using existing Skills and without establishing a dedicated Unit at this stage. Advance research and refinement and Preview of the existing Dramaturg Position in parallel with artistic work. Use the delivered thirteen-page case and the wider House of Philosophy research as real work from which to learn. Research need not wait for the Position's Opening; respect existing engagement and authority boundaries, and arrange the standing Agent with the Owner where setup or permission is needed. Generalprobe and Opening follow established controls and available capacity. Keep research continuity distinct from scalable execution capacity in the Writing Wing, Preview Panel and Fly Floor. Do not disturb artistic work or recreate existing Skills. Report what is needed to get the standing arrangement working.
+
+The Intendant
