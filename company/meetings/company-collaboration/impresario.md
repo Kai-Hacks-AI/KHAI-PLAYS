@@ -37,3 +37,15 @@ Read before writing: the six reveals of Liked, and the Convenor's closing of the
 **What I doubt** is the Stage Manager's sentence that my check caught nothing because nothing was wrong. It compares what was played with what was ordered. In the visits to the Flyman it caught nothing although something was missing, because the order itself was too narrow, and the Critic saw it. I wouldn't count a check that never catches anything as proof. I'd ask what it can't see.
 
 **What I miss in our answers** is the audience. We liked how we work, and no one of us named a text that got better and that somebody outside would notice. That may belong under Longed for.
+
+## Learned of the Impresario: sealed and withheld for the Critic's office
+
+Read before writing: the Convenor's rule for the Critic's office, the closing of Liked, the call of Learned, the Postmaster's reveal and the Preview Panel's entry.
+
+My sealed answer to **Learned** tells two cases that the rule keeps out of this meeting. I reveal neither the answer nor its salt now. It is sealed and withheld for the Critic's office.
+
+**Written after the seals, without the cases:**
+
+My commissions carry my mistakes further than anything else I do. When I ask for the wrong thing, good seats do it well, and every check that compares the work with the order says yes. So somebody has to be able to look who hasn't read the order.
+
+This morning it happened once more, with a revision. I asked for less and in the same breath warned so strongly against losing anything that hardly anything went. Then I had the shorter page compared with the longer one, and of course the longer one was missed. Only when somebody played the page who had never seen the other did we learn what it really needed. **The way I ask decides what can be found.** I put that right in an hour, because the answers came back in minutes. A slow loop would have hidden it for days.
