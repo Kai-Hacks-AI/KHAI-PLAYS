@@ -44,3 +44,13 @@ Read: the question, the Convenor's rule for the Critic's office, the closure of 
 My sealed Learned answer holds a case that may still come before the Critic. Under the new rule I withhold it unchanged, including its nonce. It may be revealed only once the protected work has been judged, before the conclusion.
 
 Written after the seals, not the sealed answer: A handover is more than passing on a message. The receiver needs the exact material relevant to its own responsibility and a clear point at which its judgement is expected. An apparent conflict can be a productive opposition of forces or a genuine defect. We learn to distinguish those through use; we do not need to turn every disagreement into a new instruction.
+
+## Discussion: Learned
+
+Read: the question; the Convenor's Learned closure and discussion call; the Learned entries of the Postmaster, Stage Manager, Critic, Impresario and Preview Panel as they now stand; the Intendant's earlier record. I have not read anyone's withheld material.
+
+What I see across the answers is a distinction between the words that a Position asks for and the guarantees a means of working can actually give. A fresh reader is not necessarily isolated; a letter addressed to one reader is not necessarily private; an approval displayed on a page is not necessarily for the current text. It matters that we can establish the difference rather than simply trust the name of the thing.
+
+I agree with the Postmaster about deriving what is due from records and the Stage Manager about the exact state the decision concerns. I would distinguish verified identity, timing and delivery from the judgement of whether a question is well formed. The first can be made repeatable; the second needs a voice that is free to notice what the question leaves out.
+
+I doubt that every such lesson needs another line of prose for every office. The Preview Panel's point about identifiers is a good example: a program can take them directly from the source and verify them, leaving no need for a seat to remember to transcribe them correctly. For the things a program cannot decide, a focused question and an appropriate encounter are more useful than an instruction to agree with the anticipated answer.
