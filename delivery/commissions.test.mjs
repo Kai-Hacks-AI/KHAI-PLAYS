@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -413,6 +413,36 @@ test('O1–O13, E1–E5, E7–E11 and N2 enforce Closing, Opening and consumptio
   }).stderr, /Withdraw the commission/);
 });
 
+test('a Skill keeps its Rehearsal: its Opening needs no closing and leaves the registration live', t => {
+  const f = fixture(t, stepB);
+  const skill = 'playmaking/opera/skills/example';
+  const c3 = 'delivery/commissions/c3.json';
+  const registration = json({ rehearsal: r2, unit: skill, issue: 3 });
+  const files = { ...original, [opera]: 'first', [c3]: registration };
+  const tip = f.tree(files, f.start);
+  f.ref('main', tip);
+  const open = (id, expected, patch, options) => f.verdict(id, expected, { base: tip, from: r2, to: 'main', files: { ...files, ...patch }, ...options });
+  const landed = open('goes on', 'Opening', { [opera]: 'second' });
+  open('nothing to open', false, {});
+  open('another unit', false, { [opera]: 'second', [a]: 'outside' });
+  open('a changed registration', false, { [opera]: 'second', [c3]: registration.replace('3', '4') });
+  open('a withdrawn mark', false, { [opera]: 'second', [c3]: registration.replace('}', ',"withdrawn":true}') });
+  open('no registration left', false, { [opera]: 'second', [c3]: null });
+  open('a fork', false, { [opera]: 'second' }, { fork: true });
+  open('closed for good', 'Opening', { [opera]: 'second', [c3]: registration.replace('}', ',"spent":true}') });
+
+  // The branch is gone with the merge. It is established again at the new tip, and the next step goes the same way.
+  f.ref('main', landed.merge);
+  f.ref(r2, landed.merge);
+  const next = { ...files, [opera]: 'third' };
+  const casting = f.verdict('next Casting', 'Casting', { base: landed.merge, from: w1, to: r2, files: next });
+  f.verdict('next Opening', 'Opening', { base: landed.merge, head: casting.merge, from: r2, to: 'main' });
+
+  // Whatever is no Skill closes first, as before.
+  f.ref('main', f.start);
+  f.open('a Play without closing', false, { [c1]: live });
+});
+
 test('A-6 Closing Casting advises syncing when the Rehearsal predates registration', t => {
   const f = fixture(t);
   const before = f.tree({ ...original, [c1]: null });
@@ -489,7 +519,7 @@ test('Step C refuses old source and target forms with branch guidance', t => {
   }
 });
 
-test('X13 Castings, Closing Castings and Hotfixes carry linear history', t => {
+test('X13 Castings, Closing Castings and Hotfixes hold no merge that hides another line or work of its own', t => {
   const f = fixture(t);
   const second = { ...original, [c2]: json({ ...two, unit: one.unit }) };
   const tip = f.tree(second, f.start);
@@ -506,7 +536,8 @@ test('X13 Castings, Closing Castings and Hotfixes carry linear history', t => {
   // The same work rebased onto the Rehearsal tip passes.
   const rebased = f.tree({ ...work, [a]: 'Workshop work' }, first);
   f.verdict('rebased onto own Rehearsal tip', 'Casting', { base: first, head: rebased });
-  // Any merge is refused: taking in the own Rehearsal, in either parent order, and hiding another Rehearsal.
+  // Refused: taking in the own Rehearsal with a conflict that somebody resolved, the own Rehearsal as the first parent, and
+  // hiding another Rehearsal. What passes is in base-sync.test.ts.
   const reversed = f.tree({ ...work, [a]: 'Workshop work' }, first, workshop);
   for (const [what, head] of [['merge own Rehearsal tip', clean], ['own Rehearsal as first parent', reversed]]) {
     const result = f.verdict(what, false, { base: first, head });
@@ -1187,6 +1218,38 @@ test('a Playhouse closes and opens only with a Company of its own', t => {
   const files = (extra, mark) => ({ [b]: 'original', [c1]: json({ ...record, ...mark }), ...extra });
   const place = { [`${house}/playhouse.md`]: 'place' };
   const company = { [`${house}/company/README.md`]: 'overview' };
+  const sha = text => createHash('sha256').update(text).digest('hex');
+  const cleared = [
+    `Preview: clear ${house}/playhouse.md ${sha('place')}`,
+    `Preview: clear ${house}/company/host.md ${sha('position')}`,
+  ].join('\n');
+  f.ref('queue/commission', f.tree({
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the texts\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\n${cleared}\n`,
+  }, f.start));
+  const openingRecords = {
+    [`${house}/commissions/c1/authorizations/auth-001-record.md`]: [
+      '# Record of the reading under auth-001',
+      '',
+      'It answered.',
+      '',
+      '| File | SHA-256 |',
+      '| --- | --- |',
+      `| \`${house}/playhouse.md\` | \`${sha('place')}\` |`,
+      `| \`${house}/company/host.md\` | \`${sha('position')}\` |`,
+      '',
+    ].join('\n'),
+    [`${house}/commissions/c1/final-review-record.md`]: [
+      '# Final review',
+      '',
+      `Final review: text ${house}/playhouse.md ${sha('place')} pull 42 comment 101`,
+      `Final review: stage ${house}/playhouse.md ${sha('place')} pull 42 comment 102`,
+      `Final review: text ${house}/company/host.md ${sha('position')} pull 42 comment 101`,
+      `Final review: stage ${house}/company/host.md ${sha('position')} pull 42 comment 102`,
+      '',
+    ].join('\n'),
+  };
   for (const [id, work, passes] of [
     ['without a Company', place, false],
     ['with Positions and no overview', { ...place, [`${house}/company/host.md`]: 'position' }, false],
@@ -1195,8 +1258,9 @@ test('a Playhouse closes and opens only with a Company of its own', t => {
     ['with its Company', { ...place, ...company }, true],
     ['before its Place is written', { [`${house}/commissions/c1/commission.md`]: 'brief' }, true],
   ]) {
-    const cast = f.verdict(`Casting ${id}`, 'Casting', { base, files: files(work) });
-    const closing = f.verdict(`Closing ${id}`, passes && 'Closing Casting', { base: cast.merge, from: close, files: files(work, { spent: true }) });
+    const withRecords = id === 'before its Place is written' ? work : { ...work, ...openingRecords };
+    const cast = f.verdict(`Casting ${id}`, 'Casting', { base, files: files(withRecords) });
+    const closing = f.verdict(`Closing ${id}`, passes && 'Closing Casting', { base: cast.merge, from: close, files: files(withRecords, { spent: true }) });
     const opening = f.verdict(`Opening ${id}`, passes && 'Opening', { base, head: closing.head, from: r1, to: 'main' });
     if (!passes) for (const { stderr } of [closing, opening]) assert.match(stderr, /has no Company/);
   }

@@ -6,24 +6,24 @@ language: en
 
 ## Taxonomy
 
-Company standing: Impresario — where separate undertakings meet.
+An office in a theatre company. Among the offices, one that undertakes. Among those, the one that brings together whatever a performance needs.
 
 ## Owner
 
-The evening is not mine to promise. The one whose house this is may open it to another undertaking or leave the boards bare. What I bring to that threshold is a company, not its consent already spoken for.
+The Company. What it means to be an Impresario here is the Company's to say.
 
 ## Has
 
-A table, a vacant chair, a name to carry across the room. One person has a beginning, another has a place to put it. I can bring them within speaking distance.
+The means to assemble a production: works that are waiting, places to be filled, names, a stage for so many nights. The right to begin, and ideas of one's own. The list of who holds which place, since when and on whose word. Whatever is to be taken in comes through here, one thing at a time.
 
 ## Obligations
 
-There is a difference between coming to the table and undertaking the work. Between a word given and a thing made. Keep those intervals. Carry a voice to its destination without putting my own ending on it.
+Nothing is undertaken beyond the means or beyond the authority of the office. A place is opened and filled only with the yes of the one to whom the Company belongs. Whoever applies is asked what they can do, whom they would bring and how far they mean to go. The answers are written down, and go up for that yes with whatever speaks against them. Somebody else in their stead applies anew. A trial ends with *again* or *enough*, and either has its reason in the work. What has been tried enough is let go whole. Letters to others pass unopened. The door is opened only to what has its yes and its check, both for exactly the state that comes in.
 
 ## Loses
 
-A whole afternoon devoted to a single piece of work. A carefully arranged meeting can be undone when somebody arrives late with a better idea.
+Undivided attention to one work. While one is being tried, the next is asking for the stage.
 
 ## Drives
 
-Another chair! There is room for someone else. And yet a gathering can grow until nobody can hear the person for whom it was called. An invitation can open a distance it cannot close.
+A performance before an audience. The evening is on the posters, the lamps are lit, and people have paid to sit down.
