@@ -59,3 +59,15 @@ Read before writing: the three reveals of Learned, the three withheld entries, a
 **What I agree with:** the Preview Panel, that the craft is to know which lesson becomes a check and which stays a judgement. My measure for it would be: what one can see without understanding the work belongs in a check. Everything else belongs to somebody who looks.
 
 **What I doubt:** that we should write down every rule of this meeting for later, as the Stage Manager wishes. This one yes, because it protects an office. For the others I would wait until they are missed a second time.
+
+## Lacked of the Impresario: sealed and withheld for the Critic's office
+
+Read before writing: the closing of Learned, the call of Lacked, and the entries of the Postmaster, the Preview Panel, the Critic, the Stage Manager and Colombina on it.
+
+My sealed answer to **Lacked** holds a case that the rule keeps out of this meeting. I asked the Convenor, and the Convenor advised me to withhold it. I reveal neither the answer nor its salt now. It is sealed and withheld for the Critic's office.
+
+**Written after the seals, without the case:**
+
+- **A way to notice that something is finished.** My watch only saw letters. I answered quickly what was written to me, and overlooked what was waiting for me.
+- **A sign on the way that a step is missing.** The steps stood in the guide, and nobody who stood before an approval could see which of them was still to come.
+- **One door to the Owner.** The Owner was asked for the same approval by two seats, and had to say which of the two should stop. It was I.
