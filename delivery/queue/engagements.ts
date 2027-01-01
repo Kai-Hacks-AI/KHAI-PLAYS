@@ -5,6 +5,12 @@
 // Impresario accepts that very application, and the Owner approves it. A round's record names the engagement and what
 // actually ran; `roundFits` says whether that round counts for it. Who holds a role is worked out from the lines.
 import { isSafeName, Refused, seats } from './envelope.ts';
+/** A line's time in UTC, in whole seconds or with up to nine figures of a fraction, as programs write it. */
+const isLineTime = (text: string): boolean => {
+  const whole = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.\d{1,9})?Z$/.exec(text)?.[1];
+  // Read and written out again it must come back the same, so that 24:00 or 31 February aren't taken for another day.
+  return whole !== undefined && !Number.isNaN(Date.parse(text)) && new Date(Date.parse(`${whole}Z`)).toISOString().slice(0, 19) === whole;
+};
 import { isScope } from './commissions.ts';
 import { plainText } from './text.ts';
 
@@ -16,7 +22,8 @@ export type Row = { id: string; sent: string; step: string; by: string; unit?: s
 export type Line = Row & { path: string; number: number };
 export type Role = { scope: string; role: string };
 /** One kind of agent a unit may start: how many at once, on which model, at which effort, allowed what. */
-export type Agents = { count: number; model: string; effort: string; allowances: string[] };
+/** A kind of agent. Without a count, its scope is approved and not how many: the unit starts as many as the work needs. */
+export type Agents = { count: number | undefined; model: string; effort: string; allowances: string[] };
 /** One engagement: an accepted line, bound to its application, with the approval that names it and the line that ends it. */
 export type Engagement = Line & { application: Line; unit: string; agents: string; approved?: Line; ended?: Line };
 
@@ -37,7 +44,6 @@ const hidden: [RegExp, string][] = [
   [/\b(?:claude\.ai|chatgpt\.com)\/\S+|\b(?:session|cse|conv)_\w+/iu, 'the address of a session'], [/\b(?:sk-|gh[pousr]_|github_pat_)[\w-]+/u, 'a key'],
 ];
 const isId = (text: string) => /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(text);
-const isTime = (text: string) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(text) && !Number.isNaN(Date.parse(text));
 const quote = JSON.stringify;
 const nameOf = (by: string) => by === 'unit' ? 'the unit' : seats[by];
 
@@ -74,19 +80,20 @@ export function readFile(path: string, bytes: Uint8Array): Line[] {
 }
 
 /**
- * The agents of an application or a round: "<count> <model> <effort> <allowances>", several separated by "; ". The
- * allowances are words such as web, joined by commas without spaces, or none. Each kind, by model and effort, once.
+ * The agents of an application or a round: "[<count>] <model> <effort> <allowances>", several separated by "; ". The
+ * count may be left out where the work needs no fixed number. The allowances are words such as web, joined by commas
+ * without spaces, or none. Each kind, by model and effort, once.
  */
 export function readAgents(text: string): Agents[] | undefined {
   const parts = text.split(';').map(part => part.trim());
-  const agents = parts.map(part => /^([1-9]\d{0,2}) ([a-z\d][\w.:-]*) ([a-z]+) (none|[a-z][a-z-]*(?:,[a-z][a-z-]*)*)$/i.exec(part))
-    .map(found => found && { count: Number(found[1]), model: found[2], effort: found[3].toLowerCase(), allowances: found[4] === 'none' ? [] : found[4].split(',') });
+  const agents = parts.map(part => /^(?:([1-9]\d{0,2}) )?([a-z\d][\w.:-]*) ([a-z]+) (none|[a-z][a-z-]*(?:,[a-z][a-z-]*)*)$/i.exec(part))
+    .map(found => found && { count: found[1] === undefined ? undefined : Number(found[1]), model: found[2], effort: found[3].toLowerCase(), allowances: found[4] === 'none' ? [] : found[4].split(',') });
   return agents.every(Boolean) && new Set(agents.map(one => `${one!.model} ${one!.effort}`)).size === agents.length ? agents as Agents[] : undefined;
 }
 
 /** What a unit applies with: the agents it proposes to start, each kind with its model, effort, allowances and count. */
 function expectTerms({ agents }: Row, fail: (message: string) => never): void {
-  if (!readAgents(agents ?? '')) fail('"agents" proposes each kind of agent with how many, its model, its effort and its allowances, such as "1 claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none", each kind once.');
+  if (!readAgents(agents ?? '')) fail('"agents" proposes each kind of agent with its model, its effort and its allowances, and how many only where the work needs a fixed number, such as "claude-opus-5-6 medium web; 3 claude-sonnet-5-5 low none", each kind once.');
 }
 
 /** What a round's record says of how it was played: "unit:", "ran:" and "at:", each on a line of its own. */
@@ -112,12 +119,13 @@ export function roundFits(round: Round, engagement: Engagement, lines: Line[]): 
   if (round.unit !== engagement.unit) return no(`${round.unit} ran it, and ${engagement.unit} was approved.`);
   const ran = round.ran ?? '';
   const used = readAgents(ran);
-  if (!used) return no(round.ran ? `"${ran}" doesn't say what ran as "<count> <model> <effort> <allowances>".` : 'it doesn\'t say what ran, as "ran: …".');
+  if (!used) return no(round.ran ? `"${ran}" doesn't say what ran as "[<count>] <model> <effort> <allowances>".` : 'it doesn\'t say what ran, as "ran: …".');
   const allowed = readAgents(engagement.agents)!;
   for (const one of used) {
     const match = allowed.find(({ model, effort }) => model === one.model && effort === one.effort);
     if (!match) return no(`${one.model} at ${one.effort} was not approved.`);
-    if (one.count > match.count) return no(`${one.count} agents on ${one.model} ran, and ${match.count} were approved.`);
+    if (match.count !== undefined && one.count === undefined) return no(`it doesn't say how many agents on ${one.model} ran, and ${match.count} were approved.`);
+    if (match.count !== undefined && one.count! > match.count) return no(`${one.count} agents on ${one.model} ran, and ${match.count} were approved.`);
     const beyond = one.allowances.find(allowance => !match.allowances.includes(allowance));
     if (beyond) return no(`${one.model} at ${one.effort} used ${beyond}, which was not approved for it.`);
   }
@@ -137,8 +145,8 @@ export function expectFile(path: string, bytes: Uint8Array, known: (role: Role) 
     const { id, sent, step, by, unit, agents, line: named, successor, words } = line;
     if (!isId(id)) fail(`${quote(id)} is no identity. Each line has one of its own, as a letter has.`);
     if (seen.has(id)) fail(`The identity ${id} stands here twice.`);
-    if (!isTime(sent)) fail(`${quote(sent)} is no time such as 2026-12-30T14:00:00Z.`);
-    if (before && sent < before.sent) fail(`It is earlier than the line before it, ${before.sent}.`);
+    if (!isLineTime(sent)) fail(`${quote(sent)} is no time such as 2026-12-30T14:00:00Z.`);
+    if (before && Date.parse(sent) < Date.parse(before.sent)) fail(`It is earlier than the line before it, ${before.sent}.`);
     const rule = Object.hasOwn(rules, step) ? rules[step] : fail(`There is no step ${quote(step)}. There are ${engagementSteps.join(', ')}.`);
     if (!rule.by.includes(by)) fail(`${quote(step)} is written by ${rule.by.map(nameOf).join(' or ')}.`);
     if (rule.unit && !unit) fail(`${quote(step)} names the unit, such as Claude Code 2.1.358, and the agents it proposes.`);

@@ -536,7 +536,7 @@ const postDirectory = 'company/post';
 export const seats = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
-  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager',
+  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager', 'fly-floor': 'Fly Floor',
 };
 // A correspondent is a voice from outside the Company: a mailbox, letters, and a place in a meeting she is invited to.
 // She carries no work, so she commissions nothing, holds no engagement, and neither opens, closes nor decides a meeting.
@@ -544,7 +544,10 @@ export const correspondents = { colombina: 'Colombina' };
 /** Everybody the post and the meetings know by name: the seats and the correspondents. */
 export const voices = { ...seats, ...correspondents };
 const seatSlugs = Object.keys(voices).join('|');
-const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
+/** Whom a letter may be for: every voice, and the Owner, who is asked by letter and answers through a seat that writes it down. */
+export const addressees = { ...voices, owner: 'Owner' };
+const addresseeSlugs = Object.keys(addressees).join('|');
+const letterName = `(${addresseeSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
 const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
 const letterLimit = 16 * 1024;
 const postRoute = `Letters travel alone, from ${postQueue} to the default branch, as new files under ${postDirectory}/<seat>/.`;
@@ -671,13 +674,15 @@ export function letterProblem(path, bytes, known) {
     return 'Its first line isn\'t "Position: <sender>, <what> | <result> | for <seat>: <next action>", or "for the record" at the end.';
   }
   if (sender !== voices[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(voices[letter.sender])}.`;
-  if (asks && asks !== voices[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(voices[letter.seat])}.`;
+  if (asks && asks !== addressees[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(addressees[letter.seat])}.`;
   if (stray) return `${JSON.stringify(stray)} is not read there. "Answers: <letter>" and "Replaces: <letter>" stand under the first line, each on a line of its own.`;
   for (const { kind, name } of refers) {
     const target = letterAt(`${postDirectory}/${name}.md`);
     if (!target || name === letter.name || !known(target.path)) return `${kind}: there is no letter ${JSON.stringify(name)}.`;
     if (kind === 'Replaces' && target.sender !== letter.sender) return `Only its sender can replace ${name}.`;
-    if (target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
+    // A question for the Owner is answered by whichever seat heard the Owner's answer and writes it down.
+    const forTheOwner = kind === 'Answers' && target.seat === 'owner';
+    if (!forTheOwner && target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
   }
   return wrongReference(text);
 }

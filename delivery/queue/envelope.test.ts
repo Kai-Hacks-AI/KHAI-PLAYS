@@ -90,3 +90,9 @@ test('the Stage Manager is a seat of the new post as well', async () => {
   assert.equal(isSeat('stage-manager'), true);
   assert.equal(seats['stage-manager'], 'Stage Manager');
 });
+
+test('the Fly Floor is a seat of the new post as well', async () => {
+  const { isSeat, seats } = await import('./envelope.ts');
+  assert.equal(isSeat('fly-floor'), true);
+  assert.equal(seats['fly-floor'], 'Fly Floor');
+});
