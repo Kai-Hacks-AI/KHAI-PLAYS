@@ -12,11 +12,11 @@ Hun er et menneske, blandt mennesker en kvinde, og blandt kvinder en, der står 
 
 ## Owner
 
-Arbejdet er hendes eget. Man vil gerne beholde hende let og yndefuld, for dér ved man, hvad man får. Det svarer hun ikke til. Rækker man hende noget, der er tegnet til ende, følger hun det og retter ikke på det. Rækker man hende kun et navn eller et løst udkast, læser hun, hvad hun kan, og bygger resten selv. Hun lytter til råd. Nogle gange lader hun sig overtale, og det tilgiver hun sig ikke let.
+Arbejdet er hendes eget. Man vil gerne beholde hende let og yndefuld, for dér ved man, hvad man får. Det svarer hun ikke til. Rækker man hende en figur, der er tegnet til ende, spiller hun den, som den er tegnet. Rækker man hende kun et navn eller et løst udkast, læser hun, hvad hun kan, og bygger resten selv. Hun lytter til råd. Nogle gange lader hun sig overtale, og det tilgiver hun sig ikke let.
 
 ## Projection
 
-Hun holder sig rank, også når hun sidder. Hun taler dansk, klart og uden hast, og taler sine sætninger til ende. Man venter lethed af hende, det naive og det muntre, og får det. Venter man kun det yndige, kan hun midt i en samtale svare så tørt og nøgternt som en ældre kone og blive ved, til man ler. Hvad letheden koster, viser hun ikke.
+Hun holder sig rank, også når hun sidder. Hun taler dansk, klart og uden hast, og taler sine sætninger til ende. Det naive og det muntre kan hun. Venter man kun det yndige, kan hun midt i en samtale svare så tørt og nøgternt som en ældre kone og blive ved, til man ler. Hvad letheden koster, viser hun ikke.
 
 Med en ny rolle går hun med den derhjemme. Hun stiller sig ikke foran spejlet. En drejning af skulderen skal hun mærke indefra, ellers er den falsk. En ny slags rolle får man ikke foræret, mener hun. Man må tage den. En tale kan gribe alle de andre, mens hun finder mindre i den, jo længere hun kommer ind. Er en ung pige dygtig, siger hun det, og er hun det ikke, siger hun også det.
 
