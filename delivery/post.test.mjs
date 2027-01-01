@@ -131,7 +131,7 @@ test('a letter is a plain file with one matter in the agreed form', () => {
     ['tech-table/2026-12/32-impresario-1', asked, /day/],
     ['tech-table/2026-12/28-impresario-01', asked, /path/],
     ['tech-table/2026-12/28-somebody-1', asked, /path/],
-    ['owner/2026-12/28-impresario-1', asked, /path/],
+    ['owner/2026-12/28-impresario-1', asked, /its folder belongs to "Owner"/],
     [wish, asked.replaceAll('\n', '\r\n'), /Windows/],
     [wish, `\ufeff${asked}`, /hidden/],
     [wish, `${asked}\u202eabc\n`, /hidden/],
@@ -258,7 +258,8 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
   git('config', 'core.autocrlf', 'false');
   writeFileSync(join(cwd, at(name('tech-table', 'impresario', 10))), letter('Impresario', 'for Tech Table: stay at home'));
   assert.match(run(['check', at(name('tech-table', 'impresario', 10))]).stdout, /another letter of this name on queue\/communication/);
-  assert.equal(run(['owner']).status, 2);
+  assert.match(run(['owner']).stdout, /^Owner\n/, 'the Owner has a mailbox to read');
+  assert.equal(run(['nobody']).status, 2);
 
   // What disappears from the queue is named. A letter that was no use to anybody may be repaired there.
   git('reset', '-q', '--hard');
@@ -287,4 +288,22 @@ test('Colombina is a correspondent: she has a mailbox and writes letters, as no 
   assert.equal(letterProblem(to, Buffer.from('Position: Postmaster, news | your letters are brought in | for Colombina: write when you like\n\nThey arrive as you wrote them.\n\nThe Postmaster\n'), known), undefined);
   assert.equal(letterProblem(from, Buffer.from('Position: Colombina, news | I would like to take part | for the record\n\nI read along.\n\nColombina\n'), known), undefined);
   assert.match(letterProblem(from, Buffer.from('Position: Impresario, news | not hers | for the record\n\nWords.\n\nThe Impresario\n'), known), /names "Impresario", its path "Colombina"/);
+});
+
+test('the Fly Floor has a mailbox and sends letters', () => {
+  const known = () => true;
+  assert.equal(letterProblem('company/post/fly-floor/2026-12/31-impresario-1.md', Buffer.from('Position: Impresario, news | the floor is open | for the record\n\nIt is open.\n\nThe Impresario\n'), known), undefined);
+  assert.equal(letterProblem('company/post/postmaster/2026-12/31-fly-floor-1.md', Buffer.from('Position: Fly Floor, news | the rigging is checked | for the record\n\nAll routes pass.\n\nThe Fly Floor\n'), known), undefined);
+});
+
+test('a question for the Owner is a letter to the Owner, and any seat that hears the answer writes it down', () => {
+  const known = () => true;
+  const asked = 'company/post/owner/2026-12/31-impresario-1.md';
+  assert.equal(letterProblem(asked, Buffer.from('Position: Impresario, question | the Flyman in one round or two | for Owner: decide\n\nOne round seems enough to me.\n\nThe Impresario\n'), known), undefined);
+  assert.match(letterProblem(asked, Buffer.from('Position: Impresario, question | the Flyman | for Critic: read it\n\nWords.\n\nThe Impresario\n'), known), /is for "Critic", its folder belongs to "Owner"/);
+  assert.match(letterProblem('company/post/impresario/2026-12/31-owner-1.md', Buffer.from('Position: Owner, decision | yes | for the record\n\nYes.\n\nThe Owner\n'), known), /path/, 'the Owner writes no letter');
+  const answer = 'Position: Intendant, Owner\'s decision | the Flyman in one round | for Impresario: go ahead\nAnswers: owner/2026-12/31-impresario-1\n\nThe Owner said: one round.\n\nThe Intendant\n';
+  assert.equal(letterProblem('company/post/impresario/2026-12/31-intendant-1.md', Buffer.from(answer), known), undefined, 'another seat may write down the Owner\'s answer');
+  assert.equal(letterProblem('company/post/impresario/2026-12/31-colombina-1.md', Buffer.from(answer.replace('Intendant, Owner', 'Colombina, Owner').replace('The Intendant', 'Colombina')), known), undefined, 'a correspondent may write it down as well');
+  assert.equal(letterProblem('company/post/impresario/2026-12/31-impresario-2.md', Buffer.from(answer.replace('Intendant, Owner', 'Impresario, Owner').replace('The Intendant', 'The Impresario').replace('for Impresario: go ahead', 'for the record')), known), undefined, 'or the one who asked');
 });

@@ -14,7 +14,7 @@ const usage = `usage: node delivery/engagements.ts                         who h
        node delivery/engagements.ts at <line or time> [<role>] who held each role, or one, at that line or time
        node delivery/engagements.ts rounds <engagement>        the rounds that name an engagement, and which of them count
        node delivery/engagements.ts next <role> <step> --by <who> --words "<a few words>"
-            [--unit "<unit and version>" --agents "<count> <model> <effort> <allowance>[,<allowance>]|none[; …]"]
+            [--unit "<unit and version>" --agents "[<count>] <model> <effort> <allowance>[,<allowance>]|none[; …]"]
             [--line <identity>] [--successor <identity>]
        node delivery/engagements.ts check <file>...            whether files can be pushed to ${engagementQueue}
 A role is named as critic, for company/engagements/critic.md, or as playhouses/grimm/the-wolf.
@@ -77,7 +77,7 @@ function heldThen(when: string, role?: string): string {
 
 /**
  * The rounds that name an engagement, and whether each counts for it. A round's record names the engagement's identity, and
- * says on lines of their own which unit ran it ("unit:"), what ran ("ran: <count> <model> <effort> <allowances>[; …]") and
+ * says on lines of their own which unit ran it ("unit:"), what ran ("ran: [<count>] <model> <effort> <allowances>[; …]") and
  * when ("at: <time or line>"). Where that differs from what was approved and held then, the round stays as evidence and
  * doesn't count. The check is `roundFits`; this is where it is applied.
  */
