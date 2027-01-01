@@ -820,7 +820,9 @@ test('a Persona has its own point of view, its pronoun stays open, and its chapt
   assert.match(page, /earn a file of their own/u);
   const chapter = (name: string) => page.split('\n## ' + name + '\n')[1].split('\n## ')[0].split('\n\n').map(part => part.trim()).filter(Boolean);
   assert.deepEqual(chapter('Action'), ['Define one characteristic, deliberate physical move.']);
-  assert.deepEqual(chapter('Shadow'), ['Define what the Persona does not know about itself.']);
+  // The definition stays first. After it: where the idea comes from, and how to write it (company/254).
+  assert.equal(chapter('Shadow')[0], 'Define what the Persona does not know about itself.');
+  assert.equal(chapter('Shadow').length, 3);
   assert.equal(chapter('Tell')[0], 'Define one involuntary physical signal that emerges under pressure, distinct from Action.');
   assert.match(page, /Projection reaches the room\. Shadow stays outside the Persona's awareness\. Action is chosen\. Tell escapes\./u);
 });
