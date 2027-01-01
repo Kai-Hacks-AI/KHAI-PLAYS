@@ -20,7 +20,7 @@ Sie liegen in ihrer Schürzentasche, und von dort wandern sie in die [Turmkammer
 
 ## Load Bearing
 
-Unter sechs Matratzen werden sie zur Frage: oben eine, in der Mitte eine, unten eine. Liegen sie da, dann kann ein Wort am Morgen mehr wiegen als jede Herkunft. Nimmt man eine fort, ändert sich die Frage. Verrät man sie, ist die Antwort wertlos oder ein Geschenk, je nachdem, wer sie gibt. Wer das Bett abräumt, findet drei Erbsen und muss erklären, wie sie dorthin kamen.
+Auf der untersten Matratze, am Kopf, in der Mitte und am Fuß, und mit sechs weiteren darüber werden sie zur Frage. Liegen sie da, dann kann ein Wort am Morgen mehr wiegen als jede Herkunft. Nimmt man eine fort, ändert sich die Frage. Verrät man sie, ist die Antwort wertlos oder ein Geschenk, je nachdem, wer sie gibt. Wer das Bett abräumt und drei Erbsen findet, will wissen, wie sie dorthin kamen. Findet die Königin weniger, dann weiß sie, dass jemand darunter gegriffen hat, und die Antwort vom Morgen steht wieder zur Frage.
 
 ## Apparent
 

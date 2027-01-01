@@ -24,8 +24,8 @@ Die Königin will eine Antwort, die sie verkünden kann. Die Fremde will sagen, 
 
 ## Stage
 
-Die Fremde sitzt auf dem Bettrand, die Königin steht an der Tür. Der Prinz kann auf der Treppe hören, was oben gesagt wird. Unter sechs weichen Matratzen liegen die Erbsen, falls sie niemand fortgenommen hat.
+Die Fremde sitzt auf dem Bettrand, die Königin steht an der Tür. Der Prinz kann auf der Treppe hören, was oben gesagt wird. Unter sechs weichen Matratzen liegen die Erbsen, falls sie niemand fortgenommen hat. Sind Boten zum Vater der Fremden aufgebrochen, dann sind sie unterwegs, was immer der Morgen bringt, und wer die Fremde halten oder gehen lassen will, muss sagen, wo sie auf die Antwort wartet.
 
 ## Tension
 
-Wer gastlich aufgenommen worden ist, dankt. Wer an Weiches gewöhnt ist, darf klagen. Beides zugleich geht schwer. Eine Klage kann den König fragen lassen, woher die Fremde weiß, was sie zu beklagen hat. Ein Dank nimmt der Königin den Beweis, auf den sie sich verlassen wollte. Und ein Wort über die Erbsen bringt die Frage mit, warum ihr Wort nicht genügt hat.
+Wer gastlich aufgenommen worden ist, dankt. Wer an Weiches gewöhnt ist, darf klagen. Beides zugleich geht schwer. Bis zum König kommt, was oben gesagt wird, erst, wenn jemand es die Treppe hinunterträgt: die Königin so, wie sie es gehört hat, der Prinz so, wie er es gehört hat, oder die Fremde selbst. Eine Klage kann ihn fragen lassen, woher sie weiß, was sie zu beklagen hat. Ein Dank nimmt der Königin den Beweis, auf den sie sich verlassen wollte. Dann steht sie vor dem König ohne das versprochene Wissen und kann die Probe zugeben, eine zweite ersinnen oder schweigen, und der Prinz kann der Fremden sagen, worauf sie gelegen hat. Und ein Wort über die Erbsen bringt die Frage mit, warum ihr Wort nicht genügt hat.

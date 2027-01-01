@@ -20,7 +20,7 @@ Eine Wendeltreppe, dann eine Tür, dann ein Zimmer, prächtig und schmal. In der
 
 ## Holds
 
-Das Bett, den Schemel, eine Kerze und eine Kanne Wasser. Zuunterst liegt, was die Königin hineingelegt hat, und niemand sieht es, wenn die Matratzen darauf liegen.
+Das Bett, den Schemel, eine Kerze und eine Kanne Wasser. Auf der untersten Matratze liegt, was die Königin hineingelegt hat, und niemand sieht es, sobald sechs weitere darauf liegen.
 
 ## Offers
 

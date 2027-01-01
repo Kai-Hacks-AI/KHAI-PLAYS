@@ -42,11 +42,11 @@ Gespielt wird im [Saal am Tor](place/saal-am-tor.md) und oben in der [Turmkammer
 
 ## Triggers
 
-Seit Wochen hängt das Bild des Prinzen an Toren in fernen Ländern, mit der Nachricht, dass hier eine Prinzessin gesucht wird. Fast jeden Tag ist eine gekommen. Der König hat sie nach Eltern und Großeltern gefragt, und keine hat standgehalten. Heute ist keine gekommen. Der Prinz sitzt mit dem König und der Königin beim Licht, draußen schlägt der Regen an die Fenster, und die Diener sind unten beim Feuer.
+Seit Wochen hängt das Bild des Prinzen an Toren in fernen Ländern, mit der Nachricht, dass hier eine Prinzessin gesucht wird. Fast jeden Tag ist eine gekommen. Der König hat sie nach Eltern und Großeltern gefragt, und keine hat standgehalten. Heute ist keine gekommen. Der Prinz sitzt mit dem König und der Königin beim Licht, draußen schlägt der Regen an die Fenster, und die Diener sitzen unten in der Küche beim Feuer. Wenn jemand ans Tor schlägt, muss einer aus dem Saal öffnen.
 
 Alle im Saal wissen, wie viele gegangen sind. Nur die Königin sagt noch, dass das Glück vor der Tür stehen kann. Niemand im Saal weiß, wer gerade die Straße heraufkommt. Die draußen kennt das Gesicht des Prinzen vom Blatt, und er kennt ihres nicht. An Erbsen hat noch niemand laut gedacht.
 
-Dann klopft es, heftig. Damit ist die Fremde da. Die Nacht beginnt, sobald jemand sie hinaufbringt, und der Morgen, sobald die erste Stufe knarrt. Wer geht, nimmt sein Wissen mit, und wer bleibt, behält, was er gehört hat.
+Dann klopft es, heftig. Damit ist die Fremde da. Die Nacht beginnt, sobald jemand sie hinaufbringt, und der Morgen, sobald es am Turmfenster hell wird. Wer geht, nimmt sein Wissen mit, und wer bleibt, behält, was er gehört hat.
 
 ## Stakes
 
