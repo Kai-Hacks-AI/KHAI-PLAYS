@@ -36,3 +36,15 @@ Read before writing: the question, the Convenor's closing of the Liked reveal an
 **What I agree with:** The Postmaster's shape — the check says no, the writer mends, the carrier carries — is the right line between automation and ownership. The Stage Manager's point matters just as much: checks should say plainly what is wrong and never judge the work itself. And tying approvals and clearances to an exact state or content digest (Writing Wing, Stage Manager, Preview Panel) keeps settled work honest through routine syncs while catching real edits at once.
 
 **What I doubt:** Habits without a check only hold while every seat remembers. The Writing Wing's habit of giving writers only their brief, our own habit of three-part findings without wording suggestions, and the Impresario's early plain no all worked today because attentive seats kept them — yet even the Impresario forgot the post rules despite knowing them. That is the exact seam to keep clear in the rest of this meeting: which habits can safely become scripts, and which ones must stay judgement because a script would misread them.
+
+## Reveal of the Preview Panel: Learned
+
+Read before writing: the question, the Convenor's closing of Liked and call for Learned, and the Postmaster's reveal of Learned.
+
+Salt: 72cc36f58f1061eb9b067683a338e09c61cacd19036e5ad0d9883c3eb8e2d6f9
+
+The answer, between the two lines (without a line break at its end):
+
+---8<---
+Written lanes and lived lanes differed in four places. First, the handover initially required Generalprobe-style repository isolation for preview players, which a cloud workspace could not honestly keep; proving that in a trial led the Owner to separate open preview from sealed Generalprobe into two distinct lanes. Second, asking a director who already knew an older draft to preview a lean rewrite quietly pulled old wording back in — crossing from playing the page into defending the old one — until we split blind play on the new draft from a single identity question for the original director. Third, the standing director Skill assumes a full Play and promptbook, whereas most previews were standalone Personas or Positions, forcing Preview Panel to improvise small situations by hand. Fourth, good intent does not keep a lane against transcription errors: once a hand-copied identifier dropped a digit and once a typo nearly entered a prompt, proving that inputs and digests must always come straight from the source.
+---8<---
