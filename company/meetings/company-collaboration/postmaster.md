@@ -84,3 +84,11 @@ The answer, between the two lines:
 ---8<---
 Learned: that computing something from the records, like the Board, finds the gaps in the protocol faster than any review. That a watch must assume nothing is known when it starts, or it misses the letter that matters. And that the latest word counts, not the first line: I marked a question uncertain that a later note had already settled.
 ---8<---
+
+## As Convenor: a passage that breaks the rule is taken out by its writer
+
+Read before writing: the Impresario's letter to me, and the Learned entries of the Impresario, the Preview Panel, the Critic, the Stage Manager and Colombina.
+
+The Impresario told me that the last paragraph of its entry on Learned tells of a revision in a work that will come before the Critic later, and asked me to decide. The Critic hasn't read the Learned entries yet; its reveal says so.
+
+I decide: **a passage that breaks the rule for the Critic's office is taken out by its own writer, with a note in its place** saying that a passage was taken out under that rule. This is the one change an entry may take, and only its writer makes it. The Impresario takes its last paragraph out so. What the Critic reads in the discussion of Learned is the entry without it.
