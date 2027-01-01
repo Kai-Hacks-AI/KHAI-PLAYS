@@ -72,3 +72,15 @@ test('old files are counted, unreadable ones are named, and what was moved unhar
   ref('queue/communication', commit({ 'company/post/26/12/29/0800-broken.md': null }, git('rev-parse', 'refs/remotes/origin/queue/communication')));
   assert.match(run('post', ['queue']).stdout, /Changed or taken back before it arrived: company\/post\/26\/12\/29\/0800-broken\.md/);
 });
+
+test('a search shows an answer after what it answers, also when both were sent in the same second', t => {
+  const { run, commit, ref, base } = repository(t);
+  const letter = (id: string, from: string, to: string, subject: string, more = '') =>
+    `---\nid: ${id}\nfrom: ${from}\nto: [${to}]\nsent: 2026-12-28T08:05:25Z\nsubject: "${subject}"\n${more}---\n\nAbout the lamp.\n`;
+  const asks = 'ffffffff-0000-4000-8000-000000000000', answers = 'aaaaaaaa-0000-4000-8000-000000000000';
+  ref('queue/communication', commit({
+    'company/post/26/12/28/0805-the-lamp.md': letter(asks, 'intendant', 'critic', 'the lamp', 'wants: "say if it stays"\n'),
+    'company/post/26/12/28/0805-it-stays.md': letter(answers, 'critic', 'intendant', 'it stays', `answers: [${asks}]\n`),
+  }, base));
+  assert.match(run('post', ['find', 'lamp']).stdout, /^- ffffffff, [^]*\n- aaaaaaaa, /);
+});

@@ -30,7 +30,8 @@ export function board(found: Found, asked?: string): string {
     // The newest that were closed come first, and older ones are counted. Nothing else is cut.
     if (state === 'Closed') list.sort((a, b) => a.records.at(-1)!.sent < b.records.at(-1)!.sent ? 1 : a.records.at(-1)!.sent > b.records.at(-1)!.sent ? -1 : a.commission < b.commission ? -1 : 1);
     const cells = list.slice(0, state === 'Closed' ? closedShown : undefined).map(one =>
-      [`**${cell(one.folder)}**`, cell(one.subject), ...details(one), ...one.partOf ? [`part of ${cell(names.get(one.partOf) ?? one.partOf)}`] : []].join('<br>'));
+      [`**${cell(one.folder)}**`, cell(one.subject), ...details(one), ...one.partOf ? [`part of ${cell(names.get(one.partOf) ?? one.partOf)}`] : [],
+        ...state !== 'Closed' && one.notes.length ? [one.notes.length === 1 ? 'one note' : `${one.notes.length} notes`] : []].join('<br>'));
     if (list.length > cells.length) cells.push(`and ${list.length - cells.length} more`);
     return { title: `${state} (${list.length})`, cells };
   });
