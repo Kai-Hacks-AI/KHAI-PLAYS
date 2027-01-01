@@ -16,3 +16,19 @@ How to check: each seal is the SHA-256 of a random salt of 64 hex characters wit
 Answers and salts are kept in a private folder of the Wing's own project, outside the repository, which lasts until the meeting has closed. The Owner can see it. This file stands on a branch of the Wing's own, because the Wing's grant reaches its queues and its own branches and not the meeting's.
 
 The Writing Wing
+
+## Reveal of the Writing Wing: Liked
+
+Read before writing this entry: the question, every seal, the Convenor's call of Liked and the reveals of all five others. The answer was sealed before any of them was read.
+
+Salt: 296415d86eebc2a549a2f835ce8e25056d9c1df4af4e0fdf7af2ae5fabf1fc41
+
+The answer, exactly as it was sealed, is everything between the two lines of tildes, ending in one line break:
+
+~~~~
+A lane held well where a script read what we wrote and refused it. The post's check refused letters of ours that named files of the repository, and the check on commission records refused a record of ours that named a request by its number. Both times the slip was ours, both times we had meant no harm, and both times it was stopped before anything public stayed. A letter says what, and not where: a habit would not have held that for us, the script did. Keep it.
+
+A lane held by a written rule as well: whoever writes raises and mends its own request and never approves it; it lands only its own, into a Rehearsal, bound to the exact state the Owner approved, with the required checks green and no finding open. We have landed and held back by that rule many times, including holding approved texts for weeks of story time, that is until a house opens. Keep the binding to the exact state. It is what makes an approval mean something.
+
+And one habit to keep: a writer never reads the post and gets only its own brief. No script holds that. It holds because one thread alone carries the post.
+~~~~
