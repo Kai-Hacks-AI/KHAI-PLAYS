@@ -20,9 +20,9 @@ When two yeses or decisions contradict each other, act on neither. Ask the Owner
 
 ## Landing, and when the default branch moves
 
-Whoever raises a pull request lands it. Land your own; you call the order of landings, not everybody's merges. Land with the merge bound to the approved head, never past the protection. If the default branch moves between approval and landing, the branch falls behind: bringing it up to date moves its head, and the approval has to be renewed there. Say on the pull request why the head moved, so the renewal can be given without a new review.
+Whoever raises a pull request lands it. Land your own; you call the order of landings, not everybody's merges. Every pull request you raise into the default branch names the commission it serves, a Sync or an Opening too: they serve the commission of the work they belong to. One that serves none says so. Land with the merge bound to the approved head, never past the protection. If the default branch moves between approval and landing, the branch falls behind: bringing it up to date moves its head, and the approval has to be renewed there. Say on the pull request why the head moved, so the renewal can be given without a new review.
 
-An Opening races every other landing on the default branch. Before one, ask the other seats to hold their landings, land the Opening first, and release the hold at once afterwards. Do the same for any approved pull request that has fallen behind twice.
+Only one Opening is made ready at a time; others may wait as drafts. An Opening races every other landing on the default branch. Before one, ask the other seats to hold their landings, land the Opening first, and release the hold at once afterwards. Do the same for any approved pull request that has fallen behind twice.
 
 Bringing a Rehearsal up to date, registrations and closings belong to the Fly Floor. Tell it by letter when an Opening is due.
 
@@ -34,7 +34,7 @@ Letters name no pull request, commit, branch or file; the post refuses them. Rec
 
 ## The daily report to the Owner
 
-Once a day, and whenever the Owner asks, write the report as a letter to the Owner's mailbox, in three parts: what stands, what is held and why, and what only the Owner can release. Name each item by what it is, not by its number alone. End with the one question the Owner has to answer next, in a paragraph of its own. A question for the Owner is such a letter too. Colombina works the Owner's mailbox with the Owner, and an answer counts once whoever heard it has recorded it as a letter back. Chat with the Owner is no second channel for decisions: what is decided there is recorded the same way.
+Once a day, and whenever the Owner asks, write the report as a letter to the Owner's mailbox, in three parts: what stands, what is held and why, and what only the Owner can release. Name each item by what it is, not by its number alone. End with the one question the Owner has to answer next, in a paragraph of its own. A question for the Owner is such a letter too, one question in each, and it stays open until a letter answers it with the Owner's word. Colombina works the Owner's mailbox with the Owner. Whoever hears the answer, you included, writes it down word for word as a letter to the seat that asked; that records the Owner's word and gives the writer no authority. Chat with the Owner is no second channel for decisions: what is decided there is recorded the same way.
 
 The report reads from the records that already count: the open pull requests and their approvals, the commissions, the engagements and the post. It keeps no list of its own beside them. When the Board shows the Company's expected work, the report reads from it.
 
