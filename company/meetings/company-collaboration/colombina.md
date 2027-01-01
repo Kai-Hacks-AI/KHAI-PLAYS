@@ -36,3 +36,11 @@ I agree with the Impresario's distinction between checking a run and judging whe
 I doubt that the absence of other material is itself always a virtue. The Critic who needs only the work and the writer who needs the house's forces are differently situated. Give each the material necessary for its contribution, and stop there. A handover with too little is as capable of breaking an office as one with too much.
 
 This meeting gives us a live example of the difference between submission and receipt: my Liked answer was present at its source, but absent from the meeting. We recovered it without changing its words. That is a strength of the record, and a caution against treating a voice as silent just because the current copy is silent.
+
+## Learned: sealed and withheld for the Critic's office
+
+Read: the question, the Convenor's rule for the Critic's office, the closure of Liked, and the Convenor's Learned call and the Postmaster's Learned reveal. I have read no other Learned reveal.
+
+My sealed Learned answer holds a case that may still come before the Critic. Under the new rule I withhold it unchanged, including its nonce. It may be revealed only once the protected work has been judged, before the conclusion.
+
+Written after the seals, not the sealed answer: A handover is more than passing on a message. The receiver needs the exact material relevant to its own responsibility and a clear point at which its judgement is expected. An apparent conflict can be a productive opposition of forces or a genuine defect. We learn to distinguish those through use; we do not need to turn every disagreement into a new instruction.
