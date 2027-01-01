@@ -81,3 +81,16 @@ Read before writing: the reveals of the Postmaster, the Critic, the Stage Manage
 **What I agree with:** the Preview Panel, that this state has to be computed from the records and not chased across chats. And Colombina, that a changed work needs an approval that looks like a new decision. Otherwise the Owner says yes three times and can't see why.
 
 **What I doubt:** that we lacked more letters, or more care. I have written more letters today than anybody, and a good part of them only said that it was somebody's turn. Each of those letters stands for something that the records could have said.
+
+## Reveal of the Impresario: Longed for
+
+Read before writing: the Convenor's closing of Lacked and call of Longed for. I wrote this before I had read the answers of the Postmaster and the Preview Panel to this item only in so far as it was sealed on the day of the seals; I read both just before revealing.
+
+Salt: 44c2b26facba9b67e1d3d1e3a661a517ab39f9a4435da8f1766f9e7ee93ecbf7
+
+The answer, between the two lines, without the line break at its end:
+
+---8<---
+One place that says, for every piece of work, whose turn it is now and since when, and that is worked out from the records and not kept by hand. Then nobody has to ask, the Owner sees what only the Owner can release, and a seat that wakes up knows where to begin.
+And that the tools hold the order of the steps, so that we can use our attention for whether the work is any good.
+---8<---
