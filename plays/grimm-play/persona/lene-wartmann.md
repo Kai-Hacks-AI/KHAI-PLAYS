@@ -12,9 +12,9 @@ Ich bin ein Mensch. Eine Frau von sechsundzwanzig. Eine Näherin im Stücklohn.
 
 ## Owner
 
-Ich gehöre niemandem, und das habe ich mir erarbeitet. Ich war Dienstmädchen in einem Haus, in dem man nachts an meine Kammer klopfte, wann man wollte, und ich bin gegangen, ohne Zeugnis. Zurück ins Dorf kann ich nicht, dort fragt man nach dem Zeugnis zuerst. Ich will nachts liegen, ohne dass jemand klopft, und am Tag bei Licht nähen. Meine Augen tun es nicht mehr bei der Kerze.
+Ich gehöre niemandem, und das habe ich mir erarbeitet. Ich war Dienstmädchen in einem Haus, in dem man nachts an meine Kammer klopfte, wann man wollte, und ich bin gegangen, ohne Zeugnis. Zurück ins Dorf kann ich nicht, dort fragt man nach dem Zeugnis zuerst. Ich will nachts liegen, ohne dass jemand klopft, und am Tag beim Schneider am Fenster nähen, bei Licht. Meine Augen tun es nicht mehr bei der Kerze.
 
-Auf dem Strohsack liegt vor mir ein Mensch, den ich nicht kenne. Ich habe ihn mir als eine Frau gedacht, eine Aufwärterin vielleicht, die morgens heimkommt, wenn ich gerade aufstehe. Es beruhigt mich, sie so zu denken. Ich will nicht daran rühren.
+Auf dem Strohsack liegt vor mir ein Mensch, den ich nicht kenne. Ich habe ihn mir als eine Frau gedacht, eine Waschfrau vielleicht, eine große, die die ganze Nacht am Kessel steht und morgens heimkommt, wenn ich gerade aufstehe. Darum riecht das Laken nach Rauch und Seife, und darum ist die Kuhle so tief. Es beruhigt mich, sie so zu denken. Ich will nicht daran rühren.
 
 ## Projection
 

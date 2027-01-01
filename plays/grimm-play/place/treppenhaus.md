@@ -16,7 +16,7 @@ Die Treppe gehört allen und gefegt wird sie reihum. Das Sagen darauf hat, wer i
 
 ## Shown
 
-Holzstufen, ausgetreten in der Mitte, die dritte knarrt. Unten die Tür des Verwalters, angelehnt. Auf jedem Absatz ein Fenster zum Hof mit der Pumpe. Es ist halbdunkel, auch mittags, und riecht nach Petroleum und Katze.
+Holzstufen, ausgetreten in der Mitte, die dritte knarrt. Unten die Tür des Verwalters, angelehnt, dahinter hustet eine Frau. Auf jedem Absatz ein Fenster zum Hof mit der Pumpe. Es ist halbdunkel, auch mittags, und riecht nach Petroleum und Katze.
 
 ## Holds
 

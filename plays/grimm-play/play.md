@@ -55,13 +55,15 @@ Es ist ein Montagabend im Herbst, und am Sonnabend ist der Erste.
 
 Die Witwe Pohl hat zwei Schlafleute. Jedem hat sie gesagt, der andere sei ein ordentlicher Mensch, und mehr nicht. Dass die eine eine Frau ist und der andere ein Mann, wissen nur sie und Rike.
 
-Dobberke hat heute Nachmittag an der Tür gesagt, dass ab dem Ersten zu dem Bett ein Name im Buch stehen muss, nur einer, und dass die Miete steigt. Bisher steht dort bloß „Schlafgast“. Die Witwe hat genickt und sich vorgenommen, den zu behalten, der sich nicht beklagt. Sie hat es beim Zählen halblaut vor sich hin gesagt, und zu keinem. Rike stand hinter der Tür.
+Dobberke hat die Witwe heute Nachmittag unten an seine Tür gerufen und gesagt, dass ab dem Ersten zu dem Bett ein Name im Buch stehen muss, nur einer, mit einem Papier dazu, und dass die Miete steigt. Bisher steht dort bloß „Schlafgast“. Die Witwe hat genickt und sich vorgenommen, den zu behalten, der sich nicht beklagt. Sie hat es auf der Treppe halblaut vor sich hin gesagt, und zu keinem. Rike stand hinter dem Geländer.
 
-Lene kommt gerade die Treppe herauf, und Anton zieht sich im Verschlag die Stiefel an. Bis heute hat es die Witwe so eingerichtet, dass sie einander nicht begegnen.
+Anton zieht sich im Verschlag die Stiefel an und muss zur Schicht. Lene kommt erst in einer halben Stunde; so viel legt die Witwe jeden Abend zwischen die beiden, damit sie einander nicht begegnen.
+
+Beide liegen seit ein paar Tagen schlecht. Lene rollt nachts in eine Kuhle, die nicht ihre ist, und will bitten, dass der Sack neu gestopft wird. Anton drückt seit gestern ein harter Strang an der Schulter, und was ihn drückt, sagt er für gewöhnlich.
 
 ## Stakes
 
-Für Lene ist das Bett die Nacht, ohne die sie am Tag die Nadel nicht sieht. Für Anton ist es der Schlaf, ohne den er vor dem Kessel einnickt. Für die Witwe sind es zwei Schlafgelder, von denen eines wegfällt, und für Rike ist es ihr eigenes Bett, das in keinem der Pläne vorkommt. Dobberke hat eine Wohnung, die an seinem Amt hängt, und sein Amt hängt an der Ordnung im Buch.
+Für Lene ist das Bett die Nacht, ohne die sie am Tag die Nadel nicht sieht. Für Anton ist es der Schlaf, ohne den er vor dem Kessel einnickt. Für die Witwe sind es zwei Schlafgelder, ohne deren zweites sie in einem Monat auch die Küche verliert, und für Rike ist es ihr eigenes Bett, das in keinem der Pläne vorkommt. Dobberke hat eine Wohnung, die an seinem Amt hängt, und sein Amt hängt an der Ordnung im Buch.
 
 Wer sagt, dass er schlecht gelegen hat, gibt den Platz vielleicht her. Wer sagt, dass er gut gelegen hat, nimmt ihn vielleicht weg. Beides kann wahr oder gelogen sein, und die Witwe hat kein anderes Mittel, es zu prüfen, als noch einmal zu fragen.
 

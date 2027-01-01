@@ -16,7 +16,7 @@ Dieses Stück verantwortet die Frage und was an ihr hängt.
 
 ## Cue
 
-Jemand steht vom Strohsack auf, und die Frau am Herd fragt, wie er gelegen hat. So war es schon hundertmal. Seit heute zählt die Antwort: Wer sich beklagt, den lässt die Wirtin gehen, ohne es so zu nennen.
+Jemand steht vom Strohsack auf, und die Frau am Herd fragt, wie er gelegen hat. So war es schon hundertmal. Diese Woche hätten beide Grund zu klagen: Die eine rutscht in die Kuhle des anderen, dem anderen drückt, was die eine zurechtgestopft hat. Seit heute zählt die Antwort: Wer sich beklagt, den lässt die Wirtin gehen, ohne es so zu nennen.
 
 ## Aim
 
@@ -24,7 +24,7 @@ Die Witwe will eine Antwort, die ihr das Wählen abnimmt. Die beiden Schlafenden
 
 ## Stage
 
-Alles geschieht am Herd, wenige Schritte vom Verschlag. Die Witwe sieht Gesichter und hört Stimmen, aber nicht in die Knochen. Rike hört alles durch die Bretter. Wer aufsteht, weiß nicht, dass seine Antwort gewogen wird, solange es ihm niemand sagt.
+Alles geschieht am Herd, wenige Schritte vom Verschlag. Die Witwe sieht Gesichter und hört Stimmen, aber nicht in die Knochen. Rike hört alles durch die Bretter. Wer aufsteht, weiß nicht, dass seine Antwort gewogen wird, solange es ihm niemand sagt. Wie lange das so bleibt, hängt daran, wer leise genug spricht und wie fest drinnen geschlafen wird.
 
 ## Tension
 

@@ -16,7 +16,7 @@ Dieses Stück verantwortet diese Frist.
 
 ## Cue
 
-Dobberke hat gesagt: ab dem Ersten ein Name je Bett, und dazu mehr Miete. Heute ist Montag, der Erste ist Sonnabend.
+Dobberke hat gesagt: ab dem Ersten ein Name je Bett, und dazu mehr Miete. Zu dem Namen will er ein Papier sehen. Anton hat einen Schein von der Fabrik, Lene hat nichts vorzuweisen. Heute ist Montag, der Erste ist Sonnabend.
 
 ## Aim
 

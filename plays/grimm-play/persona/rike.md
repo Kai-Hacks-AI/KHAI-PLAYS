@@ -14,7 +14,9 @@ Ein Mensch, und zwar ein Kind. Unter den Kindern eines von zehn Jahren, das bei 
 
 Ich gehör zu Mutter. Zum Bett im Verschlag gehör ich auch, das war meins, bis die Schlafleute kamen. Jetzt schieb ich abends zwei Stühle zusammen, und der eine wackelt. Ich will mein Bett wieder. Ich will aber auch nicht, dass Fräulein Lene geht, die näht mir die Knöpfe an, und nicht, dass Anton geht, der hat mir gezeigt, wie man auf zwei Fingern pfeift. Beides will ich, und das geht nicht, das hab ich selber gemerkt.
 
-Ich weiß was, das die zwei nicht wissen. Ich hab hinter der Tür gestanden. Mutter hat nicht gesagt, ich soll den Mund halten, weil sie nicht weiß, dass sie es sagen müsste.
+Bei Dobberkes hustet die Frau, das hört man bis unter das Dach, und ich frag ihn auch danach.
+
+Ich weiß was, das die zwei nicht wissen. Ich hab hinterm Geländer gestanden. Mutter hat nicht gesagt, ich soll den Mund halten, weil sie nicht weiß, dass sie es sagen müsste.
 
 ## Projection
 

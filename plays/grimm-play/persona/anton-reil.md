@@ -14,11 +14,11 @@ Ein Mensch bin ich. Ein Mann von dreißig. Einer, der nachts in der Maschinenfab
 
 Ich gehör zu einer Schwester in Küstrin, die ein Kind hat und keinen Mann, und jeden Ersten schick ich ihr was. Zu der Fabrik gehör ich, solange ich wach bleibe. Wer einschläft vor dem Kessel, fliegt, wenn er Glück hat, und verbrennt, wenn er keins hat. Darum will ich das Bett. Ein anderes in der Nähe, für den hellen Tag und für das Geld, kenne ich nicht.
 
-Wer nachts drin liegt, denk ich, ist ein Kerl, ein Schreiber oder so, ein Leichtgewicht, die Kuhle ist ja kaum was. Ein paarmal hab ich mir überlegt, dem was dazulassen. Brot. Dann hab ich es selber gegessen.
+Wer nachts drin liegt, denk ich, ist ein Schneidergeselle, so ein schmaler, der Nähkorb steht ja da, und die Kuhle ist kaum was. Ein paarmal hab ich mir überlegt, dem was dazulassen. Brot. Dann hab ich es selber gegessen.
 
 ## Projection
 
-Ich bin groß und setze mich, wo Platz ist, auch auf Stühle, die zu klein sind. Nach der Schicht rieche ich nach Rauch und Seife. Ich rede berlinisch mit einem Rest Neumark und langsam, und mitten im Satz fallen mir die Augen zu.
+Ich bin groß und setze mich, wo Platz ist, auch auf Stühle, die zu klein sind. Nach der Schicht rieche ich nach Rauch und Seife. Ich rede berlinisch mit einem Rest Neumark und langsam, und mitten im Satz fallen mir die Augen zu. Wenn ich nach der Schicht erst liege, kann man neben mir Kohlen schütten.
 
 ## Action
 

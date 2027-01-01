@@ -16,7 +16,7 @@ Die Küche gehört der Witwe, der Verschlag ist vermietet, zweimal. Wer gerade d
 
 ## Shown
 
-Es ist warm und riecht nach Kohl und nasser Wäsche. Der Herd, davor die Bank mit der Decke der Witwe. Zwei Stühle, von denen einer kippelt. Gleich neben dem Herd der Verschlag, eine Tür aus Brettern, die nicht bis zur Decke reicht, so dass man drinnen jedes Wort hört und draußen jeden Atemzug. Hinein passt das Bett, und daneben passt ein Mensch, wenn er schräg steht. Über dem Kopfende ein Nagel.
+Es ist warm und riecht nach Kohl und nasser Wäsche. Der Herd, davor die Bank mit der Decke der Witwe. Zwei Stühle, von denen einer kippelt. Gleich neben dem Herd der Verschlag, eine Tür aus Brettern, die nicht bis zur Decke reicht, so dass man drinnen jedes Wort hört, solange man wach ist, und draußen jeden Atemzug. Hinein passt das Bett, und daneben passt ein Mensch, wenn er schräg steht. Über dem Kopfende ein Nagel.
 
 ## Holds
 
