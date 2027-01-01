@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -1218,6 +1218,16 @@ test('a Playhouse closes and opens only with a Company of its own', t => {
   const files = (extra, mark) => ({ [b]: 'original', [c1]: json({ ...record, ...mark }), ...extra });
   const place = { [`${house}/playhouse.md`]: 'place' };
   const company = { [`${house}/company/README.md`]: 'overview' };
+  const sha = text => createHash('sha256').update(text).digest('hex');
+  const cleared = [
+    `Preview: clear ${house}/playhouse.md ${sha('place')}`,
+    `Preview: clear ${house}/company/host.md ${sha('position')}`,
+  ].join('\n');
+  f.ref('queue/commission', f.tree({
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the texts\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\n${cleared}\n`,
+  }, f.start));
   for (const [id, work, passes] of [
     ['without a Company', place, false],
     ['with Positions and no overview', { ...place, [`${house}/company/host.md`]: 'position' }, false],
