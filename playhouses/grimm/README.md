@@ -47,7 +47,7 @@
 | `grimm-johann-friedrich-krause` | Johann Friedrich Krause, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | – |
 <!-- END WORK INDEX -->
 
-*Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *In Arbeit* heißt: Der Auftrag steht. *Eröffnet* heißt: Der Text ist eröffnet und hier zu lesen. Was *zurückgestellt* ist, wartet auf anderes.
+*Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *In Arbeit* heißt: Der Auftrag steht. *Eröffnet* heißt: Der Text steht im Haus. Er ist zu lesen und darf geliehen werden. Was *zurückgestellt* ist, wartet auf anderes.
 
 KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Eine Jahreszahl vor der Nummer nennt die Ausgabe, wenn später ein anderes Märchen unter dieser Nummer stand. Ein Werk ohne eine solche Nummer bekommt einen Namen von uns und behält ihn.
 
