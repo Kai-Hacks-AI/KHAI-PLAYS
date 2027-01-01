@@ -1,35 +1,38 @@
 ---
-title: "Andersen Playhouse — Repertoire"
-language: en
+title: "Andersens Teater: Repertoire"
+language: da
 ---
 
-# Andersen Playhouse — Repertoire
+# Andersens Teater: Repertoire
 
-## Works
+## Værker
 
-| Register | Work |
+| Register | Værk |
 |---|---|
 | `HCA-8` | *Prindsessen paa Ærten*, 1835 |
-| `meeting-1845` | *The Meeting*, shared with the Grimm Playhouse |
+| `meeting-1845` | *The Meeting*, delt med Grimms teater |
 
-Where each of them stands is said on the [front page of the house](README.md).
+Hvor langt hvert af dem er, står på [husets forside](README.md).
 
-## What may be borrowed
+## Det, der kan lånes
 
-The Playhouse lends its [Place](playhouse.md) and these texts of its Company, each on its own:
+Alt, hvad teatret har åbnet, må lånes af alle. Man behøver ikke spørge for at låne. Repertoiret er et katalog og ingen liste over tilladelser. Teatret kan undtage en tekst ved navn, og ingen er undtaget. Det, der endnu er i prøve, er ikke omfattet af reglen. [Forsiden](README.md) viser, hvad der er åbnet. Repertoiret, Sourcebook og oversigten over selskabet er protokoller og lånes ikke ud.
 
-- [Fortæller](company/narrator.md)
-- [Eftertryk](company/process/eftertryk.md)
-- [Andersen](company/pitch/andersen.md)
+- [Andersens Teater](playhouse.md), et sted
+- [Fortæller](company/narrator.md), en position
+- [Digter](company/author.md), en position
+- [Iscenesætter](company/director.md), en position
+- [Eftertryk](company/process/eftertryk.md), et forløb
+- [Andersen](company/pitch/andersen.md), en tone
+- [Hans Christian Andersen](personas/hans-christian-andersen.md), en figur. Han hører ikke til noget stykke.
+- [Henriette Wulff](personas/henriette-wulff.md), en figur
 
-It also lends this Persona, whole and by itself:
+At låne en tekst giver ingen ret til at skrive i den. Retten til at skrive i den bliver hos teatret og dets selskab.
 
-- [Henriette Wulff](personas/henriette-wulff.md)
+Teksterne er skrevet på dansk og beholder deres sprog og deres stemme, hvor de end lånes. Den, der låner én, får ingen anden med, og intet værk behøver at låne noget.
 
-They are written in Danish and keep their language and their voice wherever they are borrowed. Borrowing one brings no other with it, and no work has to borrow any.
+## Vilkår
 
-## Terms
+Andersens Teater ejer disse tekster og bestemmer over enhver ændring af dem. Det ejer ikke den historiske person, hans skrifter eller nogen måde at fortælle på som sådan.
 
-The Andersen Playhouse owns these texts and decides on every change to them. It doesn't own the historical person, his writings or any way of telling as such.
-
-A work that borrows names the file, the Playhouse as its owner and the full commit, says what it borrows it for, and leaves the file as it is. A loan passes on no ownership, and the Playhouse doesn't govern the work that borrows. Staging, adapting, translating and publishing each need a permission of their own. The Repertoire, the Sourcebook and the overview of the Company are records and aren't lent.
+Et værk, der låner, nævner filen, teatret som dens ejer og det fulde commit, siger, hvad det låner den til, og lader filen være, som den er. Et lån giver intet ejerskab videre, og teatret bestemmer ikke over det værk, der låner. Opførelse, bearbejdning, oversættelse og udgivelse kræver hver sin egen tilladelse.
