@@ -1780,8 +1780,8 @@ function requireCompany(unit, files) {
 const standing = ({ unit }) => /^playmaking\/[^/]+\/skills\/[^/]+(?![\s\S])/.test(unit ?? '');
 
 // A new or changed Company or Playhouse text lands in its Rehearsal only when the commission queue holds a valid
-// delivered Preview Panel record (within a valid, non-withdrawn commission history) naming that file and its exact
-// SHA-256 on a standalone line. Letters, comments, and records of other seats never count.
+// delivered or closed commission history whose latest delivery is a Preview Panel record naming that file and its
+// exact SHA-256 on a standalone line. Letters, comments, and records of other seats never count.
 const previewClearLine = /^Preview: clear (\S+) ([0-9a-f]{64})[ \t]*$/;
 const previewDeliveredHeader = new RegExp(`^Position: ${seats['preview-panel']}, delivered \\| `);
 
@@ -1812,7 +1812,7 @@ function previewedTexts(route) {
     const standing = itemStanding(item, list, other => items.has(other) && !invalidItems.has(other));
     if (standing.problem) continue;
     parents.set(item, standing.partOf);
-    if (standing.state !== 'withdrawn') valid.set(item, list);
+    if (standing.state === 'delivered' || standing.state === 'closed') valid.set(item, { standing, list });
   }
   const cyclic = item => {
     const trail = new Set();
@@ -1822,16 +1822,17 @@ function previewedTexts(route) {
     }
     return false;
   };
-  for (const [item, list] of valid) {
+  for (const [item, { standing, list }] of valid) {
     if (cyclic(item)) continue;
-    for (const { bytes } of list) {
-      const text = bytes.toString('utf8').replaceAll('\r\n', '\n');
-      const first = text.split('\n', 1)[0];
-      if (readLetter(text).sender !== seats['preview-panel'] || !previewDeliveredHeader.test(first)) continue;
-      for (const line of text.split('\n')) {
-        const match = previewClearLine.exec(line);
-        if (match) cleared.add(`${match[1]}\0${match[2]}`);
-      }
+    const sorted = list.toSorted((a, b) => a.number - b.number);
+    const lastDelivery = standing.state === 'closed' ? sorted.at(-2) : sorted.at(-1);
+    if (!lastDelivery) continue;
+    const text = lastDelivery.bytes.toString('utf8').replaceAll('\r\n', '\n');
+    const first = text.split('\n', 1)[0];
+    if (readLetter(text).sender !== seats['preview-panel'] || !previewDeliveredHeader.test(first)) continue;
+    for (const line of text.split('\n')) {
+      const match = previewClearLine.exec(line);
+      if (match) cleared.add(`${match[1]}\0${match[2]}`);
     }
   }
   return cleared;
@@ -1857,7 +1858,7 @@ function checkPreviewed(paths, route, unit) {
     const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
     if (!cleared.has(`${path}\0${actual}`)) {
       reject(
-        `Missing valid delivered Preview Panel clearance for ${path} (SHA-256 ${actual}). Preview Panel must complete preview in a valid, non-withdrawn commission history before this text lands in its Rehearsal.`,
+        `Missing valid delivered Preview Panel clearance for ${path} (SHA-256 ${actual}). Preview Panel must hold the latest delivery in a valid delivered or closed commission history before this text lands in its Rehearsal.`,
         `Have the Preview Panel push a valid delivered commission-queue record containing "Preview: clear ${path} ${actual}", then re-run the Delivery route check without pushing a new commit (GitHub Actions "Re-run failed jobs" or "gh run rerun --failed" / "gh run rerun <run-id>").`,
       );
     }

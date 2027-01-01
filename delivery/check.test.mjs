@@ -2024,3 +2024,55 @@ for (const [label, unrelatedEntry] of [
     assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Casting.');
   });
 }
+
+// company/188 + 01-impresario-5: latest standing decides; returned clears nothing; only the last delivery counts; closed keeps it.
+for (const [label, extraRecords] of [
+  ['returned item', {
+    'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+  }],
+  ['returned then released item', {
+    'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+    'delivery/items/company/188/5.md': 'Position: Preview Panel, released | preview | for the record\n\nReleased.\n',
+  }],
+  ['returned then released then re-claimed item', {
+    'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+    'delivery/items/company/188/5.md': 'Position: Preview Panel, released | preview | for the record\n\nReleased.\n',
+    'delivery/items/company/188/6.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed again.\n',
+  }],
+  ['second delivery without clearance line', {
+    'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+    'delivery/items/company/188/5.md': 'Position: Preview Panel, delivered | preview | for Impresario: review\n\nDelivered again without line.\n',
+  }],
+]) {
+  test(`company/188 refuses clearance from a ${label}`, t => {
+    const result = runFixture(t, previewCase('company', 'company/critic.md', 'played', {
+      queueFiles: previewRecord('company/critic.md', 'played', { extraRecords }),
+    }));
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+  });
+}
+
+test('company/188 uses only the last delivery after a return (delivered and closed)', t => {
+  const oldText = 'played first';
+  const newText = 'played second';
+  const redelivered = previewRecord('company/critic.md', oldText, {
+    extraRecords: {
+      'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+      'delivery/items/company/188/5.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256(newText)}\n`,
+    },
+  });
+  expectRoute(t, previewCase('company', 'company/critic.md', newText, { queueFiles: redelivered }), 'Casting');
+  const stale = runFixture(t, previewCase('company', 'company/critic.md', oldText, { queueFiles: redelivered }));
+  assert.equal(stale.status, 1, stale.stdout);
+  assert.match(stale.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for company\\/critic\\.md \\(SHA-256 ${sha256(oldText)}\\)`));
+
+  const closedAfterRedelivery = {
+    ...redelivered,
+    'delivery/items/company/188/6.md': 'Position: Impresario, closed | preview | for the record\n\nClosed.\n',
+  };
+  expectRoute(t, previewCase('company', 'company/critic.md', newText, { queueFiles: closedAfterRedelivery }), 'Casting');
+  const staleClosed = runFixture(t, previewCase('company', 'company/critic.md', oldText, { queueFiles: closedAfterRedelivery }));
+  assert.equal(staleClosed.status, 1, staleClosed.stdout);
+  assert.match(staleClosed.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for company\\/critic\\.md \\(SHA-256 ${sha256(oldText)}\\)`));
+});
