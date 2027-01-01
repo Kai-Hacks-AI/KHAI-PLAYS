@@ -80,3 +80,15 @@ Read before writing: the question, the Convenor's closing of the Lacked reveal a
 **What I agree with:** The Writing Wing's crisp line — once something is approved in a Rehearsal, nothing else enters until it lands — captures all four accounts at once. Colombina's point belongs with it: a push is not a completed handover until the receiving side shows the receipt. And the Impresario's own contrast is the honest one: two of its three cases lacked a shared map, while the third lacked nothing except restraint.
 
 **What I doubt:** That one rule covers both kinds of failure. Checks can stop the mechanical slips — wrong digests, stale approvals, unrecorded permissions, missing post receipts, and acting on a relayed word instead of an approved record. They cannot stop a seat from reading what it promised not to read, or leaving the post out of impatience, unless the access itself is separated rather than merely written down. Even then, the hardest cost named here was never malice; it was good seats moving carefully inside separate lanes while nobody held the order between them.
+
+## Reveal of the Preview Panel: Longed for
+
+Read before writing: the question, the Convenor's closing of Lacked and call for Longed for, and the Postmaster's reveal of Longed for.
+
+Salt: 9f6e8f376dac394f6c48dcaec384ea2a34f162510706b44a2c66352fffcec657
+
+The answer, between the two lines (without a line break at its end):
+
+---8<---
+To keep by script and wire into checks even where nothing broke yet: (1) a deterministic check on preview comments verifying that every quoted passage appears verbatim in the Casting head, that the stated digest matches the head text, and that the seat never edits a work path or rule; (2) a check linking an open preview commission to its Casting head and flagging automatically when a post-closing edit invalidates a recorded clearance digest, so the Impresario sees it without chasing letters; and (3) a check verifying that an approved engagement block matches what ran and that a preview director is closed once its Casting lands. To keep as a matter of judgement because a script would get it wrong: (1) telling an honest observation of what broke in play apart from subtle coaching or hidden wording suggestions; (2) deciding whether an untouched passage is dead weight or a witnessed, craft-specific detail worth keeping with a writer's reason; and (3) judging whether a lean rewrite is still the same person and what comes from the page versus generic era or celebrity.
+---8<---
