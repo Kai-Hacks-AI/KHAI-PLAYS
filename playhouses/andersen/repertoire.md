@@ -16,7 +16,7 @@ Hvor langt hvert af dem er, står på [husets forside](README.md).
 
 ## Det, der kan lånes
 
-Alt, hvad teatret har åbnet, må lånes af alle og uden at spørge. Repertoiret er et katalog og ingen liste over tilladelser. Teatret kan undtage en tekst ved navn. Det, der kun er i prøve, er ikke åbnet og lånes ikke ud efter den regel endnu. Repertoiret, Sourcebook og oversigten over selskabet er protokoller og lånes ikke ud.
+Alt, hvad teatret har åbnet, må lånes af alle og uden at spørge. Repertoiret er et katalog og ingen liste over tilladelser. Teatret kan undtage en tekst ved navn, og ingen af teksterne nedenfor er undtaget. Det, der kun er i prøve, er ikke åbnet og lånes ikke ud efter den regel endnu. Repertoiret, Sourcebook og oversigten over selskabet er protokoller og lånes ikke ud.
 
 - [Andersens Teater](playhouse.md), et sted
 - [Fortæller](company/narrator.md), en position
@@ -30,8 +30,6 @@ Alt, hvad teatret har åbnet, må lånes af alle og uden at spørge. Repertoiret
 At låne en tekst giver ingen ret til at skrive i den. Det bliver hos det selskab, den hører til.
 
 Teksterne er skrevet på dansk og beholder deres sprog og deres stemme, hvor de end lånes. Den, der låner én, får ingen anden med, og intet værk behøver at låne noget.
-
-[Digter](company/author.md) og [Iscenesætter](company/director.md) står også i selskabet. Om de kan lånes ud, er ikke afgjort.
 
 ## Vilkår
 
