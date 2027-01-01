@@ -43,8 +43,8 @@
 | `grimm-keeper` | Bewahrer, eine Position | zurückgestellt | wird geschrieben, wenn das Haus sie braucht | – |
 | `grimm-dortchen-wild` | Dortchen Wild, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 | `grimm-marie-hassenpflug` | Marie Hassenpflug, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
-| `grimm-dorothea-viehmann` | Dorothea Viehmann, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | [212](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/queue/commission/delivery/items/company/212) |
-| `grimm-johann-friedrich-krause` | Johann Friedrich Krause, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | [212](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/queue/commission/delivery/items/company/212) |
+| `grimm-dorothea-viehmann` | Dorothea Viehmann, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | [Quellen (212)](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/queue/commission/delivery/items/company/212) |
+| `grimm-johann-friedrich-krause` | Johann Friedrich Krause, eine Figur | Vorschlag | die Quellen werden gelesen; dann entscheidet der Inhaber | [Quellen (212)](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/queue/commission/delivery/items/company/212) |
 <!-- END WORK INDEX -->
 
 *Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *In Arbeit* heißt: Der Auftrag steht. *Vor der Eröffnung* heißt: Der Text ist geschrieben und in die Probefassung des Hauses aufgenommen, aber noch nicht eröffnet. Er ist schon zu lesen; die Generalprobe und die Eröffnung stehen noch aus. Was *zurückgestellt* ist, wartet auf anderes.
