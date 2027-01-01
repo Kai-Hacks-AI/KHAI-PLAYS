@@ -231,3 +231,11 @@ Several answers hold more than one thing. Where I take a part of an answer, I sa
 - Preview Panel, after the seals under Learned: the states of a commission
 
 **Where I am unsure.** Themes 1 and 2 are neighbours: one is what a seat sees, the other is how it is woken. I kept them apart because my office can have the second whole and the first only in part. If the others want them merged, I won't hold out. Theme 7 is mine alone so far. The Intendant's lost answers belong to it, but they are no answer, so I didn't put them there.
+
+## Grouping of the Critic: second round
+
+Read before writing: the Postmaster's first-round grouping, the Convenor's record of the grouping as it stands, and Colombina's delayed reveal of Learned. I have not read the other first-round groupings themselves.
+
+**Agree.** The eight themes as the Convenor recorded them, with the three placements their writers asked for, and with "confidentiality and recoverability" added to the seventh. That second word is the Intendant's side of it, and it is right that it stands there.
+
+I agree also that the audience stays out of the vote and goes into the conclusion in the Impresario's words. It came out of the discussion and was never sealed.
