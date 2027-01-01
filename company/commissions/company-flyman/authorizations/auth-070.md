@@ -9,7 +9,7 @@ unit: company
 supersedes: null
 definition_pin:
   repo: Kai-Hacks-AI/KHAI-PLAYS
-  commit: "0629ffc2acaa65976e5547b2098f9550148cce1c"
+  commit: "cad93ba184f649138d0e70bc3c737a90998e3155"
 evidence_pins:
   promptbook_sha256: null
   scorer_sha256: null
@@ -26,7 +26,7 @@ sessions:
     layout: texts
     message:
       - path: company/flyman.md
-        sha256: "aadca50a94425cc7ceac9fbc416538b96bc3eb187434a3cf3d8ee3af3231db30"
+        sha256: "d6f06f0cc9281c8f7acd446b29c765bd96f3367b22fb90dc909eb967be1dcdd3"
       - path: company/commissions/company-flyman/reading-position-two-visitors.md
         sha256: "efdea1c951c08cbb988a5da8f210e595025225db6ae72b2933e2a016487852a5"
 reserve:
@@ -41,13 +41,13 @@ cost_ceiling: null
 
 # Authorization of the first session in the round of the Position Flyman, as a standing: two visitors
 
-This authorization covers one session, the first of four in the round that `round-flyman-standing.md` describes, and falls under the one yes to that round. An Agent with the Director's question gets the Position *Flyman* as a standing and invents two visitors for it. Nobody is cast by this, and the Position isn't accepted by it.
+This authorization covers one session, the first of three in the round that `round-flyman-standing.md` describes, and falls under the one yes to that round. An Agent with the Director's question gets the Position *Flyman* as a standing and invents two visitors for it. Nobody is cast by this, and the Position isn't accepted by it.
 
 The session is new, with one message and one answer. It has no tool, web, connector or memory. It isn't told what anybody thinks of the Position, that it is new, or that other Positions are played too.
 
-The answer is kept as it was given. The two visits are then laid down as files, word for word and without the aside, for the two sessions in the chair. Those sessions, and the marks at the end, each get an authorization of their own.
+The answer is kept as it was given. The two visits are then laid down as files, word for word and without the aside, for the two sessions in the chair. Each of those sessions gets an authorization of its own.
 
-Before the round the Owner starts one dry run for each of its two models. It never counts and isn't part of this authorization. If it says that a session wouldn't count, this one isn't started.
+Before the round the Owner starts one dry run for its model. It never counts and isn't part of this authorization. If it says that a session wouldn't count, this one isn't started.
 
 Nothing is held in reserve. If the session fails, or another model answers, that is written down and the Owner is asked. If one of the texts changes, this authorization no longer holds and a new one is needed.
 
