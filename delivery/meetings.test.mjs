@@ -56,6 +56,13 @@ test('a seat that spoke may stand apart from the conclusion, in its own words', 
   assert.match(problem({ ...quiet, [at('apart-scene-shop.md')]: said('scene-shop', 'Later.\n') }).problem, /Only a seat that spoke/);
 });
 
+test('a meeting file may grow larger than a letter, round by round, up to its own limit', () => {
+  const rounds = 'An entry for one more round of the meeting. '.repeat(700);
+  assert.ok(Buffer.byteLength(rounds) > 16 * 1024);
+  assert.equal(problem({ ...whole, [at('tech-table.md')]: said('tech-table', rounds + '\n') }), undefined);
+  assert.match(problem({ ...whole, [at('tech-table.md')]: said('tech-table', rounds.repeat(3) + '\n') }).problem, /larger than 65536 bytes/);
+});
+
 test('its files have their fields in one way, and plain words like a letter', () => {
   for (const [text, why] of [
     [said('tech-table', ''), /says nothing/],

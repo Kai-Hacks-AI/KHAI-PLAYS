@@ -44,4 +44,4 @@ The check refuses a meeting without its conclusion, so a pull request can only b
 
 ## The words
 
-Every file is plain text, as a letter is: its fields between two lines `---`, then the words, which name no pull request, issue, branch, commit or file of the repository. Everything here is public and stays.
+Every file is plain text, as a letter is, though a file may grow to 64 KiB, because it takes one entry for each round: its fields between two lines `---`, then the words, which name no pull request, issue, branch, commit or file of the repository. Everything here is public and stays.
