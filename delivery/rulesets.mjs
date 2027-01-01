@@ -14,7 +14,15 @@ export const targets = {
   opening: ['~DEFAULT_BRANCH'],
   rehearsal: ['refs/heads/repertoire/**/*'],
   'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
+  queues: ['refs/heads/queue/commission', 'refs/heads/queue/communication', 'refs/heads/queue/engagement'],
+  'queue-names': ['refs/heads/queue', 'refs/heads/queue/**/*'],
 };
+
+// Letters, the records of commissions and the engagements are pushed to their queues without a pull request. `queues`
+// keeps the three branches from being rewritten or deleted. `queue-names` refuses to create any other branch under
+// queue/, and the three queues are its exclusions. The engagements never reach the default branch. What reaches the default branch is judged like everything else.
+export const queueRules = { queues: ['deletion', 'non_fast_forward'], 'queue-names': ['creation'] };
+export const exclusions = { 'queue-names': ['refs/heads/queue/commission', 'refs/heads/queue/communication', 'refs/heads/queue/engagement'] };
 
 // Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
 // targets, merge methods, rules, checks, bypass actors), so order never decides MATCH or DIFFERS.
@@ -35,10 +43,14 @@ export function policyErrors(ruleset) {
   const same = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
   if (!(ruleset.name in targets)) errors.push(`unknown ruleset ${ruleset.name}`);
   if (!same(ruleset.conditions?.ref_name?.include, targets[ruleset.name])) errors.push('include target differs from the approved target');
-  if (!same(ruleset.conditions?.ref_name?.exclude, [])) errors.push('exclusions must be empty');
+  if (!same(ruleset.conditions?.ref_name?.exclude, exclusions[ruleset.name] ?? [])) errors.push('exclusions differ from the approved ones');
   if (ruleset.enforcement !== 'active') errors.push('enforcement must be active');
   if (ruleset.target !== 'branch') errors.push('target must be branch');
   if (!same(ruleset.bypass_actors, [])) errors.push('bypass actors must be empty');
+  if (Object.hasOwn(queueRules, ruleset.name)) {
+    if (!same(ruleset.rules, queueRules[ruleset.name].map(type => ({ type })))) errors.push(`rules must be exactly ${queueRules[ruleset.name].join(', ')}`);
+    return errors;
+  }
   if (!rule('non_fast_forward')) errors.push('force pushes must be blocked');
   const pr = rule('pull_request')?.parameters ?? {};
   if (!(pr.required_approving_review_count >= 1)) errors.push('at least one approval required');

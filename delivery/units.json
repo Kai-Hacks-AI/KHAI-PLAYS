@@ -2,10 +2,11 @@
   "collections": {
     "patterns": 1,
     "plays": 1,
-    "houses": 1,
+    "playhouses": 1,
     "productions": 1,
     "performances": 2,
     "publications": 2,
+    "company": 0,
     "playmaking": {
       "opera": {
         "skills": 1,
@@ -28,10 +29,12 @@
     "playmaking/opera/skills/*/evaluation/**",
     "patterns/*/commissions/*/authorizations/**",
     "houses/*/commissions/*/authorizations/**",
+    "playhouses/*/commissions/*/authorizations/**",
     "plays/*/commissions/*/authorizations/**",
     "productions/*/commissions/*/authorizations/**",
     "performances/*/*/commissions/*/authorizations/**",
     "publications/*/*/commissions/*/authorizations/**",
-    "playmaking/opera/skills/*/commissions/*/authorizations/**"
+    "playmaking/opera/skills/*/commissions/*/authorizations/**",
+    "company/commissions/*/authorizations/**"
   ]
 }

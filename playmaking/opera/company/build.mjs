@@ -144,13 +144,30 @@ function replaceExact(text, from, to, label) {
   return text.replace(from, to);
 }
 
+/**
+ * Points a Skill's shipped pages and scripts at the compiled files, wherever a source file is named.
+ * A script that the package doesn't hold keeps its name, and the audit refuses it.
+ */
+function rewriteScriptNames(targetDir, skill) {
+  const skillDir = join(targetDir, 'skills', skill);
+  const compiled = name => existsSync(join(skillDir, 'scripts', `${name}.js`));
+  for (const file of listFiles(skillDir)) {
+    const text = readNormalizedUtf8(file);
+    const rewritten = file.endsWith('.md')
+      ? text.replace(/\bnode scripts\/([a-z0-9-]+)\.ts\b/g, (command, name) => compiled(name)
+        ? `node node_modules/${DIST_PACKAGE_JSON.name}/skills/${skill}/scripts/${name}.js` : command)
+      : text.replace(/\b([a-z0-9-]+)\.ts\b/g, (source, name) => compiled(name) ? `${name}.js` : source);
+    if (rewritten !== text) writeFileSync(file, rewritten);
+  }
+}
+
 function rewriteShippedFiles(targetDir) {
   const pwSkillPath = join(targetDir, 'skills', 'khai-playwright', 'SKILL.md');
   let pw = readNormalizedUtf8(pwSkillPath);
   pw = replaceExact(
     pw,
-    'Run the shared [object checker](scripts/check-object.ts) from this Skill directory with Node.js 24 or later. It accepts a mixed batch and selects each reference from the file\'s YAML `type`. With `--type`, it challenges each file against the specified type and still requires its YAML declaration.\n\n```sh\nnpm ci --ignore-scripts\nnode scripts/check-object.ts /path/to/first-object.md /path/to/second-object.md\nnode scripts/check-object.ts --type plan /path/to/plan.md\n```\n\nBefore handoff, run this final check sequence:\n\n1. Run `node scripts/check-object.ts` (from this Skill directory) on each authored object.\n2. From a KHAI PLAYS checkout, after `npm ci` in `playmaking/opera/shared/lang-check`, run the separate language checker (`playmaking/opera/shared/lang-check/lang-check.mjs`) on the Play or Pattern root — first advisory (`node lang-check.mjs /path/to/play.md`), then gated (`node lang-check.mjs --gate-detection /path/to/play.md`).\n3. Check the Sourcebook in its own language-checker run (`node lang-check.mjs /path/to/sourcebook.md`, then with `--gate-detection`).',
-    'Run the shared [object checker](scripts/check-object.js) from the installed package (`@kaihacksai/khai-plays-opera`) with Node.js 24 or later. It accepts a mixed batch and selects each reference from the file\'s YAML `type`. With `--type`, it challenges each file against the specified type and still requires its YAML declaration.\n\n```sh\nnode node_modules/@kaihacksai/khai-plays-opera/skills/khai-playwright/scripts/check-object.js /path/to/first-object.md /path/to/second-object.md\nnode node_modules/@kaihacksai/khai-plays-opera/skills/khai-playwright/scripts/check-object.js --type plan /path/to/plan.md\n```\n\nBefore handoff, run this final check sequence using the installed package (or its `khai-check-object` and `khai-lang-check` binaries):\n\n1. Run `node node_modules/@kaihacksai/khai-plays-opera/skills/khai-playwright/scripts/check-object.js` on each authored object.\n2. Run the bundled language checker on the Play or Pattern root — first advisory (`node node_modules/@kaihacksai/khai-plays-opera/tools/lang-check/lang-check.mjs /path/to/play.md`), then gated (`node node_modules/@kaihacksai/khai-plays-opera/tools/lang-check/lang-check.mjs --gate-detection /path/to/play.md`).\n3. Check the Sourcebook in its own language-checker run (`node node_modules/@kaihacksai/khai-plays-opera/tools/lang-check/lang-check.mjs /path/to/sourcebook.md`, then with `--gate-detection`).',
+    'Run the shared [object checker](scripts/check-object.ts) from this Skill directory with Node.js 24 or later. It accepts a mixed batch and selects each reference from the file\'s YAML `type`. With `--type`, it challenges each file against the specified type and still requires its YAML declaration.\n\n```sh\nnpm ci --ignore-scripts\nnode scripts/check-object.ts /path/to/first-object.md /path/to/second-object.md\nnode scripts/check-object.ts --type plan /path/to/plan.md\n```\n\nFollow the applicable canonical template and verify its required headings, metadata and structural relationships before handoff. Where a required CI check covers the file, it must pass too; where none does, this duty is yours alone. Run this final check sequence:\n\n1. Run `node scripts/check-object.ts` (from this Skill directory) on each authored object.\n2. From a KHAI PLAYS checkout, after `npm ci` in `playmaking/opera/shared/lang-check`, run the separate language checker (`playmaking/opera/shared/lang-check/lang-check.mjs`) on the Play or Pattern root — first advisory (`node lang-check.mjs /path/to/play.md`), then gated (`node lang-check.mjs --gate-detection /path/to/play.md`).\n3. Check the Sourcebook in its own language-checker run (`node lang-check.mjs /path/to/sourcebook.md`, then with `--gate-detection`).',
+    'Run the shared [object checker](scripts/check-object.js) from the installed package (`@kaihacksai/khai-plays-opera`) with Node.js 24 or later. It accepts a mixed batch and selects each reference from the file\'s YAML `type`. With `--type`, it challenges each file against the specified type and still requires its YAML declaration.\n\n```sh\nnode node_modules/@kaihacksai/khai-plays-opera/skills/khai-playwright/scripts/check-object.js /path/to/first-object.md /path/to/second-object.md\nnode node_modules/@kaihacksai/khai-plays-opera/skills/khai-playwright/scripts/check-object.js --type plan /path/to/plan.md\n```\n\nFollow the applicable canonical template and verify its required headings, metadata and structural relationships before handoff. Where a required CI check covers the file, it must pass too; where none does, this duty is yours alone. Run this final check sequence using the installed package (or its `khai-check-object` and `khai-lang-check` binaries):\n\n1. Run `node node_modules/@kaihacksai/khai-plays-opera/skills/khai-playwright/scripts/check-object.js` on each authored object.\n2. Run the bundled language checker on the Play or Pattern root — first advisory (`node node_modules/@kaihacksai/khai-plays-opera/tools/lang-check/lang-check.mjs /path/to/play.md`), then gated (`node node_modules/@kaihacksai/khai-plays-opera/tools/lang-check/lang-check.mjs --gate-detection /path/to/play.md`).\n3. Check the Sourcebook in its own language-checker run (`node node_modules/@kaihacksai/khai-plays-opera/tools/lang-check/lang-check.mjs /path/to/sourcebook.md`, then with `--gate-detection`).',
     'dist/skills/khai-playwright/SKILL.md',
   );
   pw = replaceExact(
@@ -170,13 +187,14 @@ function rewriteShippedFiles(targetDir) {
     'dist/skills/khai-dramaturg/references/lore-index.md',
   );
   writeFileSync(loreDocPath, lore);
+  rewriteScriptNames(targetDir, 'khai-dramaturg');
 
   const lcReadmePath = join(targetDir, 'tools', 'lang-check', 'README.md');
   let lc = readNormalizedUtf8(lcReadmePath);
   lc = replaceExact(
     lc,
-    'From the shared unit, install the locked dependencies with `npm ci --offline` if the local npm cache already contains them. Otherwise, run `npm ci`.\n\n```sh\nnpm ci --offline\nnode lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...\nnpm test\n```',
-    'Run the bundled checker from the installed package `@kaihacksai/khai-plays-opera` (or its `khai-lang-check` binary):\n\n```sh\nnode node_modules/@kaihacksai/khai-plays-opera/tools/lang-check/lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...\n```',
+    'From the shared unit, install the locked dependencies with `npm ci --offline` if the local npm cache already contains them. Otherwise, run `npm ci`.\n\n```sh\nnpm ci --offline\nnode lang-check.mjs [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...\nnpm test\n```',
+    'Run the bundled checker from the installed package `@kaihacksai/khai-plays-opera` (or its `khai-lang-check` binary):\n\n```sh\nnode node_modules/@kaihacksai/khai-plays-opera/tools/lang-check/lang-check.mjs [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...\n```',
     'dist/tools/lang-check/README.md',
   );
   writeFileSync(lcReadmePath, lc);
@@ -186,8 +204,8 @@ function rewriteShippedFiles(targetDir) {
   let lcScript = readNormalizedUtf8(lcScriptPath);
   lcScript = replaceExact(
     lcScript,
-    "const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...';",
-    "const USAGE = 'usage: khai-lang-check [--json] [--gate-detection] [--registry <file>] [--exemptions <file>] <file>...';",
+    "const USAGE = 'usage: node lang-check.mjs [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...';",
+    "const USAGE = 'usage: khai-lang-check [--json] [--gate-detection] [--root <folder>] [--registry <file>] [--exemptions <file>] <file>...';",
     'dist/tools/lang-check/lang-check.mjs USAGE',
   );
   writeFileSync(lcScriptPath, lcScript);
