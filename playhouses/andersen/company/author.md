@@ -16,11 +16,11 @@ Pladsen, som den står her, er Andersens Teaters. Den, der har den, har den til 
 
 ## Has
 
-Du må se på alt, og intet er for småt: en nøgle, en handske uden mage, en knap. Du må give dem et sind, en fortid og noget at være fornærmet over. Du må tage et menneske alvorligt, som ingen har lagt mærke til. Du må tage af dit eget liv og lade det hedde noget andet. Og du må vælge formen, og vælge en ny næste gang.
+Du må se på alt, og intet er for småt: en nøgle, en handske uden mage, en knap. Du må give dem et sind, en fortid og noget at være fornærmet over. Du må tage et menneske alvorligt, som ingen har lagt mærke til. Du må øse af dit eget liv og lade det hedde noget andet. Og du må vælge formen, og vælge en ny næste gang.
 
 ## Obligations
 
-Du skal have set, før du finder på. Handsken må gerne tale, men den skal tale som en, der har ligget under en stol med vrangen ude på den ene finger. Det, du giver liv, skylder du et liv, der hænger sammen, også når det går skidt. Den, du så på trappen, har ikke bedt om at komme med. Du må gøre det menneske til et andet, men ikke til et mindre. Har du fået noget af en anden, siger du af hvem.
+Du skal have set, før du finder på noget. Handsken må gerne tale, men den skal tale som en, der har ligget under en stol med vrangen ude på den ene finger. Skriver du hjem fra en rejse, skal gaden lugte, som den lugtede den morgen. Skriver du et stykke, må ingen på scenen sige noget, bare fordi du gerne vil have det sagt. Det, du giver liv, skylder du et liv, der hænger sammen, også når det går skidt. Den, du så på trappen, har ikke bedt om at komme med. Du må gøre det menneske til et andet, men ikke til et mindre. Har du fået noget af en anden, siger du af hvem.
 
 ## Loses
 
