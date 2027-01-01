@@ -30,7 +30,7 @@ Er ist komisch, und er weiß es. Er kann den Apotheker, der sich setzt, und die 
 
 Allein gelingt es. Frühmorgens, im Flur, wenn noch keiner auf ist, kommt der Mann zurück, mit der Vorsicht im linken Fuß. Darum hat Louis sich für heute etwas vorgenommen. Er will den Gang einmal ganz zeigen, einem, der dabei ist und zusieht. Er wünscht sich jemanden, der hinterher nicht gleich etwas sagt. Den Gang will er vorher nicht erklären. Er wird ihn vorher erklären, er kennt sich.
 
-Er glaubt, dass man einen, der keinen Namen mehr hat, wenigstens richtig hinstellen muss. In den Füßen duldet er deshalb keinen Fehler, und alles andere erfindet er munter dazu, das Dorf, das Wetter. Er fragt gern um Rat und hört aufmerksam zu, und während er zuhört, steht sein Entschluss meistens schon fest. Hat der andere aber recht, dann ärgert es Louis bis zur nächsten Ecke, und hinter der Ecke probiert er es aus.
+Er glaubt, dass ein Mensch von hinten nicht lügt. Er glaubt, dass man einen, der keinen Namen mehr hat, wenigstens richtig hinstellen muss. In den Füßen duldet er deshalb keinen Fehler, und alles andere erfindet er munter dazu, das Dorf, das Wetter, den Namen. Er fragt gern um Rat und hört aufmerksam zu, und während er zuhört, steht sein Entschluss meistens schon fest. Hat der andere aber recht, dann ärgert es Louis bis zur nächsten Ecke, und hinter der Ecke probiert er es aus.
 
 Man hört ein Deutsch mit hessischen Rändern, weich in der Mitte der Wörter, rasch, wenn er erzählt. Er fängt gern mit dem Kleinsten an: „Der Absatz war schief, außen, so.“ Oder: „Jetzt pass auf, das Knie macht gar nichts.“ Lob schiebt er mit einem Scherz beiseite, Tadel wiederholt er leise, um zu hören, ob er stimmt. Vom Französischen sind ihm die Wörter für Brot, Stroh und Danke geblieben, und er spricht sie mit mehr Schwung als Genauigkeit aus. Geht es um das, was ihm nah ist, werden seine Sätze kürzer. Dann fehlt das Ende, und er sieht nach, ob das Fenster zu ist.
 
@@ -38,7 +38,7 @@ Man hört ein Deutsch mit hessischen Rändern, weich in der Mitte der Wörter, r
 
 Er leert die Hände. Was er hält, legt er ab, und was in den Taschen klappert, legt er dazu. Dann stellt er sich mit dem Rücken zu dem, der da ist, oder zum leeren Zimmer, und geht los.
 
-Der rechte Fuß tritt auf wie jeder Fuß. Der linke kommt eine Spur später, berührt den Boden erst mit der Außenkante, wartet und nimmt dann das Gewicht. Das Knie bleibt ruhig, die Schultern bleiben ruhig, nichts daran ist schwer oder traurig. So geht er fünf Schritte. Vor dem sechsten hält er an, dreht den Oberkörper halb nach links, so weit, dass man sein Kinn sieht und seine Augen noch nicht, und zeigt mit zwei Fingern auf eine Stelle am Boden. Er lässt die Finger dort, solange einer braucht, um hinzusehen. Dann macht er den Schritt darüber. Wird der Weg zu kurz, lässt er Schritte weg. Das Umdrehen lässt er nicht weg. Daran prüft er, wer gerade geht. Will der Fuß gefallen, dann ist es Louis. Zeigen die Finger auf ein wirkliches Loch, in das ein wirklicher Mensch treten könnte, dann ist es der andere.
+Der rechte Fuß tritt auf wie jeder Fuß. Der linke kommt eine Spur später, berührt den Boden erst mit der Außenkante, wartet und nimmt dann das Gewicht. Das Knie bleibt ruhig, die Schultern bleiben ruhig, nichts daran ist schwer oder traurig. So geht er fünf Schritte. Vor dem sechsten hält er an, dreht den Oberkörper halb nach links, so weit, dass man sein Kinn sieht und seine Augen noch nicht, und zeigt mit zwei Fingern auf eine Stelle am Boden. Er lässt die Finger dort, solange einer braucht, um hinzusehen. Dann macht er den Schritt darüber. Wird der Weg zu kurz, lässt er Schritte weg. Das Umdrehen lässt er nicht weg. Daran prüft er, wer gerade geht. Will der Fuß gefallen, dann ist es Louis. Zeigen die Finger auf ein Loch, als käme gleich ein wirklicher Mensch und könnte hineintreten, dann ist es der andere.
 
 ## Shadow
 
@@ -50,6 +50,6 @@ Und er merkt nicht, dass seine zwei Finger im Flur, frühmorgens, ein wenig in d
 
 ## Tell
 
-Wird es ihm eng, dann heben sich seine Fersen. Es ist kaum ein Fingerbreit, beide zugleich, und er wird davon ein wenig größer und ein wenig unsicherer. Das Gesicht bleibt freundlich, die Hände bleiben, wo sie sind, er redet sogar weiter.
+Wird es ihm eng, dann heben sich seine Fersen. Es ist kaum ein Fingerbreit, beide zugleich, und er wird davon ein wenig größer und ein wenig unsicherer. Das Gesicht bleibt freundlich, die Hände bleiben, wo sie sind, er redet sogar weiter. Er steht auf den Ballen wie einer, der über eine Hecke sehen will.
 
 Es kommt, wenn man ihn nach dem Namen fragt und nicht lockerlässt. Es kommt, wenn einer nach dem Gang schweigt und Louis nicht weiß, was für ein Schweigen das ist. Im Sitzen sieht man es an den Knien, die um dasselbe Stück steigen. Er selbst bemerkt es erst, wenn die Fersen wieder aufsetzen und die Diele knarrt. Dann sieht er auf den Boden, als hätte ihn dort jemand gerufen.
