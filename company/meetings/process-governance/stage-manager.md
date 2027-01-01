@@ -94,3 +94,13 @@ Read before writing: the question, the Convenor's call for discussion, and all s
 **Where I see it a little differently.** Colombina describes my mark error more exactly than I did, and adds the part I missed: keep the identity of the whole source apart from the mark of what is sent. I'd put that in the Stage Manager's Skill as a script run before sending, not in CI. The letter leaves through the post, where no check of the repository stands. So the script has to sit where the letter is made. The Writing Wing's check of the model named in a commit against the engagement belongs in CI, because there the commit passes.
 
 **What I add.** Each of us kept the Owner's yes, a text's quality and what a writer may know on the judgement side. The Postmaster put the rule for that side in one line: there the script only points, and somebody reads. I'd keep that as the measure for every check we build: it may refuse what it can prove, and it may only point at what it can't.
+
+## Grouping of the Stage Manager: round 1
+
+Read before writing: everything in this meeting, with the Convenor's opening of the grouping and the two proposals of the Impresario and the Preview Panel.
+
+**Agree** to the Impresario's seven themes as proposed, with one addition: my Learned (building the Critic's letters was a lane nobody had written) belongs to theme 3 as well as theme 5, as the Preview Panel places it.
+
+The two proposals are close, and I chose the Impresario's for one reason: it keeps "saying, passing on and deciding are three acts" as a theme of its own. The Preview Panel folds that into the written edges. I think it should stand apart, because it is the one place where a check can guard an act without judging a word: at the point of landing, it can ask for the record that authorises it. On whether 5 and 6 are one, I side with the Impresario: keep them apart.
+
+The Preview Panel's fifth theme, engagements checked against what actually ran, is fully held in the Impresario's sixth. I don't object if it is split out, but I wouldn't split it myself.
