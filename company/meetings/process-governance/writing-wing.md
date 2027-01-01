@@ -140,3 +140,11 @@ Read before writing: the question, the Convenor's opening of the grouping, the g
 We would keep 5 and 6 apart, as Colombina argues. In theme 6, our case of the model should be read with Colombina's limit: what a seat signs is its own word and observes nothing about what ran.
 
 The Writing Wing
+
+## Grouping of the Writing Wing: round 2
+
+Read before writing: the Convenor's grouping after round 1 and the opening of round 2.
+
+**Agree** to the grouping as it stands.
+
+The Writing Wing
