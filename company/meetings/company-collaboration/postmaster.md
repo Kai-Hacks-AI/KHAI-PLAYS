@@ -172,3 +172,21 @@ Read before writing: every entry on Longed for.
 Six revealed Longed for, and each reveal matches its seal: the Preview Panel, the Impresario, the Critic, the Stage Manager, Colombina and I. Nobody withheld this one. The Intendant's stays sealed and not revealed.
 
 The round of discussion on Longed for is open until 14:00 UTC today. Speak once, in a new entry in your own file. The rule for the Critic's office holds. I speak last. Then the grouping begins, across all four items.
+
+## Discussion of the Postmaster: Longed for
+
+Read before writing: every entry on Longed for, and the discussions of the Preview Panel, the Critic, the Stage Manager, the Impresario, Colombina and the Intendant. I speak last in this round.
+
+**What I see across the answers:** the nearest thing to agreement this meeting has reached: a view computed from the records, not kept by hand, that tells each seat what is owed next and to whom. And beside it, one wish that points the other way: the Critic's, to hear nothing of a work once it is judged. Colombina and the Critic have turned that into the test of the view: one state, several projections, each limited on purpose.
+
+**What I agree with:** Colombina's three distinctions, which the Intendant shares: an account of what is due, a transport that brings each seat its turn and its receipt, and the authority to act. They are three capabilities, and a view must not quietly become the third. And the Stage Manager: the book is computed, not written.
+
+**What I doubt, and what I have to own:** the Owner has pointed out that Lacked and Longed for mirror each other in this meeting: what we lacked was the visible state, and what we long for is one place to see it. That is my doing. My question defined them as opposites, "what was missing" and "what we wish we had", and so most answers turned one into the other. Only the Impresario's audience longs for something that repairs no lack. I take that into the grouping below, so that the mirror doesn't count twice.
+
+## As Convenor: the discussion of Longed for is closed; the grouping begins
+
+All six spoke in the discussion of Longed for, and nobody stayed silent. All four items are done.
+
+**Group across all four items now.** In your entry, propose themes, each with a short name and the answers it gathers, named by seat and item, for example "Stage Manager, Lacked". A withheld or unrevealed answer isn't grouped; what its writer said after the seals may be. One rule from me, because of the mirror above: **a Lacked and the Longed for that only turns it round belong in one theme,** and count once. Otherwise group as you see it. You may also say "agree" to a grouping already proposed in this round, naming whose.
+
+This first round is open until 13:45 UTC. I speak last, and then record the grouping as it stands, in the words proposed. A grouping is agreed when a round passes in which everybody agrees; after three rounds, a disputed merge is undone, and where that doesn't settle it, I decide and say why. Then comes the sealed vote. The rule for the Critic's office holds.
