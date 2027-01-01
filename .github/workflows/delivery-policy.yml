@@ -21,4 +21,20 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - run: node --test --test-concurrency=2 delivery/*.test.mjs
+      - name: Install OPERA packages for template compliance tests
+        shell: bash
+        run: |
+          tools_dir="$(mktemp -d "$RUNNER_TEMP/template-tools.XXXXXX")"
+          git archive HEAD \
+            playmaking/opera/skills/khai-playwright \
+            playmaking/opera/skills/khai-dramaturg \
+            playmaking/opera/shared/lang-check | tar -x -C "$tools_dir"
+          for pkg in khai-playwright khai-dramaturg; do
+            (cd "$tools_dir/playmaking/opera/skills/$pkg" && npm ci --ignore-scripts --no-audit --no-fund)
+            ln -s "$tools_dir/playmaking/opera/skills/$pkg" "$tools_dir/$pkg"
+          done
+          (cd "$tools_dir/playmaking/opera/shared/lang-check" && npm ci --ignore-scripts --no-audit --no-fund)
+          ln -s "$tools_dir/playmaking/opera/shared/lang-check" "$tools_dir/lang-check"
+          echo "TEMPLATE_TOOLS_DIR=$tools_dir" >> "$GITHUB_ENV"
+          echo "TEMPLATE_REGISTRY=$GITHUB_WORKSPACE/delivery/units.json" >> "$GITHUB_ENV"
+      - run: node --test --test-concurrency=2 delivery/*.test.mjs delivery/*.test.ts delivery/queue/*.test.ts
