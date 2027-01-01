@@ -118,3 +118,18 @@ Read before writing: the agreed grouping and the Convenor's call to vote. No oth
 - vote: c215f1bb8e460abb1df2ac64cd46c05af266950e0e98e1635dd9a644bd12c95e
 
 How to check: as with my answers, the SHA-256 of the salt followed directly by the text of my votes and their arguments, without a line break at its end. The salt and the text are kept where they last until the reveal is called.
+
+## Reveal of the Stage Manager's votes
+
+Read before writing: the Convenor's call to reveal. No other reveal of votes.
+
+The text, between the two lines, without a line break at its end:
+
+---8<---
+Two votes on theme 3, The Owner's word, once. Everything that lands, opens or runs stands on one yes of the Owner reaching the seat that acts on it, at the right head and younger than it. Today that yes arrives as an event my tools rightly refuse to take for consent, so each landing and each session costs the Owner a second word or a hand-given permission. Mend this, and the Owner decides once and the work moves.
+One vote on theme 1, What waits for whom. A computed view of what is owed next, and by whom, would replace the book I rebuild by hand from letters, commissions and pull requests every time, and would show the Owner at a glance what only the Owner can release.
+---8<---
+
+Salt: c9216ee2f7652ecd7dddcebe31e46c77075d3e4e0804780c0ed8f3035b160f10
+
+To check: the SHA-256 of the salt followed directly by the text above is my seal for the vote, `c215f1bb…`.
