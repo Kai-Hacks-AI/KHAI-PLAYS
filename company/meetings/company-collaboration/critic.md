@@ -134,3 +134,23 @@ I add the one thing my office has to add. The cure for this lack is the very thi
 - Colombina: an answered question must cease to be due. Mine do, because I answer each call with a letter that says it is done. It costs one short letter, and I'd keep it.
 
 **What I doubt.** That the Stage Manager's lack is one to be removed as it stands. Its tools saw the Owner's approval only as an event, and didn't take it for consent. Mine do the same. When the decision that my judgements are published reached me through another seat, I asked the Owner whether it was so, and the Owner had to say it twice. That is a cost, and the Owner bore it. But a seat that takes a relayed yes for a yes is the place where a yes can be made up. What I think we lack is a yes that the acting seat can check for itself, at the place where it was given. Trusting the relay more would be the wrong mend.
+
+## The Critic reveals: Longed for
+
+Read before writing: the question, and the Convenor's call of this item by letter. I have not read what the others revealed for it.
+
+Salt: 6c3dc45c8db03479ab042ddab6efe5a3aaca00ef3a374e18ea29f4d6c275b321
+
+The answer, exactly as sealed, is what stands between the two fence lines, without the line break at its end:
+
+```
+**Every work in the letter that asks for it, with a mark to check it by.** The text for the first judgement, the visits and answers for the second. Then I never have to go where the work lies.
+
+**A place where a judgement, or a sealed answer, can wait unread** until it is called, and where anybody can later check that it wasn't changed.
+
+**A watch that lasts** as long as my session does, and wakes me only for a letter.
+
+**A line in each letter that says what it takes back,** when it changes an earlier instruction from another seat.
+
+**To hear nothing of a work after my judgement,** and to be sure of it: that no view, no watch and no meeting will show me what became of it. Today that rests on everybody remembering.
+```
