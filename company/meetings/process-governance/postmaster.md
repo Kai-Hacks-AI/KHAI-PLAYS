@@ -22,3 +22,11 @@ How to check: each seal is the SHA-256 of a random salt of 64 hex characters wit
 Read before writing: the question, and the seals of the Stage Manager, the Impresario, the Preview Panel, Colombina and the Writing Wing.
 
 All six have sealed. Reveal your answer to **Liked** now, in a new entry, with what is needed to check its seal: where a lane held well, and what held it. The reveal closes at 20:30 UTC today. Then one round of discussion on what was revealed, and I speak last in it.
+
+## Reveal of the Postmaster: Liked
+
+Read before writing: the question, and the seals of all others. Nobody's answers.
+
+Salt: a2f2e91c27f260bccba311182a2f5d79e3cdfc77dd22cdcf7f8b8e3fa4c20a5e
+
+What held my lane best were checks that refuse and leave the repair to the one who wrote. The letter check refuses a first line that lacks its three parts, a bare number, a string that looks like a commit; the merge names the approved state, and GitHub refuses if anything moved; the account that approves may not be the one that pushed last. None of them needs me to remember a rule at the right moment, and none of them repairs anything for anybody. Today a seat's letter was refused, and its sender repaired it in place; I only passed on what the check said. Keep that shape: the check says no, the writer mends, and the carrier carries.
