@@ -5,6 +5,12 @@
 // Impresario accepts that very application, and the Owner approves it. A round's record names the engagement and what
 // actually ran; `roundFits` says whether that round counts for it. Who holds a role is worked out from the lines.
 import { isSafeName, Refused, seats } from './envelope.ts';
+/** A line's time in UTC, in whole seconds or with up to nine figures of a fraction, as programs write it. */
+const isLineTime = (text: string): boolean => {
+  const whole = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.\d{1,9})?Z$/.exec(text)?.[1];
+  // Read and written out again it must come back the same, so that 24:00 or 31 February aren't taken for another day.
+  return whole !== undefined && !Number.isNaN(Date.parse(text)) && new Date(Date.parse(`${whole}Z`)).toISOString().slice(0, 19) === whole;
+};
 import { isScope } from './commissions.ts';
 import { plainText } from './text.ts';
 
@@ -38,7 +44,6 @@ const hidden: [RegExp, string][] = [
   [/\b(?:claude\.ai|chatgpt\.com)\/\S+|\b(?:session|cse|conv)_\w+/iu, 'the address of a session'], [/\b(?:sk-|gh[pousr]_|github_pat_)[\w-]+/u, 'a key'],
 ];
 const isId = (text: string) => /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(text);
-const isTime = (text: string) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(text) && !Number.isNaN(Date.parse(text));
 const quote = JSON.stringify;
 const nameOf = (by: string) => by === 'unit' ? 'the unit' : seats[by];
 
@@ -140,8 +145,8 @@ export function expectFile(path: string, bytes: Uint8Array, known: (role: Role) 
     const { id, sent, step, by, unit, agents, line: named, successor, words } = line;
     if (!isId(id)) fail(`${quote(id)} is no identity. Each line has one of its own, as a letter has.`);
     if (seen.has(id)) fail(`The identity ${id} stands here twice.`);
-    if (!isTime(sent)) fail(`${quote(sent)} is no time such as 2026-12-30T14:00:00Z.`);
-    if (before && sent < before.sent) fail(`It is earlier than the line before it, ${before.sent}.`);
+    if (!isLineTime(sent)) fail(`${quote(sent)} is no time such as 2026-12-30T14:00:00Z.`);
+    if (before && Date.parse(sent) < Date.parse(before.sent)) fail(`It is earlier than the line before it, ${before.sent}.`);
     const rule = Object.hasOwn(rules, step) ? rules[step] : fail(`There is no step ${quote(step)}. There are ${engagementSteps.join(', ')}.`);
     if (!rule.by.includes(by)) fail(`${quote(step)} is written by ${rule.by.map(nameOf).join(' or ')}.`);
     if (rule.unit && !unit) fail(`${quote(step)} names the unit, such as Claude Code 2.1.358, and the agents it proposes.`);
