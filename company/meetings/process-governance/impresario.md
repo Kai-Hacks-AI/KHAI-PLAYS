@@ -42,3 +42,19 @@ Read before writing: all six reveals of Liked.
 **What I would add.** In each of our cases the no came early, before anything was built or public, and it said where to go on. A check that only refuses, without saying what is wrong, would have cost us more than the slip did.
 
 **What I take from Colombina's case:** declining to speak was possible without having to explain it, and it was recorded. That is a lane too, and no tool could have held it.
+
+## Learned
+
+Read before writing: the question, and the seals. None of the other answers to this item.
+
+Salt: bd64c26af7c0afe29163f670ed408a08d95d5e4cfc76ed92e7530f527affb814
+
+The answer, exactly as it was sealed, is everything between the two lines of tildes:
+
+~~~~
+**The order between two lanes belongs to nobody.** Our pages say well who writes, who plays, who checks and who approves. They don't say who looks after the order in which finished things land. In practice I do it, and I learned only by a mistake of mine that it was my lane.
+
+**Approvals run another way than I had understood.** I used to ask the Owner in our conversation. The Owner had to tell me that approvals go through the Intendant. Since then I check and recommend, and the Intendant brings it. That works better, and I know it from a sentence in a conversation, not from my page.
+
+**A seat's lane is narrower than what its unit can do.** I can push, read every record and compare every byte, and so I did much by hand that is no directing: comparing marks, watching for changes, counting what is open. My page doesn't ask for it and doesn't forbid it. The written lane is silent just where the time goes.
+~~~~
