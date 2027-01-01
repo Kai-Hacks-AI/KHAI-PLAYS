@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -522,21 +523,35 @@ function checkRoute(folder, { from, to, baseSha, sameRepository, number, default
 
 // The Communication Queue of the Company: company/post/<seat>/<year>-<month>/<day>-<sender>-<number>.md, one letter each.
 // A letter waits on the branch queue/communication, where its sender pushes it as a plain commit. One pull request takes the
-// queue as it is to the default branch, and nothing else goes with it. There are exactly two queues. Every other name that
-// begins with queue/ is refused on every route, and the ruleset queue-names refuses to create it.
+// queue as it is to the default branch, and nothing else goes with it. Two queues land so. The third, queue/engagement, says
+// which agent takes which role and never lands in content. Every other name that begins with queue/ is refused on every
+// route, and the ruleset queue-names refuses to create it.
 export const postQueue = 'queue/communication';
 export const itemQueue = 'queue/commission';
+export const engagementQueue = 'queue/engagement';
+const engagementRoute = `Engagements stay on ${engagementQueue}, pushed directly, one file for each role. They never land in content, and no content names them.`;
+const isEngagementPath = path => /^(?:company|playhouses\/[^/]+)\/engagements(?:\/|(?![\s\S]))/i.test(path);
 const queueName = /^queue(?:\/|(?![\s\S]))/i;
 const postDirectory = 'company/post';
 export const seats = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
-  postmaster: 'Postmaster',
+  postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager', 'fly-floor': 'Fly Floor',
 };
-const seatSlugs = Object.keys(seats).join('|');
-const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
+// A correspondent is a voice from outside the Company: a mailbox, letters, and a place in a meeting she is invited to.
+// She carries no work, so she commissions nothing, holds no engagement, and neither opens, closes nor decides a meeting.
+export const correspondents = { colombina: 'Colombina' };
+/** Everybody the post and the meetings know by name: the seats and the correspondents. */
+export const voices = { ...seats, ...correspondents };
+const seatSlugs = Object.keys(voices).join('|');
+/** Whom a letter may be for: every voice, and the Owner, who is asked by letter and answers through a seat that writes it down. */
+export const addressees = { ...voices, owner: 'Owner' };
+const addresseeSlugs = Object.keys(addressees).join('|');
+const letterName = `(${addresseeSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
 const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
 const letterLimit = 16 * 1024;
+// A meeting file grows round by round, one entry for each step, so it may be larger than a letter.
+const meetingLimit = 64 * 1024;
 const postRoute = `Letters travel alone, from ${postQueue} to the default branch, as new files under ${postDirectory}/<seat>/.`;
 
 function isPostPath(path) {
@@ -635,9 +650,9 @@ function wrongReference(text) {
 }
 
 /** Decodes a letter or a record. Returns its text, or says why it is no plain text. */
-function readPlain(bytes) {
+function readPlain(bytes, limit = letterLimit) {
   const problem = text => ({ problem: text });
-  if (bytes.length > letterLimit) return problem(`It is larger than ${letterLimit} bytes.`);
+  if (bytes.length > limit) return problem(`It is larger than ${limit} bytes.`);
   let text;
   try {
     text = pathDecoder.decode(bytes);
@@ -660,14 +675,16 @@ export function letterProblem(path, bytes, known) {
   if (!sender || (!asks && !news)) {
     return 'Its first line isn\'t "Position: <sender>, <what> | <result> | for <seat>: <next action>", or "for the record" at the end.';
   }
-  if (sender !== seats[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(seats[letter.sender])}.`;
-  if (asks && asks !== seats[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(seats[letter.seat])}.`;
+  if (sender !== voices[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(voices[letter.sender])}.`;
+  if (asks && asks !== addressees[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(addressees[letter.seat])}.`;
   if (stray) return `${JSON.stringify(stray)} is not read there. "Answers: <letter>" and "Replaces: <letter>" stand under the first line, each on a line of its own.`;
   for (const { kind, name } of refers) {
     const target = letterAt(`${postDirectory}/${name}.md`);
     if (!target || name === letter.name || !known(target.path)) return `${kind}: there is no letter ${JSON.stringify(name)}.`;
     if (kind === 'Replaces' && target.sender !== letter.sender) return `Only its sender can replace ${name}.`;
-    if (target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
+    // A question for the Owner is answered by whichever seat heard the Owner's answer and writes it down.
+    const forTheOwner = kind === 'Answers' && target.seat === 'owner';
+    if (!forTheOwner && target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
   }
   return wrongReference(text);
 }
@@ -776,6 +793,76 @@ function checkPost(route, paths) {
   return 'Post';
 }
 
+// A seat in a cloud session may push only to a branch of its own, and each session has another one. It sends by pull
+// request into the letter queue or the engagement queue, from any branch of this repository, and the pull request lands
+// by itself when this check passes (.github/workflows/sending.yml). The rules are those of a direct push. Nothing else gets
+// in, and one pull request speaks for one seat.
+const sendingRoute = `A seat that can push only to a branch of its own sends by pull request: new letters into ${postQueue}, or new lines at the end of files in ${engagementQueue}, from one seat, and nothing else.`;
+
+function checkSent(route, paths) {
+  const { to, sameRepository, baseFiles, mergeFiles } = route;
+  if (!sameRepository) reject(`Only a branch of this repository sends into ${to}.`, sendingRoute);
+  if (!paths.length) reject(`There is nothing new for ${to}.`, 'Close the pull request.');
+  const own = to === postQueue ? isPostPath : isEngagementPath;
+  const foreign = paths.find(path => !own(path));
+  if (foreign) reject(`${JSON.stringify(foreign)} is no ${to === postQueue ? 'letter' : 'engagement'}, and nothing else gets into ${to}.`, sendingRoute);
+  const bytes = path => {
+    const entry = mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '')) reject(`${JSON.stringify(path)} is not a plain file.`, sendingRoute);
+    return blob(oid(entry));
+  };
+  if (to === postQueue) {
+    const changed = paths.find(path => baseFiles.has(path));
+    if (changed) reject(`The letter ${JSON.stringify(changed)} is already in ${postQueue}, and a pull request only brings new ones.`, 'A letter that was sent stays as it is. Write a new one with "Replaces:".');
+    const senders = new Set();
+    const fresh = new Map();
+    for (const path of paths) {
+      const text = bytes(path);
+      const problem = letterProblem(path, text, other => mergeFiles.has(other));
+      if (problem) reject(`The letter ${JSON.stringify(path)} can't be sent. ${problem}`, 'Repair it on your branch and push again.');
+      senders.add(letterAt(path).sender);
+      fresh.set(letterAt(path).name, readLetter(text.toString()).refers);
+    }
+    if (senders.size > 1) reject(`One pull request sends for one seat, and these letters are from ${[...senders].join(' and ')}.`, 'Send each seat\'s letters in a pull request of their own.');
+    for (let before = Infinity; fresh.size && fresh.size < before;) {
+      before = fresh.size;
+      for (const [name, refers] of fresh) if (!refers.some(refer => fresh.has(refer.name))) fresh.delete(name);
+    }
+    if (fresh.size) reject(`These letters refer to each other in a circle: ${[...fresh.keys()].join(', ')}.`, 'An answer names the earlier letter.');
+    return 'Sending';
+  }
+  const rules = createRequire(import.meta.url)('./queue/engagements.ts');
+  const { Refused } = createRequire(import.meta.url)('./queue/envelope.ts');
+  const pages = filesAt(requiredDefaultTip(route));
+  const known = ({ scope, role }) => scope === 'company' ? Object.hasOwn(seats, role) || pages.has(`company/${role}.md`) : true;
+  const writers = new Set();
+  const ids = new Map();
+  try {
+    for (const [path] of mergeFiles) {
+      if (!isEngagementPath(path) || paths.includes(path)) continue;
+      for (const { id } of rules.readFile(path, blob(oid(mergeFiles.get(path))))) ids.set(id, path);
+    }
+    for (const path of paths) {
+      const now = bytes(path);
+      const lines = rules.expectFile(path, now, known);
+      const was = baseFiles.has(path) ? blob(oid(baseFiles.get(path))) : undefined;
+      if (was) rules.expectGrowth(path, was, now);
+      const before = new Set(was ? rules.readFile(path, was).map(({ id }) => id) : []);
+      for (const line of lines) {
+        const elsewhere = ids.get(line.id);
+        if (elsewhere && elsewhere !== path) throw new Refused(`Line ${line.number}: the identity ${line.id} stands already in ${elsewhere}.`, path);
+        ids.set(line.id, path);
+        if (!before.has(line.id)) writers.add(line.by);
+      }
+    }
+  } catch (error) {
+    if (error?.constructor?.name !== 'Refused') throw error;
+    reject(`${JSON.stringify(error.path)} can't be sent. ${error.message}`, `Put it right on your branch. \`node delivery/engagements.ts check <file>\` says the same before the push.`);
+  }
+  if (writers.size > 1) reject(`One pull request writes for one seat, and these lines are by ${[...writers].join(' and ')}.`, 'Send each seat\'s lines in a pull request of their own.');
+  return 'Sending';
+}
+
 function checkItems(route, paths) {
   const records = openQueue(route, paths, { queue: itemQueue, one: 'record', own: isItemPath, way: itemRoute,
     correction: 'A record that has arrived stays as it is. What happens next is the next record.' });
@@ -800,6 +887,116 @@ function checkItems(route, paths) {
     }
   }
   return 'Items';
+}
+
+// The meetings of the Company: company/meetings/<name>/, one folder each. A meeting is opened on its own branch
+// meeting/<name>, where each Position that takes part adds a file of its own. Whoever opened it closes it with the
+// conclusion, and one pull request takes the whole folder to the default branch. That arrival is the minutes.
+const meetingDirectory = 'company/meetings';
+const meetingBranch = /^meeting\/([a-z\d]+(?:-[a-z\d]+)*)(?![\s\S])/;
+const meetingRoute = `A meeting travels alone, from meeting/<name> to the default branch, as new files under ${meetingDirectory}/<name>/.`;
+
+function isMeetingPath(path) {
+  const lower = path.toLowerCase();
+  return lower === meetingDirectory || lower.startsWith(`${meetingDirectory}/`);
+}
+
+/** Reads the lines between the two `---` at the top: `name: word`, `name: "words"` or `name: [word, word]`. */
+export function readFields(text) {
+  const [head, ...rest] = text.split('\n---\n');
+  if (!head.startsWith('---\n') || !rest.length) return { problem: 'It doesn\'t begin with its fields between two lines "---".' };
+  const fields = {};
+  for (const line of head.slice(4).split('\n')) {
+    const [, name, value] = /^([a-z]+): (.+)$/.exec(line) ?? [];
+    if (!name) return { problem: `The line ${JSON.stringify(line)} isn't "name: value".` };
+    if (Object.hasOwn(fields, name)) return { problem: `The field ${JSON.stringify(name)} stands twice.` };
+    const list = /^\[([a-z\d-]+(?:, [a-z\d-]+)*)\]$/.exec(value)?.[1];
+    const quoted = /^"([^"\\]+)"$/.exec(value)?.[1];
+    if (!list && !quoted && !/^[a-z\d-]+$/.test(value)) return { problem: `The value of ${JSON.stringify(name)} is neither a word, nor "words" in quotes, nor [a, list].` };
+    fields[name] = list ? list.split(', ') : quoted ?? value;
+  }
+  return { fields, body: rest.join('\n---\n') };
+}
+
+const meetingFields = {
+  question: ['from', 'with', 'subject', 'decides', 'closes'],
+  contribution: ['from'],
+  conclusion: ['from'],
+  apart: ['from'],
+};
+
+/** Says what is wrong with the files of one meeting, `{ path, problem }`, or returns undefined. */
+export function meetingProblem(name, files) {
+  const at = file => `${meetingDirectory}/${name}/${file}`;
+  const read = new Map();
+  for (const [path, bytes] of files) {
+    const file = path.slice(at('').length);
+    const [, apart, seat] = /^(?:(apart)-)?([a-z]+(?:-[a-z]+)*)\.md$/.exec(file) ?? [];
+    const kind = file === 'question.md' ? 'question' : file === 'conclusion.md' ? 'conclusion' : apart ? 'apart' : seat && Object.hasOwn(voices, seat) ? 'contribution' : undefined;
+    if (!path.startsWith(at('')) || !kind) return { path, problem: `It isn't question.md, conclusion.md, <seat>.md or apart-<seat>.md in ${at('')}.` };
+    const { text, problem } = readPlain(bytes, meetingLimit);
+    if (problem) return { path, problem };
+    const { fields, body, problem: wrong } = readFields(text);
+    if (wrong) return { path, problem: wrong };
+    const expected = meetingFields[kind];
+    if (Object.keys(fields).join() !== expected.join()) return { path, problem: `Its fields are ${expected.join(', ')}, in this order.` };
+    if (!Object.hasOwn(voices, fields.from)) return { path, problem: `There is no seat ${JSON.stringify(fields.from)}.` };
+    if ((kind === 'question' || kind === 'conclusion') && !Object.hasOwn(seats, fields.from)) return { path, problem: 'Only a seat opens a meeting and closes it.' };
+    if ((kind === 'contribution' || kind === 'apart') && fields.from !== seat) return { path, problem: `It is the file of ${voices[seat]}, so it is from ${seat}.` };
+    if (!body.trim()) return { path, problem: 'It says nothing.' };
+    const reference = wrongReference([fields.subject, fields.closes, body].filter(Boolean).join('\n\n'));
+    if (reference) return { path, problem: reference };
+    read.set(kind === 'contribution' ? seat : kind === 'apart' ? `apart-${seat}` : kind, fields);
+  }
+  const question = read.get('question');
+  if (!question) return { path: at('question.md'), problem: 'A meeting begins with its question.' };
+  const { from: convenor, with: taking, decides } = question;
+  if (!Array.isArray(taking) || taking.some(seat => !Object.hasOwn(voices, seat))) return { path: at('question.md'), problem: '"with" names the seats that take part, as [a, list].' };
+  if (taking.includes(convenor)) return { path: at('question.md'), problem: 'Whoever opens the meeting takes part anyway, and isn\'t named in "with".' };
+  if (new Set(taking).size < taking.length) return { path: at('question.md'), problem: '"with" names each seat once.' };
+  if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !(taking.includes(decides) && Object.hasOwn(seats, decides))) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
+  for (const [key, fields] of read) {
+    const seat = key.replace(/^apart-/, '');
+    // Whoever convenes may also speak in a file of its own, under the same rules as every participant, and so may stand apart too.
+    if (key !== 'question' && key !== 'conclusion' && seat !== convenor && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${voices[seat]} doesn't take part in this meeting.` };
+    if (key.startsWith('apart-') && !read.has(seat)) return { path: at(`${key}.md`), problem: 'Only a seat that spoke can stand apart from the conclusion.' };
+    if (key === 'conclusion' && fields.from !== convenor) return { path: at('conclusion.md'), problem: `Whoever opens a meeting closes it: the conclusion is from ${convenor}.` };
+  }
+  if (!read.has('conclusion')) return { path: at('conclusion.md'), problem: `The meeting is still open. ${seats[convenor]}, who opened it, closes it with the conclusion.` };
+  return undefined;
+}
+
+function checkMeeting(route, paths, name) {
+  const files = openQueue(route, paths, { queue: route.from, one: 'meeting file', own: path => path.startsWith(`${meetingDirectory}/${name}/`), way: meetingRoute,
+    correction: 'A meeting that has arrived stays as it is. Open a new one.' });
+  const old = [...route.baseFiles.keys()].find(path => path.startsWith(`${meetingDirectory}/${name}/`));
+  if (old) reject(`The meeting ${JSON.stringify(name)} has arrived already.`, 'A meeting name is used once. Open a new meeting under another name.');
+  const found = meetingProblem(name, files);
+  if (found) reject(`The meeting file ${JSON.stringify(found.path)} can't be delivered. ${found.problem}`, `Its writer repairs it with a plain commit on ${route.from}.`);
+  return 'Meeting';
+}
+
+// The register of the Company: company/register/<address>/<number>.md, one line for each event. It says who acts for which
+// address and what the Owner has granted there. Lines travel alone, and here the approval is the decision itself. What a
+// line has to be stands in queue/register.ts, which the workflow hands over with the rules of the queues.
+const registerDirectory = 'company/register';
+const registerBranch = /^register\/[a-z\d]+(?:-[a-z\d]+)*(?![\s\S])/;
+const registerRoute = `Lines of the register travel alone, from register/<name> to the default branch, as new files under ${registerDirectory}/<address>/.`;
+
+function isRegisterPath(path) {
+  return `${path.toLowerCase()}/`.startsWith(`${registerDirectory}/`);
+}
+
+function checkRegister(route, paths) {
+  const lines = openQueue(route, paths, { queue: route.from, one: 'line of the register', own: isRegisterPath, way: registerRoute,
+    correction: 'A line that has arrived stays as it is. What happens next is the next line.' });
+  try {
+    createRequire(import.meta.url)('./queue/roll.ts').judgeRegister(route.baseSha, [...lines].map(([path, bytes]) => ({ path, bytes })));
+  } catch (error) {
+    if (error?.constructor?.name !== 'Refused') throw error;
+    reject(`The line ${JSON.stringify(error.path)} can't be delivered. ${error.message}`, `Put it right with a plain commit on ${route.from}. \`node delivery/company.ts check <file>\` says the same before the push.`);
+  }
+  return 'Register';
 }
 
 const commissionDirectory = 'delivery/commissions';
@@ -1003,6 +1200,33 @@ function requiredDefaultTip({ defaultBranch, remote = 'origin' }) {
   const tip = trackingCommit(`refs/remotes/${remote}/${defaultBranch}`);
   if (!tip) reject('The default branch tip is unavailable.', 'Rerun the check with the current default branch.');
   return tip;
+}
+
+// True for what GitHub's "Update branch" makes: the second parent is a commit of the base, and the result is exactly what Git
+// makes of the two by itself. A conflict that somebody resolved is work, and work belongs in a commit that can be read.
+function onlyTakesInBase(sha, base) {
+  const [first, second, ...more] = git('show', '-s', '--format=%P', sha).trim().split(' ');
+  if (!second || more.length || !isAncestor(second, base)) return false;
+  try {
+    return git('merge-tree', '--write-tree', first, second).trim() === git('rev-parse', `${sha}^{tree}`).trim();
+  } catch (error) {
+    if (error.status === 1) return false;
+    throw error;
+  }
+}
+
+// A Workshop can have been started from another open Rehearsal of the same unit. Its paths are right, and once it has taken in
+// its own base it is up to date as well, but it would bring the other Rehearsal's unlanded work along.
+function refuseOtherRehearsal({ to, baseSha, headSha, remote = 'origin' }) {
+  const prefix = `refs/remotes/${remote}/`;
+  const others = git('for-each-ref', '--format=%(refname)', `${prefix}rehearsal/`).split('\n').filter(ref => ref && ref !== `${prefix}${to}`);
+  const count = (...without) => Number(git('rev-list', '--count', headSha, '--not', baseSha, ...without));
+  const all = count();
+  const other = others.find(ref => count(ref) !== all);
+  if (other) {
+    reject(`The Workshop brings work of another Rehearsal, ${other.slice(prefix.length)}.`,
+      `Start it from ${to} and take over only its own commits.`);
+  }
 }
 
 // True when the head brings a default-branch commit that the Rehearsal (base) lacks.
@@ -1554,6 +1778,176 @@ function requireCompany(unit, files) {
   }
 }
 
+// A Skill keeps one Rehearsal for all that it learns. Its Opening takes what is accepted there to the default branch and
+// leaves the registration as it is, so that the next step needs no new one. Every other unit closes before it opens.
+const standing = ({ unit }) => /^playmaking\/[^/]+\/skills\/[^/]+(?![\s\S])/.test(unit ?? '');
+
+// A new or changed Company or Playhouse text lands in its Rehearsal only when the commission queue holds a valid
+// delivered or closed commission history whose latest delivery is a Preview Panel record naming that file and its
+// exact SHA-256 on a standalone line. Letters, comments, and records of other seats never count.
+const previewClearLine = /^Preview: clear (\S+) ([0-9a-f]{64})[ \t]*$/;
+const previewDeliveredHeader = new RegExp(`^Position: ${seats['preview-panel']}, delivered \\| `);
+
+function previewedTexts(route) {
+  const cleared = new Set();
+  const seen = new Set();
+  const items = new Map();
+  const invalidItems = new Set();
+  const queueTip = trackingCommit(`refs/remotes/${route.remote ?? 'origin'}/${itemQueue}`);
+  const sources = [route.defaultFiles, queueTip ? filesAt(queueTip) : null].filter(Boolean);
+  for (const files of sources) {
+    for (const [path, entry] of files) {
+      if (seen.has(path)) continue;
+      const record = recordAt(path);
+      if (!record) continue;
+      seen.add(path);
+      if (!/^100644 blob /.test(entry ?? '')) {
+        invalidItems.add(record.item);
+        continue;
+      }
+      items.set(record.item, [...items.get(record.item) ?? [], { number: record.number, bytes: blob(oid(entry)) }]);
+    }
+  }
+  const parents = new Map();
+  const valid = new Map();
+  for (const [item, list] of items) {
+    if (invalidItems.has(item)) continue;
+    const standing = itemStanding(item, list, other => items.has(other) && !invalidItems.has(other));
+    if (standing.problem) continue;
+    parents.set(item, standing.partOf);
+    if (standing.state === 'delivered' || standing.state === 'closed') valid.set(item, { standing, list });
+  }
+  const cyclic = item => {
+    const trail = new Set();
+    for (let one = item; one; one = parents.get(one)) {
+      if (trail.has(one) || !parents.has(one)) return true;
+      trail.add(one);
+    }
+    return false;
+  };
+  for (const [item, { standing, list }] of valid) {
+    if (cyclic(item)) continue;
+    const sorted = list.toSorted((a, b) => a.number - b.number);
+    const lastDelivery = standing.state === 'closed' ? sorted.at(-2) : sorted.at(-1);
+    if (!lastDelivery) continue;
+    const text = lastDelivery.bytes.toString('utf8').replaceAll('\r\n', '\n');
+    const first = text.split('\n', 1)[0];
+    if (readLetter(text).sender !== seats['preview-panel'] || !previewDeliveredHeader.test(first)) continue;
+    for (const line of text.split('\n')) {
+      const match = previewClearLine.exec(line);
+      if (match) cleared.add(`${match[1]}\0${match[2]}`);
+    }
+  }
+  return cleared;
+}
+
+function needsPreview(path, unit, mergeFiles) {
+  return (unit === standingCompany || unit?.startsWith('playhouses/')) &&
+    path.endsWith('.md') &&
+    isRegularFile(mergeFiles.get(path)) &&
+    !doorOf(path) &&
+    !/(?:^|\/)(?:README|AGENTS)\.md$/i.test(path) &&
+    !(unit.startsWith('playhouses/') && (path === `${unit}/repertoire.md` || path === `${unit}/sourcebook.md`)) &&
+    !path.startsWith(`${unit}/commissions/`) &&
+    !path.startsWith(`${unit}/evaluation/`) &&
+    !path.startsWith(`${unit}/raw/`) &&
+    !isPostPath(path) && !isMeetingPath(path) && !isRegisterPath(path) && !isEngagementPath(path);
+}
+
+function checkPreviewed(paths, route, unit) {
+  const targets = paths.filter(path => needsPreview(path, unit, route.mergeFiles));
+  if (!targets.length) return;
+  const cleared = previewedTexts(route);
+  for (const path of targets) {
+    const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
+    if (!cleared.has(`${path}\0${actual}`)) {
+      reject(
+        `Missing valid delivered Preview Panel clearance for ${path} (SHA-256 ${actual}). Preview Panel must hold the latest delivery in a valid delivered or closed commission history before this text lands in its Rehearsal.`,
+        `Have the Preview Panel push a valid delivered commission-queue record containing "Preview: clear ${path} ${actual}", then re-run the Delivery route check without pushing a new commit (GitHub Actions "Re-run failed jobs" or "gh run rerun --failed" / "gh run rerun <run-id>").`,
+      );
+    }
+  }
+}
+
+// An Opening of new or changed Company or Playhouse texts requires, for each target text: a counting runner
+// Generalprobe session record binding its exact SHA-256, and a plain final-review record naming both Critic
+// judgements (text and stage) at two distinct comment IDs on this Opening. Judgement prose is never read, and
+// previewedTexts() is not called during Opening so older texts accepted before previews are not retroactively blocked.
+const generalprobeRecordName = /^[^/]+\/authorizations\/auth-[^/]+-record(?:-reserve)?\.md$/;
+const generalprobeDone = /^(?:This is the reserve\. [^\n]* )?(?:It answered\.|It was played to the end\.)$/m;
+const generalprobeInvalid = /\*\*This (?:reading|play) doesn't count\.\*\*/;
+const generalprobeTableRow = /^\|\s*`([^`\s]+)`\s*\|\s*`([0-9a-f]{64})`\s*\|[ \t]*$/gm;
+const generalprobeOpeningText = /our opening text `([^`\s]+)`, SHA-256 `([0-9a-f]{64})`/g;
+const finalReviewRecordName = /^[^/]+\/final-review-record(?:-[^/]+)?\.md$/;
+const finalReviewLine = /^Final review: (text|stage) (\S+) ([0-9a-f]{64}) pull ([1-9]\d*) comment ([1-9]\d*)[ \t]*$/;
+
+function generalprobedTexts(work, route, unit) {
+  const played = new Set();
+  const prefix = `${unit}/commissions/`;
+  for (const path of work) {
+    const entry = route.mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '') || !path.startsWith(prefix)) continue;
+    if (!generalprobeRecordName.test(path.slice(prefix.length))) continue;
+    const text = blob(oid(entry)).toString('utf8').replaceAll('\r\n', '\n');
+    if (!generalprobeDone.test(text) || generalprobeInvalid.test(text)) continue;
+    for (const match of text.matchAll(generalprobeTableRow)) played.add(`${match[1]}\0${match[2]}`);
+    for (const match of text.matchAll(generalprobeOpeningText)) played.add(`${match[1]}\0${match[2]}`);
+  }
+  return played;
+}
+
+function finalReviewedTexts(work, route, unit) {
+  const groups = new Map();
+  const prefix = `${unit}/commissions/`;
+  for (const path of work) {
+    const entry = route.mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '') || !path.startsWith(prefix)) continue;
+    if (!finalReviewRecordName.test(path.slice(prefix.length))) continue;
+    const text = blob(oid(entry)).toString('utf8').replaceAll('\r\n', '\n');
+    for (const line of text.split('\n')) {
+      const match = finalReviewLine.exec(line);
+      if (!match) continue;
+      const [, kind, file, hash, pull, commentId] = match;
+      if (Number.isInteger(route.number) && Number(pull) !== route.number) continue;
+      const key = `${file}\0${hash}\0${pull}`;
+      let group = groups.get(key);
+      if (!group) groups.set(key, group = { file, hash, text: new Set(), stage: new Set() });
+      group[kind].add(commentId);
+    }
+  }
+  const cleared = new Set();
+  for (const { file, hash, text, stage } of groups.values()) {
+    if (text.size > 0 && stage.size > 0 && (text.size > 1 || stage.size > 1 || [...text][0] !== [...stage][0])) {
+      cleared.add(`${file}\0${hash}`);
+    }
+  }
+  return cleared;
+}
+
+function checkOpened(work, route, unit) {
+  const targets = work.filter(path => needsPreview(path, unit, route.mergeFiles));
+  if (!targets.length) return;
+  const played = generalprobedTexts(work, route, unit);
+  const reviewed = finalReviewedTexts(work, route, unit);
+  for (const path of targets) {
+    const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
+    const key = `${path}\0${actual}`;
+    if (!played.has(key)) {
+      reject(
+        `Missing counting Generalprobe session record for ${path} (SHA-256 ${actual}).`,
+        `Have the Stage Manager land the counting runner record(s) binding ${path} at SHA-256 ${actual} under ${unit}/commissions/<round>/authorizations/ (auth-*-record*.md).`,
+      );
+    }
+    if (!reviewed.has(key)) {
+      const pr = route.number ?? '<number>';
+      reject(
+        `Missing valid Critic final-review record for ${path} (SHA-256 ${actual}) naming both judgements (text and stage) at two distinct comments on Opening #${pr}.`,
+        `Add a plain final-review record under ${unit}/commissions/<round>/final-review-record*.md containing standalone lines "Final review: text ${path} ${actual} pull ${pr} comment <id>" and "Final review: stage ${path} ${actual} pull ${pr} comment <id>" with two distinct comment IDs on this Opening.`,
+      );
+    }
+  }
+}
+
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
   const opening = to === defaultBranch && from.startsWith('rehearsal/');
@@ -1588,12 +1982,14 @@ function checkNewRoute(route, paths) {
     }
     const work = paths.filter(path => path !== record.path);
     checkWork(work, mergeFiles, merge);
-    if (!work.length || !addsMark(record, mergeFiles.get(record.path), 'spent') ||
-        filesAt(headSha).get(record.path) !== mergeFiles.get(record.path)) {
+    const goesOn = standing(record) && mergeFiles.get(record.path) === defaultFiles.get(record.path);
+    if (!work.length || !(goesOn || addsMark(record, mergeFiles.get(record.path), 'spent') &&
+        filesAt(headSha).get(record.path) === mergeFiles.get(record.path))) {
       reject('Opening requires unit work and its own Closing Casting mark.', 'Complete the Closing Casting before Opening.');
     }
     if (!manifest) checkPreservation(work, route, unit, true);
     requireCompany(unit, mergeFiles);
+    if (!manifest) checkOpened(work, route, unit);
     return 'Opening';
   }
 
@@ -1620,13 +2016,15 @@ function checkNewRoute(route, paths) {
   if (bringsDefaultHistory(headSha, defaultTip, baseSha)) {
     reject('Hidden merge of the default branch;', 'use a Sync, or start the Workshop from the Rehearsal.');
   }
-  // Ruling X13 (#278, step C): Castings carry linear history. A merge in a Casting, Closing Casting or Hotfix
-  // could hide another unlanded line, and parent topology cannot tell that apart from taking in the Rehearsal.
-  // The Sync is the only route that merges.
-  if (git('rev-list', '--merges', `${baseSha}..${headSha}`).trim()) {
-    reject('A Casting, Closing Casting or Hotfix must not contain merge commits.',
-      'Rebase the Workshop onto the Rehearsal tip (on GitHub, Update with rebase). Only a Sync merges.');
+  // Ruling X13 (#278, step C), as the Owner changed it (company/141): a Casting, Closing Casting or Hotfix may be brought
+  // current by merging its own base, which keeps the names of its commits. Any other merge could hide another line.
+  const strange = git('rev-list', '--merges', `${baseSha}..${headSha}`).split('\n').filter(Boolean)
+    .find(sha => !onlyTakesInBase(sha, baseSha));
+  if (strange) {
+    reject(`A Casting, Closing Casting or Hotfix must not contain merge commits, except one that takes in its own Rehearsal and changes nothing else. ${strange.slice(0, 7)} is another one.`,
+      'Merge only the Rehearsal into the Workshop (on GitHub, Update branch). If the two conflict, rebase the Workshop onto the Rehearsal tip.');
   }
+  refuseOtherRehearsal(route);
 
   if (closed) reject('The Rehearsal is closed.', 'Only a pure Sync or Opening can proceed.');
 
@@ -1661,6 +2059,7 @@ function checkNewRoute(route, paths) {
     reject('Hotfix Casting requires an existing unit.', 'Use a Workshop branch for a new unit.');
   }
   checkPreservation(paths, route, unit, !hotfix);
+  checkPreviewed(paths, route, unit);
   return hotfix ? 'Hotfix Casting' : 'Casting';
 }
 
@@ -1688,7 +2087,103 @@ function check(event, merge) {
   const retirementPaths = updateList ? checkSharedCopies(route, true) : undefined;
   const name = judgeRoute(route, paths, retirementPaths);
   if (!updateList) checkSharedCopies(route, false);
+  for (const note of checkStated(route, paths, event.repository?.full_name ?? process.env.GITHUB_REPOSITORY)) console.log(note);
   return name;
+}
+
+// What a delivered file states about other files, in its front matter or as YAML: the hash of a file, and the commit a
+// pin names. A pin of this repository must name a commit that lands with it. A hash stated beside a path must match that
+// file in the version the file pins, as the runner reads it, and where it pins nothing, as it lands. Nothing on the web or on somebody's machine can be looked at here, and the check says so instead of guessing.
+const statedLine = /^( *)(- )?([A-Za-z0-9_-]+):[ \t]*(.*?)[ \t]*$/;
+const statedHash = /^[a-f0-9]{64}$/i;
+const unquote = value => {
+  if (value.startsWith('"')) { try { return JSON.parse(value); } catch { return value; } }
+  if (value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1).replaceAll("''", "'");
+  return value.replace(/[ \t]+#.*$/, '');
+};
+
+/** The mappings of a YAML text, each with its own keys and plain values, so that a key is read beside its neighbours. */
+export function statedMappings(text) {
+  const stack = [];
+  const all = [];
+  for (const line of text.replaceAll('\r\n', '\n').split('\n')) {
+    const found = statedLine.exec(line);
+    if (!found || line.trimStart().startsWith('#')) continue;
+    const [, spaces, dash, key, value] = found;
+    const indent = spaces.length + (dash ? 2 : 0);
+    while (stack.length && stack.at(-1).indent > indent) stack.pop();
+    if (dash && stack.at(-1)?.indent === indent) stack.pop();
+    if (dash || !stack.length || stack.at(-1).indent < indent) {
+      const mapping = { indent, keys: {} };
+      stack.push(mapping);
+      all.push(mapping);
+    }
+    stack.at(-1).keys[key] = unquote(value);
+  }
+  return all;
+}
+
+function frontMatter(path, text) {
+  if (/\.ya?ml$/i.test(path)) return text;
+  const lines = text.replaceAll('\r\n', '\n');
+  if (!lines.startsWith('---\n')) return undefined;
+  const end = lines.indexOf('\n---\n', 3);
+  return end < 0 ? undefined : lines.slice(4, end);
+}
+
+const hasCommit = sha => {
+  try { git('cat-file', '-e', `${sha}^{commit}`); return true; } catch { return false; }
+};
+
+/** Refuses a pin outside what lands and a hash that doesn't match its file. Returns what couldn't be looked at. */
+export function checkStated(route, paths, repository) {
+  const notes = [];
+  for (const path of paths) {
+    if (isPostPath(path) || isItemPath(path) || isMeetingPath(path) || isRegisterPath(path)) continue;
+    const entry = route.mergeFiles.get(path);
+    if (!/\.(?:md|ya?ml)$/i.test(path) || !isRegularFile(entry)) continue;
+    const yaml = frontMatter(path, blob(oid(entry)).toString('utf8'));
+    if (yaml === undefined) continue;
+    const mappings = statedMappings(yaml);
+    const ours = keys => commit.test(keys.commit ?? '') && repository && keys.repo?.toLowerCase() === repository.toLowerCase();
+    const pinned = mappings.find(({ keys }) => ours(keys) && !keys.path)?.keys.commit;
+    for (const { keys } of mappings) {
+      if (commit.test(keys.commit ?? '') && keys.repo) {
+        if (!repository) notes.push(`Delivery check couldn't look: ${path} pins ${keys.commit} of ${keys.repo}, and the repository isn't known here.`);
+        else if (keys.repo.toLowerCase() !== repository.toLowerCase()) notes.push(`Delivery check couldn't look: ${path} pins ${keys.commit} of another repository, ${keys.repo}.`);
+        else if (!hasCommit(keys.commit) || !isAncestor(keys.commit, route.merge)) {
+          reject(`${path} pins ${keys.commit}, which isn't in what this pull request lands.`,
+            'Pin a commit the head contains. After a cherry-pick or a rebase, that is the copy on this branch, not the original.');
+        }
+      }
+      for (const [key, value] of Object.entries(keys)) {
+        if (!(key === 'sha256' || /[_-]sha256$/.test(key)) || !statedHash.test(value)) continue;
+        if (key !== 'sha256' || !keys.path) {
+          const source = keys.scan ?? keys.url ?? keys.script ?? keys.source;
+          notes.push(`Delivery check couldn't look: ${path} states ${key} ${value.slice(0, 12)}… for ${source ? JSON.stringify(source) : 'something'} that is no file of this repository.`);
+          continue;
+        }
+        const at = commit.test(keys.commit ?? '') ? keys.commit : pinned;
+        if (at && !hasCommit(at)) {
+          notes.push(`Delivery check couldn't look: ${path} states the hash of ${keys.path} at ${at}, a commit this repository doesn't have.`);
+          continue;
+        }
+        const file = at ? gitPaths('ls-tree', '-z', at, '--', keys.path)[0] : route.mergeFiles.get(keys.path);
+        const fileEntry = at ? file?.slice(0, file.indexOf('\t')) : file;
+        if (!isRegularFile(fileEntry)) {
+          // A file that was never in the repository at that version stays on somebody's machine or another branch.
+          notes.push(`Delivery check couldn't look: ${path} states the hash of ${keys.path}, which is no file of this repository ${at ? `at ${at}` : 'in what this pull request lands'}.`);
+          continue;
+        }
+        const actual = createHash('sha256').update(blob(oid(fileEntry))).digest('hex');
+        if (actual !== value.toLowerCase()) {
+          reject(`${path} states ${value} for ${keys.path}, and the file ${at ? `at ${at}` : 'that lands'} has ${actual}.`,
+            'State the hash of the file as it is, or bring the file back to what was hashed.');
+        }
+      }
+    }
+  }
+  return notes;
 }
 
 // Behind the door of a unit there must be something to see.
@@ -1725,15 +2220,30 @@ function judgeRoute(route, paths, retirementPaths) {
   refuseOldCollector(to);
   if (from.startsWith('workshop/')) requireBranch(from, 'workshop');
   if (from.startsWith('rehearsal/')) requireBranch(from, 'rehearsal');
-  if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a letter to ${postQueue} and a record to ${itemQueue}. There are no other queues.`);
+  if (to === postQueue || to === engagementQueue) return checkSent(route, paths);
+  if (queueName.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, `Push a record to ${itemQueue} directly. Only letters and lines of ${engagementQueue} may also come by pull request.`);
   if (from === postQueue) return checkPost(route, paths);
   if (from === itemQueue) return checkItems(route, paths);
-  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}, and no other queues.`);
-  const queued = paths.filter(path => isPostPath(path) || isItemPath(path));
-  // A Sync carries the letters and records that have arrived. No other route brings, changes or removes one.
+  if (from === engagementQueue) reject(`${engagementQueue} never lands.`, engagementRoute);
+  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly three, ${postQueue}, ${itemQueue} and ${engagementQueue}, and no other queues.`);
+  if (/^meeting(?:\/|(?![\s\S]))/i.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, 'Push your file of the meeting to its branch with a plain commit.');
+  if (/^meeting(?:\/|(?![\s\S]))/i.test(from)) {
+    const name = meetingBranch.exec(from)?.[1];
+    if (!name) reject(`${JSON.stringify(from)} is no meeting.`, 'A meeting branch is meeting/<name>, with small letters, digits and single hyphens.');
+    return checkMeeting(route, paths, name);
+  }
+  if (/^register(?:\/|(?![\s\S]))/i.test(to)) reject(`Nothing goes into ${JSON.stringify(to)} by pull request.`, registerRoute);
+  if (/^register(?:\/|(?![\s\S]))/i.test(from)) {
+    if (!registerBranch.test(from)) reject(`${JSON.stringify(from)} is no branch for the register.`, 'It is register/<name>, with small letters, digits and single hyphens.');
+    return checkRegister(route, paths);
+  }
+  const engagement = paths.find(isEngagementPath);
+  if (engagement) reject(`${JSON.stringify(engagement)} is an engagement.`, engagementRoute);
+  const queued = paths.filter(path => isPostPath(path) || isItemPath(path) || isMeetingPath(path) || isRegisterPath(path));
+  // A Sync carries the letters, records, meetings and lines that have arrived. No other route brings, changes or removes one.
   const arrived = queued.length ? filesAt(requiredDefaultTip(route)) : undefined;
   const stray = queued.find(path => to === defaultBranch || route.mergeFiles.get(path) !== arrived.get(path));
-  if (stray) reject(`${JSON.stringify(stray)} is a ${isPostPath(stray) ? 'letter' : 'record of a commission'}.`, isPostPath(stray) ? postRoute : itemRoute);
+  if (stray) reject(`${JSON.stringify(stray)} is ${isPostPath(stray) ? 'a letter' : isItemPath(stray) ? 'a record of a commission' : isMeetingPath(stray) ? 'part of a meeting' : 'a line of the register'}.`, isPostPath(stray) ? postRoute : isItemPath(stray) ? itemRoute : isMeetingPath(stray) ? meetingRoute : registerRoute);
   if (from.startsWith('commission/')) {
     if (to !== defaultBranch) reject('Registration requires the default branch.', `Target ${defaultBranch}.`);
     route.defaultTip = requiredDefaultTip(route);
@@ -1805,8 +2315,16 @@ function advise(remote, ref, head) {
     console.log(`Delivery guidance: ${from}. ${from === postQueue ? postRoute : itemRoute}`);
     return;
   }
-  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly two, ${postQueue} and ${itemQueue}.`);
-  if (/^(rehearsal|commission|rigging)\//.test(from)) {
+  if (from === engagementQueue) {
+    console.log(`Delivery guidance: ${from}. ${engagementRoute}`);
+    return;
+  }
+  if (queueName.test(from)) reject(`${JSON.stringify(from)} is no queue.`, `There are exactly three, ${postQueue}, ${itemQueue} and ${engagementQueue}.`);
+  if (meetingBranch.test(from)) {
+    console.log(`Delivery guidance: ${from}. ${meetingRoute}`);
+    return;
+  }
+  if (/^(rehearsal|commission|rigging|register)\//.test(from)) {
     console.log(`Delivery guidance: ${from} → ${defaultBranch} (${judgeAdvice(defaultBranch)}).`);
     return;
   }

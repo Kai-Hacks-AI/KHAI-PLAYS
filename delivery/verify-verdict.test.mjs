@@ -72,8 +72,48 @@ test('refuses when the default tip advances during verification', () => {
   }), /default tip changed during verification/);
 });
 
+test('verifies the latest matching native check when an earlier run stands on the same head', () => {
+  const result = verifyVerdict('42', replay(r => {
+    r[checks][0].check_runs[0].conclusion = 'failure';
+    r[checks].push({
+      check_runs: [{
+        ...r[checks][0].check_runs[0],
+        id: 25,
+        conclusion: 'success',
+        details_url: 'https://github.com/owner/repo/actions/runs/51/job/81',
+      }],
+    });
+    const run51 = `${root}/actions/runs/51`;
+    r[run51] = { ...r[run], id: 51 };
+    r[`${run51}/attempts/1/jobs?per_page=100`] = [{
+      jobs: [{
+        ...r[jobs][0].jobs[0],
+        id: 81,
+        run_id: 51,
+        check_run_url: `https://api.github.com/${root}/check-runs/25`,
+      }],
+    }];
+    r[`${root}/actions/jobs/81/logs`] = r[log];
+  }));
+  assert.match(result, /^Verified Delivery route for owner\/repo#42, .*run 51, check 25\.$/);
+});
+
+test('refuses when the latest matching native check failed even if an earlier one passed', () => {
+  assert.throws(() => verifyVerdict('42', replay(r => {
+    r[checks].push({
+      check_runs: [{
+        ...r[checks][0].check_runs[0],
+        id: 25,
+        conclusion: 'failure',
+        details_url: 'https://github.com/owner/repo/actions/runs/51/job/81',
+      }],
+    });
+  })), /latest Delivery route check \(25\) is not a successful/);
+});
+
 for (const [description, edit, reason] of [
-  ['same-name check on a second page', r => r[checks].push({ check_runs: [{ name: 'Delivery route' }] }), /found 2/],
+  ['no matching check on the PR head', r => { r[checks][0].check_runs = []; }, /found 0/],
+  ['non-native same-name check on a second page', r => r[checks].push({ check_runs: [{ name: 'Delivery route' }] }), /not a native GitHub Actions check/],
   ['same-name status on a second page', r => r[statuses].push([{ context: 'delivery ROUTE' }]), /commit status exists/],
   ['a check that is still in progress', r => { r[checks][0].check_runs[0].status = 'in_progress'; }, /not a successful/],
   ['forged link to a real job', r => { r[checks][0].check_runs[0].id = 24; }, /not the successful native job/],

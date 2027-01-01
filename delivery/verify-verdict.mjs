@@ -55,13 +55,16 @@ export function verifyVerdict(number, api = ghApi) {
     const statuses = api(`${root}/commits/${head}/statuses?per_page=100`, 'pages').flat()
       .filter(status => named(status.context));
     requireEvidence(statuses.length === 0, 'A Delivery route commit status exists on the PR head.');
-    requireEvidence(checks.length === 1,
-      `Expected exactly one Delivery route check on the PR head, found ${checks.length}.`);
-    const [check] = checks;
-    requireEvidence(check.name === name && check.app?.id === 15368 && check.head_sha === head &&
-      check.status === 'completed' && check.conclusion === 'success',
-    'The Delivery route check is not a successful GitHub Actions check on the PR head.');
-    return check;
+    requireEvidence(checks.length > 0, 'Expected at least one Delivery route check on the PR head, found 0.');
+    requireEvidence(checks.every(check => check.name === name && check.app?.id === 15368 &&
+      check.head_sha === head && Number.isSafeInteger(check.id) && check.id > 0),
+    'A Delivery route check on the PR head is not a native GitHub Actions check.');
+    requireEvidence(new Set(checks.map(check => check.id)).size === checks.length,
+      'Duplicate Delivery route check identities exist on the PR head.');
+    const latest = checks.reduce((best, candidate) => (candidate.id > best.id ? candidate : best));
+    requireEvidence(latest.status === 'completed' && latest.conclusion === 'success',
+      `The latest Delivery route check (${latest.id}) is not a successful GitHub Actions check on the PR head.`);
+    return latest;
   }
 
   const check = matchingChecks();
@@ -142,7 +145,7 @@ export function verifyVerdict(number, api = ghApi) {
     'The PR head, base or merge changed during verification.');
   requireEvidence(matchingChecks().id === check.id, 'The head check changed during verification.');
   requireEvidence(currentDefaultTip() === defaultTip, 'The default tip changed during verification.');
-  return `Verified ${name} for ${repo}#${number}, head ${head}, base ${base}, merge ${merge}, check ${check.id}.`;
+  return `Verified ${name} for ${repo}#${number}, head ${head}, base ${base}, merge ${merge}, run ${runId}, check ${check.id}.`;
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
