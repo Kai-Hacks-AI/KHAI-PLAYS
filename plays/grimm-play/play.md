@@ -24,7 +24,7 @@ uses:
 
 ## Estate
 
-Was hier gespielt wird, stammt aus [einem Märchen](plays/grimm-play/sourcebook.md#origin) und gehört in dieser Gestalt denen, die es am Abend spielen. Das Märchen selbst ist frei, und was dazugekommen ist, haben wir dazugetan.
+Was hier gespielt wird, stammt aus [einem Märchen](sourcebook.md#origin) und gehört in dieser Gestalt denen, die es am Abend spielen. Das Märchen selbst ist frei, und was dazugekommen ist, haben wir dazugetan.
 
 ## Name
 
@@ -32,13 +32,13 @@ Die Erbsenprobe
 
 ## Arc
 
-Zuerst klopft es. Wer [vor der Tür steht](plays/grimm-play/plot/vor-der-tuer.md), will herein und will mehr als ein Dach. Dann wird es [Nacht](plays/grimm-play/plot/die-nacht.md), und oben im Turm liegt jemand auf etwas, wovon er vielleicht nichts weiß. Zuletzt wird es [hell](plays/grimm-play/plot/der-morgen.md), und jede Antwort kostet etwas. Die Nacht läuft weiter, während unten noch gestritten wird, und der Streit läuft weiter, während oben schon die Treppe knarrt.
+Zuerst klopft es. Wer [vor der Tür steht](plot/vor-der-tuer.md), will herein und will mehr als ein Dach. Dann wird es [Nacht](plot/die-nacht.md), und oben im Turm liegt jemand auf etwas, wovon er vielleicht nichts weiß. Zuletzt wird es [hell](plot/der-morgen.md), und jede Antwort kostet etwas. Die Nacht läuft weiter, während unten noch gestritten wird, und der Streit läuft weiter, während oben schon die Treppe knarrt.
 
 ## Company
 
-Vier sind wach. Der [Prinz](plays/grimm-play/persona/prinz.md) will eine Frau. Der [König](plays/grimm-play/persona/koenig.md) will eine Prinzessin und nichts Geringeres. Die [Königin](plays/grimm-play/persona/koenigin.md) will wissen, wen sie ins Haus lässt. Die [Fremde](plays/grimm-play/persona/die-fremde.md) will den Mann vom [Blatt](plays/grimm-play/piece/bildnis.md), und sie sagt es.
+Vier sind wach. Der [Prinz](persona/prinz.md) will eine Frau. Der [König](persona/koenig.md) will eine Prinzessin und nichts Geringeres. Die [Königin](persona/koenigin.md) will wissen, wen sie ins Haus lässt. Die [Fremde](persona/die-fremde.md) will den Mann vom [Blatt](piece/bildnis.md), und sie sagt es.
 
-Gespielt wird im [Saal am Tor](plays/grimm-play/place/saal-am-tor.md) und oben in der [Turmkammer](plays/grimm-play/place/turmkammer.md). In der Schürze der Königin warten [drei Erbsen](plays/grimm-play/piece/drei-erbsen.md). Erzählt wird der Abend [mit nassen Schuhen](plays/grimm-play/pitch/nasse-schuhe.md).
+Gespielt wird im [Saal am Tor](place/saal-am-tor.md) und oben in der [Turmkammer](place/turmkammer.md). In der Schürze der Königin warten [drei Erbsen](piece/drei-erbsen.md). Erzählt wird der Abend [mit nassen Schuhen](pitch/nasse-schuhe.md).
 
 ## Triggers
 

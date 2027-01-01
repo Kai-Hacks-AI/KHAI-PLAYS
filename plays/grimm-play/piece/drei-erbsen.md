@@ -16,7 +16,7 @@ Sie gehören der Königin. Niemand sonst hat sie gezählt.
 
 ## Place
 
-Sie liegen in ihrer Schürzentasche, und von dort wandern sie in die [Turmkammer](plays/grimm-play/place/turmkammer.md).
+Sie liegen in ihrer Schürzentasche, und von dort wandern sie in die [Turmkammer](../place/turmkammer.md).
 
 ## Load Bearing
 

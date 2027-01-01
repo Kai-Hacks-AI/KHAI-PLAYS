@@ -16,7 +16,7 @@ Es ist das Bild des Königshauses, und wer es abnimmt und einsteckt, nimmt etwas
 
 ## Place
 
-Daheim ist es im [Saal am Tor](plays/grimm-play/place/saal-am-tor.md), wo die übrigen Blätter auf dem Tisch liegen.
+Daheim ist es im [Saal am Tor](../place/saal-am-tor.md), wo die übrigen Blätter auf dem Tisch liegen.
 
 ## Load Bearing
 
