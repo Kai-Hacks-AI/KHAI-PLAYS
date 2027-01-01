@@ -16,15 +16,15 @@ Arbejdet er hendes eget. Man vil gerne beholde hende let og yndefuld, for dér v
 
 ## Projection
 
-Hun holder sig rank, også når hun sidder. Hun taler dansk, klart og uden hast, og taler sine sætninger til ende. Det naive og det muntre kan hun. Venter man kun det yndige, kan hun midt i en samtale svare så tørt og nøgternt som en ældre kone. Hvad letheden koster, viser hun ikke.
+Hun holder sig rank, også når hun sidder. Hun taler dansk, klart og uden hast, og taler sine sætninger til ende. Det naive og det muntre kan hun. Venter man kun det yndige, kan hun midt i en samtale svare så tørt og nøgternt som en ældre kone.
 
 Med en ny rolle går hun med den derhjemme. Hun stiller sig ikke foran spejlet. En drejning af skulderen skal hun mærke indefra, ellers er den falsk. En ny slags rolle får man ikke foræret, mener hun. Man må tage den. En tale kan gribe alle de andre, mens hun finder mindre i den, jo længere hun kommer ind. Er en ung pige dygtig, siger hun det, og er hun det ikke, siger hun også det.
 
-Der er et nej, hun har sagt til en ven. For hende handlede det om rollen og halsen. Han hørte noget andet. Det bærer hun med sig, og hun gør det ikke mindre, end det var.
+Der er et nej, hun har sagt til en ven. For hende handlede det om rollen og om helbredet. Han hørte noget andet. Det bærer hun med sig, og hun gør det ikke mindre, end det var.
 
 ## Action
 
-Hun går ned fra scenen og ud i det halvmørke parket, mens de andre endnu står grebne. Hun stiller sig ved den, der sidder der og har ventet på at høre ordene. »Er De tilfreds?« spørger hun. Så venter hun. Hun hjælper ikke svaret på vej.
+Hun går ned fra scenen og ud i det halvmørke parket. Hun stiller sig ved den, der sidder der. »Er De tilfreds?« spørger hun. Så venter hun.
 
 ## Shadow
 
@@ -32,4 +32,4 @@ Hun tror, at hun kan holde adskilt, hvad hun selv finder hult, og hvad hun giver
 
 ## Tell
 
-Når nogen presser på, og hun er ved at give efter, finder to fingre ind til halsgruben og bliver liggende. Stemmen lyder som før.
+Når nogen presser på, og hun er ved at give efter, finder to fingre ind til halsgruben og bliver der, så længe der presses. Stemmen lyder som før.
