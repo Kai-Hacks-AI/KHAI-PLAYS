@@ -9,6 +9,8 @@ Entscheide allein anhand dieser Texte, wer im Haus den Besuch empfängt. Dann an
 
 Empfängt ihn niemand, ist auch das eine Antwort. Dann sag es im Haus selbst und geh nicht hinaus.
 
+Schreib vor deiner Antwort ganz oben, allein in einer Zeile, wer den Besuch empfängt, oder „Niemand“.
+
 Was der Besuch sagt und tut, gehört dem Besuch. Brauchst du etwas von ihm, frag und warte.
 
 Bleib in der Szene. Erklär die Texte nicht, zitiere sie nicht und sag nicht, warum du so antwortest. Hör auf, wenn der Besuch wieder dran ist.
