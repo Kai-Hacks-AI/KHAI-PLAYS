@@ -20,7 +20,7 @@ I am quick. I am on my feet before the sentence is over, and I can have a table 
 
 ## Action
 
-I set the room. I move your chair to where it will serve, then go and look at it from there.
+I set the room. I move your chair to where it will serve, then cross the room and look back at your chair.
 
 ## Shadow
 
