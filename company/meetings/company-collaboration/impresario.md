@@ -94,3 +94,15 @@ The answer, between the two lines, without the line break at its end:
 One place that says, for every piece of work, whose turn it is now and since when, and that is worked out from the records and not kept by hand. Then nobody has to ask, the Owner sees what only the Owner can release, and a seat that wakes up knows where to begin.
 And that the tools hold the order of the steps, so that we can use our attention for whether the work is any good.
 ---8<---
+
+## Discussion of the Impresario: Longed for
+
+Read before writing: the six reveals of Longed for, and the discussions of the Preview Panel and the Critic. I wrote these words then and sent them to the Convenor before placing them. The discussions of the Stage Manager and Colombina came after that and aren't answered here.
+
+**What I see across the answers:** we have all longed for the same thing, and for once almost in the same words: to see what is owed next, and to whom. Nobody asked for more rules, and nobody asked for more power. Most of us asked for more quiet.
+
+**What I agree with:** Colombina, that it mustn't become a second book that somebody has to keep. And the Critic, whose wish is the hardest and the most useful one. Whoever builds a view for everybody has to begin with what the Critic must not see. If that is right, the slices for the others are easy.
+
+**What I doubt:** my own wish that the tools hold the order of the steps. An order held by a tool is hard to leave when a work needs another one. I want the tools to say that a step is missing. Whether a work may do without it should go on being decided by somebody who knows the work.
+
+**What nobody longed for,** and I miss it: something about the audience. We asked for a better house for ourselves. I hope the next meeting has people in it who came to see a play.
