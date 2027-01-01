@@ -15,6 +15,6 @@ Hier hat eine Gesellschaft ihren Platz, die Worte und Geschichten von anderen em
 - [Jacob Grimm](../personas/jacob-grimm.md), eine Figur
 - [Wilhelm Grimm](../personas/wilhelm-grimm.md), eine Figur
 
-Die Dateinamen stammen aus früherer Zeit: Der Herausgeber steht in `teller.md`, der Erzähler in `storyteller.md`. Wer hier aufgezählt ist, ist damit noch nicht besetzt. Die drei Figuren sind in keiner Position besetzt und an kein Stück gebunden.
+Die Dateinamen führen irre: Der Herausgeber steht in `teller.md`, weil der Text zuerst Erzähler heißen sollte; der Erzähler steht in `storyteller.md`. Wer hier aufgezählt ist, ist damit noch nicht besetzt. Die drei Figuren sind in keiner Position und in keinem Stück besetzt.
 
 Was fällt Ihnen an seinen Stimmen auf? Was fehlt Ihnen? [Schreiben Sie hier dem Inhaber von KHAI PLAYS](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/discussions/624) – gern in Ihrer eigenen Sprache.

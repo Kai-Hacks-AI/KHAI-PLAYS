@@ -146,7 +146,7 @@ publications:
 
 ## Line of Work
 
-Dieses Buch sagt, woher die Texte des Schauspielhauses Grimm kommen, was für sie gelesen wurde, was offen bleibt und was erfunden ist. **Die Berichte der Autoren sind ihre eigenen Worte,** jeder in der Sitzung geschrieben, die den Text gemacht hat, und hier unverändert eingesetzt. „The brief“ darin ist der Auftrag dieser einen Sitzung, und was ein Autor über die Formprüfung oder über Quellen im Vorspann sagt, spricht vom Bericht, wie er abgegeben wurde. Die Programme liefen danach, und die Zeugen unter Origin kamen hinzu, als das Haus zusammengestellt wurde. Wo ein Bericht zur Seite von heute nicht mehr passt, steht eine datierte Notiz daneben.
+Dieses Buch sagt, woher die Texte des Schauspielhauses Grimm kommen, was für sie gelesen wurde, was offen bleibt und was erfunden ist. **Die Berichte aus den Sitzungen sind die eigenen Worte der Autoren,** jeder in der Sitzung geschrieben, die den Text gemacht hat, und hier unverändert eingesetzt. Die Abschnitte zu Jacob und Wilhelm stammen aus den Lieferungen company/197 und company/199; sie sind hier auf zwei Stellen verteilt und um Sätze gekürzt. Den Abschnitt zum Erzähler hat das Haus selbst zusammengestellt. „The brief“ darin ist der Auftrag dieser einen Sitzung, und was ein Autor über die Formprüfung oder über Quellen im Vorspann sagt, spricht vom Bericht, wie er abgegeben wurde. Die Programme liefen danach, und die Zeugen unter Origin kamen hinzu, als das Haus zusammengestellt wurde. Wo ein Bericht zur Seite von heute nicht mehr passt, steht eine datierte Notiz daneben.
 
 Ein älteres Bündel von Texten dieses Hauses, für jedes Werk gemacht, das so erzählen wollte, bleibt, wo es war: [patterns/grimm bei `c26f66c`](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/tree/c26f66cce2ed447171a6b271578e14ca39890f8d/patterns/grimm). Seine Prüfung kam zu keinem Ergebnis, *not established*, und sagt nichts für oder gegen die Texte hier.
 
@@ -156,7 +156,7 @@ This text accounts for the artistic decisions in [the Place of the Grimm Playhou
 
 ### Account of the texts for the Grimm Playhouse
 
-*Notiz vom 1. Januar 2027: Seither gibt es im Haus eine zweite Position mit dem Namen Erzähler, in `company/storyteller.md`. Der Herausgeber, von dem dieser Bericht spricht, steht weiter in `company/teller.md`.*
+*Notiz vom 1. Januar 2027: Seither gibt es im Haus eine eigene Position namens Erzähler, in `company/storyteller.md`. Der Herausgeber, von dem dieser Bericht spricht, steht weiter in `company/teller.md`.*
 
 Two texts were written, a Position called *Herausgeber* and a Process called *Von Hand zu Hand*. The Pitch was left out.
 
@@ -166,7 +166,7 @@ This text accounts for the Position in `playhouses/grimm/company/director.md`. T
 
 ### Ludwig Emil Grimm
 
-*Notiz vom 1. Januar 2027: Die Berichte zu Ludwig Emil Grimm, hier und weiter unten, gehören zur ersten Fassung der Figur. Sie wurde seither neu und knapper geschrieben (company/209), mit der alten Seite zugeschlagen, aus drei Dingen: Ihn treibt, den Mann, der vor ihm ging, einmal richtig hinzustellen, vor jemandem, der nicht lacht; gedankt hat er ihm nie, und den Namen hat er verloren. Mit Absicht geht er diesen Gang. Ihm entwischen die Fersen und, ungesehen von ihm, der gedrehte Kopf. Nicht mehr auf der Seite stehen unter anderem der Mann hinter ihm, sein Schweigen über Marie, Schultern und Rock, die französischen Wörter, die Bitte um Rat, die Finger im Flur unter Shadow, die Akademie und der eine Tag, an dem er den Gang zeigen will.*
+*Notiz vom 1. Januar 2027: Die Berichte zu Ludwig Emil Grimm, hier und weiter unten, gehören zur ersten Fassung der Figur. Sie wurde seither neu und knapper geschrieben (company/209), ohne die alte Seite aufzuschlagen, aus drei Dingen: Ihn treibt, den Mann, der vor ihm ging, einmal richtig hinzustellen, vor jemandem, der nicht lacht; gedankt hat er ihm nie, und den Namen hat er verloren. Mit Absicht geht er diesen Gang. Ihm entwischen die Fersen und, ungesehen von ihm, der gedrehte Kopf. Nicht mehr auf der Seite stehen unter anderem der Mann hinter ihm, sein Schweigen über Marie, Schultern und Rock, die französischen Wörter, die Bitte um Rat, die Finger im Flur unter Shadow, die Akademie und der eine Tag, an dem er den Gang zeigen will.*
 
 This text accompanies the [Persona of Ludwig Emil Grimm](personas/ludwig-emil-grimm.md), called Louis. The brief asked what he holds on to when something he would like to show changes as soon as another person looks. The answer became a way of walking. Louis can walk like a man who went ahead of him in France in 1814. When he is alone the walk comes right, and when somebody watches it turns into a joke. On the day of the Persona he wants to show it whole, once, to someone who is there.
 
@@ -298,7 +298,7 @@ Die Quellen wurden für diesen Text nicht neu geöffnet; was bezeugt heißt, st�
 
 ### Kinder und Hausmärchen, Zweiter Band — Titelblatt
 
-Scene Shop hat den Titel der gedruckten Ausgabe von 1843 mit den Augen geprüft. Er belegt, dass die Brüder gemeinsam auf Deutsch veröffentlicht haben und dass die Ausgabe sich die fünfte, stark vermehrte und verbesserte nennt. Für dieses Haus wurde kein Text eines Märchens benutzt.
+Scene Shop hat den Titel der gedruckten Ausgabe von 1843 am Bild selbst geprüft. Er belegt, dass die Brüder gemeinsam auf Deutsch veröffentlicht haben und dass die Ausgabe sich die fünfte, stark vermehrte und verbesserte nennt. Für dieses Haus wurde kein Text eines Märchens benutzt.
 
 ### Vorrede der Brüder Grimm
 
@@ -318,11 +318,11 @@ Scene Shop hat die Darstellung gelesen, wie die Märchen im Lauf der Veröffentl
 
 ### Hänsel und Gretel
 
-Das Märchen ist in jeder der drei hier gelesenen Ausgaben die Nummer 15 (KHM 15). Es sind drei Zeugen eines Werks. Scene Shop hat die abgeschriebenen Stellen von 1812 mit der Ausgabe von 1843 verglichen. In der früheren Streitstelle heißt die Frau Mutter. Die beiden Fassungen benennen die Rolle in der Familie verschieden. Wer geändert hat, was der Anlass war und ob der Name im ganzen Märchen gleich gemacht wurde, bleibt offen. Auf Seite 54 folgt der Schreck sogleich auf den Ruf, und die spätere Antwort fehlt.
+Das Märchen ist in jeder der drei hier gelesenen Ausgaben die Nummer 15 (KHM 15). Es sind drei Zeugen eines Werks. Scene Shop hat die abgeschriebenen Stellen von 1812 mit der Ausgabe von 1843 verglichen. In der früheren Konfliktszene heißt die Frau Mutter. Die beiden Fassungen benennen die Rolle in der Familie verschieden. Wer geändert hat, was der Anlass war und ob der Name im ganzen Märchen gleich gemacht wurde, bleibt offen. Auf Seite 54 folgt der Schreck sogleich auf den Ruf, und die spätere Antwort fehlt.
 
 ### Hänsel und Grethel
 
-Scene Shop hat die Abschrift Seite für Seite gelesen, nicht das ganze Faksimile. In der Streitstelle auf Seite 92 nennt der Erzählende die Frau Stiefmutter. Auf den Seiten 96 und 97 erhält ein Ruf vor der Begegnung eine Antwort, und ein Augenblick des Innehaltens geht der Ankunft voraus, so dass die Wendung aufgeschoben wird.
+Scene Shop hat die Abschrift Seite für Seite gelesen, nicht das ganze Faksimile. In der Konfliktszene auf Seite 92 nennt der Erzählende die Frau Stiefmutter. Auf den Seiten 96 und 97 erhält ein Ruf vor der Begegnung eine Antwort, und ein Augenblick des Innehaltens geht der Ankunft voraus, so dass die Wendung aufgeschoben wird.
 
 ### Hänsel und Grethel, Ausgabe von 1840
 
@@ -334,15 +334,15 @@ Scene Shop hat die Seite des Handbuchs gelesen, nicht die Handschrift. Das Handb
 
 ### Bernhard Lauer — Authentische Orte und rekonstruierte Erinnerungsstätten am Beispiel der Brüder Grimm
 
-Scene Shop hat den erschlossenen Text des Kapitels herangezogen, samt der Bildunterschrift auf der gedruckten Seite 178. Dass die Brüder von 1841 bis 1846 gemeinsam in der Lennéstraße 8 lebten, bestätigt nur den Zusammenhang. Das genaue Zimmer, private Umstände und Verhalten lassen sich daraus nicht ableiten.
+Scene Shop hat den durchsuchbaren Text des Kapitels herangezogen, samt der Bildunterschrift auf der gedruckten Seite 178. Dass die Brüder von 1841 bis 1846 gemeinsam in der Lennéstraße 8 lebten, bestätigt nur den Zusammenhang. Das genaue Zimmer, private Umstände und Verhalten lassen sich daraus nicht ableiten.
 
 ### Wohnung der Grimms — datierter Brief und Berliner Wohnnachweise
 
-Scene Shop hat den erschlossenen Text von Jacobs Brief an Blume vom 13. März 1841 auf der gedruckten Seite 30 herangezogen. Weder das Seitenbild noch die Handschrift lag vor. Die Wahl der entlegenen Anschrift und die Fracht des Umzugs gehören zu diesem Datum. Die Ausstellung Berliner Karten und Lauers Zeittafel bestätigen, dass die Familie dort lebte, und beide sind spätere Darstellungen. Die Grundstücksgeschichte verzeichnet die wachsende Wohnstraße und einen Besucher in jenen Jahren. Das genaue Zimmer, der Ausblick, die Möbel und der Zugang bleiben unbekannt. Der spätere Plan der Linkstraße und spätere Bilder eines Studierzimmers sind kein Beleg für diesen Innenraum.
+Scene Shop hat den durchsuchbaren Text von Jacobs Brief an Blume vom 13. März 1841 auf der gedruckten Seite 30 herangezogen. Weder das Seitenbild noch die Handschrift lag vor. Die Wahl der entlegenen Anschrift und die Fracht des Umzugs gehören zu diesem Datum. Die Ausstellung Berliner Karten und Lauers Zeittafel bestätigen, dass die Familie dort lebte, und beide sind spätere Darstellungen. Die Grundstücksgeschichte verzeichnet die wachsende Wohnstraße und einen Besucher in jenen Jahren. Das genaue Zimmer, der Ausblick, die Möbel und der Zugang bleiben unbekannt. Der spätere Plan der Linkstraße und spätere Bilder eines Studierzimmers sind kein Beleg für diesen Innenraum.
 
 ### Wohnung der Grimms — Familie und Besuche
 
-Scene Shop hat das erschlossene Verzeichnis der Briefe, Nummern 2903 bis 2923 vom Juli und August 1845, herangezogen und nicht die Briefe selbst. Die Einträge belegen adressierte Briefe und einige praktische Familiengeschäfte. Sie belegen weder genaue Inhalte noch den Empfang noch, wo jemand war. Andersens Tagebuch zum 24. Dezember 1845 ist ein datierter Bericht eines Besuchs und keine Beschreibung eines Zimmers.
+Scene Shop hat das Verzeichnis der Briefe, Nummern 2903 bis 2923 vom Juli und August 1845, herangezogen und nicht die Briefe selbst. Die Einträge belegen adressierte Briefe und einige praktische Familiengeschäfte. Sie belegen weder genaue Inhalte noch den Empfang noch, wo jemand war. Andersens Tagebuch zum 24. Dezember 1845 ist ein datierter Bericht eines Besuchs und keine Beschreibung eines Zimmers.
 
 ### Ludwig Emil Grimm in Briefen von 1815 und 1830
 
@@ -380,7 +380,7 @@ Scene Shop hat Nr. 44 ganz im Druck gelesen (company/102), nicht die Handschrift
 
 ### Urteile über Wilhelm Grimm
 
-Preview Panel hat Wilhelm Scherers Eintrag in der Allgemeinen Deutschen Biographie und Herman Grimms Darstellung von 1898 als digitalen Text gelesen. Scherer stützt sich auf den Sohn Herman, und dieser schreibt rund vierzig Jahre nach dem Tod.
+Preview Panel hat Wilhelm Scherers Eintrag in der Allgemeinen Deutschen Biographie und Herman Grimms Darstellung von 1898 als digitalen Text gelesen. Scherer stützt sich dabei auf den Sohn Herman, und dieser schreibt rund vierzig Jahre nach dem Tod.
 
 ### Altdänische Balladen, 1811
 

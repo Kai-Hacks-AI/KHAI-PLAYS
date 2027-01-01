@@ -31,13 +31,13 @@ Die Texte sind auf Deutsch geschrieben und behalten ihre Sprache und ihre Stimme
 
 ## Was noch offen ist
 
-Diese Texte stehen im Haus. Ob das Haus sie allgemein verleiht, ist offen: Angeboten hat sie so noch niemand, der dazu das Recht hat.
+Diese Texte stehen im Haus. Ob das Haus sie allgemein verleiht, ist offen: Wer das Recht dazu hat, hat sie bisher nicht allgemein zum Verleih angeboten.
 
 - [Erzähler](company/storyteller.md), eine Position
-- [Jacob Grimm](personas/jacob-grimm.md), eine Figur, deutsch. Für sich geschrieben und von diesem Blatt allein zu spielen. Er ist in keiner Rolle besetzt und an kein Stück gebunden.
-- [Wilhelm Grimm](personas/wilhelm-grimm.md), eine Figur, deutsch. Geschrieben, um allein und von seiner Seite aus gespielt zu werden. Er ist für keine Rolle besetzt und an kein Stück gebunden.
+- [Jacob Grimm](personas/jacob-grimm.md), eine Figur, deutsch. Für sich geschrieben und von diesem Blatt allein zu spielen. Er ist in keiner Position und in keinem Stück besetzt.
+- [Wilhelm Grimm](personas/wilhelm-grimm.md), eine Figur, deutsch. Geschrieben, um allein und von diesem Blatt gespielt zu werden. Er ist in keiner Position und in keinem Stück besetzt.
 
-Für ein Werk gibt es eine Entscheidung: Am 27. Dezember 2026 [hat der Inhaber zugestimmt](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505), dass Jacob und Wilhelm an *The Meeting* und seine Aufführungen verliehen sind, solange es das Stück gibt. Für andere Werke folgt daraus nichts.
+Für ein Werk gibt es eine Entscheidung. Am 27. Dezember 2026, noch vor den heutigen Blättern, [hat der Inhaber entschieden](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505), dass Jacob und Wilhelm an *The Meeting* und seine Aufführungen verliehen sein sollen, solange es das Stück gibt. Für andere Werke folgt daraus nichts.
 
 ## Bedingungen
 

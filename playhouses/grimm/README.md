@@ -15,7 +15,7 @@
 - **[Erzähler](company/storyteller.md).** Ein Platz zum Reden, an dem einer dabeisitzt und wissen will, wie es weitergeht.
 - **[Regie](company/director.md).** Ein Platz, auf dem man dafür einsteht, wie Geschriebenes im Zimmer auf Stimmen trifft.
 - **[Ludwig Emil Grimm](personas/ludwig-emil-grimm.md).** Er kann noch den Gang eines Mannes, der vor ihm ging, und will ihn einmal zeigen.
-- **[Jacob Grimm](personas/jacob-grimm.md).** Er faltet ein Blatt, schreibt auf, wie weit er geht, und ruft Ihnen auf der Treppe noch zwei Namen nach.
+- **[Jacob Grimm](personas/jacob-grimm.md).** Er schreibt auf, wie weit er geht, und ruft Ihnen auf der Treppe noch zwei Namen nach.
 - **[Wilhelm Grimm](personas/wilhelm-grimm.md).** Er hebt auf, was andere liegen lassen, und sieht es sich an, bis er lachen muss.
 
 ## Die Werke
@@ -45,7 +45,7 @@
 | `grimm-marie-hassenpflug` | Marie Hassenpflug, eine Figur | Vorschlag | vielleicht später | [Vorschlag](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/583#issuecomment-8162002225) |
 <!-- END WORK INDEX -->
 
-*Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *In Arbeit* heißt: Der Auftrag steht. *Vor der Eröffnung* heißt: Der Text ist geschrieben und für das Haus angenommen, aber noch nicht eröffnet. Er ist schon zu lesen; die Generalprobe und die Eröffnung stehen noch aus. Was *zurückgestellt* ist, wartet auf anderes.
+*Vorschlag* heißt: Das Werk ist im Gespräch. Es ist weder angenommen noch in Auftrag gegeben, und niemand hat die Erlaubnis, damit anzufangen. *In Arbeit* heißt: Der Auftrag steht. *Vor der Eröffnung* heißt: Der Text ist geschrieben und in die Probefassung des Hauses aufgenommen, aber noch nicht eröffnet. Er ist schon zu lesen; die Generalprobe und die Eröffnung stehen noch aus. Was *zurückgestellt* ist, wartet auf anderes.
 
 KHM ist die Zählung der *Kinder- und Hausmärchen* der Brüder Grimm. Eine Jahreszahl vor der Nummer nennt die Ausgabe, wenn später ein anderes Märchen unter dieser Nummer stand. Ein Werk ohne eine solche Nummer bekommt einen Namen von uns und behält ihn.
 
