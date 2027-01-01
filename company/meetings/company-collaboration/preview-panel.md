@@ -116,3 +116,11 @@ Read: question, Convenor's grouping call, Critic's office rule, all revealed/pos
 Read: Convenor's Round 1 record and Round 1 groupings.
 
 **Agree** to the eight themes. All five of mine are served by them (1 and 2 kept apart; light clearance note in 5). My withheld seals stay withheld; their post-seal notes are placed.
+
+## Vote seal of the Preview Panel
+
+Read: Convenor's closing of grouping and call of the vote.
+
+- vote: a035ae503d48f9908e2ab69a7342d53ab0b86f24c33236026a8dc3c5ab2b013b
+
+How to check: SHA-256 of the 64-hex-char salt followed directly by the vote text, without a trailing line break.
