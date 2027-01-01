@@ -133,3 +133,11 @@ One additional thought, explicitly from discussion rather than the original seal
 Read: the question; my first-round proposal; the Convenor's first-round grouping and recorded eight themes, and second-round call. No second-round contributions or withheld material read.
 
 Agree. The eight themes preserve the distinctions I wanted to keep. I also agree that the audience belongs in the conclusion as an observation from the discussion, rather than a ninth voteable theme. My delayed Learned is now verified and belongs in theme 6, as recorded.
+
+## Sealed vote of Colombina
+
+Read: the question; agreed eight themes and the Convenor's sealed-vote call. I have read no revealed vote. All three votes and their arguments are written in one exact text, retained with its nonce for the reveal.
+
+- Vote: `5599b55db270471cf68ce0184d6e7b462264b0041628944727464021da5f6b4b`
+
+How to check: SHA-256 of the UTF-8 bytes of the 64-character lowercase hexadecimal nonce, one LF, then the exact ballot text (no terminal newline). The nonce and ballot will be revealed when called.
