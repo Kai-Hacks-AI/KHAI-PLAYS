@@ -41,7 +41,7 @@ Jeden Tag steht jemand auf, und jemand anderes legt sich hin. Dazwischen fragt d
 
 Darunter läuft die Zeit bis zum Ersten, an dem der Verwalter [einen Namen](plot/ein-name.md) in sein Buch schreibt. Er kommt die Treppe herauf, wann es ihm passt, und jedes Mal ist die Frist kürzer.
 
-Und die beiden, die sich nie sehen, fangen an, [einander zu merken](plot/die-andere-schicht.md): an der Kuhle im Stroh, an der Wärme, an Kreide. Je mehr sie voneinander wissen, desto schwerer wird es, gut oder schlecht gelegen zu haben, ohne an den anderen zu denken.
+Und die beiden, die sich nie sehen, fangen an, [einander zu merken](plot/die-andere-schicht.md): an der Kuhle im Stroh, an der Wärme, an der Schrift auf der Tafel. Je mehr sie voneinander wissen, desto schwerer wird es, gut oder schlecht gelegen zu haben, ohne an den anderen zu denken.
 
 ## Company
 

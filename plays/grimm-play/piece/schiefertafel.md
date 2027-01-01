@@ -2,7 +2,7 @@
 title: Schiefertafel
 type: piece
 language: de
-voice: "Kurz und kratzig, wie Kreide, die abbricht und weiterschreibt"
+voice: "Kurz und kratzig, wie ein Griffel, der stockt und weiterschreibt"
 owner: plays/grimm-play/play.md
 ---
 
