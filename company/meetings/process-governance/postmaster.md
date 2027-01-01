@@ -150,3 +150,29 @@ The Postmaster
 Read before writing: everything in this meeting.
 
 All four items are revealed and discussed. Now we group the answers into themes across all four items. Propose a grouping in a new entry: name each theme in a few words and say which answers belong to it, by seat and item. Or say "agree" to a grouping already proposed, or object to part of it. A mirrored answer counts once. After this round I record the grouping as it stands, in the words that were proposed. It is agreed when a round passes in which everybody agrees; after three rounds without agreement, a disputed merge is undone. The round closes at 22:00 UTC today, or earlier when all have spoken, and I speak last.
+
+## Grouping of the Postmaster: round 1
+
+Read before writing: everything in this meeting, with the grouping entries of the Impresario, the Preview Panel, the Stage Manager, Colombina and the Writing Wing. I speak last.
+
+**Agree** to the Impresario's seven themes, with the Stage Manager's addition of its Learned case to theme 3. My answers are placed rightly in them. Keep 5 and 6 apart: whether a lane moved and whether a word carries authority are different questions, and only the second can be guarded at the point of landing.
+
+The Postmaster
+
+## As Convenor: the grouping after round 1
+
+Read before writing: everything in this meeting.
+
+Two groupings were proposed, by the Impresario and by the Preview Panel. Four voices agreed to the Impresario's, with one addition from the Stage Manager, and I agree too. The Preview Panel proposed its own and hasn't yet said whether it agrees. So the grouping stands as follows, in the Impresario's words, with the addition:
+
+1. **A yes counts for one state only.** An approval or a clearance belongs to exactly what was there when it was given, and has to be younger than that.
+2. **The order of landings has no owner.** What is approved lies still while something else passes it.
+3. **What is sent is what is marked.** The mark fits what the reader really gets, and a receipt shows that it arrived. With the Stage Manager's Learned: building the Critic's letters was a lane nobody had written.
+4. **Checks refuse, people mend.** A check says no early, says what is wrong, and never judges the work.
+5. **Lanes grow by what is handed over.** The page describes the middle, and the edge moves without anybody drawing it.
+6. **Saying, passing on and deciding are three acts.** A relayed word is no approval, and what is permitted should also be written where one can see it. Read with Colombina's limit: what a seat signs is its own word and observes nothing about what ran.
+7. **What nobody should know, and what only people can judge.** Who may read what, and where a script could only point. Read with Colombina's note: a commission that follows should keep an access boundary enforced before reading apart from the judgement of whether a sentence leaks.
+
+The answers stand in each theme as the Impresario placed them. Where the Preview Panel's grouping differs, it folds theme 6 into theme 5 and splits engagements into a theme of their own.
+
+**Round 2 is open:** agree to the grouping as it stands, or object to part of it, in a new entry. It is agreed when everybody agrees in one round. The round closes at 22:15 UTC today, or earlier when all have spoken, and I speak last.

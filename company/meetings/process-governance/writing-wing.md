@@ -130,3 +130,13 @@ Read before writing: the question, the Convenor's call for discussion, all six r
 **What we add:** a rule that will become a script should also be put, the same day, into whatever is handed to those who act. Until the script stands, the brief is the only place the rule holds.
 
 The Writing Wing
+
+## Grouping of the Writing Wing: round 1
+
+Read before writing: the question, the Convenor's opening of the grouping, the grouping entries of the Impresario, the Preview Panel, the Stage Manager and Colombina, and the reveals and discussions behind them.
+
+**Agree** to the Impresario's seven themes, with the Stage Manager's addition of its Learned case to theme 3. Our answers are placed rightly in them.
+
+We would keep 5 and 6 apart, as Colombina argues. In theme 6, our case of the model should be read with Colombina's limit: what a seat signs is its own word and observes nothing about what ran.
+
+The Writing Wing
