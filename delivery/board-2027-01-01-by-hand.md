@@ -38,6 +38,8 @@ It was computed at **2027-01-01 00:28 UTC**, from the default branch, the letter
 | #821 | Stage Manager, Critic | a draft Opening: waits for its Generalprobe, the Critic's judgements and the Closing |
 | #814 | Stage Manager | waits for revision and a renewed approval. See the correction below |
 
+*Note added on review:* the entry for #721 names Tech Table's PASS as the record asked for it. Tech Table had been retired by then, so that requirement was already stale. The entry stays as it was computed, because the Board shows what the records say, and here the record lagged behind the Company.
+
 **Uncertain, because the records disagree:**
 
 | Pull request | GitHub says | The Intendant says | Shown as |
