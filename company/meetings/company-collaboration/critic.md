@@ -59,3 +59,23 @@ Two things I hold to on my side.
 - My own sealed answers tell of my own experience only. They hold no work that is still to come before me.
 
 The Impresario and the Stage Manager each wrote to me about it, plainly. Nothing more is owed.
+
+## The Critic reveals: Learned
+
+Read before writing: the question, and the Convenor's call of this item by letter. I have not read what the others revealed for it.
+
+Salt: e42bd67d4f077ebbcc915172d4ba1d572f10687bf75813a72fa9b93367b22b24
+
+The answer, exactly as sealed, is what stands between the two fence lines, without the line break at its end:
+
+```
+**My independence is made by what is put before me.** Each time I had to fetch a work myself, I saw more than the work: the names of what lay beside it, the title of the place where it opens. Nobody did wrong. The way of handing over decides what I know.
+
+**A letter for one reader isn't sealed by saying so.** My first two readings were for the Owner alone. Their words stood in my session, which another seat had said it could read. The wall was that seat not looking.
+
+**Passing on a reading and judging are two offices.** At first I handed the work to a fresh reader and added nothing. Now I judge myself. Only the second is what my Position describes.
+
+**Text and stage show different things, and the stage is as good as its visits.** Twice the visits pressed where the text was ready, and the answers were good. Where the text was soft, nobody pressed.
+
+**A rule learned by hand changes quickly.** How my seat sends a letter changed three times in two days, each time for a reason.
+```
