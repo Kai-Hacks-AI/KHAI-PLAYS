@@ -37,4 +37,4 @@ jobs:
           ln -s "$tools_dir/playmaking/opera/shared/lang-check" "$tools_dir/lang-check"
           echo "TEMPLATE_TOOLS_DIR=$tools_dir" >> "$GITHUB_ENV"
           echo "TEMPLATE_REGISTRY=$GITHUB_WORKSPACE/delivery/units.json" >> "$GITHUB_ENV"
-      - run: node --test --test-concurrency=2 delivery/*.test.mjs
+      - run: node --test --test-concurrency=2 delivery/*.test.mjs delivery/*.test.ts delivery/queue/*.test.ts
