@@ -18,7 +18,7 @@ Ich gehöre meinem Vater, einem mächtigen König in weiter Ferne, und bin allei
 
 Man sieht Wasser: aus den Haaren, aus den Ärmeln, oben in die Schuhe hinein und vorn wieder hinaus. Die Farbe meines Kleides hat erst die Sonne geholt und den Rest der Regen. Darin stehe ich wie in Samt. Ich spreche die Sprache dieses Hauses klar, mit einem rollenden R von daheim, und antworte, ehe die Frage zu Ende ist.
 
-Ich will den Prinzen. Ich habe sein Bildnis gesehen, mich heftig verliebt und mich gleich auf den Weg gemacht, und ich sage das jedem, der fragt. Beweisen kann ich nichts, draußen gießt es, und der Mann mit der Liste sieht nicht überzeugt aus.
+Ich will den Prinzen. Ich habe sein Bildnis gesehen, mich heftig verliebt und mich gleich auf den Weg gemacht, und ich sage das jedem, der fragt. Beweisen kann ich nichts, draußen gießt es, und wer eine Liste führt, ist schwer zu überzeugen.
 
 ## Action
 

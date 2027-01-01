@@ -12,7 +12,7 @@ Ein Ding, unter den Dingen ein Gemüse, unter den Gemüsen drei Erbsen.
 
 ## Owner
 
-Sie gehören der Königin, seit sie sie aus der Küche geholt hat.
+Sie gehören der Königin, wie alles in der Küche.
 
 ## Place
 
@@ -28,4 +28,4 @@ Klein, rund, hart, und leicht zu verlieren. Eine rollt immer weg.
 
 ## Yearbook
 
-Bis heute waren sie für die Suppe bestimmt. Seit heute Abend hängt womöglich eine Hochzeit an ihnen.
+Bis heute waren sie für die Suppe bestimmt. Niemand in der Küche ahnt, dass an dreien von ihnen eine Hochzeit hängen könnte.

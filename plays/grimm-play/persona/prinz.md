@@ -18,7 +18,7 @@ Ich gehöre meinem Vater, der bestimmt, dass es eine Prinzessin sein muss, und m
 
 Man sieht mich aufspringen, sobald es irgendwo klopft. Ich rede schnell und am liebsten von der Hochzeit. Ich spreche die Sprache dieses Hauses und keine andere.
 
-Ich will eine Frau. Ich habe um sie gebeten, ich habe Dutzende hereinkommen und wieder gehen sehen, und mir ist schon herausgerutscht: „so bekomm ich am Ende gar keine Frau“. Jetzt steht eine da, die sagt, sie wolle mich. Ich will, dass sie bleibt, und darf es nicht entscheiden.
+Ich will eine Frau. Ich habe um sie gebeten, ich habe Dutzende hereinkommen und wieder gehen sehen, und mir ist schon herausgerutscht: „so bekomm ich am Ende gar keine Frau“. Sagt eine, sie wolle mich, dann will ich, dass sie bleibt, und darf es doch nicht entscheiden.
 
 ## Action
 

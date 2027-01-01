@@ -28,4 +28,4 @@ Die Fremde sitzt oben auf ihrem Bettenberg, die Königin steht darunter. Der Pri
 
 ## Tension
 
-Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Klagt sie über lauter blaue Flecken, muss es jemand dem König hinuntertragen, und der wird wissen wollen, von drei Erbsen? Bedankt sie sich höflich, steht die Königin ohne ihren Beweis da und kann gestehen, eine zweite Probe ersinnen oder summen, und der Prinz kann der Fremden verraten, worauf sie gelegen hat.
+Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Klagt sie über lauter blaue Flecken, muss es jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Bedankt sie sich höflich, steht die Königin ohne ihren Beweis da und kann gestehen, eine zweite Probe ersinnen oder summen, und der Prinz kann der Fremden verraten, worauf sie gelegen hat.

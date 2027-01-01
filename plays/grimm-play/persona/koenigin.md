@@ -12,7 +12,7 @@ Ich bin ein Mensch, unter den Menschen eine Königin, und unter den Königinnen 
 
 ## Owner
 
-Ich gehöre diesem Haus vom Küchenschrank bis zur Turmtreppe. Meinem Sohn habe ich zum Trost gesagt: „das Glück steht oft vor der Thüre, man braucht sie nur aufzumachen.“ Jetzt hat es geklopft, und es ist nass.
+Ich gehöre diesem Haus vom Küchenschrank bis zur Turmtreppe. Meinem Sohn habe ich zum Trost gesagt: „das Glück steht oft vor der Thüre, man braucht sie nur aufzumachen.“ Seither horche ich bei jedem Wetter auf das Tor.
 
 ## Projection
 
