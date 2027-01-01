@@ -44,6 +44,11 @@ test('the verdict checks out the event base and executes only the fetched defaul
     '          git cat-file blob "$checker_blob" > "$checker_dir/check.mjs"',
     '          registry_blob="$(git rev-parse --verify "$default_tip:delivery/units.json")"',
     '          git cat-file blob "$registry_blob" > "$checker_dir/units.json"',
+    '          # The rules of the two queues, from the same tip. The checker asks for them only where a queue is concerned.',
+    '          if git cat-file -e "$default_tip:delivery/queue" 2>/dev/null; then',
+    '            printf \'Delivery queue rules tree=%s\\n\' "$(git rev-parse --verify "$default_tip:delivery/queue")"',
+    '            git archive "$default_tip" delivery/queue | tar -x --strip-components=1 -C "$checker_dir"',
+    '          fi',
     '          node "$checker_dir/check.mjs"',
   ].join('\n')));
   assert.doesNotMatch(verdict, /node --test|\bgit (?:checkout|switch|worktree)\b|\b(?:npm|npx)\b/);
@@ -72,5 +77,5 @@ test('the separate policy job runs the same-repository Rigging PR head tests', (
   assert.match(policy, /^jobs:\n  policy:\n    name: Delivery policy tests$/m);
   assert.match(policy, /github\.base_ref == github\.event\.repository\.default_branch &&\n +github\.event\.pull_request\.head\.repo\.id == github\.event\.pull_request\.base\.repo\.id &&\n +\(startsWith\(github\.head_ref, 'rigging\/'\)/);
   assert.match(policy, /with:\n          ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
-  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs$/m);
+  assert.match(policy, /^      - run: node --test --test-concurrency=2 delivery\/\*\.test\.mjs delivery\/\*\.test\.ts delivery\/queue\/\*\.test\.ts$/m);
 });

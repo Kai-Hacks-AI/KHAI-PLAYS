@@ -1,0 +1,68 @@
+name: Sending
+# A seat in a cloud session may push only to a branch of its own. It sends a letter, or a line of the engagement queue, by
+# pull request into that queue, and the pull request lands by itself when the delivery check passes. A letter or a line
+# needs nobody's approval; the check holds it to the rules of a direct push, and refuses everything else.
+#
+# pull_request_target: this file runs as the queue has it, never as the pull request has it, so a branch can't give itself
+# the token below by changing it. Nothing of the pull request is run: its commits are read as data by the checker of the
+# default branch.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [queue/communication, queue/engagement]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sending-${{ github.event.pull_request.base.ref }}
+  cancel-in-progress: false
+
+jobs:
+  land:
+    name: Sending lands
+    if: github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check with the checker of the default branch
+        shell: bash
+        env:
+          GIT_COMMITTER_NAME: Sending
+          GIT_COMMITTER_EMAIL: sending@invalid
+          GIT_AUTHOR_NAME: Sending
+          GIT_AUTHOR_EMAIL: sending@invalid
+        run: |
+          for sha in "$BASE_SHA" "$HEAD_SHA"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo 'The pull request could not be identified.'; exit 1; }
+          done
+          git check-ref-format "refs/heads/$DEFAULT_BRANCH"
+          git fetch --prune --no-tags --no-recurse-submodules --no-write-fetch-head origin '+refs/heads/*:refs/remotes/origin/*'
+          git fetch --no-tags --no-recurse-submodules --no-write-fetch-head origin "$BASE_SHA" "$HEAD_SHA"
+          # The merge the checker judges, made here: the event of pull_request_target brings none.
+          merge="$(git commit-tree "$(git merge-tree --write-tree "$BASE_SHA" "$HEAD_SHA")" -p "$BASE_SHA" -p "$HEAD_SHA" -m 'test merge')"
+          default_tip="$(git rev-parse --verify "refs/remotes/origin/$DEFAULT_BRANCH^{commit}")"
+          checker_dir="$(mktemp -d "$RUNNER_TEMP/sending-check.XXXXXX")"
+          git cat-file blob "$default_tip:delivery/check.mjs" > "$checker_dir/check.mjs"
+          git cat-file blob "$default_tip:delivery/units.json" > "$checker_dir/units.json"
+          git archive "$default_tip" delivery/queue | tar -x --strip-components=1 -C "$checker_dir"
+          GITHUB_SHA="$merge" node "$checker_dir/check.mjs" | tee "$RUNNER_TEMP/verdict"
+          tail -n 1 "$RUNNER_TEMP/verdict" | grep -qx 'Delivery route passed: Sending.'
+      - name: Land it, exactly the state that was checked
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/merge" -f merge_method=merge -f sha="$HEAD_SHA"

@@ -161,6 +161,10 @@ export function classifyPath(rel, text, evidencePatterns, opts = {}) {
   if (parts.includes('commissions')) return { check: false, reason: 'commission-doc' };
   // The letters of the Company are correspondence. delivery/check.mjs reads them, on the route post/.
   if (rel.startsWith('company/post/')) return { check: false, reason: 'company-post' };
+  // A meeting is the record of one question settled by several seats. delivery/check.mjs reads it, on the route meeting/.
+  if (rel.startsWith('company/meetings/')) return { check: false, reason: 'company-meeting' };
+  // So is the register, line by line, on the route register/.
+  if (rel.startsWith('company/register/')) return { check: false, reason: 'company-register' };
   if (isHistorical(rel, evidencePatterns)) return { check: false, reason: 'historical-evidence' };
 
   const depths = opts.depths ?? {};
