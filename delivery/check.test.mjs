@@ -1325,13 +1325,27 @@ const editRenamed = edit => {
 
 const sha256 = content => createHash('sha256').update(content).digest('hex');
 const previewRecord = (path, content, {
+  item = 'company/188',
+  asked = 'Preview Panel',
   sender = 'Preview Panel',
   step = 'delivered',
-  recordPath = 'delivery/items/company/188/2.md',
   line = `Preview: clear ${path} ${sha256(content)}`,
-} = {}) => ({
-  [recordPath]: `Position: ${sender}, ${step} | preview | for the record\n\n${line}\n`,
-});
+  recordPath,
+  extraRecords = {},
+} = {}) => {
+  if (recordPath) {
+    return {
+      [recordPath]: `Position: ${sender}, ${step} | preview | for the record\n\n${line}\n`,
+      ...extraRecords,
+    };
+  }
+  return {
+    [`delivery/items/${item}/1.md`]: `Position: Impresario, commissioned | preview | for ${asked}: play the text\n\nPlease preview.\n`,
+    [`delivery/items/${item}/2.md`]: 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    [`delivery/items/${item}/3.md`]: `Position: ${sender}, ${step} | preview | for Impresario: review\n\n${line}\n`,
+    ...extraRecords,
+  };
+};
 
 test('RC-5 accepts the rename of houses to playhouses, and the units move with it', t => {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-rename-'));
@@ -1665,10 +1679,11 @@ for (const [label, unit, path] of [
     const result = runFixture(t, previewCase(unit, path, text));
     assert.equal(result.status, 1, result.stdout);
     const hash = sha256(text);
-    assert.match(result.stderr, new RegExp(`Missing Preview Panel clearance for ${path.replaceAll('/', '\\/')} \\(SHA-256 ${hash}\\)`));
+    assert.match(result.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for ${path.replaceAll('/', '\\/')} \\(SHA-256 ${hash}\\)`));
     assert.match(result.stderr, /Preview Panel/);
     assert.match(result.stderr, /Re-run failed jobs/);
     assert.match(result.stderr, /gh run rerun --failed/);
+    assert.match(result.stderr, /gh run rerun <run-id>/);
   });
 
   test(`company/188 refuses a ${label} changed after playing`, t => {
@@ -1676,7 +1691,7 @@ for (const [label, unit, path] of [
     const result = runFixture(t, previewCase(unit, path, changed, { queueFiles: previewRecord(path, text) }));
     assert.equal(result.status, 1, result.stdout);
     const newHash = sha256(changed);
-    assert.match(result.stderr, new RegExp(`Missing Preview Panel clearance for ${path.replaceAll('/', '\\/')} \\(SHA-256 ${newHash}\\)`));
+    assert.match(result.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for ${path.replaceAll('/', '\\/')} \\(SHA-256 ${newHash}\\)`));
     assert.match(result.stderr, new RegExp(`Preview: clear ${path.replaceAll('/', '\\/')} ${newHash}`));
     assert.match(result.stderr, /gh run rerun --failed/);
   });
@@ -1747,13 +1762,76 @@ for (const [label, queueFiles, baseFiles] of [
   ['invalid step in Preview Panel header', previewRecord('company/critic.md', 'played', { step: 'noted' }), {}],
   ['backticked non-standalone line', previewRecord('company/critic.md', 'played', { line: `\`Preview: clear company/critic.md ${sha256('played')}\`` }), {}],
   ['arrived letter on default tip', undefined, previewRecord('company/critic.md', 'played', { recordPath: 'company/post/impresario/2027-01/01-preview-panel-1.md' })],
+  ['incomplete history (3.md alone, missing 1.md and 2.md)', {
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+  }, {}],
+  ['incomplete history (1.md and 3.md, missing 2.md claim)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\n\nPlease preview.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+  }, {}],
+  ['invalid history (commissioned for Tech Table)', previewRecord('company/critic.md', 'played', { asked: 'Tech Table' }), {}],
+  ['invalid history (forbidden PR reference #123)', previewRecord('company/critic.md', 'played', {
+    line: `See #123.\n\nPreview: clear company/critic.md ${sha256('played')}`,
+  }), {}],
+  ['invalid history (Part of cycle)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\nPart of: company/189\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+    'delivery/items/company/189/1.md': 'Position: Impresario, commissioned | parent | for Preview Panel: hold\nPart of: company/188\n\nParent.\n',
+  }, {}],
+  ['invalid history (Part of invalid parent)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\nPart of: company/189\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+    'delivery/items/company/189/2.md': 'Position: Preview Panel, claimed | broken | for the record\n\nMissing 1.md.\n',
+  }, {}],
+  ['invalid history (Part of missing parent)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\nPart of: company/999\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+  }, {}],
+  ['non-delivered Preview Panel step (claimed 2.md)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': `Position: Preview Panel, claimed | preview | for the record\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+    'delivery/items/company/188/3.md': 'Position: Preview Panel, delivered | preview | for Impresario: review\n\nDone without line.\n',
+  }, {}],
+  ['non-delivered Preview Panel step (commissioned 1.md)', {
+    'delivery/items/company/188/1.md': `Position: Preview Panel, commissioned | preview | for Preview Panel: play the text\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': 'Position: Preview Panel, delivered | preview | for Impresario: review\n\nDone without line.\n',
+  }, {}],
+  ['withdrawn commission', previewRecord('company/critic.md', 'played', {
+    extraRecords: {
+      'delivery/items/company/188/4.md': 'Position: Impresario, withdrawn | preview | for the record\n\nWithdrawn.\n',
+    },
+  }), {}],
 ]) {
   test(`company/188 ignores ${label}`, t => {
     const result = runFixture(t, previewCase('company', 'company/critic.md', 'played', { queueFiles, baseFiles }));
     assert.equal(result.status, 1, result.stdout);
-    assert.match(result.stderr, /Missing Preview Panel clearance for company\/critic\.md/);
+    assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
   });
 }
+
+test('company/188 allows a valid closed Preview Panel commission', t => {
+  expectRoute(t, previewCase('company', 'company/critic.md', 'played', {
+    queueFiles: previewRecord('company/critic.md', 'played', {
+      extraRecords: {
+        'delivery/items/company/188/4.md': 'Position: Impresario, closed | preview | for the record\n\nClosed.\n',
+      },
+    }),
+  }), 'Casting');
+});
+
+test('company/188 ignores an unrelated invalid item elsewhere on queue/commission', t => {
+  expectRoute(t, previewCase('company', 'company/critic.md', 'played', {
+    queueFiles: previewRecord('company/critic.md', 'played', {
+      extraRecords: {
+        'delivery/items/company/900/2.md': 'Position: Impresario, claimed | broken #999 | for the record\n\nInvalid elsewhere.\n',
+      },
+    }),
+  }), 'Casting');
+});
 
 for (const [label, unit, headFiles, extra] of [
   ['Company commission record', 'company', { 'company/commissions/r1/record.md': 'round\n' }],
@@ -1839,5 +1917,5 @@ test('company/188 enforces Preview Panel clearance on Hotfix Casting of a Compan
     baseFiles: { 'company/critic.md': 'old text' },
   }));
   assert.equal(result.status, 1, result.stdout);
-  assert.match(result.stderr, /Missing Preview Panel clearance for company\/critic\.md/);
+  assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
 });

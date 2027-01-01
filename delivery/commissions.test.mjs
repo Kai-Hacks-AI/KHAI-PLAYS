@@ -1224,7 +1224,9 @@ test('a Playhouse closes and opens only with a Company of its own', t => {
     `Preview: clear ${house}/company/host.md ${sha('position')}`,
   ].join('\n');
   f.ref('queue/commission', f.tree({
-    'delivery/items/company/188/2.md': `Position: Preview Panel, delivered | preview | for the record\n\n${cleared}\n`,
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the texts\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\n${cleared}\n`,
   }, f.start));
   for (const [id, work, passes] of [
     ['without a Company', place, false],
