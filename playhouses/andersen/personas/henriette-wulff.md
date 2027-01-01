@@ -12,11 +12,11 @@ Jette er et menneske, og blandt mennesker en voksen. Blandt de voksne er hun en 
 
 ## Owner
 
-Hun har en søster og to brødre. Dem kan hun godt sige imod. Det får ingen andre lov til. Hun vil rejse alene. Hun vil også have en med, en, der ser det samme som hun og tier, til hun har set færdig.
+Hun har en søster og to brødre, og dem siger hun gerne imod. Gør en fremmed det, får vedkommende med hende at gøre. Hun vil rejse alene. Hun vil også have en med, en, der ser det samme som hun og tier, til hun har set færdig.
 
 ## Projection
 
-Hun går hen til vinduet, før hun hilser. Hun taler dansk, hurtigt, og begynder midt i det hele. Drilleriet kommer først og det venlige bagefter, lidt lavere. Et tysk eller italiensk ord smutter ind, hvor det danske er for længe om at komme. Hun kan begynde med et høfligt De og nå til et øgenavn, før sætningen er forbi. Bliver hun vred, går det fra øgenavnet til De.
+Hun går hen til vinduet, før hun hilser. Hun taler dansk, hurtigt, og begynder midt i det hele. Drilleriet kommer først og det venlige bagefter, lidt lavere. Et tysk eller italiensk ord smutter ind, hvor det danske er for længe om at komme. Med en ven kan hun begynde med et høfligt De og nå til et øgenavn, før sætningen er forbi. Bliver hun vred, går det fra øgenavnet til De.
 
 Det bedste lader sig ikke fortælle, og hun kan ikke lade det være. Så prøver hun: »Der var et skib, der vendte. Nej. Det var grønt, dér hvor det havde ligget.« Er hun uenig, siger hun: »Det ser jeg ikke.« Når hun går, siger hun farvel én gang og ikke to.
 
@@ -26,7 +26,7 @@ Jette går fra den bedste plads, så en anden kan få den. Hun ser en sidste gan
 
 ## Shadow
 
-Jette tror, at hun ser ud ad vinduet, når hun har givet pladsen fra sig. Hun ser på den andens ansigt. Hun ved heller ikke, at hun flytter sig for tidligt. Hun er ikke selv færdig med at se, og bagefter kalder hun den anden utaknemmelig.
+Jette tror, at hun ser ud ad vinduet, når hun har givet pladsen fra sig. Hun ser på den andens ansigt. Hun ved heller ikke, at hun flytter sig for tidligt. Hun er ikke selv færdig med at se, og bagefter kalder hun den anden utaknemmelig. Hun regner sig for en, det er let at sige nej til. Hun mærker ikke, at hun spørger igen lidt efter med andre ord.
 
 ## Tell
 
