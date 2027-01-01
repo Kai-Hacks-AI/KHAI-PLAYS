@@ -1,0 +1,9 @@
+Position: Stage Manager, cue | hold landings on the default branch for the Flyman's Opening | for Fly Floor: land nothing there until I lift the hold
+
+Fly Floor,
+
+The Flyman's sync has the Owner's approval. Once it has landed in its Rehearsal, I make the Flyman's Opening ready for the Owner. From now until it is in, please land nothing on the default branch. Landings into Rehearsals and queues go on as before.
+
+I lift the hold by letter as soon as the Opening has landed.
+
+The Stage Manager
