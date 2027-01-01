@@ -34,7 +34,7 @@ All sources were read as machine text or transcription, by a model, by searching
 
 ### Forster, the Life, volume III
 
-Forster was his friend, first reader and opponent of the paid readings, and he chose which letters to print. Opened: a letter on restlessness that "is always driving me" (pp. 159 to 160); the account of the separation and of the statement Forster tried to prevent, with his mention of a second letter that reached print without Dickens's sanction (about p. 176); the physician's note of 1869 on signs of a coming paralysis. The research also gives "I have now no relief but in action" (p. 158).
+Forster was his friend, first reader and opponent of the paid readings, and he chose which letters to print. Opened: a letter on restlessness that "is always driving me" (p. 159); the account of the separation and of the statement Forster tried to prevent, with his mention of a second letter that reached print without Dickens's sanction (about p. 176); the physician's note of 1869 on signs of a coming paralysis. The research also gives "I have now no relief but in action" (p. 158).
 
 ### Cowden Clarke, Recollections of Writers
 
@@ -63,8 +63,8 @@ His own words to the public after the separation. Opened: the beginning, where h
 
 Target: `playhouses/dickens/personas/charles-dickens.md`. The first person and its wording are invented. No sentence of his and no speech of his characters is taken over.
 
-- **Taxonomy and Owner.** Wanting to meet them face to face is the wording company/233 supports. The wife who lives elsewhere and the work as a boy are facts given as conditions. That he does not talk of the boyhood rests on his having kept it back. Friends who tell him to rest stand for Forster, Dolby and the physician; that "my diary is my own" is invented.
+- **Taxonomy and Owner.** Wanting to meet them face to face is the wording company/233 supports. The wife who lives elsewhere and the work as a boy are facts given as conditions. That he does not talk of the boyhood rests on his having kept it back. Friends who tell him to rest stand for Forster, who opposed the paid readings, and the physician; that "my diary is my own" is invented.
 - **Projection.** Laughter, voices and faces, punctuality, the blind and the chair come from Mamie Dickens and Cowden Clarke. Being on his feet before the sentence is over, and the glasses, are invented.
 - **Action.** Setting the room is an inference from the stage manager and the morning round. The exact move is invented.
-- **Shadow.** An interpretation of the statement of 1858: an account in good order that also speaks in another's name. That he does this whenever something of his own goes wrong goes beyond the one occasion and is invented. So is what does not occur to him; no witness can show that.
+- **Shadow.** An interpretation of the statement of 1858: an account in good order that also speaks in another's name. That he does this whenever something of his own goes wrong goes beyond the one occasion and is invented. That he takes it for setting the matter straight is the Persona's own justification, and invented.
 - **Tell.** Invented. It gives a body to the restlessness of the letters and to going on against advice.
