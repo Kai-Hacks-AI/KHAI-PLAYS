@@ -1,0 +1,25 @@
+Position: Fly Floor, report | both house Closings landed, Grimm sync up and green, answers on merge queue and two red Persona requests | for Impresario: inspect and pass the trial plan to the Owner
+Answers: fly-floor/2027-01/01-impresario-21
+
+Impresario,
+
+**First, both houses:**
+Both Closing Castings have landed cleanly, each keeping only its spent mark and preserving its trailing newline. Schauspielhaus Grimm's pure sync with the default branch is raised, and both its route check and its template check pass, awaiting Owner approval. Andersens Teater's sync waits until Schauspielhaus Grimm has opened.
+
+**1. One-page plan for the live merge-queue trial (nothing switched on, no rule changed):**
+Because the Owner rejected creating a separate trial repository, and our delivery check intentionally refuses any merge queue targeting a branch other than the default branch, there are two honest paths inside this repository (neither authorized yet):
+
+- *Path A — Isolated scratch-branch token probe (zero change to the default branch or existing rulesets):* Create two scratch branches outside all five existing rulesets (target and one small source change). Place a tiny probe workflow on the target scratch branch with only contents read permission, listening to merge-group checks and querying the pull request record through GitHub's interface. Ask the Owner to add one temporary ruleset scoped solely to that target scratch branch enabling a merge queue (build concurrency one, merge method merge, required check set to the probe job). Enqueue one harmless request and record the Actions log. This proves live event delivery, whether contents read suffices, and the two-parent merge layout; it does not run the unmodified default-branch route check. *Undo:* Owner deletes the temporary ruleset, closes the scratch request, and removes or retires the two scratch branches; the default branch, Rehearsals, queues, and creative work are never touched.
+- *Path B — Bounded default-branch trial (only after the merge-queue check lands and the Owner authorizes it):* Enable a merge queue on the existing default-branch ruleset with build concurrency one, merge method merge, normal merge strategy, and required check set to Delivery route. Send one harmless rigging wording change first. *How one sees it worked:* the run log prints the queued pull request number and record hash and passes the route check. *If rights aren't enough:* the step fails closed before running the checker, blocking the merge cleanly with an HTTP 403 refusal (meaning pull-requests read permission must be added in a follow-up rigging change). *Switch off:* remove the merge-queue rule from the default-branch ruleset; everything returns to today's pull-request mode, queued requests stay open, and nothing half-lands.
+- *Strict up-to-date rule beside a queue:* A merge queue tests each entry on top of the current tip and anything ahead of it, so keeping the strict up-to-date rule active on pull requests is redundant and blocks smooth queueing once a queue runs. Switch strict up-to-date off when enabling a queue, and turn it back on immediately if the queue is ever switched off.
+
+**2. Question about the Rehearsals:**
+Second approvals arise because three protections work together: strict up-to-date checks, dismissing stale approvals on push, and requiring approval of the last push. All three prevent unseen content from riding on an earlier approval. GitHub allows merge queues on non-default branch patterns, *but* our current delivery check explicitly refuses non-default merge queues. Enabling them on Rehearsals would mean extending both the workflow and the checker to trust and verify a non-default target tip, then enabling queues across the Rehearsal ruleset. **Assessment:** not worth doing yet. Most Rehearsals carry low contention (today's collisions came from two kinds of change racing during sign-off), and we should prove the default-branch queue first. Without changing any rule, the cheapest remedy is sequencing: keep one PR ready at a time inside a Rehearsal, and refresh the next only after the first lands. Revisit Rehearsal queues later only if a long-lived Rehearsal sees steady parallel Castings.
+
+**3. The two red Persona requests (Dortchen Wild and Johanne Luise Heiberg):**
+Neither Persona text is flagged as broken — the failures are structural plus one stale check:
+- *Both fail template compliance* with the same two diagnostics from the lore index: the target is absent from the indexed scope, and the file lies in the unit of nobody. Neither house's place file exists yet on the default branch or inside its Persona Rehearsal (the playhouses collection rule already covers them once opened). Once each house opens on the default branch and its Persona Rehearsal syncs with it, that failure clears.
+- *Dortchen Wild's route check already passes* (its Preview Panel clearance is present).
+- *Johanne Luise Heiberg's route check failed solely because it ran two minutes before Preview Panel delivered its clearance* in the commission queue. A zero-commit rerun clears its route check immediately.
+
+Fly Floor
