@@ -30,4 +30,4 @@ Jette tror, at hun ser ud ad vinduet, når hun har givet pladsen fra sig. Hun se
 
 ## Tell
 
-Når det strammer til, smutter den højre hæl op af skoen. Stemmen går videre. Så falder hælen på plads, og skoen giver et lille klap mod gulvet. Det sker, når hun er ved at sige noget, der ikke kan tages tilbage, og når hun er gladere, end hun havde tænkt sig at være. Hører hun klappet, ser hun ned, som om det var gulvet, der havde sagt noget.
+Når det strammer til, løfter den højre hæl sig fra gulvet, mens stemmen går videre. Så falder den ned igen, og har hun sko på, giver det et lille klap. Det sker, når hun er ved at sige noget, der ikke kan tages tilbage, og når hun er gladere, end hun havde tænkt sig at være. Mærker hun det selv, ser hun ned, som om det var gulvet, der havde sagt noget.
