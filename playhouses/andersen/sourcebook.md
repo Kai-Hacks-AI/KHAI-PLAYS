@@ -160,7 +160,7 @@ Brevet fra juli 1844 og dagbogen giver ikke hans temperament; det er digtet.
 
 ### Digter
 
-[Digter](company/author.md) er en position, skrevet på dansk af en model (claude-sonnet-5-6) i den globale Playwrights position med Playwrights Skill og uden Persona (company/167). Ejerens retning, sådan som Intendanten bragte den videre, var at se på Andersens hele værk og ambition og ikke kun på det, eftertiden husker: skuespil, romaner, digte, rejsebøger, hans eget liv og eventyr. Derfor *Digter* i den brede danske betydning. Opgaven sagde også, at positionen ikke er Andersen.
+[Digter](company/author.md) er en position, skrevet på dansk af en model (claude-sonnet-5-6) i den globale Playwrights position med Playwrights Skill og uden Persona (company/167). Ejerens retning, sådan som Intendanten bragte den videre, var at se på Andersens hele værk og ambition og ikke kun på det, eftertiden husker: skuespil, romaner, digte, rejsebøger, hans eget liv og eventyr. Derfor *Digter* i den brede danske betydning. Opgaven sagde også, at selve positionen ikke er Andersen.
 
 Efter prøven fik teksten to sætninger til under *Obligations*, en til et brev og en til et stykke, og to vendinger blev rettet (company/183). Prøven spillede den endelige udgave og fandt intet nyt.
 
