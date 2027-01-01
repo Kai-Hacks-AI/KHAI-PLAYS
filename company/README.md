@@ -20,7 +20,9 @@ The Company makes KHAI PLAYS. Its Positions stand whatever Play is on, and each 
 
 ## The Owner
 
-**The Owner decides.** Artistic direction, approvals and Openings stay in the Owner's hands. The Owner has no file here, because the authority isn't a Position that anyone can be cast in.
+**The Owner decides.** The Company's artistic direction, approvals and Openings stay in the Owner's hands. The Owner has no file here, because the authority isn't a Position that anyone can be cast in.
+
+How a particular work is staged is for its Director to choose, within what was commissioned. The text stays the writer's.
 
 ## How they stand to each other
 
