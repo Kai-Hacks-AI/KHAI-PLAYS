@@ -60,6 +60,26 @@ sources:
     id: "url:https://museumodense.dk/udgivelser/h-c-andersen-og-familierne-wulff-og-koch/"
     language: da
     edition: "Harry Rasmussen, H.C. Andersen og familierne Wulff og Koch, Museum Odense, Anderseniana, online article dated 1 January 2008"
+  - section: "hans-christian-andersen-kilder"
+    id: "url:https://lex.dk/H.C._Andersen"
+    language: da
+    edition: "Lex, H.C. Andersen, undated online biographical entry"
+  - section: "hans-christian-andersen-kilder"
+    id: "url:https://hans-christian-andersen.dk/da/biografi/"
+    language: da
+    edition: "H. C. Andersen Institute, Biografi, undated online entry"
+  - section: "hans-christian-andersen-kilder"
+    id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3288"
+    language: da
+    edition: "Hans Christian Andersen to Edvard Collin, Altenburg, 2 July, and Dresden, 6 July 1844, SDU 3288, letter 140; edited digital text, the end is missing"
+  - section: "hans-christian-andersen-kilder"
+    id: "url:https://andersen.sdu.dk/brevbase/brev.html?bid=3830"
+    language: da
+    edition: "Hans Christian Andersen to Heinrich Zeise, Glorup, 3 November 1845, SDU 3830; edited digital text"
+  - section: "hans-christian-andersen-kilder"
+    id: "url:https://digitalesamlinger.kb.dk/manus/vmanus/2011/dec/ha/object912566/da/"
+    language: da
+    edition: "Hans Christian Andersen, diary, 8 December 1845, Royal Danish Library, Collin 7 kvart, 1, 27, manuscript pp. 17-18"
 publications:
   - id: "url:https://www.kb.dk/e-mat/dod/130014824392.pdf#page=12"
     title: "Eventyr, fortalte for Børn (1837 collected binding, preface)"
@@ -231,6 +251,10 @@ Tre breve til Hans Christian Andersen blev læst til opgaven for hendes forfatte
 ### Museum Odense on the Wulff family
 
 Artiklen giver hendes fulde navn, fødselsåret, hendes søster og to brødre, faderens stilling ved søkadetakademiet og året for moderens død. Den siger, at hun holdt af at rejse, og at Andersen skrev til hende i Rom i marts 1835. At hun var i Lissabon i januar 1844, hviler på hendes eget brev. Opgaven siger også, at hun var udenlands i december 1845. Ingen af de her nævnte vidnesbyrd viser det, og Personaen bruger det ikke. Artiklen fortæller også om hendes senere liv, og intet af det nåede forfatteren.
+
+### Hans Christian Andersen: kilder
+
+Disse vidnesbyrd bærer figuren [Hans Christian Andersen](personas/hans-christian-andersen.md). Forfatteren åbnede dem ikke, men byggede på husets opgavebrev fra december. Scene Shop læste dem til opgaven (company/99 og company/102). I Lex og hos H.C. Andersen Institutet læste de stederne om fødslen i Odense, rejsen til København og den første tid. I SDU 3288 læste de afsnittene fra 2. juli 1844 om oplæsninger og sprogene; klappen fra chatollet står under 6. juli, sådan som opgaven gengiver den, og brevets slutning mangler. SDU 3830 læste de helt i den udgivne tekst, ikke autografen. Det står på dansk med tyske citater, selv om kataloget kalder det tysk. Dagbogens s. 17-18 for 8. december 1845 læste de i manuskriptet uden at sammenligne med den trykte udgave; der står ikke, hvilke fejl der var tale om. Ingen af vidnesbyrdene viser, hvordan han talte.
 
 ## Restrictions
 
