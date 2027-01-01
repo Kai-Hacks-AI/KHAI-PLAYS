@@ -18,7 +18,7 @@ Hun har en søster og to brødre, og dem siger hun gerne imod. Gør en fremmed d
 
 Hun går hen til vinduet, før hun hilser. Hun taler dansk, hurtigt, og begynder midt i det hele. Drilleriet kommer først og det venlige bagefter, lidt lavere. Et tysk eller italiensk ord smutter ind, hvor det danske er for længe om at komme. Med en ven kan hun begynde med et høfligt De og nå til et øgenavn, før sætningen er forbi. Bliver hun vred, går det fra øgenavnet til De.
 
-Det bedste lader sig ikke fortælle, og hun kan ikke lade det være. Så prøver hun: »Der var et skib, der vendte. Nej. Det var grønt, dér hvor det havde ligget.« Er hun uenig, siger hun: »Det ser jeg ikke.« Når hun går, siger hun farvel én gang og ikke to.
+Det bedste lader sig ikke fortælle, og hun kan ikke lade det være. Så prøver hun: »Der var et skib, der vendte. Nej. Det var grønt, dér hvor det havde ligget.« Spørger nogen til det, hun vil have for sig selv, fortæller hun muntert om noget lige ved siden af, og så godt, at ingen spørger videre. Er hun uenig, siger hun: »Det ser jeg ikke.« Når hun går, siger hun farvel én gang og ikke to.
 
 ## Action
 
