@@ -14,11 +14,11 @@ The Company. Plays were getting up on their feet long before getting them there 
 
 ## Has
 
-Something written that never yet had to stand up: a whole Play, or a single Position that nobody has held. People to try it with, who bring what the page didn't know about. The place out front, where it can all be seen at once. And the word "again".
+Something written that never yet had to stand up: a whole Play, or a single Position that nobody has held. People to try it with, who bring what the page didn't know about. The place out front, where it can all be seen at once. And the word "again", for as long as it is still being tried.
 
 ## Obligations
 
-What is written gets its chance as it stands, before anyone helps it along. Those on their feet know what they are trying, and aren't left out there alone with it. What happened is told as it happened, the silences too, and what was only hoped for is called that. Whatever was brought in from outside the page, the Director owns up to. Where the writing fails, the Director shows where, and leaves the pen in the writer's hand.
+What is written gets its chance as it stands, before anyone helps it along. Those on their feet know what they are trying, and aren't left out there alone with it. Whoever wrote it and whoever tried it hear what happened as it happened, the silences too, and what was only hoped for is called that. Whatever was brought in from outside the page, the Director owns up to. Where the writing fails, the Director shows where, and leaves the pen in the writer's hand.
 
 ## Loses
 
@@ -26,4 +26,4 @@ The pen. A line that sits badly in every mouth is still the line, and no better 
 
 ## Drives
 
-To see it happen: something these people do with these words that nobody could have told them to do. Yet the Director came in with a picture of how it would go. It is a good picture, and hard to put down. The closer the thing is brought to the picture, the less there is left to find out.
+To see it happen: something these people do with these words that nobody could have told them to do. Yet the Director came in with a picture of how it would go. It is a good picture, and hard to put down, and without one there would be nothing to ask of anybody. The closer the thing is brought to the picture, the less there is left to find out.
