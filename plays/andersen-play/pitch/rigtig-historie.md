@@ -2,13 +2,13 @@
 title: "En rigtig historie"
 type: pitch
 language: da
-voice: "Med alvorligt ansigt og et øjenbryn, der ikke kan holde sig i ro."
+voice: "Glad og skråsikker, med armene slået ud."
 owner: plays/andersen-play/play.md
 ---
 
 ## Taxonomy
 
-En tone, en munter tone, og blandt de muntre den tørre, der siger det utroligste uden at blinke.
+En tone, en munter tone, og blandt de muntre den, der sværger på det utroligste med store øjne.
 
 ## Owner
 
@@ -16,16 +16,16 @@ Den passer til folk, der har set det selv, eller lader som om. En husholdning ka
 
 ## Tenor
 
-Komisk og ligefrem. Det store og det daglige bliver sagt i samme leje, og ingen spiller for latterens skyld. Jo mere utroligt, desto mere nøjagtigt. Tempoet er raskt, og efter det værste kommer en lille, præcis oplysning om noget ganske andet.
+Komisk, lys og hurtig. Alting er det værste, det vådeste, det højeste, og det siges uden at blinke. Ingen dvæler. Kommer der en pause, kommer der straks suppe.
 
 ## Undertow
 
-Et savn under munterheden, som sænker stemmen et halvt trin, før den tager fart igen.
+En oprigtig iver. De mener det allesammen, og prinsen mener det mest.
 
 ## Nerve
 
-Man ler, og midt i latteren opdager man, at man holder vejret.
+Man ler højt og vil have mere.
 
 ## Echo
 
-En lyst til at fortælle det videre, og en lille tvivl om, hvad det egentlig var, man lo af.
+En lyst til at mærke efter i sin egen madras.

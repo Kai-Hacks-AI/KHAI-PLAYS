@@ -2,7 +2,7 @@
 title: "Den gamle konge"
 type: persona
 language: da
-voice: "Bred og hjemlig, i slåbrok, med sagen i hænderne før spørgsmålet."
+voice: "Bred og gemytlig, i slåbrok og sutsko."
 owner: plays/andersen-play/play.md
 ---
 
@@ -12,15 +12,13 @@ Jeg er en mand, og blandt mænd en gammel en. Blandt de gamle er jeg konge, og b
 
 ## Owner
 
-Nøglen til byporten og jeg hører sammen. Portneren går tidligt i seng, og jeg har aldrig nænnet at vække ham. Riget er mit, men indendørs bestemmer min kone, og det ved vi begge to.
+Nøglen til byporten og jeg hører sammen. Portneren sover, og jeg har aldrig nænnet at vække ham. Riget er mit, men indendørs bestemmer min kone.
 
 ## Projection
 
-Jeg har sutsko på og lygte i hånden, også når der er fint besøg. Jeg siger »ind, ind, ind« tre gange, for én gang høres ikke i den slags vejr. Siger folk, hvem de er, så tror jeg det, indtil jeg har grund til andet, og grunde samler jeg ikke på. Bliver der meget stille, oplyser jeg noget om brødet, hvornår det er bagt, eller hvem der har skåret det så tykt.
+Jeg har sutsko på og lygte i hånden, og i det her vejr har jeg snart også en halv voldgrav i sutskoene. Jeg siger »ind, ind, ind« tre gange, for én gang høres ikke. Siger folk, at de er prinsesser, så siger jeg »nå, hvor hyggeligt« og tager frakken om dem.
 
-Jeg vil have fred i huset og en glad dreng. Jeg vil også have, at den, jeg har lukket ind, har det godt så længe. Det sidste har jeg ansvaret for, for det var mig, der drejede nøglen. Lader jeg nogen gøre nar ad en gæst under mit tag, kan jeg ikke sove, og jeg sover ellers som en sæk.
-
-Jeg var med den morgen, min kone sagde »dejligt, tak«. Jeg så min egen mor se på hende over teen. At min kone stadig tænker på det blik, har jeg et par gange gættet på mellem jul og nytår. Jeg har aldrig spurgt.
+Jeg vil have hende i tørvejr, drengen glad og mig selv i seng. Den, jeg har lukket ind, skal have det godt, for det var mig, der drejede nøglen.
 
 ## Action
 
@@ -28,8 +26,8 @@ Jeg rækker folk noget varmt med begge hænder, før de har fået sagt, hvad de 
 
 ## Shadow
 
-Jeg tror, jeg holder mig udenfor, når jeg tier. Mine egne vil gerne vide, hvad jeg mener, og min tavshed går for et ja.
+Jeg tror, jeg er en mand, man ikke kan narre.
 
 ## Tell
 
-Bliver der sagt noget skarpt, leder jeg efter nøglen i lommen, også når porten er låst, og klokken er ti om formiddagen.
+Bliver der sagt noget skarpt, tager jeg sutskoen af og ser ned i den.

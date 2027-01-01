@@ -16,7 +16,7 @@ Byen har muren. Porten adlyder den, der har nøglen, og i aften ligger nøglen i
 
 ## Shown
 
-Lynet viser brostenene, en tagrende, der har givet op, og en rude oppe i slottet med lys i. Så er det sort igen. Vandet står til anklerne på ydersiden. På indersiden er der et halvtag, en krog til lygten og træk fra alle sider.
+Det lyner, så brostenene bliver hvide, og tordner, så det skramler i tænderne. Regnen kommer ned i spandevis, og tagrenden har opgivet. Det er ganske forfærdeligt. På indersiden er der et halvtag, som ikke hjælper, og en krog til lygten.
 
 ## Holds
 
@@ -24,8 +24,8 @@ Porten sidder i en hvælving lige under slottets vinduer, og et bank derfra går
 
 ## Offers
 
-Man kan banke med knoen eller med skoen. Man kan se ud gennem lugen og tale igennem den, før man lukker op. Man kan lukke op på klem eller på vid gab. Man kan gå sin vej igen, ud ad samme port, også i gråvejr næste morgen.
+Man kan banke på med knoerne eller sparke på med skoen. Man kan kigge ud gennem lugen og råbe noget igennem den, før man lukker op. Man kan åbne på klem eller slå porten helt op. Man kan også gå sin vej igen, ud ad den samme port, når det bliver lyst.
 
 ## Withheld
 
-Udefra kan porten ikke åbnes. Indefra kan slåen skydes fra, men låsen går kun op med nøglen, og den, der vil ud før daggry, må vække kongen og bede om den. Gennem lugen ser man et ansigt og intet om, hvor det kommer fra. Tordenen tager hvert tredje ord, og beder man om at få det gentaget, lyder det ikke altid ens anden gang.
+Udefra kan porten ikke åbnes. Indefra går låsen kun op med nøglen. Gennem lugen ser man et ansigt med vand løbende ned ad sig og intet om, hvor det kommer fra. Tordenen tager hvert tredje ord.

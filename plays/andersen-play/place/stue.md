@@ -20,12 +20,12 @@ Ovnen brummer. Der lugter af våd uld om aftenen og af ristet brød om morgenen.
 
 ## Holds
 
-Tekanden, fire kopper, en dug, sukkertangen, et tæppe og et skrivebord til en rejsebog. Bordet står ved vinduet, så tæt på gæstens stol, at et opslået blad kan læses derfra.
+Tekanden, fire kopper, en dug, sukkertangen, suppegryden, et tæppe og et skrivebord ved gæstens stol, hvor en rejsebog kan ligge.
 
 ## Offers
 
-Man kan give tørt tøj, suppe og plads. Man kan spørge folk om alt muligt, for her lyder det venligt, også når det ikke er ment sådan. Man kan hviske i vindueskarmen, så længe nogen rører i en kop.
+Man kan give tørt tøj, suppe og plads. Man kan spørge folk om alt muligt, for her lyder det venligt, også når det ikke er ment sådan.
 
 ## Withheld
 
-Ingen kan svare under fire øjne ved dette bord. Det, der bliver sagt over teen, har alle hørt, og bagefter kan ingen lade, som om de var optaget af brødet.
+Det, der bliver sagt ved bordet, har alle hørt.

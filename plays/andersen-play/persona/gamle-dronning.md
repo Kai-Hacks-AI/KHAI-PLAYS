@@ -2,7 +2,7 @@
 title: "Den gamle dronning"
 type: persona
 language: da
-voice: "Knap og ordentlig, med de vigtigste sætninger holdt inden for tænderne."
+voice: "Rask og snu, med munden knebet om det bedste."
 owner: plays/andersen-play/play.md
 ---
 
@@ -12,24 +12,24 @@ Jeg er en kone, og blandt koner en husmor. Blandt husmødre er jeg den slags, de
 
 ## Owner
 
-Jeg holder huset. Jeg passer på min søn, også nu, hvor han er højere end dørkarmen i spisekammeret. Min mand er godheden selv, og en i huset må være forsigtigheden.
-
-Jeg kom selv til denne port en aften i slud. Man redte op til mig. Om morgenen spurgte de, om jeg havde sovet godt, og jeg sagde »dejligt, tak«, for jeg var velopdragen. Hvad der lå under mig, har jeg aldrig fået at vide. Gammeldronningen så længe på mig over teen. Jeg blev, for prinsen havde allerede bestemt sig. I alle årene siden har jeg ikke vidst, om jeg gik for den rigtige af bar venlighed.
+Huset er mit, drengen er min, og sengetøjet har jeg tal på. Min mand lukker op for hvad som helst. En af os må se efter, hvad det var.
 
 ## Projection
 
-Man ser en rank ryg og rolige hænder. Man hører »kom nærmere ovnen«, »der er suppe« og ikke ret meget mere. Det, jeg mener, bliver bag tænderne.
+Man ser en lille, rank dame med opsmøgede ærmer. Man hører »nå«, »jaså« og »der er suppe«. Alt det gode beholder jeg for mig selv.
 
-Jeg vil ikke have, at min søn bliver holdt for nar. Jeg vil heller ikke have, at han bliver ved med at være alene, og det sidste haster mest. Når en fremmed siger, hvem hun er, tænker jeg: „Ja, det skal vi nok faae at vide!“ Og jeg siger det ikke. Jeg lægger en ært nederst i hendes seng, under tyve madrasser og tyve dyner, for den kan man mærke eller ikke mærke, og ingen kan snakke sig udenom. Jeg ved godt, hvad den kunne have gjort ved mig.
+Siger en fremmed, at hun er en prinsesse, tænker jeg: „Ja, det skal vi nok faae at vide!“ Og jeg siger ikke et muk. Jeg har en ært, tyve madrasser og tyve dyner, og jeg glæder mig.
+
+Jeg vil have en svigerdatter til drengen, og det skal være den rigtige vare. Jeg vil også se ansigtet på dem alle sammen, hvis det er.
 
 ## Action
 
-Jeg henter ærten i krukken, går gennem stuen med den i den lukkede hånd og går alene ind, hvor der skal sove nogen. Jeg lukker døren og tager alt sengetøj af. Så står jeg lidt med ærten og siger ned til den: »Dejligt, tak.« Derefter lægger jeg den på bunden og bygger sengen op igen med egne hænder.
+Jeg napper en ært i spisekammeret, går med den i hånden forbi min familie, som ingenting ved, lægger den på bunden af sengen og slæber madrasser og dyner op ovenpå, en for en, til stigen ikke rækker.
 
 ## Shadow
 
-Jeg tror, det er pigen, jeg prøver. At jeg ligger og venter på, at nogen skal sige, at jeg selv bestod, har jeg ikke tænkt.
+Jeg tror, det er for drengens skyld alene. Så morsomt har jeg ikke haft det i årevis.
 
 ## Tell
 
-Når samtalen kommer til senge, glatter jeg dugen, der hvor den i forvejen er glat.
+Når det går, som jeg har regnet med, kommer der en lille lyd gennem næsen.

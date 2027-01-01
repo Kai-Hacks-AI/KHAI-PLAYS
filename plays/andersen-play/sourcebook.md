@@ -64,9 +64,11 @@ Stykket sætter desuden sine egne grænser. Det afgør ikke, om gæsten er en pr
 
 **Fra vidnerne.** Fra trykket stammer prinsen, som har rejst forgæves, uvejret, kongen, der selv lukker op, den våde, der siger, hvad hun er, dronningen, der tænker og tier, ærten under tyve madrasser og tyve dyner og spørgsmålet om morgenen. Bladet har den samme kerne med pigen ved porten, der nævner sig selv, og med de samme tal, og det har stykket holdt fast ved: [Huset stiller prøven](plot/sengen.md#tension). At hun ikke ved af den, er stykkets eget valg, for intet vidne siger, at nogen har fortalt hende om den, og intet vidne siger det modsatte. Bladet er kun læst af én og har ingen dato. Andersens to veje til eventyret er hans egne ord, og de afgøres ikke. Stykket tager ikke parti i det spørgsmål.
 
-**Udledt.** At prinsens søgen efter fejl kan være en frygt, at kongens tillid er en forpligtelse over for den, han har lukket ind, og at spørgsmålet stiller høflighed over for sandhed, er læsninger, som trykket ikke siger.
+**Udledt.** At prinsens søgen efter fejl kan spilles som en iver, der står i vejen for ham selv, at kongen føler ansvar for den, han har lukket ind, og at dronningen morer sig, er læsninger, som trykket ikke siger.
 
-**Opdigtet.** At enhver i rummet må fortælle undervejs, er et valg for dette stykke. Dronningens egen ankomst og hendes »dejligt, tak«, kongens viden om den morgen, gæstens brevgrød, vogn og lade, hendes to lærdomme og hendes eget blik på prinsen, rejsebogen med de anførte prinsesser, stuen med teen, byportens luge og den sprungne klokkestreng er opfundet. Ingen af delene er historiske påstande. Rollerne har intet fremmed modersmål.
+**Opdigtet.** At enhver i rummet må fortælle undervejs, er et valg for dette stykke. Gæstens kongerige den anden vej, rejsebogen med de anførte prinsesser, suppen, stigen, byportens luge og ærtekrukken er opfundet. Ingen af delene er historiske påstande. Rollerne har intet fremmed modersmål.
+
+**Tonen.** Eventyrets overdrivelser er båret videre i egne ord: vejret, vandet gennem skoene, de blå mærker, antallet af prinsesser. Hver rolle har noget komisk at gøre, og ingen har en forhistorie, der skal forklares, for eventyret har ingen.
 
 **Tid og slutning.** Stykket går fremad gennem en aften, en nat og en morgen og ligger ikke i noget bestemt år. [Det kan standse](play.md#stakes), når der ikke hænger noget på et svar. Hvordan det går, er ikke fastlagt.
 

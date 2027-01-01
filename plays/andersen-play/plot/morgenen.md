@@ -2,7 +2,7 @@
 title: "Har De sovet godt?"
 type: plot
 language: da
-voice: "Venlig i toppen og spændt nedenunder, som en for fuld kop."
+voice: "Frisk og nysgerrig, med skeen standset halvvejs."
 owner: plays/andersen-play/play.md
 ---
 
@@ -16,16 +16,16 @@ Bordet bærer det. Den, der stiller spørgsmålet, opdager måske for sent, at d
 
 ## Cue
 
-Det er blevet morgen, brødet er skåret, og gæsten kommer ud fra sovekammeret. Nogen ved bordet må sige det, man siger til en gæst. Brødet er skåret for tykt.
+Det er blevet morgen, og gæsten kommer ud fra sovekammeret. Nogen ved bordet må spørge, hvordan hun har sovet, for det gør man.
 
 ## Aim
 
-Gæsten vil være en gæst, man gerne har, og en, man kan tro på. Dronningen vil høre svaret. Prinsen vil have, at det bliver det rigtige, og ved måske ikke længere, hvad det rigtige er. Kongen vil have, at ingen bliver ked af det ved hans bord.
+Gæsten vil sige, hvordan hun har sovet, og have noget at spise. Dronningen vil høre hvert ord. Prinsen vil så gerne have, at det bliver det rigtige. Kongen vil have, at alle har det rart.
 
 ## Stage
 
-Alle fire i [stuen](../place/stue.md). Døren til sovekammeret står åben. [Ærten](../piece/aerten.md) er dér, hvor natten har efterladt den. Svaret slutter ikke morgenen: Sengen skal tages fra hinanden, og den, der løfter madrasserne, finder det, der ligger nederst. Og nogen må sige, om gæsten bliver til middag. Gæsten kan se ansigterne, men ikke, hvad de venter på.
+Alle fire i [stuen](../place/stue.md). Døren til sovekammeret står åben, og [ærten](../piece/aerten.md) er dér, hvor natten har efterladt den. Bagefter skal sengen skilles ad, og den, der løfter den sidste madras, finder, hvad der ligger der.
 
 ## Tension
 
-Gæstens to lærdomme, at takke for sengen og at tale sandt, kan trække hver sin vej. Den, der ved noget om natten, må vælge, om hun skal vide det før, mens eller efter hun svarer, eller aldrig.
+Gæsten aner ikke, at der hænger noget på svaret. Hun kan være artig og sige tak, eller hun kan sige det, som det føles. Den, der kender til ærten, sidder som på nåle.

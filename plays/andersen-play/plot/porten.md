@@ -16,11 +16,11 @@ Det er nattens, og porten bærer det. Den, der holder nøglen, bærer det videre
 
 ## Cue
 
-Det lyner, det tordner, og midt i det hele banker nogen på byens port. Portneren sover.
+Det er det værste vejr, nogen kan huske, og midt i det hele banker nogen på byens port. Portneren sover.
 
 ## Aim
 
-Den, der banker, vil ind og vil tros. Kongen vil have hende i tørvejr. Prinsen vil, når han får hende at se, vide, om det passer, hvad hun siger, og dronningen vil vide det endnu mere og uden at spørge.
+Den, der banker, vil ind og vil tros. Kongen vil have hende i tørvejr. Prinsen vil, når han får hende at se, vide, om det passer, og dronningen vil vide det endnu mere og uden at spørge.
 
 ## Stage
 
@@ -28,4 +28,4 @@ Kongen går ned til [porten](../place/port.md) med lygten. Prinsen og dronningen
 
 ## Tension
 
-Gæsten har intet at vise. Kongen er indstillet på at tro, hvad han får at høre. Dronningen er det ikke, og hun har tænkt sig at finde ud af det uden at sige noget til nogen.
+Gæsten har intet at vise frem, kun en masse vand. Kongen tror gerne, hvad han hører. Dronningen har tænkt sig at finde ud af det uden at sige noget til nogen.
