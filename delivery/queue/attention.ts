@@ -8,7 +8,10 @@ export type Signal = { key: string; line: string };
 type Letter = { path: string; seat: string; id: string; text: string };
 type Standing = { item: string; state?: string; asked?: string; commissioner?: string; holder?: string; lines: string[] };
 type Meeting = { branch: string; tip: string; from: string; with: string[] };
-type Pull = { number: number; raiser: string; head: string; reviews: number; decision: string; open: boolean };
+type Pull = { number: number; raiser: string; addressed?: string; head: string; reviews: number; decision: string; open: boolean; updated?: string };
+
+/** The Critic meets a finished work and nothing of its making: no pull request but its own is ever named to it. */
+const ownOnly = new Set(['Critic']);
 
 const firstLine = (text: string) => text.split('\n', 1)[0];
 
@@ -24,7 +27,10 @@ export function itemSignals(standings: Iterable<Standing>, name: string): Signal
     const why = (state === 'commissioned' || state === 'released') && asked === name ? 'yours to begin'
       : state === 'delivered' && commissioner === name ? 'delivered, yours to accept'
       : state === 'returned' && holder === name ? 'returned to you' : undefined;
-    if (why) signals.push({ key: `item ${item} ${state} ${lines.length}`, line: `commission ${item}: ${why}` });
+    // What the last record asks of the seat, word for word, so that a condition such as "once it has landed" stands there.
+    const [, to, asks] = /\|\s*for\s+(?:the\s+)?([^:|]+?)\s*:\s*(.+)$/.exec(lines.at(-1) ?? '') ?? [];
+    const quoted = to === name && asks ? ` (${asks})` : '';
+    if (why) signals.push({ key: `item ${item} ${state} ${lines.length}`, line: `commission ${item}: ${why}${quoted}` });
   }
   return signals.sort((a, b) => a.line.localeCompare(b.line, 'en', { numeric: true }));
 }
@@ -34,11 +40,25 @@ export const meetingSignals = (meetings: Iterable<Meeting>, seat: string): Signa
   [...meetings].filter(meeting => meeting.from === seat || meeting.with.includes(seat))
     .map(({ branch, tip }) => ({ key: `meeting ${branch} ${tip}`, line: `meeting ${branch} moved to ${tip}` }));
 
-/** The seat's own pull requests, each time their head, their reviews or their standing change, and once when one closes. */
+/**
+ * The seat's own pull requests, and those whose first line is addressed to it, each time their head, their reviews or
+ * their standing change, and once when one closes. The Critic is told of its own alone.
+ */
 export const pullSignals = (pulls: Iterable<Pull>, name: string): Signal[] =>
-  [...pulls].filter(pull => pull.raiser === name).sort((a, b) => a.number - b.number).map(({ number, head, reviews, decision, open }) => open
-    ? { key: `pull ${number} ${head} ${reviews} ${decision}`, line: `pull request ${number}: ${decision}, ${reviews} review(s), head ${head}` }
-    : { key: `pull ${number} closed`, line: `pull request ${number}: no longer open` });
+  [...pulls].filter(pull => pull.raiser === name || (pull.addressed === name && !ownOnly.has(name))).sort((a, b) => a.number - b.number)
+    .map(({ number, raiser, head, reviews, decision, open, updated }) => {
+      const which = raiser === name ? `pull request ${number}` : `pull request ${number}, for you`;
+      return open
+        ? { key: `pull ${number} ${head} ${reviews} ${decision} ${updated ?? ''}`, line: `${which}: ${decision}, ${reviews} review(s), head ${head}` }
+        : { key: `pull ${number} closed`, line: `${which}: no longer open` };
+    });
+
+/** Where a pull request stands by its reviews: the last one that is more than a comment, and whether it is at this head. */
+export function standingOf(reviews: { state: string; commit_id: string }[], head: string): string {
+  const last = reviews.filter(({ state }) => state !== 'COMMENTED').at(-1);
+  if (!last) return reviews.length ? 'commented' : 'not reviewed';
+  return last.commit_id.startsWith(head) ? last.state : `${last.state} at an older head`;
+}
 
 /**
  * What of the signals is new, and what to remember. Only what is there now is remembered, so a thing that went away and

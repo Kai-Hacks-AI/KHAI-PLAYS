@@ -44,7 +44,7 @@ function company(t: TestContext) {
     const run = spawnSync(process.execPath, [join(here, 'seat-watch.ts'), ...args, '--rounds', '1', '--no-api', '--every', '1'], { cwd: seat, env, encoding: 'utf8' });
     return { out: run.stdout.trim(), err: run.stderr.trim(), status: run.status };
   };
-  return { push, look };
+  return { push, look, seat };
 }
 
 const letter = (from: string, to: string, what: string) => `Position: ${from}, news | ${what} | for ${to}: read it\n\nSome words.\n\nThe ${from}\n`;
@@ -68,7 +68,7 @@ test('a seat is told where it is next on a commission, and of a meeting it takes
   push('queue/commission', { 'delivery/items/company/1/1.md': 'Position: Impresario, commissioned | a reading | for Critic: read it\n\nWords.\n\nThe Impresario\n' });
   push('meeting/whose-turn', { 'company/meetings/whose-turn/question.md': '---\nfrom: intendant\nwith: [critic, impresario]\nsubject: "whose turn"\ndecides: owner\ncloses: "each has said"\n---\n\nThe question.\n' });
   const { out } = look('critic');
-  assert.match(out, /^commission company\/1: yours to begin$/m);
+  assert.match(out, /^commission company\/1: yours to begin \(read it\)$/m, 'with what its last record asks');
   assert.match(out, /^meeting meeting\/whose-turn moved to [0-9a-f]{8}$/m);
   assert.doesNotMatch(look('postmaster').out, /whose-turn|company\/1/, 'the Postmaster takes no part in either');
 });
@@ -91,4 +91,27 @@ test('a name that is no seat is refused before it becomes a path', t => {
   const { status, err } = look('../outside');
   assert.equal(status, 2);
   assert.match(err, /There is no seat "\.\.\/outside"/);
+});
+
+test('started for the first time, it takes over what the older mailbox watch named, so a letter that came in between is named', t => {
+  const { push, look, seat } = company(t);
+  push('queue/communication', { 'company/post/critic/2027-01/01-impresario-1.md': letter('Impresario', 'Critic', 'seen by the older watch'),
+    'company/post/critic/2027-01/01-impresario-2.md': letter('Impresario', 'Critic', 'came in between') });
+  mkdirSync(join(seat, '.git', 'mailbox-watch'), { recursive: true });
+  writeFileSync(join(seat, '.git', 'mailbox-watch', 'critic'), 'company/post/critic/2027-01/01-impresario-1.md\n');
+  const first = look('critic');
+  assert.equal(first.out, '1 new at the first look:\nletter company/post/critic/2027-01/01-impresario-2.md: Position: Impresario, news | came in between | for Critic: read it', 'the number first, then the lines');
+  assert.match(first.err, /takes over the older watch's record/);
+});
+
+test('the first look gives no advice to read the mailbox, because a new holder may find letters meant for the one before', t => {
+  const { look } = company(t);
+  assert.doesNotMatch(look('critic').err, /read your post/i);
+});
+
+test('the Critic follows no pull request but its own, not even one addressed to it', t => {
+  const { look } = company(t);
+  const { status, err } = look('critic', '--addressed');
+  assert.equal(status, 2);
+  assert.match(err, /The Critic follows no pull request but its own/);
 });

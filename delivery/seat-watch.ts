@@ -12,7 +12,7 @@ import { parseArgs } from 'node:util';
 import { engagementQueue, itemQueue, letterProblem, postQueue, readFields, voices } from './check.mjs';
 import { standingsNow } from './items.mjs';
 import { collect } from './post.mjs';
-import { fresh, itemSignals, letterSignals, meetingSignals, pullSignals, type Signal } from './queue/attention.ts';
+import { fresh, itemSignals, letterSignals, meetingSignals, pullSignals, standingOf, type Signal } from './queue/attention.ts';
 import { expectFile, type Role } from './queue/engagements.ts';
 import { lockFetcher, postFolder } from './queue/postbox.ts';
 
@@ -23,8 +23,13 @@ const usage = `usage: node delivery/seat-watch.ts <seat> [--every <seconds>] [--
   --once        end after the first round that names something
   --rounds      end after so many rounds; 1 is a single look, for a command that may run only for a while
   --postmaster  also: placed words to ship, queues behind the default branch, files the checks refuse in a queue
+  --addressed   also follow pull requests whose first line is addressed to the seat, each new head and the landing;
+                never for the Critic
+  --api-every   seconds between two looks at GitHub (default 900), because a review can come without a push
   --no-api      leave out the seat's pull requests, and ask GitHub nothing
-  Started for the first time, it takes the letters already in the mailbox as known and says how many; all else it names.
+  GitHub is reached through a signed-in gh, or a token in GITHUB_TOKEN or GH_TOKEN; without either, it is left out.
+  Started for the first time, it takes over what the older mailbox watch has named; without that, the letters already
+  in the mailbox count as known, and it says how many. All else it names.
   Behind a proxy, as in a cloud session, start it with NODE_USE_ENV_PROXY=1 in front.`;
 
 const home = 'repertoire';
@@ -35,11 +40,15 @@ const blob = (ref: string, path: string) => execFileSync('git', ['show', `${ref}
 const lines = (text: string | undefined) => (text ?? '').split('\n').filter(Boolean);
 
 /** One fetch for the whole clone. Whoever holds the lock fetches; the others read what the last fetch brought. */
-function fetchOnce(everyMs: number): string {
+function fetchOnce(everyMs: number, everything: boolean): string {
   const lock = lockFetcher(postFolder(), everyMs * 3 + 180_000);
   if ('heldBy' in lock) return `another watch (process ${lock.heldBy}) fetches for this clone`;
+  // Only what a seat reads: the default branch, the queues and the meetings. The Postmaster looks for placed words on
+  // every branch, so it fetches them all.
+  const refspecs = everything ? ['+refs/heads/*:refs/remotes/origin/*']
+    : [home, postQueue, itemQueue, engagementQueue].map(branch => `+refs/heads/${branch}:refs/remotes/origin/${branch}`).concat('+refs/heads/meeting/*:refs/remotes/origin/meeting/*');
   try {
-    execFileSync('git', ['fetch', '--prune', '--no-tags', 'origin', '+refs/heads/*:refs/remotes/origin/*'],
+    execFileSync('git', ['fetch', '--prune', '--no-tags', 'origin', ...refspecs],
       { stdio: 'ignore', timeout: 120_000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' } });
     return 'fetched';
   } catch {
@@ -62,35 +71,50 @@ function meetings(): { branch: string; tip: string; from: string; with: string[]
 }
 
 type Api = (path: string) => Promise<any>;
-function github(repo: string): Api {
+/**
+ * The way to GitHub's interface for programs: the gh tool where it is signed in, else a token from the environment, else
+ * none. Unauthenticated requests share a small limit, and in some cloud sessions a plain request can't use the session's
+ * token, so no way at all is better than a way that fails every round.
+ */
+function github(repo: string): Api | undefined {
+  try {
+    execFileSync('gh', ['auth', 'status'], { stdio: 'ignore', timeout: 20_000 });
+    return async path => JSON.parse(execFileSync('gh', ['api', `repos/${repo}/${path}`], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 60_000 }));
+  } catch { /* no gh, or not signed in */ }
   const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
+  if (!token) return undefined;
   return async path => {
-    const response = await fetch(`https://api.github.com/repos/${repo}/${path}`, { headers: { accept: 'application/vnd.github+json', ...token ? { authorization: `Bearer ${token}` } : {} } });
+    const response = await fetch(`https://api.github.com/repos/${repo}/${path}`, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'khai-plays-seat-watch', authorization: `Bearer ${token}` } });
     if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${path}`);
     return response.json();
   };
 }
 
-const raiserOf = (body: string | null) => /^Position:\s*([^,|\n]+?)\s*,/.exec(body ?? '')?.[1];
+/** The line of a description that says who raised it, wherever it stands: after a Serves line or a comment too. */
+const firstLineOf = (body: string | null) => (body ?? '').split('\n').find(line => /^Position:/.test(line.trim()))?.trim() ?? '';
+const raiserOf = (body: string | null) => /^Position:\s*([^,|\n]+?)\s*,/.exec(firstLineOf(body))?.[1];
+const addressedIn = (body: string | null) => /\|\s*for\s+(?:the\s+)?([^:|\n]+?)\s*:/.exec(firstLineOf(body))?.[1];
 
-/** The seat's pull requests: one list of the open ones, and the reviews only of those whose head moved. */
-async function pulls(api: Api, name: string, cache: Map<number, { head: string; reviews: number; decision: string }>) {
+type Known = { head: string; reviews: number; decision: string; raiser: string; addressed?: string; updated?: string };
+
+/**
+ * The pull requests the seat follows: its own, and with `addressed` those whose first line is for it. One list of the open
+ * ones, and the reviews of each followed one, since a review can come without a new head.
+ */
+async function pulls(api: Api, name: string, addressed: boolean, cache: Map<number, Known>) {
   const open: any[] = await api('pulls?state=open&per_page=100');
-  const mine = open.filter(pull => raiserOf(pull.body) === name);
+  const followed = open.filter(pull => raiserOf(pull.body) === name || (addressed && addressedIn(pull.body) === name));
   const result = [];
-  for (const pull of mine) {
+  for (const pull of followed) {
     const head = pull.head.sha.slice(0, 8);
-    let known = cache.get(pull.number);
-    if (!known || known.head !== head) {
-      const reviews: any[] = await api(`pulls/${pull.number}/reviews?per_page=100`);
-      const last = reviews.at(-1);
-      known = { head, reviews: reviews.length, decision: !last ? 'not reviewed' : last.commit_id.startsWith(head) ? last.state : `${last.state} at an older head` };
-      cache.set(pull.number, known);
-    }
-    result.push({ number: pull.number, raiser: name, open: true, ...known });
+    const reviews: any[] = await api(`pulls/${pull.number}/reviews?per_page=100`);
+    const known: Known = { head, reviews: reviews.length, raiser: raiserOf(pull.body) ?? '', addressed: addressedIn(pull.body),
+      decision: standingOf(reviews, head), updated: pull.updated_at };
+    cache.set(pull.number, known);
+    result.push({ number: pull.number, open: true, ...known });
   }
-  for (const number of [...cache.keys()]) if (!mine.some(pull => pull.number === number)) {
-    result.push({ number, raiser: name, open: false, head: '', reviews: 0, decision: '' });
+  for (const [number, known] of [...cache]) if (!followed.some(pull => pull.number === number)) {
+    result.push({ number, open: false, ...known, head: '', reviews: 0, decision: '' });
   }
   return result;
 }
@@ -135,6 +159,8 @@ function postmasterSignals(): Signal[] {
 }
 
 const recordFile = (seat: string) => join(dirname(postFolder()), 'seat-watch', seat);
+/** Where the older mailbox watch keeps the letters it has named, one path a line. */
+const olderRecord = (seat: string) => join(dirname(postFolder()), 'mailbox-watch', seat);
 const readRecord = (file: string) => existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
 function writeRecord(file: string, record: unknown): void {
   mkdirSync(dirname(file), { recursive: true });
@@ -143,39 +169,49 @@ function writeRecord(file: string, record: unknown): void {
 }
 
 async function main(): Promise<void> {
-  const { values: v, positionals } = parseArgs({ allowPositionals: true, options: { every: { type: 'string' }, once: { type: 'boolean' }, rounds: { type: 'string' }, postmaster: { type: 'boolean' }, 'no-api': { type: 'boolean' } } });
+  const { values: v, positionals } = parseArgs({ allowPositionals: true, options: { every: { type: 'string' }, 'api-every': { type: 'string' }, once: { type: 'boolean' }, rounds: { type: 'string' }, postmaster: { type: 'boolean' }, addressed: { type: 'boolean' }, 'no-api': { type: 'boolean' } } });
   const every = Number(v.every ?? 300) * 1000;
+  const apiEvery = Number(v['api-every'] ?? 900) * 1000;
   const rounds = Number(v.rounds ?? Infinity);
-  if (positionals.length !== 1 || !(every > 0) || !(rounds >= 1)) throw new Error(usage);
+  if (positionals.length !== 1 || !(every > 0) || !(apiEvery > 0) || !(rounds >= 1)) throw new Error(usage);
   const seat = positionals[0];
   // Checked before the name goes into the path of the record.
   if (!Object.hasOwn(voices, seat)) throw new Error(`There is no seat ${JSON.stringify(seat)}: ${Object.keys(voices).join(', ')}.`);
+  if (seat === 'critic' && v.addressed) throw new Error('The Critic follows no pull request but its own: what happens to a work around its reading is never named to it.');
   const name = voices[seat];
   const file = recordFile(seat);
   const record = readRecord(file) ?? { remembered: undefined, pulls: [] };
-  const cache = new Map<number, { head: string; reviews: number; decision: string }>(record.pulls);
+  const cache = new Map<number, Known>(record.pulls);
   const origin = tryGit('remote', 'get-url', 'origin') ?? '';
   const repo = /github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?$/.exec(origin)?.[1];
   const api = !v['no-api'] && repo ? github(repo) : undefined;
-  let lastMoved = '';
+  if (!v['no-api'] && !api) console.error(`No way to GitHub here, neither a signed-in gh nor a token: ${name}'s pull requests are left out.`);
+  let lastAsked = 0;
   for (let round = 1; ; round++) {
-    const fetched = fetchOnce(every);
+    const fetched = fetchOnce(every, Boolean(v.postmaster));
     const signals: Signal[] = [...letterSignals(collect().letters, seat), ...itemSignals(standingsNow().values(), name), ...meetingSignals(meetings(), seat)];
-    // GitHub is asked only when the default branch or one of the seat's branches moved since the last look.
-    const moved = tryGit('for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/') ?? '';
-    if (api && moved !== lastMoved) {
-      try { signals.push(...pullSignals(await pulls(api, name, cache), name)); lastMoved = moved; } catch (error: any) { console.error(`${name}'s pull requests can't be read now: ${error.message}`); }
-    } else if (api) {
-      signals.push(...pullSignals([...cache].map(([number, known]) => ({ number, raiser: name, open: true, ...known })), name));
-    }
+    // GitHub is asked on a rhythm of its own, because a review can come without any push.
+    const followed = () => [...cache].map(([number, known]) => ({ number, open: true, ...known }));
+    if (api && Date.now() - lastAsked >= apiEvery) {
+      try { signals.push(...pullSignals(await pulls(api, name, Boolean(v.addressed), cache), name)); lastAsked = Date.now(); } catch (error: any) {
+        console.error(`${name}'s pull requests can't be read now: ${error.message}`);
+        signals.push(...pullSignals(followed(), name));
+      }
+    } else if (api) signals.push(...pullSignals(followed(), name));
     if (v.postmaster) signals.push(...postmasterSignals());
     let remembered: Set<string> = new Set(record.remembered ?? []);
     if (record.remembered === undefined) {
-      const mailbox = signals.filter(({ key }) => key.startsWith('letter '));
+      // A watch started for the first time takes over what the older mailbox watch has named, so that a letter that
+      // comes while one is changed for the other is named by this one. Without that record, the mailbox counts as known.
+      const older = existsSync(olderRecord(seat)) ? new Set(lines(readFileSync(olderRecord(seat), 'utf8'))) : undefined;
+      const mailbox = signals.filter(({ key }) => key.startsWith('letter ') && (!older || older.has(key.split(' ')[1])));
       remembered = new Set(mailbox.map(({ key }) => key));
-      console.error(`${name} hasn't watched in this clone before: the ${mailbox.length} letter(s) already in its mailbox count as known. Read your post once.`);
+      console.error(older
+        ? `${name} hasn't watched in this clone before: it takes over the older watch's record, and names what that one hasn't.`
+        : `${name} hasn't watched in this clone before: the ${mailbox.length} letter(s) already in its mailbox count as known.`);
     }
     const { news, remember } = fresh(signals, remembered);
+    if (record.remembered === undefined && news.length) console.log(`${news.length} new at the first look:`);
     for (const { line } of news) console.log(line);
     record.remembered = remember;
     record.pulls = [...cache].filter(([number]) => signals.some(({ key }) => key.startsWith(`pull ${number} `) && !key.endsWith('closed')));
