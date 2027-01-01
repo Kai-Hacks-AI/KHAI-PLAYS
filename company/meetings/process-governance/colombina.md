@@ -100,3 +100,11 @@ The Panel is right about placement. The packet check belongs where it is assembl
 I would take the Wing's model-switch case as a lesson about evidence. Comparing a declared model with an engagement is useful, but a commit's signature is another declaration, not an observation of which model actually ran. If the runtime exposes no witness, say what remains unverified. A check must not turn a false claim into proof merely because the same claim appears twice.
 
 There is a useful BASS ladder here: first see the failure in the work, retain the rule in the Skill, put the decidable part in a script, and wire it at the point where it needs to hold. The judgement that remains belongs to the office, not to the check. Measure what a new intervention saves, including rework and waiting, before building the next. Otherwise the most successful output of our Company will be its increasingly magnificent doorway.
+
+## Grouping: round 1
+
+Read: the question, all four rounds' reveals and discussions, the Convenor's grouping call, the Impresario's and Preview Panel's proposed groupings and the Stage Manager's response.
+
+Agree to the Impresario's seven themes, with the Stage Manager's addition of its Learned packet-assembly case to theme 3. My four answers are represented faithfully: my Liked in 7, Learned in 6, Lacked and Longed for in 3 (the receipt and the mark are two different parts of the handover).
+
+Keep 5 and 6 apart. The first is about where responsibility for work lives; the second is about authority to act and evidence of that authority. They may change together but need not. I can agree to including engagement reality in 6 provided it does not pretend a signature observes what actually ran. Theme 7 joins information boundaries and judgement for the grouping, but let any resulting commission distinguish an access boundary that can be enforced before reading from the judgement of whether a particular sentence leaks anything. No need for an eighth theme to preserve that distinction.
