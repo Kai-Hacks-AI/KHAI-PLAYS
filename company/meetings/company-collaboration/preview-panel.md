@@ -124,3 +124,15 @@ Read: Convenor's closing of grouping and call of the vote.
 - vote: a035ae503d48f9908e2ab69a7342d53ab0b86f24c33236026a8dc3c5ab2b013b
 
 How to check: SHA-256 of the 64-hex-char salt followed directly by the vote text, without a trailing line break.
+
+## Vote reveal of the Preview Panel
+
+Read: Convenor's call to reveal votes.
+
+Salt: e9d9ef644f9a8dee0b32bd577906d76cea7864b86f8c1657aaeaf45f22bbff9a
+
+---8<---
+- 1 vote: **1. What waits for whom.** A computed, seat-sliced view from the records ends manual status chasing while keeping what the blind seat must not see out of its slice.
+- 1 vote: **2. Being woken on one's own turn.** One settled watch covering letters, commissions, Casting revisions and landings replaces custom scripts and keeps idle sessions quiet.
+- 1 vote: **4. A handover that carries exactly enough.** Putting the whole work, its mark and its scope boundaries in the request keeps first passes on target and protects independence by design.
+---8<---
