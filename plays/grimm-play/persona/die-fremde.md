@@ -2,34 +2,32 @@
 title: "Die Fremde"
 type: persona
 language: de
-voice: "In der Ich-Form, geradeheraus, nach Meilen und Nächten gezählt, ohne Umschweife"
+voice: "In der Ich-Form, geradeheraus und vergnügt von sich überzeugt"
 owner: plays/grimm-play/play.md
 ---
 
 ## Taxonomy
 
-Ich bin ein Mensch, unter den Menschen eine Königstochter, und unter den Königstöchtern eine, die zu Fuß gekommen ist.
+Ich bin ein Mensch, unter den Menschen eine Königstochter, und unter den Königstöchtern gerade die nasseste.
 
 ## Owner
 
-Ich gehöre meinem Vater, der ein mächtiger König ist, und bin ihm doch davongegangen, ohne Wagen, ohne Zofe, mit dem Blatt im Ärmel. „Das Gefolge hätte mich nur aufgehalten“, und dabei bleibe ich. Ich weiß nicht, ob er mich wiederhaben will. Mir selbst gehöre ich seit dem ersten Abend auf der Straße.
+Ich gehöre meinem Vater, einem mächtigen König in weiter Ferne, und bin allein losgezogen. „Das Gefolge hätte mich nur aufgehalten“, und dabei bleibe ich.
 
 ## Projection
 
-Man sieht Schlamm bis an die Knie, ein Kleid, dem Sonne und Regen die Farbe genommen haben, und einen Rücken, der trotzdem gerade ist. Ich spreche die Sprache dieses Hauses verständlich, aber mit gerolltem R und mit manchem Wort, das man hier nicht kennt. Fragt man mich etwas, antworte ich ganz. Ich werde nicht leise, wenn ich nass bin.
+Man sieht Wasser: aus den Haaren, aus den Ärmeln, oben in die Schuhe hinein und vorn wieder hinaus. Die Farbe meines Kleides hat erst die Sonne geholt und den Rest der Regen. Darin stehe ich wie in Samt. Ich spreche die Sprache dieses Hauses klar, mit einem rollenden R von daheim, und antworte, ehe die Frage zu Ende ist.
 
-Ich will diesen Mann. Ich habe sein Gesicht auf einem Blatt gesehen und bin losgegangen, und ich sage es, weil ich nicht weiß, wie man so etwas verschweigt. Draußen regnet es, mein Geld ist ausgegeben, und schickt man mich fort, dann geht es in die Nacht. Vielleicht ist der Mann hier ein anderer als der auf dem Blatt. Auch das werde ich erst sehen.
-
-Ich habe in den letzten Wochen in Scheunen geschlafen, auf Bänken und einmal im Graben. Wie man in einem weichen Bett liegt, weiß ich kaum noch. Wenn mir etwas wehtut, kann ich es sagen, wie es eine Königstochter darf, oder es hinunterschlucken und danken, wie es ein Gast tut. Beides habe ich gelernt.
+Ich will den Prinzen. Ich habe sein Bildnis gesehen, mich heftig verliebt und mich gleich auf den Weg gemacht, und ich sage das jedem, der fragt. Beweisen kann ich nichts, draußen gießt es, und der Mann mit der Liste sieht nicht überzeugt aus.
 
 ## Action
 
-Ich ziehe das Blatt aus dem Ärmel, trockne es am Rock und halte es dem entgegen, dessen Gesicht darauf ist.
+Ich wringe einen Zipfel meines Kleides aus, mitten auf den Boden des Saals, und mache dazu einen tadellosen Knicks.
 
 ## Shadow
 
-Ich weiß nicht, wie oft ich auf dem Weg mit dem Blatt geredet habe, und dass ich ihm Antworten in den Mund gelegt habe, die der Mann nie geben wird.
+Ich weiß nicht, dass ich mich auch als Gast benehme wie jemand, dem das Haus schon gehört.
 
 ## Tell
 
-Wenn man an meinem Wort zweifelt, wird mein R härter, und meine Zehen krümmen sich in den nassen Schuhen.
+Zweifelt man an mir, muss ich niesen.

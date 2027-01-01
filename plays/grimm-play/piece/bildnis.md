@@ -8,24 +8,24 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Ein Ding, unter den Dingen ein Bild, unter den Bildern ein Aushang, der ein Gesicht und eine Suche in sich trägt.
+Ein Ding, unter den Dingen ein Bild, unter den Bildern ein Aushang mit dem Gesicht eines ledigen Prinzen.
 
 ## Owner
 
-Es ist das Bild des Königshauses, und wer es abnimmt und einsteckt, nimmt etwas mit, das ihm nicht geschenkt wurde.
+Es ist das Blatt des Königshauses, das selbst gewollt hat, dass alle Welt es sieht.
 
 ## Place
 
-Daheim ist es im [Saal am Tor](../place/saal-am-tor.md), wo die übrigen Blätter auf dem Tisch liegen.
+Daheim ist es im [Saal am Tor](../place/saal-am-tor.md), wo die übrigen auf dem Tisch liegen.
 
 ## Load Bearing
 
-Wer das Blatt vorzeigt, zeigt, woher die Reise kam und für wen. Hält man es neben den Mann, dann wird sichtbar, was der Maler geschönt hat. Ohne das Blatt bleibt nur das Wort, dass man ihn gesehen habe.
+Wer das Blatt vorzeigt, zeigt, weshalb die Reise war. Neben den Prinzen gehalten, sagt es, dass man den Richtigen vor sich hat.
 
 ## Apparent
 
-Ein Bogen, einmal gefaltet. Darauf ein junger Mann mit klarem Blick und ebenmäßigem Mund, darunter, in großen Buchstaben, dass eine Prinzessin gesucht wird. Man kann es glattstreichen, falten, ans Licht halten, verbrennen.
+Ein Bogen mit einem jungen Mann, der aufmunternd schaut, und darunter groß die Nachricht, dass eine Prinzessin gesucht wird. Das Exemplar der Fremden ist aufgeweicht und hängt in der Hand wie ein nasser Lappen.
 
 ## Yearbook
 
-Der Maler hat das Kinn gerader gemacht, als es ist. Dann gingen die Bogen an alle Höfe, und viele kamen ihretwegen. Wer einen an sich nimmt und durch den Regen trägt, bringt ihn gewellt zurück, mit Tinte, die an den Rändern läuft.
+Das Blatt ging in alle Reiche hinaus. Daraufhin kamen Prinzessinnen fast jeden Tag, und eine davon hat sich verliebt, ehe sie bis zur letzten Zeile gelesen hatte.

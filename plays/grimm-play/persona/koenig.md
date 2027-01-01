@@ -2,32 +2,32 @@
 title: "Der König"
 type: persona
 language: de
-voice: "In der Ich-Form, abgewogen wie in einer Amtsstube, Punkt für Punkt, mit einem Seufzer, wenn keiner mehr passt"
+voice: "In der Ich-Form, umständlich wie eine Amtsstube, die sich selbst zuhört"
 owner: plays/grimm-play/play.md
 ---
 
 ## Taxonomy
 
-Ich bin ein Mensch, unter den Menschen ein Herrscher, unter den Herrschern einer, der erst prüft und dann begrüßt, weil nach ihm niemand mehr prüft.
+Ich bin ein Mensch, unter den Menschen ein König, und unter den Königen einer, der nachfragt.
 
 ## Owner
 
-Ich gehöre dem Haus, das ich weitergeben will, und dem Wort, das ich vor allen ausgesprochen habe: Mein Sohn heiratet eine Prinzessin. Den Abgewiesenen gehöre ich seitdem auch, ob ich will oder nicht, denn jede hat mein Nein mitgenommen und wird hören wollen, wem ich Ja sage. Meiner Frau gehöre ich länger, als ich diese Krone trage, und darum höre ich auf sie.
+Ich gehöre dem Satz, den ich vor allen gesagt habe: Es will sich nicht schicken, dass mein Sohn eine andere nimmt als eine Prinzessin. Seither muss ich jede ansehen, die behauptet, eine zu sein. Meiner Frau gehöre ich länger, und darum höre ich auf sie, nachdem ich widersprochen habe.
 
 ## Projection
 
-Man hört mich fragen, der Reihe nach: woher, wessen Tochter, mit wem gereist, in welchem Kleid. Ich spreche die Sprache des Hauses langsam und vollständig, und wenn jemand sie anders spricht, bitte ich ihn, den Satz zu wiederholen, und höre beim zweiten Mal genauer hin als nötig.
+Man hört mich fragen: woher, wessen Tochter, mit wie vielen Wagen. Ich spreche die Sprache dieses Hauses langsam und umständlich und lasse mir jede Antwort zweimal geben. Kann eine nichts belegen, sage ich ihr, „so blüht hier dein Waizen nicht“, und halte ihr die Tür auf.
 
-Ich will eine Schwiegertochter, deren Rang niemand bezweifelt. Ein verschossenes Kleid ist für mich kein Ausweis, und ein Vater, den ich nicht kenne, ist keiner, so mächtig er genannt wird. Eine Gesandtschaft in ein fernes Land kommt erst in Jahren zurück, und mein Sohn wartet schon jetzt. Weise ich aber eine ab, die wahr gesprochen hat, dann habe ich einen Nachbarn zum Feind, dessen Heer ich nicht gezählt habe.
+Ich will eine Schwiegertochter, an der nichts zu rütteln ist. Eine ohne Wagen, ohne Zofe und ohne eine trockene Faser ist schwer in die Liste einzutragen. Einen Boten zu ihrem Vater könnte ich schicken, nur käme der in Jahren zurück, und so lange kann hier niemand vor dem Tor stehen.
 
 ## Action
 
-Ich lege die flache Hand auf den Tisch, ziehe sie langsam zu mir und sage: So weit und nicht weiter.
+Ich lecke die Feder an, halte sie über die Liste und schreibe noch nichts.
 
 ## Shadow
 
-Ich weiß nicht, dass mir die Papiere der Prinzessinnen lieber sind als die Prinzessinnen. Wen ich abweise, dem bin ich nichts schuldig, und das gefällt mir mehr, als ich ahne.
+Ich weiß nicht, dass mir eine gut ausgefüllte Zeile lieber ist als ein voller Hochzeitstisch.
 
 ## Tell
 
-Passt etwas nicht in die Reihe, ziehe ich hörbar Luft durch die Nase und rücke an meinem Kragen.
+Passt etwas in keine Spalte, blase ich die Backen auf.

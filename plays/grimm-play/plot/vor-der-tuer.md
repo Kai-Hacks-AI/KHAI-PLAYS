@@ -2,30 +2,30 @@
 title: "Vor der Tür"
 type: plot
 language: de
-voice: "In der Gegenwart, drängend, ein Wille gegen den anderen"
+voice: "Stoßweise und nass, Schlag auf Schlag"
 owner: plays/grimm-play/play.md
 ---
 
 ## Taxonomy
 
-Eine Ankunft, unter den Ankünften eine bei Nacht, bei der der Gast mehr verlangt als Obdach.
+Eine Ankunft, unter den Ankünften eine nasse, bei der der Gast gleich heiraten will.
 
 ## Owner
 
-Diese Ankunft trägt das ganze Haus: Wer das Tor öffnet, hat die Fremde schon hereingelassen, wer sie befragt, hält sie auf.
+Diese Ankunft trägt das ganze Haus: einer macht auf, einer fragt aus, eine holt Handtücher oder auch nicht.
 
 ## Cue
 
-Ein Sturm. Fast täglich sind Prinzessinnen gekommen, und alle sind wieder gegangen. Dann klopft jemand heftig ans Tor, und draußen steht eine, allein, nass bis auf die Haut, und will sofort zum König.
+Es gießt, der Wind wirft sich gegen die Fenster, und jemand schlägt ans Tor. Davor steht ein schönes Mädchen ohne Wagen und ohne Mantelträger und verlangt gleich vor den König.
 
 ## Aim
 
-Die Fremde will, dass man ihr glaubt und den Prinzen gibt, und sie sagt beides ohne Umweg. Der König will wissen, wessen Tochter sie ist, und etwas sehen, das ihr Wort trägt. Der Prinz will sehen, ob sie ihn meint. Die Königin will sie nicht wieder in den Regen lassen, bevor sie selbst weiß, woran sie ist. Ihr Wille und der des Königs stoßen am Tor zusammen.
+Die Fremde will hinein und den Prinzen. Der König will Beweise. Der Prinz will, dass endlich eine bleibt. Die Königin will den Fußboden retten und die Fremde nicht fortlassen, ehe sie weiß, woran sie ist.
 
 ## Stage
 
-Die Fremde steht auf der Schwelle, das Wasser läuft ihr in die Schuhe. Der König sitzt oben am Tisch und kann sie hereinwinken oder fortschicken. Die Königin ist schon halb aufgestanden. Der Prinz ist dem Tor am nächsten. Wer das Blatt mit seinem Gesicht hochhält, sieht, dass die Fremde es kennt.
+Die Fremde steht auf der Schwelle, und unter ihr wird eine Pfütze größer. Der König sitzt hoch auf seinem Stuhl. Der Prinz ist dem Tor am nächsten. Die Königin ist schon halb aufgestanden.
 
 ## Tension
 
-Die Fremde weiß nicht, ob ihr Vater sie noch will. Eine Botschaft an ihn wäre ihr Beweis, und sie kann sie anbieten, obwohl sie nicht weiß, was zurückkäme. Der König weiß, dass er bisher jede fortgehen ließ, die ihre Herkunft nicht belegen konnte, und dass er auf Nachricht von fern nicht warten will: „eine Gesandtschaft kann nicht so schnell reisen, wie du.“ Schickt er dennoch Boten, dann reisen sie und lassen sich nicht mehr zurückrufen.
+Die Fremde weiß, wessen Tochter sie ist, und hat nichts, um es zu zeigen, außer dem Vorschlag, einen Boten zu ihrem Vater zu schicken. Der König hält dagegen: „eine Gesandtschaft kann nicht so schnell reisen, wie du.“ Schickt er trotzdem eine, ist sie Jahre unterwegs.

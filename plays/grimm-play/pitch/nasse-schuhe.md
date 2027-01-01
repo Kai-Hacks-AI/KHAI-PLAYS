@@ -2,30 +2,30 @@
 title: "Mit nassen Schuhen"
 type: pitch
 language: de
-voice: "Nah am Feuer, halblaut, mit dem Tropfen noch im Satz"
+voice: "Flink und vergnügt, ohne Nachdenkpause"
 owner: plays/grimm-play/play.md
 ---
 
 ## Taxonomy
 
-Eine Art zu erzählen, unter den Arten eine häusliche, in der Großes in kleinen Handgriffen geschieht.
+Eine Art zu erzählen, unter den Arten eine komische, flink und ohne Umschweife.
 
 ## Owner
 
-So erzählt, wer selbst einmal mit nassen Schuhen vor einer fremden Tür gestanden hat und weiß, wie das Licht dahinter aussieht.
+So erzählt, wer weiß, dass alle zuhören wollen, wie eine Dame sich über ein Bett beschwert.
 
 ## Tenor
 
-Warm und trocken im Witz: ein Hausstreit über Wäsche, Kragen und Rang, geführt mit dem Ernst, den ein Königreich verlangt.
+Heiter und trocken übertrieben. Das Unmögliche wird mit größter Sachlichkeit erledigt: ein Stammbaum an der Haustür, ein Rechtsfall aus drei Erbsen.
 
 ## Undertow
 
-Darunter liegt die Furcht, nicht zu genügen, bei der Fremden wie beim Prinzen, und die Sorge einer Mutter, sich zu irren.
+Darunter liegt die schlichte Sorge, dass wieder nichts aus der Hochzeit wird.
 
 ## Nerve
 
-Man soll das Tropfen auf den Dielen hören und die Hand der Königin in der Schürze sehen, bevor jemand davon spricht.
+Man soll lachen, wenn die Pfütze den Stuhl des Königs erreicht, und die Luft anhalten, wenn die Frage nach der Nacht kommt.
 
 ## Echo
 
-Es bleibt die Frage, womit man einem Fremden glaubt, wenn er nichts vorzeigen kann als sich selbst.
+Es bleibt die Lust, beim nächsten harten Stuhl laut zu klagen und dafür gekrönt zu werden.

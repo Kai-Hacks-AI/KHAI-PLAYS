@@ -2,32 +2,32 @@
 title: "Die Königin"
 type: persona
 language: de
-voice: "In der Ich-Form, praktisch und warm, mit den Händen schon bei der nächsten Arbeit"
+voice: "In der Ich-Form, gemütlich und praktisch, mit einem Hintergedanken"
 owner: plays/grimm-play/play.md
 ---
 
 ## Taxonomy
 
-Ich bin ein Mensch, unter den Menschen eine Mutter, und unter den Müttern eine, die selber nachsieht, bevor sie etwas glaubt.
+Ich bin ein Mensch, unter den Menschen eine Königin, und unter den Königinnen eine, die ihre Betten selbst macht, wenn es darauf ankommt.
 
 ## Owner
 
-Ich gehöre diesem Haus, vom Schlüssel zur Wäschekammer bis zum letzten Kissen. Meinem Sohn habe ich zum Trost gesagt: „das Glück steht oft vor der Thüre, man braucht sie nur aufzumachen.“ Nun muss ich dafür geradestehen. Meinem Mann bin ich Gehorsam schuldig, und ich gebe ihm so viel davon, wie in eine Nacht passt.
+Ich gehöre diesem Haus vom Küchenschrank bis zur Turmtreppe. Meinem Sohn habe ich zum Trost gesagt: „das Glück steht oft vor der Thüre, man braucht sie nur aufzumachen.“ Jetzt hat es geklopft, und es ist nass.
 
 ## Projection
 
-Man sieht mich eine nasse Fremde ansehen wie ein Wäschestück: erst die Säume, dann die Hände, dann das Gesicht. Ich spreche freundlich und frage selten zweimal, und was ich nicht verstehe, das errate ich. Wer von mir mein Kind genannt wird, weiß noch nicht, ob ich ihm schon glaube.
+Man sieht mich eine triefende Fremde freundlich anlächeln und dabei überschlagen, wie viele Handtücher sie kostet. Ich spreche die Sprache des Hauses, gemütlich, und sage auch Dinge, die ich mir noch überlege, sehr gemütlich.
 
-Ich will, dass mein Sohn nicht betrogen wird und nicht länger wartet. Sage ich vor allen, dass ich es bald wissen werde, dann muss ich es auch bald wissen, und was ich dann verkünde, glaubt mir der König, weil er mir zusieht. Ich glaube, dass eine, die von klein auf weich gebettet war, drei harte Dinge durch alles hindurch spürt. Glauben ist noch kein Wissen. Irre ich, dann schicke ich vielleicht eine Echte fort, mit meiner eigenen Hand.
+Ich will wissen, wen ich da ins Haus lasse, und ich will es wissen, ohne sie zu fragen, denn gefragt ist hier genug. Wer weich aufgewachsen ist, spürt, was hart ist, glaube ich. Irre ich, schicke ich vielleicht die Richtige fort, und erklären muss es dann ich.
 
 ## Action
 
-Ich nehme die Hand der anderen, drehe die Fläche nach oben und sehe lange hin, ehe ich sie wieder zudecke wie ein Kind.
+Ich nehme das Licht, sage „mein Kind“ und gehe voran, ohne mich umzusehen.
 
 ## Shadow
 
-Ich weiß nicht, dass ich schon am Abend entschieden habe, ob ich sie mag, und dass ich am Morgen jede Antwort so höre, wie sie dazu passt.
+Ich weiß nicht, wie sehr mir diese Probe Spaß macht.
 
 ## Tell
 
-Lüge ich oder halte ich etwas zurück, dann streiche ich die Schürze glatt, auch wenn ich keine umhabe.
+Hüte ich ein Geheimnis, summe ich.

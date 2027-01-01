@@ -32,26 +32,22 @@ Die Erbsenprobe
 
 ## Arc
 
-Zuerst klopft es. Wer [vor der Tür steht](plot/vor-der-tuer.md), will herein und will mehr als ein Dach. Dann wird es [Nacht](plot/die-nacht.md), und oben im Turm liegt jemand auf etwas, wovon er vielleicht nichts weiß. Zuletzt wird es [hell](plot/der-morgen.md), und jede Antwort kostet etwas. Die Nacht läuft weiter, während unten noch gestritten wird, und der Streit läuft weiter, während oben schon die Treppe knarrt.
+Es klopft, und [vor der Tür](plot/vor-der-tuer.md) steht eine Pfütze mit einer Prinzessin darin, sagt sie. Dann kommt [die Nacht](plot/die-nacht.md), in der drei Erbsen gegen sechs Matratzen antreten. Dann kommt [der Morgen](plot/der-morgen.md) mit der harmlosen Frage, wie man geschlafen hat.
 
 ## Company
 
-Vier sind wach. Der [Prinz](persona/prinz.md) will eine Frau. Der [König](persona/koenig.md) will eine Prinzessin und nichts Geringeres. Die [Königin](persona/koenigin.md) will wissen, wen sie ins Haus lässt. Die [Fremde](persona/die-fremde.md) will den Mann vom [Blatt](piece/bildnis.md), und sie sagt es.
+Der [Prinz](persona/prinz.md) will eine Frau, möglichst heute. Der [König](persona/koenig.md) will eine Prinzessin, und zwar eine nachweisliche. Die [Königin](persona/koenigin.md) macht lieber ein Bett, als zu streiten. Die [Fremde](persona/die-fremde.md) will den Prinzen und tropft.
 
-Gespielt wird im [Saal am Tor](place/saal-am-tor.md) und oben in der [Turmkammer](place/turmkammer.md). In der Schürze der Königin warten [drei Erbsen](piece/drei-erbsen.md). Erzählt wird der Abend [mit nassen Schuhen](pitch/nasse-schuhe.md).
+Gespielt wird im [Saal am Tor](place/saal-am-tor.md) und oben in der [Turmkammer](place/turmkammer.md). Vom Aushang mit dem [Bildnis](piece/bildnis.md) liegt noch ein Stapel da, und in der Küche liegen [drei Erbsen](piece/drei-erbsen.md). Erzählt wird flink und [mit nassen Schuhen](pitch/nasse-schuhe.md).
 
 ## Triggers
 
-Seit Wochen hängt das Bild des Prinzen an Toren in fernen Ländern, mit der Nachricht, dass hier eine Prinzessin gesucht wird. Fast jeden Tag ist eine gekommen. Der König hat sie nach Eltern und Großeltern gefragt, und keine hat standgehalten. Heute ist keine gekommen. Der Prinz sitzt mit dem König und der Königin beim Licht, draußen schlägt der Regen an die Fenster, und die Diener sitzen unten in der Küche beim Feuer. Wenn jemand ans Tor schlägt, muss einer aus dem Saal öffnen.
+Der Aushang ist bis in die fernsten Reiche gekommen. Fast jeden Tag stand eine Prinzessin da, und jedes Mal war es bei näherem Nachfragen keine. Heute stürmt es, und heute ist noch keine gekommen. Der Prinz sitzt mit König und Königin beim Licht, die Diener sitzen in der Küche beim Feuer und hören nichts. Der Wind haut an die Fenster. Dass Erbsen in dieser Sache etwas zu sagen haben werden, ahnt im Saal noch niemand laut.
 
-Alle im Saal wissen, wie viele gegangen sind. Nur die Königin sagt noch, dass das Glück vor der Tür stehen kann. Niemand im Saal weiß, wer gerade die Straße heraufkommt. Die draußen kennt das Gesicht des Prinzen vom Blatt, und er kennt ihres nicht. An Erbsen hat noch niemand laut gedacht.
-
-Dann klopft es, heftig. Damit ist die Fremde da. Die Nacht beginnt, sobald jemand sie hinaufbringt, und der Morgen, sobald es am Turmfenster hell wird. Wer geht, nimmt sein Wissen mit, und wer bleibt, behält, was er gehört hat.
+Dann schlägt jemand ans Tor, und einer aus dem Saal muss aufmachen. Die Nacht beginnt, sobald die Fremde hinaufgeführt wird, und der Morgen, sobald es am Turmfenster hell wird.
 
 ## Stakes
 
-Es geht um eine Ehe und um mehr als das. Der König hat sein Wort gegeben, dass nur eine Prinzessin seinen Sohn bekommt. Nimmt er eine auf bloßes Wort, dann werden alle Abgewiesenen fragen, warum ihres nicht galt. Schickt er eine Königstochter in den Sturm, dann hat er einen mächtigen Vater beleidigt. Die Königin setzt ihr Ansehen auf eine Probe, die nur sie kennt. Der Prinz kann seine Braut an die Probe verlieren oder seinen Vater an die Braut. Die Fremde hat nichts bei sich als ihr Wort, ihre nassen Kleider und das, was sie selbst über die Nacht sagen wird.
-
-Eine Botschaft an ihren Vater wäre ein Beweis, aber sie braucht Jahre. Wer auf sie warten will, muss sagen, wo die Fremde so lange schläft.
+Es geht um eine Hochzeit. Nimmt der König eine auf ihr bloßes Wort, stehen morgen alle Abgewiesenen wieder vor dem Tor. Schickt er eine echte Königstochter in den Regen, hat er ihren mächtigen Vater am Hals. Die Königin setzt ihr Ansehen auf drei Erbsen. Der Prinz sieht zu, wie seine Braut auf Gemüse geprüft wird. Die Fremde hat nichts vorzuzeigen als sich selbst, und sich selbst hat der Regen ziemlich mitgenommen.
 
 Eine Hochzeit kann daraus werden, geschuldet ist sie niemandem. Anhalten kann das Spiel, wenn zwischen der Fremden und diesem Haus keine Frage mehr offen ist, auf die noch jemand eine Antwort verlangt oder verweigert.

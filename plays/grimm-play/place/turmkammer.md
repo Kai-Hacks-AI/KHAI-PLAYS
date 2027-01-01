@@ -8,24 +8,24 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Dies ist ein Raum, unter den Räumen eine Schlafkammer, und unter den Schlafkammern die eine, die ganz oben liegt.
+Dies ist ein Raum, unter den Räumen eine Schlafkammer, und unter den Schlafkammern die prächtigste und höchstgelegene.
 
 ## Owner
 
-Die Kammer hat die Königin in der Hand. Sie geht voran mit dem Licht, sie schließt die Tür, und sie kommt am Morgen wieder, ohne zu klopfen.
+Die Kammer führt die Königin. Sie geht mit dem Licht voran, und am Morgen ist sie schon wieder da, ehe der Hahn fertig ist.
 
 ## Shown
 
-Eine Wendeltreppe, dann eine Tür, dann ein Zimmer, prächtig und schmal. In der Mitte steht das Bett, höher als ein Mensch reicht, Matratze über Matratze, darüber Leinen und eine Decke von Daunen. Um hinaufzukommen, braucht man einen Schemel. Durchs Fenster hört man den Sturm, von unten nichts.
+Viele Stufen, dann eine Tür, dann vor allem Bett. Matratze auf Matratze, darüber Leinen und eine Decke von Eiderdunen, so dass man nur mit dem Schemel und etwas Schwung hineinkommt. Draußen tobt der Sturm.
 
 ## Holds
 
-Das Bett, den Schemel, eine Kerze und eine Kanne Wasser. Auf der untersten Matratze liegt, was die Königin hineingelegt hat, und niemand sieht es, sobald sechs weitere darauf liegen.
+Das Bett und den Schemel. Auf der untersten Matratze liegt, was die Königin hineingelegt hat, und sechs weiche liegen darüber.
 
 ## Offers
 
-Man kann liegen und wach bleiben. Man kann hinuntersteigen und nach der Ursache suchen, wenn man sechs Matratzen heben will, allein, im Dunkeln. Man kann auf der Treppe stehen und durch die Tür flüstern. Man kann am Morgen auf dem Bettrand sitzen und überlegen, was man sagt.
+Man kann sich hineinwerfen, sich von einer Seite auf die andere wälzen und das Bett verfluchen oder loben. Man kann auch hinabsteigen und suchen, Matratze um Matratze, im Dunkeln.
 
 ## Withheld
 
-Von oben sieht man nicht, was unten liegt. Von unten hört man nicht, ob jemand schläft. Wer es wissen will, muss hinauf, und die Treppe knarrt bei jedem Schritt.
+Von oben sieht man nicht, was unten liegt. Von unten hört man nicht, ob jemand schläft. Wer es wissen will, muss über die Treppe, und die knarrt.
