@@ -6,7 +6,7 @@ Define the standing that can be held, apart from the identity of its holder. Any
 
 Link related objects for navigation. The casting establishes the opening holders or vacancy, the concrete remit and any counterparts or conditions that matter. Performers carry forward changes in holding and their consequences during Performance. The authored Position continues to define the same standing.
 
-For an element in a Play or House directory, name that unit's Play or House in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Position may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; standing does not imply linguistic competence or cultural belonging.
+For an element in a Play or Playhouse directory, name that unit's Play or Playhouse in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Position may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; standing does not imply linguistic competence or cultural belonging.
 
 ```yaml
 ---
@@ -38,4 +38,4 @@ Name the options, privileges or claims that holding costs, limits or excludes.
 
 ## Drives
 
-Name the direction of pressure created by what the Position grants, requires and costs. Leave conduct and outcomes open.
+Name the direction of pressure created by what the Position grants, requires and costs. Give the holder competing pressures where they belong; show openness by leaving the conduct and its consequences unwritten.

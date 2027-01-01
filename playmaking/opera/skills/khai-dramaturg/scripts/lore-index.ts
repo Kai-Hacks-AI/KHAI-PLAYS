@@ -213,11 +213,11 @@ function targetAddress(doc: Document, value: string, relative: boolean): string 
   return namespace(source?.[1] ?? doc.scope) + resolved + (fragment ? '#' + fragment : '');
 }
 
-// Every file of a House or a Play can be borrowed, its own page included. What makes a loan is the front matter that names it, not the name of the file.
-const lentFile = /^(houses|plays)\/([^/]+)\/.+\.md$/;
+// Every file of a Playhouse or a Play can be borrowed, its own page included. What makes a loan is the front matter that names it, not the name of the file.
+const lentFile = /^(playhouses|plays)\/([^/]+)\/.+\.md$/;
 function lender(path: string) {
   const [, area, slug] = lentFile.exec(path) ?? [];
-  if (area) return { folder: `${area}/${slug}/`, names: [slug, `${slug}-${area === 'houses' ? 'house' : 'play'}`] };
+  if (area) return { folder: `${area}/${slug}/`, names: [slug, `${slug}-${area === 'playhouses' ? 'playhouse' : 'play'}`] };
 }
 
 function hasBackslashOrControlChar(value: string): boolean {
@@ -355,7 +355,7 @@ export function buildIndex(snapshots: Snapshot[]) {
   const unitOf = (doc: Parsed) => {
     const snapshot = snapshots.find(item => item.name === doc.scope)!;
     for (let dir = posix.dirname(doc.path); dir !== '.'; dir = posix.dirname(dir)) {
-      for (const entry of ['play.md', 'house.md']) {
+      for (const entry of ['play.md', 'playhouse.md']) {
         if (blobAtRevision(snapshot.repo, snapshot.revision, `${dir}/${entry}`, snapshot.revision).ok) return `${dir}/${entry}`;
       }
     }
@@ -364,12 +364,12 @@ export function buildIndex(snapshots: Snapshot[]) {
     const { address } = doc;
     for (const difference of doc.bodyDiffers) diagnostics.push({ code: 'conflicting-declaration', location: address, field: 'frontmatter',
       message: `The front matter counts, and the body says something else: ${difference}.` });
-    const standsForUnit = /(?:^|\/)(?:play|house)\.md$/.test(doc.path);
+    const standsForUnit = /(?:^|\/)(?:play|playhouse)\.md$/.test(doc.path);
     if (doc.owners.length) attempt(address, 'owner', () => {
       const unit = unitOf(doc);
       if (standsForUnit) {
         if (doc.owners[0] !== doc.path) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
-          message: 'This file stands for its Play or House: name the file itself as its owner.' });
+          message: 'This file stands for its Play or Playhouse: name the file itself as its owner.' });
       }
       else if (doc.owners[0] !== unit) diagnostics.push({ code: 'owner-mismatch', location: address, field: 'owner', target: doc.owners[0],
         message: `This file lies in the unit of ${unit ?? 'nobody'}.` });

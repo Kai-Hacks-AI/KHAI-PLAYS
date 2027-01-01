@@ -786,7 +786,7 @@ test('readContract accepts source, owner, kind, uses (including sections), and l
 
   const personaRef = mkRef('persona', [
     'language: de',
-    'owner: houses/probe/house.md',
+    'owner: playhouses/probe/playhouse.md',
     'kind: patterns/language/persona/speaker.md',
     'uses:',
     '  required:',
@@ -798,7 +798,7 @@ test('readContract accepts source, owner, kind, uses (including sections), and l
     '      required:',
     '        - patterns/language/process/speaking/mother-tongue.md',
     'lenders:',
-    '  andersen-house: ' + 'a'.repeat(40),
+    '  andersen-playhouse: ' + 'a'.repeat(40),
   ].join('\n'));
   assert.equal(readContract(personaRef, 'persona').sections.length, 6);
 
@@ -842,7 +842,7 @@ test('check-object CLI accepts valid new-form Play and Persona (including non-SH
     '      optional:',
     '        - patterns/tongues/position/en.md',
     'lenders:',
-    '  grimm-house: ' + 'a'.repeat(40),
+    '  grimm-playhouse: ' + 'a'.repeat(40),
   ].join('\n')));
   const rPlay = run(cwd, 'valid-play.md');
   assert.equal(rPlay.status, 0, rPlay.stderr);
@@ -858,7 +858,7 @@ test('check-object CLI accepts valid new-form Play and Persona (including non-SH
     '      optional:',
     '        - patterns/language/process/speaking/mother-tongue.md',
     'lenders:',
-    '  andersen-house: not-a-sha-checked-here',
+    '  andersen-playhouse: not-a-sha-checked-here',
   ].join('\n')));
   const rPersona = run(cwd, 'valid-persona.md');
   assert.equal(rPersona.status, 0, rPersona.stderr);
