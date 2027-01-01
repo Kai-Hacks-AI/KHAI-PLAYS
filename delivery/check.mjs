@@ -2019,6 +2019,12 @@ function checkRoundCompleteness(work, route, unit, targetKeys) {
       }
       sessions.push({ authId: match[1], name: match[2] });
     }
+    if (!sessions.length) {
+      reject(
+        `Named round page ${roundPath} in ${recordPath} has no Session lines.`,
+        `List at least one session on its own line as "Session: auth-<digits> <name>" in ${roundPath}.`,
+      );
+    }
     for (const { authId, name } of sessions) {
       const candidates = [
         `${folderPrefix}authorizations/${authId}-record.md`,

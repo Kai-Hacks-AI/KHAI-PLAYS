@@ -2565,6 +2565,12 @@ for (const [label, buildFiles, pattern] of [
     [`${unit}/commissions/other/authorizations/auth-014-record.md`]: gpRecord(entries),
     [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
   }), /Missing counting Generalprobe session record for auth-014 house-first-visitor/],
+  ['named round page with no Session lines', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-empty.md`]: '# Generalprobe round\n\nNo sessions listed.\n',
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-empty.md`),
+  }), /Named round page .*round-empty\.md in .*final-review-record\.md has no Session lines/],
 ]) {
   test(`company/216 refuses ${label}`, t => {
     const fixture = houseFixture();
