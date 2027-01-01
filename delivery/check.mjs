@@ -544,9 +544,14 @@ export const correspondents = { colombina: 'Colombina' };
 /** Everybody the post and the meetings know by name: the seats and the correspondents. */
 export const voices = { ...seats, ...correspondents };
 const seatSlugs = Object.keys(voices).join('|');
-const letterName = `(${seatSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
+/** Whom a letter may be for: every voice, and the Owner, who is asked by letter and answers through a seat that writes it down. */
+export const addressees = { ...voices, owner: 'Owner' };
+const addresseeSlugs = Object.keys(addressees).join('|');
+const letterName = `(${addresseeSlugs})/(\\d{4}-\\d{2})/(\\d{2})-(${seatSlugs})-([1-9]\\d*)`;
 const letterPath = new RegExp(`^${postDirectory}/${letterName}\\.md(?![\\s\\S])`);
 const letterLimit = 16 * 1024;
+// A meeting file grows round by round, one entry for each step, so it may be larger than a letter.
+const meetingLimit = 64 * 1024;
 const postRoute = `Letters travel alone, from ${postQueue} to the default branch, as new files under ${postDirectory}/<seat>/.`;
 
 function isPostPath(path) {
@@ -645,9 +650,9 @@ function wrongReference(text) {
 }
 
 /** Decodes a letter or a record. Returns its text, or says why it is no plain text. */
-function readPlain(bytes) {
+function readPlain(bytes, limit = letterLimit) {
   const problem = text => ({ problem: text });
-  if (bytes.length > letterLimit) return problem(`It is larger than ${letterLimit} bytes.`);
+  if (bytes.length > limit) return problem(`It is larger than ${limit} bytes.`);
   let text;
   try {
     text = pathDecoder.decode(bytes);
@@ -671,13 +676,15 @@ export function letterProblem(path, bytes, known) {
     return 'Its first line isn\'t "Position: <sender>, <what> | <result> | for <seat>: <next action>", or "for the record" at the end.';
   }
   if (sender !== voices[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(voices[letter.sender])}.`;
-  if (asks && asks !== voices[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(voices[letter.seat])}.`;
+  if (asks && asks !== addressees[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(addressees[letter.seat])}.`;
   if (stray) return `${JSON.stringify(stray)} is not read there. "Answers: <letter>" and "Replaces: <letter>" stand under the first line, each on a line of its own.`;
   for (const { kind, name } of refers) {
     const target = letterAt(`${postDirectory}/${name}.md`);
     if (!target || name === letter.name || !known(target.path)) return `${kind}: there is no letter ${JSON.stringify(name)}.`;
     if (kind === 'Replaces' && target.sender !== letter.sender) return `Only its sender can replace ${name}.`;
-    if (target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
+    // A question for the Owner is answered by whichever seat heard the Owner's answer and writes it down.
+    const forTheOwner = kind === 'Answers' && target.seat === 'owner';
+    if (!forTheOwner && target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
   }
   return wrongReference(text);
 }
@@ -927,7 +934,7 @@ export function meetingProblem(name, files) {
     const [, apart, seat] = /^(?:(apart)-)?([a-z]+(?:-[a-z]+)*)\.md$/.exec(file) ?? [];
     const kind = file === 'question.md' ? 'question' : file === 'conclusion.md' ? 'conclusion' : apart ? 'apart' : seat && Object.hasOwn(voices, seat) ? 'contribution' : undefined;
     if (!path.startsWith(at('')) || !kind) return { path, problem: `It isn't question.md, conclusion.md, <seat>.md or apart-<seat>.md in ${at('')}.` };
-    const { text, problem } = readPlain(bytes);
+    const { text, problem } = readPlain(bytes, meetingLimit);
     if (problem) return { path, problem };
     const { fields, body, problem: wrong } = readFields(text);
     if (wrong) return { path, problem: wrong };
@@ -950,7 +957,8 @@ export function meetingProblem(name, files) {
   if (decides !== 'together' && decides !== 'owner' && decides !== convenor && !(taking.includes(decides) && Object.hasOwn(seats, decides))) return { path: at('question.md'), problem: '"decides" is together, owner, or a seat that takes part.' };
   for (const [key, fields] of read) {
     const seat = key.replace(/^apart-/, '');
-    if (key !== 'question' && key !== 'conclusion' && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${voices[seat]} doesn't take part in this meeting.` };
+    // Whoever convenes may also speak in a file of its own, under the same rules as every participant, and so may stand apart too.
+    if (key !== 'question' && key !== 'conclusion' && seat !== convenor && !taking.includes(seat)) return { path: at(`${key}.md`), problem: `${voices[seat]} doesn't take part in this meeting.` };
     if (key.startsWith('apart-') && !read.has(seat)) return { path: at(`${key}.md`), problem: 'Only a seat that spoke can stand apart from the conclusion.' };
     if (key === 'conclusion' && fields.from !== convenor) return { path: at('conclusion.md'), problem: `Whoever opens a meeting closes it: the conclusion is from ${convenor}.` };
   }
@@ -1774,6 +1782,172 @@ function requireCompany(unit, files) {
 // leaves the registration as it is, so that the next step needs no new one. Every other unit closes before it opens.
 const standing = ({ unit }) => /^playmaking\/[^/]+\/skills\/[^/]+(?![\s\S])/.test(unit ?? '');
 
+// A new or changed Company or Playhouse text lands in its Rehearsal only when the commission queue holds a valid
+// delivered or closed commission history whose latest delivery is a Preview Panel record naming that file and its
+// exact SHA-256 on a standalone line. Letters, comments, and records of other seats never count.
+const previewClearLine = /^Preview: clear (\S+) ([0-9a-f]{64})[ \t]*$/;
+const previewDeliveredHeader = new RegExp(`^Position: ${seats['preview-panel']}, delivered \\| `);
+
+function previewedTexts(route) {
+  const cleared = new Set();
+  const seen = new Set();
+  const items = new Map();
+  const invalidItems = new Set();
+  const queueTip = trackingCommit(`refs/remotes/${route.remote ?? 'origin'}/${itemQueue}`);
+  const sources = [route.defaultFiles, queueTip ? filesAt(queueTip) : null].filter(Boolean);
+  for (const files of sources) {
+    for (const [path, entry] of files) {
+      if (seen.has(path)) continue;
+      const record = recordAt(path);
+      if (!record) continue;
+      seen.add(path);
+      if (!/^100644 blob /.test(entry ?? '')) {
+        invalidItems.add(record.item);
+        continue;
+      }
+      items.set(record.item, [...items.get(record.item) ?? [], { number: record.number, bytes: blob(oid(entry)) }]);
+    }
+  }
+  const parents = new Map();
+  const valid = new Map();
+  for (const [item, list] of items) {
+    if (invalidItems.has(item)) continue;
+    const standing = itemStanding(item, list, other => items.has(other) && !invalidItems.has(other));
+    if (standing.problem) continue;
+    parents.set(item, standing.partOf);
+    if (standing.state === 'delivered' || standing.state === 'closed') valid.set(item, { standing, list });
+  }
+  const cyclic = item => {
+    const trail = new Set();
+    for (let one = item; one; one = parents.get(one)) {
+      if (trail.has(one) || !parents.has(one)) return true;
+      trail.add(one);
+    }
+    return false;
+  };
+  for (const [item, { standing, list }] of valid) {
+    if (cyclic(item)) continue;
+    const sorted = list.toSorted((a, b) => a.number - b.number);
+    const lastDelivery = standing.state === 'closed' ? sorted.at(-2) : sorted.at(-1);
+    if (!lastDelivery) continue;
+    const text = lastDelivery.bytes.toString('utf8').replaceAll('\r\n', '\n');
+    const first = text.split('\n', 1)[0];
+    if (readLetter(text).sender !== seats['preview-panel'] || !previewDeliveredHeader.test(first)) continue;
+    for (const line of text.split('\n')) {
+      const match = previewClearLine.exec(line);
+      if (match) cleared.add(`${match[1]}\0${match[2]}`);
+    }
+  }
+  return cleared;
+}
+
+function needsPreview(path, unit, mergeFiles) {
+  return (unit === standingCompany || unit?.startsWith('playhouses/')) &&
+    path.endsWith('.md') &&
+    isRegularFile(mergeFiles.get(path)) &&
+    !doorOf(path) &&
+    !/(?:^|\/)(?:README|AGENTS)\.md$/i.test(path) &&
+    !(unit.startsWith('playhouses/') && (path === `${unit}/repertoire.md` || path === `${unit}/sourcebook.md`)) &&
+    !path.startsWith(`${unit}/commissions/`) &&
+    !path.startsWith(`${unit}/evaluation/`) &&
+    !path.startsWith(`${unit}/raw/`) &&
+    !isPostPath(path) && !isMeetingPath(path) && !isRegisterPath(path) && !isEngagementPath(path);
+}
+
+function checkPreviewed(paths, route, unit) {
+  const targets = paths.filter(path => needsPreview(path, unit, route.mergeFiles));
+  if (!targets.length) return;
+  const cleared = previewedTexts(route);
+  for (const path of targets) {
+    const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
+    if (!cleared.has(`${path}\0${actual}`)) {
+      reject(
+        `Missing valid delivered Preview Panel clearance for ${path} (SHA-256 ${actual}). Preview Panel must hold the latest delivery in a valid delivered or closed commission history before this text lands in its Rehearsal.`,
+        `Have the Preview Panel push a valid delivered commission-queue record containing "Preview: clear ${path} ${actual}", then re-run the Delivery route check without pushing a new commit (GitHub Actions "Re-run failed jobs" or "gh run rerun --failed" / "gh run rerun <run-id>").`,
+      );
+    }
+  }
+}
+
+// An Opening of new or changed Company or Playhouse texts requires, for each target text: a counting runner
+// Generalprobe session record binding its exact SHA-256, and a plain final-review record naming both Critic
+// judgements (text and stage) at two distinct comment IDs on this Opening. Judgement prose is never read, and
+// previewedTexts() is not called during Opening so older texts accepted before previews are not retroactively blocked.
+const generalprobeRecordName = /^[^/]+\/authorizations\/auth-[^/]+-record(?:-reserve)?\.md$/;
+const generalprobeDone = /^(?:This is the reserve\. [^\n]* )?(?:It answered\.|It was played to the end\.)$/m;
+const generalprobeInvalid = /\*\*This (?:reading|play) doesn't count\.\*\*/;
+const generalprobeTableRow = /^\|\s*`([^`\s]+)`\s*\|\s*`([0-9a-f]{64})`\s*\|[ \t]*$/gm;
+const generalprobeOpeningText = /our opening text `([^`\s]+)`, SHA-256 `([0-9a-f]{64})`/g;
+const finalReviewRecordName = /^[^/]+\/final-review-record(?:-[^/]+)?\.md$/;
+const finalReviewLine = /^Final review: (text|stage) (\S+) ([0-9a-f]{64}) pull ([1-9]\d*) comment ([1-9]\d*)[ \t]*$/;
+
+function generalprobedTexts(work, route, unit) {
+  const played = new Set();
+  const prefix = `${unit}/commissions/`;
+  for (const path of work) {
+    const entry = route.mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '') || !path.startsWith(prefix)) continue;
+    if (!generalprobeRecordName.test(path.slice(prefix.length))) continue;
+    const text = blob(oid(entry)).toString('utf8').replaceAll('\r\n', '\n');
+    if (!generalprobeDone.test(text) || generalprobeInvalid.test(text)) continue;
+    for (const match of text.matchAll(generalprobeTableRow)) played.add(`${match[1]}\0${match[2]}`);
+    for (const match of text.matchAll(generalprobeOpeningText)) played.add(`${match[1]}\0${match[2]}`);
+  }
+  return played;
+}
+
+function finalReviewedTexts(work, route, unit) {
+  const groups = new Map();
+  const prefix = `${unit}/commissions/`;
+  for (const path of work) {
+    const entry = route.mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '') || !path.startsWith(prefix)) continue;
+    if (!finalReviewRecordName.test(path.slice(prefix.length))) continue;
+    const text = blob(oid(entry)).toString('utf8').replaceAll('\r\n', '\n');
+    for (const line of text.split('\n')) {
+      const match = finalReviewLine.exec(line);
+      if (!match) continue;
+      const [, kind, file, hash, pull, commentId] = match;
+      if (Number.isInteger(route.number) && Number(pull) !== route.number) continue;
+      const key = `${file}\0${hash}\0${pull}`;
+      let group = groups.get(key);
+      if (!group) groups.set(key, group = { file, hash, text: new Set(), stage: new Set() });
+      group[kind].add(commentId);
+    }
+  }
+  const cleared = new Set();
+  for (const { file, hash, text, stage } of groups.values()) {
+    if (text.size > 0 && stage.size > 0 && (text.size > 1 || stage.size > 1 || [...text][0] !== [...stage][0])) {
+      cleared.add(`${file}\0${hash}`);
+    }
+  }
+  return cleared;
+}
+
+function checkOpened(work, route, unit) {
+  const targets = work.filter(path => needsPreview(path, unit, route.mergeFiles));
+  if (!targets.length) return;
+  const played = generalprobedTexts(work, route, unit);
+  const reviewed = finalReviewedTexts(work, route, unit);
+  for (const path of targets) {
+    const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
+    const key = `${path}\0${actual}`;
+    if (!played.has(key)) {
+      reject(
+        `Missing counting Generalprobe session record for ${path} (SHA-256 ${actual}).`,
+        `Have the Stage Manager land the counting runner record(s) binding ${path} at SHA-256 ${actual} under ${unit}/commissions/<round>/authorizations/ (auth-*-record*.md).`,
+      );
+    }
+    if (!reviewed.has(key)) {
+      const pr = route.number ?? '<number>';
+      reject(
+        `Missing valid Critic final-review record for ${path} (SHA-256 ${actual}) naming both judgements (text and stage) at two distinct comments on Opening #${pr}.`,
+        `Add a plain final-review record under ${unit}/commissions/<round>/final-review-record*.md containing standalone lines "Final review: text ${path} ${actual} pull ${pr} comment <id>" and "Final review: stage ${path} ${actual} pull ${pr} comment <id>" with two distinct comment IDs on this Opening.`,
+      );
+    }
+  }
+}
+
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
   const opening = to === defaultBranch && from.startsWith('rehearsal/');
@@ -1815,6 +1989,7 @@ function checkNewRoute(route, paths) {
     }
     if (!manifest) checkPreservation(work, route, unit, true);
     requireCompany(unit, mergeFiles);
+    if (!manifest) checkOpened(work, route, unit);
     return 'Opening';
   }
 
@@ -1884,6 +2059,7 @@ function checkNewRoute(route, paths) {
     reject('Hotfix Casting requires an existing unit.', 'Use a Workshop branch for a new unit.');
   }
   checkPreservation(paths, route, unit, !hotfix);
+  checkPreviewed(paths, route, unit);
   return hotfix ? 'Hotfix Casting' : 'Casting';
 }
 
