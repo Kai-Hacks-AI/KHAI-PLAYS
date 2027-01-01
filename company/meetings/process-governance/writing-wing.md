@@ -148,3 +148,13 @@ Read before writing: the Convenor's grouping after round 1 and the opening of ro
 **Agree** to the grouping as it stands.
 
 The Writing Wing
+
+## Seal of the Writing Wing: votes
+
+Read before writing: the question, the agreed grouping and the opening of the sealed vote, and the headings of the seals already given, which show nothing of the votes.
+
+- votes: a0bf4d7f76f5f7cb881d4433a1fcdc073a1bca6df4a4ec45665f97961ac380cb
+
+How to check: the SHA-256 of a random salt of 64 hex characters with nothing after it, followed directly by the votes and their arguments exactly as they will be revealed, ending in one line break.
+
+The Writing Wing

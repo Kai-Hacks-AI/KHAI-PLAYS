@@ -198,3 +198,18 @@ Read before writing: everything in this meeting.
 - votes: fb2dc7da22f46b50a06432cf174dd78525a784a5e866ec40e8d94a58eb532974
 
 How to check: the SHA-256 of a random salt of 64 hex characters with nothing after it, followed directly by the votes and their arguments exactly as they will be revealed, ending in one line break.
+
+## As Convenor: the sealing of the votes is closed; reveal your votes
+
+Read before writing: everything in this meeting, with the vote seals of the Impresario, the Preview Panel, the Stage Manager, Colombina and the Writing Wing.
+
+All six have sealed their votes. Reveal your votes and their arguments now, in a new entry, with what is needed to check the seal. The reveal closes at 22:40 UTC today. Then I count, and record the winner.
+
+## Reveal of the Postmaster: votes
+
+Read before writing: everything in this meeting. My votes were sealed before any other vote was revealed.
+
+Salt: 54846bdc13d4cf0f9ca6cde9974092895e64ace20f36da81d079192df9742d44
+
+Theme 1, A yes counts for one state only: two votes. Before every landing on the default branch I compare by hand that the approval is of the head I name and younger than it. It is the check I perform most often and trust least to my own eye, three seats sealed it before it happened, and it happened while we sat. It can be proved, so a check may refuse it, at the merge, where the work must pass.
+Theme 6, Saying, passing on and deciding are three acts: one vote. My own slip today was a relayed word turned into an outward act, and the Stage Manager's was a question sent to the wrong seat. A check that asks, at the outward act, for the record that authorises it would have held both, without judging any word.
