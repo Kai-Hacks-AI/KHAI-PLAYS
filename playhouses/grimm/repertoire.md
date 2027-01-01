@@ -1,36 +1,46 @@
 ---
-title: "Grimm Playhouse — Repertoire"
-language: en
+title: "Schauspielhaus Grimm — Repertoire"
+language: de
 ---
 
-# Grimm Playhouse — Repertoire
+# Schauspielhaus Grimm — Repertoire
 
-## Works
+## Werke
 
-| Register | Work |
+| Verzeichnis | Werk |
 |---|---|
-| `KHM-1843-182` | *Die Erbsenprobe*, from the edition of 1843 |
-| `meeting-1845` | *The Meeting*, shared with the Andersen Playhouse |
+| `KHM-1843-182` | *Die Erbsenprobe*, nach der Ausgabe von 1843 |
+| `meeting-1845` | *The Meeting*, gemeinsam mit Andersens Teater |
 
-Where each of them stands is said on the [front page of the house](README.md).
+Wo jedes davon steht, sagt die [Startseite des Hauses](README.md).
 
-## What may be borrowed
+## Was man leihen kann
 
-The Playhouse lends its [Place](playhouse.md) and these texts of its Company, each on its own:
+Das Schauspielhaus verleiht seinen [Ort](playhouse.md) und diese Texte seiner Gesellschaft, jeden für sich:
 
 - [Herausgeber](company/teller.md)
 - [Von Hand zu Hand](company/process/von-hand-zu-hand.md)
 
-It also lends this Persona, whole and by itself:
+Es verleiht auch diese Figur, ganz und für sich:
 
 - [Ludwig Emil Grimm](personas/ludwig-emil-grimm.md)
 
-They are written in German and keep their language and their voice wherever they are borrowed. Borrowing one brings no other with it, and no work has to borrow any.
+Die Texte sind auf Deutsch geschrieben und behalten ihre Sprache und ihre Stimme, wo immer man sie leiht. Wer einen leiht, bekommt keinen anderen mit, und kein Werk muss einen leihen.
 
-[Regie](company/director.md) belongs to the Company too, but the Playhouse keeps it for its own rehearsals and doesn't lend it.
+[Regie](company/director.md) gehört auch zur Gesellschaft, doch das Haus behält sie für seine eigenen Proben und verleiht sie nicht.
 
-## Terms
+## Was noch offen ist
 
-The Grimm Playhouse owns these texts and decides on every change to them. It doesn't own the historical persons, their writings or any way of telling as such.
+Diese Texte stehen im Haus. Ob das Haus sie allgemein verleiht, ist offen: Angeboten hat sie so noch niemand, der dazu das Recht hat.
 
-A work that borrows names the file, the Playhouse as its owner and the full commit, says what it borrows it for, and leaves the file as it is. A loan passes on no ownership, and the Playhouse doesn't govern the work that borrows. Staging, adapting, translating and publishing each need a permission of their own. The Repertoire, the Sourcebook and the overview of the Company are records and aren't lent.
+- [Erzähler](company/storyteller.md), eine Position
+- [Jacob Grimm](personas/jacob-grimm.md), eine Figur, deutsch. Für sich geschrieben und von diesem Blatt allein zu spielen. Er ist in keiner Rolle besetzt und an kein Stück gebunden.
+- [Wilhelm Grimm](personas/wilhelm-grimm.md), eine Figur, deutsch. Geschrieben, um allein und von seiner Seite aus gespielt zu werden. Er ist für keine Rolle besetzt und an kein Stück gebunden.
+
+Für ein Werk gibt es eine Entscheidung: Am 27. Dezember 2026 [hat der Inhaber zugestimmt](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505), dass Jacob und Wilhelm an *The Meeting* und seine Aufführungen verliehen sind, solange es das Stück gibt. Für andere Werke folgt daraus nichts.
+
+## Bedingungen
+
+Das Schauspielhaus Grimm besitzt diese Texte und entscheidet über jede Änderung an ihnen. Die historischen Personen, ihre Schriften oder eine Art zu erzählen als solche besitzt es nicht.
+
+Ein Werk, das leiht, nennt die Datei, das Schauspielhaus als ihren Eigentümer und den vollen Commit, sagt, wozu es sie leiht, und lässt die Datei, wie sie ist. Eine Leihe überträgt kein Eigentum, und das Schauspielhaus bestimmt nicht über das Werk, das leiht. Inszenieren, Bearbeiten, Übersetzen und Veröffentlichen brauchen je eine eigene Erlaubnis. Das Repertoire, das Sourcebook und die Übersicht der Gesellschaft sind Akten und werden nicht verliehen.
