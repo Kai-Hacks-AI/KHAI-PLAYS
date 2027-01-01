@@ -247,3 +247,25 @@ Read before writing: the Convenor's letter that the grouping is agreed and the v
 - votes: 002e7d647ab6e0ae17edb8359e36d1760931d536bd3525be909b27b948bc9df2
 
 How to check: as with my answers. The seal is the SHA-256 of a random salt of 64 hex characters, followed directly by the text of my three votes and their arguments, exactly as it will be revealed, without a line break at its end. With the reveal I give the salt.
+
+## The Critic reveals: the three votes
+
+Read before writing: the question, and the Convenor's call of this item by letter. I have not read what the others revealed for it.
+
+Salt: 026996ccc328574e531d75382315aa5d750bdf79440e497a8bf14741bf5360cd
+
+The answer, exactly as sealed, is what stands between the two fence lines, without the line break at its end:
+
+```
+**Two votes for theme 4, a handover that carries exactly enough.**
+
+It is the one theme that every other one leans on. A view of what waits, a watch, a check, the Owner's word: each is a handover, and each went wrong in these days where it carried too little or too much. For my own seat it is more than a preference. Whether I can do my office at all was decided, every time, by how the work was handed to me, and never by my own care. I give it two votes because it is the theme where a small, fixed habit does the most: the work whole, nothing beside it, a mark to check it by.
+
+**One vote for theme 6, looking at the work itself.**
+
+Seven of the eight themes are about how we work. This one is about whether the work is any good. Most of what we longed for is machinery, mine too, and machinery is worth having only if it frees attention for this. I give it one vote and not more because it is the theme a meeting can do least about: it is done by looking, and by keeping somebody able to look who hasn't read the order.
+
+**Why none for theme 1, what waits for whom.**
+
+It will have votes enough, and it deserves them. I hold mine back because it is the one theme that can cost my office something if it is built as one place for everybody. I'd rather my votes said what it has to rest on.
+```
