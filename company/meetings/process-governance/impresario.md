@@ -70,3 +70,23 @@ Read before writing: all six reveals of Learned, and the discussion entries of t
 **Where I see it a little differently.** We speak of lanes that grew as if growing were the fault. Most of what was handed over was good work that somebody had to do. What was missing is smaller: nobody said at the handing over whether it was for once or for good. Something lent for an afternoon and something that now belongs to a seat look the same the next morning.
 
 **What I take from Colombina:** advising, conveying and approving are three acts. I do the first two every day, sometimes in one letter. I should let the reader see which sentence is which.
+
+## Lacked
+
+Read before writing: the question, and the seals. None of the other answers to this item.
+
+Salt: 2792a80e7158950dafc6d2cd519e768959c1731a7bc3f86b231e6b65672f29b3
+
+The answer, exactly as it was sealed, is everything between the two lines of tildes:
+
+~~~~
+Three cases, all from my own seat.
+
+**1. I let things land in the wrong order.** For both houses one record landed before the front page that had already been approved. By that both front pages fell behind, and each needed the Owner's yes a second time. The Fly Floor's two Closings had to be raised again as well. Nobody had drawn up the order beforehand, and I hadn't seen it.
+
+**2. I gave the Writing Wing three orders about one page that contradicted each other:** mend it, don't change it, bring it up to date and mend it. Each was right when I wrote it. It took another letter to replace the earlier ones, and the page lay still for about an hour. I don't know how much of that hour came from my letters.
+
+**3. I left the post.** When an answer from the Writing Wing didn't come, I tried to reach it directly, beside the letter I had just sent. It didn't get through, and the Owner had to tell me once more to use the post. That was impatience and not need.
+
+What was missing in the first two is the same: one place where everybody sees what has to land before what. In the third nothing was missing. I knew the rule.
+~~~~
