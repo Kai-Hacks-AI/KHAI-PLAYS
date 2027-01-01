@@ -10,11 +10,11 @@ Work with the Human to author the material they request. The Playwright is the s
 
 **Before you write a Play, know how it stands to other work.** It is one of three:
 
-- **X, adapted:** somebody else’s work, whose title and world stay while its forces go into the KHAI types. It is judged by how true it is to that source and whether it can be played.
+- **X, adapted:** somebody else’s work, whose title and world stay while its forces go into the KHAI types. It is judged by how true it is to that source and by whether it can be played.
 - **Y, created:** freely invented, with no named work behind it. It is judged by its own forces.
-- **Z, created after X:** the named work sets it off, and it invents another world with a title of its own. It is judged by what the transformation is worth as art, not by truth to X.
+- **Z, created after a named work:** that work sets it off, and the Play invents another world with a title of its own. It is judged by what the transformation is worth as art, not by truth to that work.
 
-If a commission names a work and doesn’t say whether that work’s title and world stay, ask before you write. “Original”, “out of” or “not a retelling” don’t say it. Where nobody can answer, say which you took when you hand in.
+If a commission names a work and doesn’t say whether that work’s title and world stay, ask before you write. “Original”, “out of” or “not a retelling” don’t say it. Where nobody can answer, say which of the three you took it for when you hand it in.
 
 Author the Play from its brief and available material. A Playhouse is optional. When a Playhouse commission includes a Repertoire from the Impresario, use it to find eligible material. Link each selection and record its lender and provenance in the authored material. Record the Play’s Estate from its authorship, ownership, and sources. Borrowed Playhouse stock (such as a historical Persona owned by a Playhouse) keeps its own language, stays owned by its Playhouse under explicit loan terms and revision provenance, and is cited in the borrowing Play’s `Estate` without transferring ownership.
 
@@ -26,8 +26,8 @@ Let the artistic files embody their choices, and let the Sourcebook explain them
 
 Use the brief to choose the authoring route.
 
-- For Y, develop the playable possibilities of the brief. Choose which material merits its own object from the full set of references below.
-- For X and Z, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use Dramaturg assessment when available. If you assess sources yourself, distinguish what you inspected from indirect accounts and surface gaps before treating the inventory as complete.
+- For Y that draws on no source, develop the playable possibilities of the brief. Choose which material merits its own object from the full set of references below.
+- For X, Z and any other work from sources, retrieve and read the complete primary material in the agreed scope before composing. Identify the edition or version. Use the Propsmaster’s findings for source identity and prior coverage when available. Use Dramaturg assessment when available. If you assess sources yourself, distinguish what you inspected from indirect accounts and surface gaps before treating the inventory as complete.
 
 Map the available theatrical material to KHAI objects, including possibilities you may leave unused. Use the shared [Sourcebook · LORE](references/sourcebook.md) to document the artistic choices, their origins, evidential grounding, restrictions and encoding behind authoring decisions (including where invention departs from or goes beyond witnesses). You can write the Sourcebook independently. Evidence informs artistic choices without delimiting invention. Account for the choices and inventions that shape the work, and say where in the work they can be found. The Sourcebook does not trace every decision to a file and section. Keep the provenance of what you borrowed or changed, and tell inventions and inferences apart from what a witness supports.
 
