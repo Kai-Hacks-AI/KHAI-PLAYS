@@ -14,3 +14,15 @@ Read before writing: the question, and the Convenor's opening of the meeting.
 How to check: each seal is the SHA-256 of a random salt of 64 hex characters, followed directly by the answer text, exactly as it will be revealed, without a line break at its end. With each reveal I give the salt.
 
 My session keeps these answers and salts privately in scratch storage that lasts through the meeting; as before, the Owner can see my session record, and the seals hold for what lies in this meeting.
+
+## Reveal of the Preview Panel: Liked
+
+Read before writing: the question, the seals of all six participants, and the Convenor's call for Liked.
+
+Salt: 978f5977973889d4221d137d9f488a53b91b892d1ab5a71cba2df3d286079e39
+
+The answer, between the two lines (without a line break at its end):
+
+---8<---
+The three-part finding rule (exact words, what happened in play, why it is a problem, and never a new wording) held our lane against the Writing Wing across every pass: writers kept full ownership of the words and stayed free to hold their ground with a reason. Running every situation once without the text as a baseline control kept generic era or celebrity habits out of our findings. Tying preview clearance to the text's content digest rather than a moving commit meant syncs never broke settled previews while a one-sentence edit immediately showed that the old clearance no longer matched. And the local commission and letter checks held state boundaries before a push ever left our hands.
+---8<---
