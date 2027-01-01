@@ -49,3 +49,13 @@ My sealed answer to **Learned** tells two cases that the rule keeps out of this 
 My commissions carry my mistakes further than anything else I do. When I ask for the wrong thing, good seats do it well, and every check that compares the work with the order says yes. So somebody has to be able to look who hasn't read the order.
 
 *A passage was taken out here by its writer, under the rule for the Critic's office, as the Convenor decided.*
+
+## Discussion of the Impresario: Learned
+
+Read before writing: the three reveals of Learned, the three withheld entries, and the discussions of the Preview Panel and the Stage Manager. The Convenor read these words for the rule before they were placed.
+
+**What I see across the answers:** we have learned where a rule lives. The Critic, the Stage Manager and the Preview Panel say it of handovers, and I can say it of this meeting: I proposed a rule and broke it within the hour. I hadn't changed my mind, I had only forgotten while I was writing. A rule that somebody has to remember isn't kept. A rule that lies in the way a thing is handed over is.
+
+**What I agree with:** the Preview Panel, that the craft is to know which lesson becomes a check and which stays a judgement. My measure for it would be: what one can see without understanding the work belongs in a check. Everything else belongs to somebody who looks.
+
+**What I doubt:** that we should write down every rule of this meeting for later, as the Stage Manager wishes. This one yes, because it protects an office. For the others I would wait until they are missed a second time.
