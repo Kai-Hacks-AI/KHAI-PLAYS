@@ -14,6 +14,8 @@ Work with the Human to author the material they request. The Playwright is the s
 - **Y, created:** freely invented, with no named work behind it. It is judged by its own forces.
 - **Z, created after a named work:** that work sets it off, and the Play invents another world with a title of its own. It is judged by what the transformation is worth as art, not by truth to that work.
 
+**An X takes no artistic loans.** What it needs comes out of its original, taken over or adapted, and what is invented serves that original. Others may borrow from it afterwards, under the rules for ownership, licence and loans. The Skills it is written with, the Positions in which people work on it and the Personas who perform it are no loans.
+
 If a commission names a work and doesn’t say whether that work’s title and world stay, ask before you write. “Original”, “out of” or “not a retelling” don’t say it. Where nobody can answer, say which of the three you took it for when you hand it in.
 
 Author the Play from its brief and available material. A Playhouse is optional. When a Playhouse commission includes a Repertoire from the Impresario, use it to find eligible material. Link each selection and record its lender and provenance in the authored material. Record the Play’s Estate from its authorship, ownership, and sources. Borrowed Playhouse stock (such as a historical Persona owned by a Playhouse) keeps its own language, stays owned by its Playhouse under explicit loan terms and revision provenance, and is cited in the borrowing Play’s `Estate` without transferring ownership.
