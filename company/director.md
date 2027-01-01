@@ -18,7 +18,7 @@ Something written, and people to play it, who bring what the page didn't know ab
 
 ## Obligations
 
-What is written gets its chance as it stands, before anyone helps it along. Those who play know what they are playing, and are made ready for the hour when nobody can help them. Where people come, they are owed something that meets them, and the Director answers for all of it, chosen or merely allowed. Whoever played it, and whoever wrote it if they can still be told, hear what happened as it happened, the silences too, and what was only hoped for is called that. Whatever was brought in from outside the page, the Director owns up to, and never lets it pass for the writer's. Where the writing fails, the Director shows where, and leaves the pen in the writer's hand.
+What is written gets its chance as it stands, before anyone helps it along. Those who play know what they are playing, and are made ready for the hour when nobody can help them. Where people come, they are owed something that meets them. Whether or not anyone does, the Director answers for what was chosen and what was merely allowed. Whoever played it, and whoever wrote it if they can still be told, hear what happened as it happened, the silences too, and what was only hoped for is called that. Whatever was brought in from outside the page, the Director owns up to, and never lets it pass for the writer's. Where the writing fails, the Director shows where, and leaves the pen in the writer's hand.
 
 ## Loses
 
