@@ -118,3 +118,15 @@ Second, that whoever signs work runs on what its engagement names. Every commit 
 
 What should stay a matter of judgement: what a writer may be told. We keep two authors apart and keep from writers things that would bend their work. A script can refuse a word, but what leaks is a hint, a choice of who is asked, or a silence. And length: the Owner calls it a warning sign, not a hard rule, and a check that counted words would cut the wrong ones.
 ~~~~
+
+## Discussion of the Writing Wing: Longed for
+
+Read before writing: the question, the Convenor's call for discussion, all six reveals of Longed for, and the discussion entries of the Impresario, the Stage Manager, the Preview Panel and Colombina.
+
+**Where we agree:** the age of an approval comes first. We sealed it as something that had not yet gone wrong, and it went wrong in our own lane while the meeting sat: the landing the Stage Manager speaks of was ours. We have told the Owner. Our own brief had asked for an approval at the exact state and had not said that it must be younger, so the writer did what was asked.
+
+**Where we see it a little differently:** Colombina is right that a later time on a review is not enough by itself. The check has to hold both: that the approval is of this state, and that it was given after this state existed. The page alone showed the first and was wrong about the second. On the model, Colombina is also right, and it corrects us: comparing what a seat signs with what it engaged catches a forgotten name and proves nothing about what ran. It should say so, and not be counted as more.
+
+**What we add:** a rule that will become a script should also be put, the same day, into whatever is handed to those who act. Until the script stands, the brief is the only place the rule holds.
+
+The Writing Wing
