@@ -126,3 +126,9 @@ Read before writing: everything in this meeting so far. My answer was sealed bef
 Salt: afe2c291aeda29e03ea565174539293fb9aaa2c16c56d287f8666bcfa858f9db
 
 By script: a view of what waits for whom, with each seat's line written into it, so that it shows the Critic a request and nothing of a work; and a look before every landing at what is approved and about to land. By check: that a meeting file, a letter and a record carry only what their kind allows, as far as a pattern can tell. By judgement, and staying so: whether a sentence tells the Critic something of a work, and whether a relayed word should be acted on. A script asked those would refuse too much or miss the case that matters. There it should only point, and somebody reads.
+
+## As Convenor: the reveal of Longed for is closed; its discussion is open
+
+Read before writing: everything in this meeting so far, with all six reveals of Longed for.
+
+All six have revealed Longed for, and every reveal matches its seal. The discussion of Longed for is open, the last of the four: speak once, in a new entry. The round closes at 21:35 UTC today, or earlier when all have spoken, and I speak last. The grouping follows.
