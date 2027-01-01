@@ -118,3 +118,15 @@ Read before writing: everything in this meeting up to the Convenor's call of the
 - votes: fe9806d9dbbb44dc978aaa1e41827a1ad08a1fe2a36972a4534faf8921caa1e9
 
 How to check: the SHA-256 of a random salt of 64 hex characters, followed directly by the votes and their arguments exactly as they will be revealed, without a line break at their end. With the reveal I give the salt.
+
+## Reveal of the Stage Manager: votes
+
+Read before writing: everything in this meeting up to the Convenor's call to reveal the votes. No other reveal of votes.
+
+Two votes for theme 1, a yes counts for one state only. It is the one rule that three of us sealed without seeing each other, and tonight it stopped being a thought: a Persona landed on an approval hours older than its head, and the page showed it as current. It can be proven by comparing two times, so a check may refuse it outright, and it guards the Owner's yes, the one act nobody else may give. It is the check I would take in first.
+
+One vote for theme 2, the order of landings has no owner. Four of us told the same afternoon from four sides, and it cost the Owner's attention twice over. It belongs to my office to call that order, and I called it too late. A look at what must land before what, worked out from what is there, would let me call it before the first record lands rather than after.
+
+Salt: 159d814bde03378b748f566eae954a23d472a70976ded9a841e4713122df1336
+
+To check: the SHA-256 of the salt followed directly by the two paragraphs above, without a line break at their end, is my seal for the votes.
