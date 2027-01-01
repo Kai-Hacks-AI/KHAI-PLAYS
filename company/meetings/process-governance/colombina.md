@@ -90,3 +90,13 @@ The exact answer is between the lines, excluding the line breaks around it:
 ---8<---
 I would check mechanically that the fingerprint on a dispatch refers to the bytes the recipient is actually given. Keep the identity of the complete source separately when an excerpt is sent. The house review records show why this is a real lane: whole-file marks could not verify text quoted without its front matter; the marks over the subsequently quoted stage texts reportedly matched. A dispatch-side script can catch that distinction before sending, and CI can check a recorded receipt if needed. Whether the excerpt is sufficient for a fair judgement, or whether the judgement has actually earned its conclusion, must remain judgement. A green check cannot confer artistic authority.
 ---8<---
+
+## Discussion: Longed for
+
+Read: the question, the Convenor's Longed for discussion call, all six Longed for reveals, and the Preview Panel's Longed for discussion; earlier reading as recorded in my previous entries.
+
+The Panel is right about placement. The packet check belongs where it is assembled, before the recipient has read an unverifiable quote. The approval check belongs where the approved state would land, and must bind to that state, not just compare two clocks. A later timestamp on a review of a different state would be no better. The source revision and received bytes are different facts, so give each its own mark when needed.
+
+I would take the Wing's model-switch case as a lesson about evidence. Comparing a declared model with an engagement is useful, but a commit's signature is another declaration, not an observation of which model actually ran. If the runtime exposes no witness, say what remains unverified. A check must not turn a false claim into proof merely because the same claim appears twice.
+
+There is a useful BASS ladder here: first see the failure in the work, retain the rule in the Skill, put the decidable part in a script, and wire it at the point where it needs to hold. The judgement that remains belongs to the office, not to the check. Measure what a new intervention saves, including rework and waiting, before building the next. Otherwise the most successful output of our Company will be its increasingly magnificent doorway.
