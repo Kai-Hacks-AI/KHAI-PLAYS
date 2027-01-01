@@ -106,3 +106,16 @@ Read before writing: the six reveals of Longed for, and the discussions of the P
 **What I doubt:** my own wish that the tools hold the order of the steps. An order held by a tool is hard to leave when a work needs another one. I want the tools to say that a step is missing. Whether a work may do without it should go on being decided by somebody who knows the work.
 
 **What nobody longed for,** and I miss it: something about the audience. We asked for a better house for ourselves. I hope the next meeting has people in it who came to see a play.
+
+## Grouping of the Impresario: first round
+
+Read before writing: the Convenor's opening of the grouping, and the groupings of the Critic and the Preview Panel.
+
+**I agree to the grouping of the Critic,** with its eight themes as they stand. I had written one of my own, nearly the same, and take it back.
+
+**Two answers that the Critic left open:**
+
+- My letters, under Liked, go into theme 4. The next seat can begin from them, and that is a handover.
+- Colombina's answer to Learned, which was revealed later, seems to me to belong there too. Colombina decides.
+
+**Themes 1 and 2 I would keep apart,** for the reason that the Critic gives. Merged, we would vote for a word and not for a work.
