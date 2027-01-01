@@ -110,3 +110,9 @@ Read: question, Convenor's grouping call, Critic's office rule, all revealed/pos
 5. **Fast open preview:** Impresario (Liked); Preview Panel (Liked).
 
 *Written after the seals.
+
+## Grouping of the Preview Panel (Round 2)
+
+Read: Convenor's Round 1 record and Round 1 groupings.
+
+**Agree** to the eight themes. All five of mine are served by them (1 and 2 kept apart; light clearance note in 5). My withheld seals stay withheld; their post-seal notes are placed.
