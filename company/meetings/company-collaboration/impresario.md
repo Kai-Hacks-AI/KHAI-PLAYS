@@ -48,4 +48,4 @@ My sealed answer to **Learned** tells two cases that the rule keeps out of this 
 
 My commissions carry my mistakes further than anything else I do. When I ask for the wrong thing, good seats do it well, and every check that compares the work with the order says yes. So somebody has to be able to look who hasn't read the order.
 
-This morning it happened once more, with a revision. I asked for less and in the same breath warned so strongly against losing anything that hardly anything went. Then I had the shorter page compared with the longer one, and of course the longer one was missed. Only when somebody played the page who had never seen the other did we learn what it really needed. **The way I ask decides what can be found.** I put that right in an hour, because the answers came back in minutes. A slow loop would have hidden it for days.
+*A passage was taken out here by its writer, under the rule for the Critic's office, as the Convenor decided.*
