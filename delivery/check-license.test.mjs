@@ -339,3 +339,55 @@ test('runTemplateCheck still rejects unit door README.md carrying front matter w
   assert.equal(res.licenseCheck.ran, true);
   assert.deepEqual(res.licenseCheck.diagnostics, []);
 });
+
+test('runTemplateCheck flags orphan .license sidecar when target file is deleted', t => {
+  const dummyTools = mkdtempSync(join(tmpdir(), 'no-tools-'));
+  t.after(() => rmSync(dummyTools, { recursive: true, force: true }));
+
+  const r = makeRepo(
+    t,
+    {
+      'plays/demo/source.txt': 'Original source text for deletion test.\n',
+      'plays/demo/source.txt.license': 'SPDX-License-Identifier: MIT\n',
+    },
+    {
+      'plays/demo/source.txt': null,
+    },
+  );
+  const res = runTemplateCheck({
+    repo: r.dir, toolsDir: dummyTools, registry: DEFAULT_REGISTRY,
+    base: r.base, revision: r.revision,
+  });
+  assert.equal(res.ok, false);
+  assert.equal(res.licenseCheck.ran, true);
+  assert.equal(res.licenseCheck.diagnostics.length, 1);
+  assert.equal(res.licenseCheck.diagnostics[0].path, 'plays/demo/source.txt.license');
+  assert.match(res.licenseCheck.diagnostics[0].message, /Orphan licence sidecar/);
+});
+
+test('runTemplateCheck flags orphan .license sidecar when target file is renamed', t => {
+  const dummyTools = mkdtempSync(join(tmpdir(), 'no-tools-'));
+  t.after(() => rmSync(dummyTools, { recursive: true, force: true }));
+
+  const body = 'Original source text long enough for git rename detection.\n';
+  const r = makeRepo(
+    t,
+    {
+      'plays/demo/source.txt': body,
+      'plays/demo/source.txt.license': 'SPDX-License-Identifier: MIT\n',
+    },
+    {
+      'plays/demo/source.txt': null,
+      'plays/demo/renamed.txt': body,
+    },
+  );
+  const res = runTemplateCheck({
+    repo: r.dir, toolsDir: dummyTools, registry: DEFAULT_REGISTRY,
+    base: r.base, revision: r.revision,
+  });
+  assert.equal(res.ok, false);
+  assert.equal(res.licenseCheck.ran, true);
+  assert.equal(res.licenseCheck.diagnostics.length, 1);
+  assert.equal(res.licenseCheck.diagnostics[0].path, 'plays/demo/source.txt.license');
+  assert.match(res.licenseCheck.diagnostics[0].message, /Orphan licence sidecar/);
+});

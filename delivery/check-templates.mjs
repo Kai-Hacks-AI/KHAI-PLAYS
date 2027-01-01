@@ -360,6 +360,7 @@ export function runTemplateCheck(opts) {
   const allFilesSet = new Set(allFiles);
   let licenseRan = false;
   const licenseDiagnostics = [];
+  const checkedLicensePaths = new Set();
 
   for (const entry of entries) {
     let oldClass = null;
@@ -382,19 +383,35 @@ export function runTemplateCheck(opts) {
       }
     }
 
+    if (useDiff && (entry.status === 'D' || entry.status === 'R') && entry.oldPath && !entry.oldPath.endsWith('.license')) {
+      const orphanSidecar = `${entry.oldPath}.license`;
+      if (
+        isActiveLicensePath(orphanSidecar, patterns) &&
+        allFilesSet.has(orphanSidecar) &&
+        !allFilesSet.has(entry.oldPath) &&
+        !checkedLicensePaths.has(orphanSidecar)
+      ) {
+        checkedLicensePaths.add(orphanSidecar);
+        licenseRan = true;
+        const sidecarText = readBlobAt(repo, revision, orphanSidecar) ?? '';
+        licenseDiagnostics.push(...checkLicenseSidecar(orphanSidecar, sidecarText, false));
+      }
+    }
+
     let newClass = null;
     if (entry.newPath && (entry.newPath.endsWith('.md') || entry.newPath.endsWith('.license'))) {
       const full = join(repo, ...entry.newPath.split('/'));
       const newText = existsSync(full) ? readFileSync(full, 'utf8') : readBlobAt(repo, revision, entry.newPath);
       if (newText !== null) {
         if (isActiveLicensePath(entry.newPath, patterns)) {
-          licenseRan = true;
           if (entry.newPath.endsWith('.md')) {
+            licenseRan = true;
             licenseDiagnostics.push(...checkMarkdownLicense(entry.newPath, newText));
-          } else {
+          } else if (!checkedLicensePaths.has(entry.newPath)) {
+            checkedLicensePaths.add(entry.newPath);
+            licenseRan = true;
             const targetRel = entry.newPath.slice(0, -'.license'.length);
-            const targetExists = targetRel.length > 0 && !targetRel.endsWith('/') &&
-              (allFilesSet.has(targetRel) || existsSync(join(repo, ...targetRel.split('/'))));
+            const targetExists = targetRel.length > 0 && !targetRel.endsWith('/') && allFilesSet.has(targetRel);
             licenseDiagnostics.push(...checkLicenseSidecar(entry.newPath, newText, targetExists));
           }
         }
