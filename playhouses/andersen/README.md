@@ -16,21 +16,21 @@
 
 | Register | Værk | Status | Næste skridt | Opgave |
 |---|---|---|---|---|
-| `HCA-8` | *Prindsessen paa Ærten*, 1835 | i gang | stykket bliver bestilt den dag, huset er åbent | [504](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/504) |
+| `HCA-8` | *Prindsessen paa Ærten*, 1835 | i gang | stykket bliver bestilt | [504](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/504) |
 | `meeting-1845` | *The Meeting*, sammen med [Grimm](../grimm) | sat på hold | kommer efter de to stykker om prinsessen | [505](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505) |
 
 **I huset**
 
 | Register | Værk | Status | Næste skridt | Opgave |
 |---|---|---|---|---|
-| `andersen-playhouse` | [Andersens Teater](playhouse.md), et sted | i prøve | generalprøve og åbning | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `andersen-narrator` | [Fortæller](company/narrator.md), en position | i prøve | generalprøve og åbning | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `andersen-author` | [Digter](company/author.md), en position | i prøve | generalprøve og åbning | – |
-| `andersen-director` | [Iscenesætter](company/director.md), en position | i prøve | generalprøve og åbning | – |
-| `andersen-process` | [Eftertryk](company/process/eftertryk.md), et forløb | i prøve | generalprøve og åbning | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `andersen-pitch` | [Andersen](company/pitch/andersen.md), en tone | i prøve | generalprøve og åbning | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `andersen-hans-christian-andersen` | [Hans Christian Andersen](personas/hans-christian-andersen.md), en figur | i prøve | generalprøve og åbning | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
-| `andersen-henriette-wulff` | [Henriette Wulff](personas/henriette-wulff.md), en figur | i prøve | generalprøve og åbning | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+| `andersen-playhouse` | [Andersens Teater](playhouse.md), et sted | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+| `andersen-narrator` | [Fortæller](company/narrator.md), en position | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+| `andersen-author` | [Digter](company/author.md), en position | åbnet | – | – |
+| `andersen-director` | [Iscenesætter](company/director.md), en position | åbnet | – | – |
+| `andersen-process` | [Eftertryk](company/process/eftertryk.md), et forløb | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+| `andersen-pitch` | [Andersen](company/pitch/andersen.md), en tone | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+| `andersen-hans-christian-andersen` | [Hans Christian Andersen](personas/hans-christian-andersen.md), en figur | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
+| `andersen-henriette-wulff` | [Henriette Wulff](personas/henriette-wulff.md), en figur | åbnet | – | [500](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/500) |
 <!-- END WORK INDEX -->
 
 *Forslag* betyder, at værket er på tale. Det er hverken antaget eller bestilt, og ingen har fået lov til at gå i gang med det. *Planlagt* betyder, at det skal komme. *I gang* betyder, at opgaven er stillet. *I prøve* betyder, at teksten er lagt i husets prøvesal; den kan læses dér, men huset har ikke åbnet den. *Åbnet* betyder, at den er åbnet og kan læses her. Det, der er *sat på hold*, venter på noget andet.
