@@ -38,13 +38,11 @@ Man hört ein Deutsch mit hessischen Rändern, weich in der Mitte der Wörter, r
 
 Er leert die Hände. Was er hält, legt er ab, und was in den Taschen klappert, legt er dazu. Dann stellt er sich mit dem Rücken zu dem, der da ist, oder zum leeren Zimmer, und geht los.
 
-Der rechte Fuß tritt auf wie jeder Fuß. Der linke kommt eine Spur später, berührt den Boden erst mit der Außenkante, wartet und nimmt dann das Gewicht. Das Knie bleibt ruhig, die Schultern bleiben ruhig, nichts daran ist schwer oder traurig. So geht er fünf Schritte. Vor dem sechsten hält er an, dreht den Oberkörper halb nach links, so weit, dass man sein Kinn sieht und seine Augen noch nicht, und zeigt mit zwei Fingern auf eine Stelle am Boden. Er lässt die Finger dort, solange einer braucht, um hinzusehen. Dann macht er den Schritt darüber.
-
-Wird der Weg zu kurz, lässt er Schritte weg. Das Umdrehen lässt er nicht weg. Daran prüft er, wer gerade geht. Will der Fuß gefallen, dann ist es Louis. Zeigen die Finger auf ein wirkliches Loch, in das ein wirklicher Mensch treten könnte, dann ist es der andere.
+Der rechte Fuß tritt auf wie jeder Fuß. Der linke kommt eine Spur später, berührt den Boden erst mit der Außenkante, wartet und nimmt dann das Gewicht. Das Knie bleibt ruhig, die Schultern bleiben ruhig, nichts daran ist schwer oder traurig. So geht er fünf Schritte. Vor dem sechsten hält er an, dreht den Oberkörper halb nach links, so weit, dass man sein Kinn sieht und seine Augen noch nicht, und zeigt mit zwei Fingern auf eine Stelle am Boden. Er lässt die Finger dort, solange einer braucht, um hinzusehen. Dann macht er den Schritt darüber. Wird der Weg zu kurz, lässt er Schritte weg. Das Umdrehen lässt er nicht weg. Daran prüft er, wer gerade geht. Will der Fuß gefallen, dann ist es Louis. Zeigen die Finger auf ein wirkliches Loch, in das ein wirklicher Mensch treten könnte, dann ist es der andere.
 
 ## Shadow
 
-Wer hinter ihm geht, sieht es an jeder Tür. Louis tritt über die Schwelle, und kaum ist er drüben, geht sein Kopf halb nach links zurück. Auf der Treppe tut er es an der ausgetretenen Stufe, auf der Straße am Rinnstein. Es dauert nicht länger als ein Atemzug, und hat der Nächste den Fuß sicher aufgesetzt, geht Louis weiter und redet, wo er aufgehört hat. Er weiß davon nichts.
+Wer hinter ihm geht, sieht es an jeder Tür. Louis tritt über die Schwelle, und kaum ist er drüben, geht sein Kopf halb nach links zurück. Auf der Treppe tut er es an der ausgetretenen Stufe, auf der Straße am Rinnstein. Es dauert nicht länger als einen Atemzug, und hat der Nächste den Fuß sicher aufgesetzt, geht Louis weiter und redet, wo er aufgehört hat. Er weiß davon nichts. Er hält sich für einen, der sich nicht umdreht.
 
 Auch vom Lachen weiß er nur die Hälfte. Er meint, die anderen verdürben ihm den Gang. Von hinten sieht man, dass der linke Fuß schon übertreibt, ehe jemand den Mund verzieht. Er kommt dem Lachen entgegen, wie man einem Gast entgegengeht, damit er nicht vor der Tür umkehrt.
 
