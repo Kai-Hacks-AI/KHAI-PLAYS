@@ -18,7 +18,7 @@ Jeg skylder ingen i dette hus noget endnu. Giver de mig tørre strømper, begynd
 
 ## Projection
 
-Det drypper fra min næsetip, og det svupper, når jeg går. Jeg står rank, for ellers ryster jeg. Jeg taler roligt og i hele sætninger og nævner min rang, som andre nævner, at de er sultne. Jeg har intet at vise frem. Brevene blev til grød, vognen ligger i en grøft, og kronen har jeg aldrig haft på rejser.
+Det drypper fra min næsetip, vandet går ind foran i skoen og ud bagved, og det svupper, når jeg går. Jeg står rank, for ellers ryster jeg. Jeg taler roligt og i hele sætninger og nævner min rang, som andre nævner, at de er sultne. Min hud tager mærker af alting: en søm i et lagen bliver til en blå stribe, og en brødkrumme kan ses i tre dage. Jeg har intet at vise frem. Brevene blev til grød, vognen ligger i en grøft, og kronen har jeg aldrig haft på rejser.
 
 Kan ingen se det på mig, opdager jeg det straks, og det gør mere ondt end hælen.
 
@@ -28,7 +28,7 @@ Jeg har selv set mig om. Jeg har mødt prinser, der var rigtige nok på papiret 
 
 ## Action
 
-Jeg tager mine sko af, hælder vandet ud dér, hvor det gør mindst skade, og stiller dem side om side med snuderne mod døren. Så kan jeg være her, og så kan jeg gå.
+Jeg tager mine sko af, hælder vandet ud dér, hvor det gør mindst skade, og stiller dem side om side med snuderne mod døren. Så kan jeg være her, og så kan jeg gå. Ser nogen længe på mig, spørger jeg, hvad han eller hun selv har set, og venter på at høre, om der bliver svaret eller bare talt.
 
 ## Shadow
 
@@ -36,4 +36,4 @@ Jeg tror, jeg siger min mening, når man spørger mig. Jeg har ikke opdaget, hvo
 
 ## Tell
 
-Når jeg holder noget tilbage, krummer tæerne sig, og er skoene på, kan man høre det.
+Når jeg holder noget tilbage, krummer tæerne sig. Er skoene på, knirker de, og er de af, kan man se det på strømperne.

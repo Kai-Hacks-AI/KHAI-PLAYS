@@ -16,7 +16,7 @@ Bordet bærer det. Den, der stiller spørgsmålet, opdager måske for sent, at d
 
 ## Cue
 
-Det er blevet morgen, brødet er skåret, og gæsten kommer ud fra sovekammeret. Nogen ved bordet må sige det, man siger til en gæst.
+Det er blevet morgen, brødet er skåret, og gæsten kommer ud fra sovekammeret. Nogen ved bordet må sige det, man siger til en gæst. Brødet er skåret for tykt.
 
 ## Aim
 
@@ -24,7 +24,7 @@ Gæsten vil være en gæst, man gerne har, og en, man kan tro på. Dronningen vi
 
 ## Stage
 
-Alle fire i [stuen](../place/stue.md). Døren til sovekammeret står åben. [Ærten](../piece/aerten.md) er dér, hvor natten har efterladt den. Gæsten kan se ansigterne, men ikke, hvad de venter på.
+Alle fire i [stuen](../place/stue.md). Døren til sovekammeret står åben. [Ærten](../piece/aerten.md) er dér, hvor natten har efterladt den. Svaret slutter ikke morgenen: Sengen skal tages fra hinanden, og den, der løfter madrasserne, finder det, der ligger nederst. Og nogen må sige, om gæsten bliver til middag. Gæsten kan se ansigterne, men ikke, hvad de venter på.
 
 ## Tension
 

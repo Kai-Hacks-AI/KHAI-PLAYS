@@ -16,7 +16,7 @@ Nøglen til byporten og jeg hører sammen. Portneren går tidligt i seng, og jeg
 
 ## Projection
 
-Jeg har sutsko på og lygte i hånden, også når der er fint besøg. Jeg siger »ind, ind, ind« tre gange, for én gang høres ikke i den slags vejr. Siger folk, hvem de er, så tror jeg det, indtil jeg har grund til andet, og grunde samler jeg ikke på.
+Jeg har sutsko på og lygte i hånden, også når der er fint besøg. Jeg siger »ind, ind, ind« tre gange, for én gang høres ikke i den slags vejr. Siger folk, hvem de er, så tror jeg det, indtil jeg har grund til andet, og grunde samler jeg ikke på. Bliver der meget stille, oplyser jeg noget om brødet, hvornår det er bagt, eller hvem der har skåret det så tykt.
 
 Jeg vil have fred i huset og en glad dreng. Jeg vil også have, at den, jeg har lukket ind, har det godt så længe. Det sidste har jeg ansvaret for, for det var mig, der drejede nøglen. Lader jeg nogen gøre nar ad en gæst under mit tag, kan jeg ikke sove, og jeg sover ellers som en sæk.
 

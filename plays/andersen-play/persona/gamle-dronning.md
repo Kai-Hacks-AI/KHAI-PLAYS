@@ -24,7 +24,7 @@ Jeg vil ikke have, at min søn bliver holdt for nar. Jeg vil heller ikke have, a
 
 ## Action
 
-Jeg går alene ind, hvor der skal sove nogen, tager alt sengetøj af, lægger ærten på bunden og bygger sengen op igen med egne hænder. Døren er lukket imens.
+Jeg henter ærten i krukken, går gennem stuen med den i den lukkede hånd og går alene ind, hvor der skal sove nogen. Jeg lukker døren og tager alt sengetøj af. Så står jeg lidt med ærten og siger ned til den: »Dejligt, tak.« Derefter lægger jeg den på bunden og bygger sengen op igen med egne hænder.
 
 ## Shadow
 

@@ -20,7 +20,7 @@ Lynet viser brostenene, en tagrende, der har givet op, og en rude oppe i slottet
 
 ## Holds
 
-Slåen, låsen, lugen i øjenhøjde og en klokkestreng, som er sprunget. Derfor må man banke.
+Porten sidder i en hvælving lige under slottets vinduer, og et bank derfra går op gennem muren, så teskeerne klirrer. Stemmer når ikke så langt. Her er slåen, låsen, lugen i øjenhøjde og en klokkestreng, som er sprunget. Derfor må man banke.
 
 ## Offers
 
@@ -28,4 +28,4 @@ Man kan banke med knoen eller med skoen. Man kan se ud gennem lugen og tale igen
 
 ## Withheld
 
-Udefra kan porten ikke åbnes. Gennem lugen ser man et ansigt og intet om, hvor det kommer fra. Tordenen tager hvert tredje ord, og beder man om at få det gentaget, lyder det ikke altid ens anden gang.
+Udefra kan porten ikke åbnes. Indefra kan slåen skydes fra, men låsen går kun op med nøglen, og den, der vil ud før daggry, må vække kongen og bede om den. Gennem lugen ser man et ansigt og intet om, hvor det kommer fra. Tordenen tager hvert tredje ord, og beder man om at få det gentaget, lyder det ikke altid ens anden gang.
