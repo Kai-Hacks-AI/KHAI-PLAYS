@@ -84,7 +84,7 @@ tale:
 
 You write one original Play in German. Write it in German from the first word, never by translating.
 
-You work in a session of your own, on this one Play. You have this brief, the text of one tale, the texts that the Grimm Playhouse offers you and the Playwright Skill. Please don't look for more sources and don't open any other file of the Playhouse. If something is missing, say so when you hand in the Play.
+You write, the Preview Panel plays and brings findings, and you go on writing, as often as the Play needs it. There is no single closed session and no authorization for the writing. You write in the Position *Herausgeber* of Schauspielhaus Grimm, held by Jacob and Wilhelm Grimm together. Neither appears in the Play, and the Play says nothing about what they meant. You have this brief, the text of one tale, your Position and its two Personas, the texts that the Grimm Playhouse offers you and the Playwright Skill. Please don't look for more sources and don't open any other file of the Playhouse. If something is missing, say so when you hand in the Play.
 
 ## A Play of its own
 
@@ -100,7 +100,7 @@ No historical writer appears, Jacob and Wilhelm Grimm included, and no line says
 
 ## What you may borrow
 
-The Grimm Playhouse offers your Play the texts listed under `may_use`. **You may borrow one of them, several or none.** Find your question first. Then read them and see whether any of them meets it. Borrow a text only where your Play would be poorer without it, and leave the others where they are. Nobody expects a loan, and a Play that borrows nothing lacks nothing.
+The Grimm Playhouse offers your Play the texts listed under `may_use`, and also its Place and its *Erzähler*, at its state `664d6424`. *Regie* and the three Personas of the house are not offered as material. **You may borrow one of them, several or none.** Find your question first. Then read them and see whether any of them meets it. Borrow a text only where your Play would be poorer without it, and leave the others where they are. Nobody expects a loan, and a Play that borrows nothing lacks nothing.
 
 A borrowed text is used as it is. Don't copy, translate or rewrite it. In the Encoding, say what each one does in your Play.
 
