@@ -137,3 +137,9 @@ test('the Fly Floor may be named in a meeting and speak there', () => {
     [at('fly-floor.md')]: said('fly-floor', 'The routes hold.\n') };
   assert.equal(problem(withFlyFloor), undefined);
 });
+
+test('the Dramaturg may be named in a meeting and speak there', () => {
+  const withDramaturg = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, dramaturg]' }),
+    [at('dramaturg.md')]: said('dramaturg', 'The thread holds.\n') };
+  assert.equal(problem(withDramaturg), undefined);
+});

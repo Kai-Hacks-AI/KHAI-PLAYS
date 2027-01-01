@@ -58,7 +58,7 @@ test('a role is opened, a unit applies, the Impresario accepts, the Owner\'s app
 
 test('what can\'t be pushed is said before the push, and the reader finds the rounds that name an engagement', t => {
   const { run, push, git, commit, ref, base, cwd } = engagementRepository(t);
-  assert.match(run('next', 'dramaturg', 'opened', '--by', 'impresario', '--words', 'Open.').stderr, /no Position, Persona or seat "dramaturg"/);
+  assert.match(run('next', 'prompter', 'opened', '--by', 'impresario', '--words', 'Open.').stderr, /no Position, Persona or seat "prompter"/);
   assert.match(run('next', 'critic', 'applied', '--by', 'unit', ...claude, '--words', 'Us.').stderr, /begins with "opened"/);
   const { path } = push('critic', 'opened', '--by', 'impresario', '--words', 'Open.');
   assert.match(run('next', 'critic', 'applied', '--by', 'unit', '--unit', 'Claude Code 2.1.358', '--words', 'Us.').stderr, /"agents" proposes each kind of agent/);
@@ -91,4 +91,13 @@ test('what can\'t be pushed is said before the push, and the reader finds the ro
   assert.match(stdout, /\n- company\/rounds\/third\.md: doesn't count, kept as evidence; it doesn't say when it was played/);
   assert.match(stdout, /\n- company\/rounds\/fourth\.md: doesn't count, kept as evidence; Codex CLI 0\.98 ran it, and Claude Code 2\.1\.358 was approved\.\n/);
   assert.match(stdout, /\n- company\/rounds\/fifth\.md: doesn't count, kept as evidence; the engagement didn't hold the role at 2000-01-01T00:00:00Z\.\n/);
+});
+
+test('the Dramaturg is a seat for engagements, with no approval right', t => {
+  const { run, push } = engagementRepository(t);
+  const opened = push('dramaturg', 'opened', '--by', 'impresario', '--words', 'The Dramaturg is opened as a seat.');
+  assert.equal(opened.path, 'company/engagements/dramaturg.md');
+  const applied = push('dramaturg', 'applied', '--by', 'unit', ...claude, '--words', 'We would keep the thread.');
+  const accepted = push('dramaturg', 'accepted', '--by', 'impresario', '--line', applied.id, '--words', 'Accepted.');
+  assert.match(run('next', 'dramaturg', 'approved', '--by', 'dramaturg', '--line', accepted.id, '--words', 'Yes.').stderr, /written by Intendant or Impresario/);
 });
