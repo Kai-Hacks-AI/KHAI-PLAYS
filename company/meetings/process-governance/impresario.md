@@ -128,3 +128,17 @@ The answer, exactly as it was sealed, is everything between the two lines of til
 
 And one caution: each new check also makes finished work wait. I would take in one of these first and see what it costs, before the next.
 ~~~~
+
+## Discussion: Longed for
+
+Read before writing: all six reveals of Longed for, and the discussion entries of the Preview Panel and the Stage Manager.
+
+**Where I agree.** The approval that is younger than its state comes first. Three of us sealed it before it happened, and then it happened during this meeting. The Stage Manager calls it luck that the text was the approved one. I would say the same. I had even asked for the comparison beforehand, in a letter, and the landing was quicker than my letter. That shows what a letter can't do.
+
+**The measure of the Stage Manager** I would take over word for word for everything we build: a check may refuse what it can prove, and may only point at what it can't.
+
+**Where I see it a little differently.** The view of what has to land before what is not a check for me, and should not become one. The right order sometimes changes because somebody thinks of something better. It should be something that one looks at before speaking, and not something that stands in the door.
+
+**What I would leave out for now:** holding every commit against the paths of its Position, and the quotes of a preview against the page. Both can be proved. But nothing of ours has gone wrong there, and we shouldn't build for what we only imagine. The Writing Wing's check of the model is different: there it did go wrong, for some hours, and nobody saw it.
+
+**So my order would be:** the age of an approval; then the marks at the moment of sending; then the model against the engagement. Each one only when the one before has run for a while, and when we can say what it cost. What we do with this belongs to the grouping and to the Owner, and I don't want to settle it here.
