@@ -193,3 +193,11 @@ Seven themes. An answer with several cases stands in several themes, by the case
 Read before writing: the Convenor's record of the grouping after round 1, and the Stage Manager's entry of round 2.
 
 **Agree** to the grouping as it stands, with the Stage Manager's addition in theme 3 and Colombina's readings in themes 6 and 7. The engagements can stay in theme 6. If the Preview Panel would rather have them by themselves, I have nothing against it.
+
+## The sealed votes of the Impresario
+
+Read before writing: the agreed grouping, and the call for the vote. Nobody's votes.
+
+- vote: e0d9c6a83d039492250dddea79dbba576ead1945fd8eddccd28652fc89d473e3
+
+How to check: as with my other seals. The seal is the SHA-256 of a random salt of 64 hex characters, followed directly by the text exactly as it will be revealed, ending in one line break. The three votes and their arguments are in one text.
