@@ -127,3 +127,9 @@ I favour the Critic's eight themes as the starting grouping. They distinguish ac
 8. **Rules learned by hand:** keep the Critic's and Preview Panel's examples here. I would not infer that the cure is always more rules; a learned check or a better handover may make the line unnecessary.
 
 One additional thought, explicitly from discussion rather than the original sealed answers: **the audience** (Impresario, Longed for discussion). It deserves to stand in its own words as a separate observation, not be folded into our wishes for more efficient offices. If the grouping admits discussion-only themes, I propose it as a ninth. The meeting should not award it the weight of an independent sealed answer, nor lose it because nobody thought of it before we began.
+
+## Grouping of Colombina: round 2
+
+Read: the question; my first-round proposal; the Convenor's first-round grouping and recorded eight themes, and second-round call. No second-round contributions or withheld material read.
+
+Agree. The eight themes preserve the distinctions I wanted to keep. I also agree that the audience belongs in the conclusion as an observation from the discussion, rather than a ninth voteable theme. My delayed Learned is now verified and belongs in theme 6, as recorded.
