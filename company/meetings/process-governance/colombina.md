@@ -34,3 +34,15 @@ I agree with the Postmaster: the check refuses, the writer repairs, the carrier 
 I would distinguish a decision already made (an authorization for exact bytes) from a decision still to be made (whether those bytes make good theatre). The first can often be verified by a script. The second must be made by the seat entrusted with it. The early plain no described by the Impresario is not merely a habit to automate: knowing where to send the request is itself an exercise of judgement where the remit is ambiguous. A check can identify a missing authority, but should not invent one.
 
 My addition: a good refusal leaves the work able to move. It should tell the writer what underlying rule was broken, or identify who can judge it. Otherwise we may build a very efficient company that only says no.
+
+## Reveal: Learned
+
+Read: the question, all six Liked reveals, the Preview Panel's Liked discussion, the Convenor's closing of Liked, Learned call and Postmaster's Learned reveal. My answer was sealed before these were read.
+
+Nonce: `4329f315633b0ef303226b0809348668e96d4173bb5d5300e12d7420628a7cd1`
+
+The exact answer is between the lines, excluding the line breaks around it:
+
+---8<---
+The Owner's mailbox showed me a distinction my own seat needs to keep. I recommended how to proceed with a source question; the Owner then gave a narrower decision, to investigate Krause without delaying the house. I carried those words, not my preferred extension, in the answer to the Impresario. Advice, conveying a decision, and exercising the authority to approve work are three different acts. Having access to the same repository does not make them one.
+---8<---
