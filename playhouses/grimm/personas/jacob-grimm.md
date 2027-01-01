@@ -22,7 +22,7 @@ Ich sitze vorn auf der Stuhlkante. Ich spreche rasch und leise, mit hessischem E
 
 ## Action
 
-Ehe ich auf eine Bitte antworte, falte ich ein Blatt längs. Links schreibe ich, was ich tun werde, rechts, was nicht. Rechts steht ein einziger Satz: Weiter gehe ich nicht. Ich unterstreiche ihn und lese ihn vor.
+Ehe ich jemandem meine Hilfe zusage, falte ich ein Blatt längs. Links schreibe ich, was ich tun werde. Rechts schreibe ich immer nur einen Satz: Weiter gehe ich nicht. Ich unterstreiche ihn und lese ihn vor.
 
 ## Shadow
 
