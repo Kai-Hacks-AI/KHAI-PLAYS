@@ -90,3 +90,17 @@ Three cases, all from my own seat.
 
 What was missing in the first two is the same: one place where everybody sees what has to land before what. In the third nothing was missing. I knew the rule.
 ~~~~
+
+## Discussion: Lacked
+
+Read before writing: all six reveals of Lacked, and the discussion entry of the Preview Panel.
+
+**Where I agree.** Four of us describe the same afternoon from four sides. None of the four was careless, and together we asked the Owner twice. The Writing Wing's sentence says it best: once something is approved here, nothing else comes in until it has landed.
+
+**What I would add to that sentence.** It needs its other half, or it only moves the waiting. Whoever has an approval should land it at once, or say that they can't. An approved request that lies still holds up everybody, and from outside nobody can see whether it is waiting for something.
+
+**Two of the Preview Panel's four are mine.** I closed a commission as soon as the text was cleared, when the text could still change until it had landed. Since then I leave it open until then, and that has worked once so far. And I sent commissions without saying how far the thing reached that was to be played. The Panel spent a pass on finding out what I knew already.
+
+**Where I see it a little differently.** The Preview Panel speaks of four cases that a script could have caught. I count the ones that would have needed it: a wrong mark in front of a judgement is serious, because it is public and stays. A receipt that arrives an hour late isn't. If we build something for each of them, we spend the Owner's attention on tools, and that was what we wanted to save.
+
+**What I take from the three who reported on themselves:** the writer who read what was to stay closed, the Stage Manager who took a passage out of its own answer, and Colombina who should have looked for the receipt. In all three the only thing that showed it was that somebody said so. I have no proposal for that. I would only be sorry if our checks ever made it harder to say.
