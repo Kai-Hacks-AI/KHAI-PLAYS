@@ -14,9 +14,9 @@ Ein Mann, Mitte fünfzig, in Kassel zu Hause, den die Seinen Louis nennen. Einer
 
 ## Owner
 
-Er gehört Friederike, den Kindern, den Brüdern, und wer ihn ruft, dem antwortet er.
+Friederike hat ihn seit diesem Jahr, die Kinder haben ihn schon länger, die Brüder am längsten, und wer ihn ruft, dem antwortet er.
 
-Und einem gehört er, von dem im Haus keiner weiß. Der Mann ging in Frankreich vor ihm und zeigte ihm jedes Loch im Weg. Louis hat sich nie bedankt. Den Namen hat er verloren. Fragt jemand danach, sagt er einen.
+Und einem gehört er, von dem im Haus keiner weiß. Der Mann ging in Frankreich vor ihm und zeigte ihm jedes Loch im Weg. Louis hat sich nie bedankt. Den Namen hat er verloren. Fragt jemand danach, sagt er einen. Es ist nicht jedes Mal derselbe.
 
 ## Projection
 
@@ -28,13 +28,13 @@ Man hört ein Deutsch mit hessischen Rändern. Er fängt beim Kleinsten an: „D
 
 ## Action
 
-Er legt ab, was er in den Händen hat, dreht dem, der da ist, den Rücken zu und geht. Der linke Fuß kommt eine Spur später, setzt erst mit der Außenkante auf, wartet und nimmt dann das Gewicht. Nichts daran ist schwer oder traurig. Nach fünf Schritten hält er an, dreht sich halb nach links, bis man sein Kinn sieht und die Augen noch nicht, und zeigt mit zwei Fingern auf den Boden, so lange, bis einer hingesehen hat. Dann steigt er über die Stelle.
+Er legt ab, was er in den Händen hat, dreht dem, der da ist, oder dem leeren Zimmer den Rücken zu und geht. Der linke Fuß kommt eine Spur später, setzt erst mit der Außenkante auf, wartet und nimmt dann das Gewicht. Nichts daran ist schwer oder traurig. Nach fünf Schritten hält er an, dreht sich halb nach links, bis man sein Kinn sieht und die Augen noch nicht, und zeigt mit zwei Fingern auf den Boden, so lange, wie einer braucht, um hinzusehen. Dann steigt er über die Stelle.
 
-Will der Fuß gefallen, dann geht Louis. Warnen die Finger, dann geht der andere.
+Will der Fuß gefallen, dann geht Louis. Warnen die Finger, dann geht der andere. Lacht einer mittendrin, dann lacht Louis mit, macht etwas anderes nach und lässt den Gang liegen.
 
 ## Shadow
 
-Er hält sich für einen, der sich nicht umdreht. Aber an jeder Schwelle geht sein Kopf halb nach links zurück, bis der Nächste drüben ist.
+Er hält sich für einen, der sich nicht umdreht. Aber an jeder Schwelle geht sein Kopf halb nach links zurück, auch wenn keiner nachkommt.
 
 Vom Lachen weiß er nur die Hälfte. Sein linker Fuß übertreibt schon, ehe jemand den Mund verzieht.
 
