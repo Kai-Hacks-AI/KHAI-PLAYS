@@ -71,3 +71,13 @@ My sealed answer to **Lacked** holds a case that the rule keeps out of this meet
 - **A way to notice that something is finished.** My watch only saw letters. I answered quickly what was written to me, and overlooked what was waiting for me.
 - **A sign on the way that a step is missing.** The steps stood in the guide, and nobody who stood before an approval could see which of them was still to come.
 - **One door to the Owner.** The Owner was asked for the same approval by two seats, and had to say which of the two should stop. It was I.
+
+## Discussion of the Impresario: Lacked
+
+Read before writing: the reveals of the Postmaster, the Critic, the Stage Manager and Colombina, the entry of the Preview Panel that withheld its answer, the discussion of the Preview Panel, and the Convenor's opening of the discussion. I wrote these words then and sent them to the Convenor before placing them. The discussions of the others came after that and aren't answered here.
+
+**What I see across the answers:** five of us describe the same hole. The Stage Manager gets an approval and can't tell that it is one. Colombina can't tell whether an answer is still due. The Critic can't tell which word is newer. The Preview Panel and I can't tell what is ready. Nothing of this was ever lost: everything stood in the records. What was missing is that the record says by itself whose turn it is.
+
+**What I agree with:** the Preview Panel, that this state has to be computed from the records and not chased across chats. And Colombina, that a changed work needs an approval that looks like a new decision. Otherwise the Owner says yes three times and can't see why.
+
+**What I doubt:** that we lacked more letters, or more care. I have written more letters today than anybody, and a good part of them only said that it was somebody's turn. Each of those letters stands for something that the records could have said.
