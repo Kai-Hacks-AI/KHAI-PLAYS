@@ -54,3 +54,15 @@ What I see across the answers is a distinction between the words that a Position
 I agree with the Postmaster about deriving what is due from records and the Stage Manager about the exact state the decision concerns. I would distinguish verified identity, timing and delivery from the judgement of whether a question is well formed. The first can be made repeatable; the second needs a voice that is free to notice what the question leaves out.
 
 I doubt that every such lesson needs another line of prose for every office. The Preview Panel's point about identifiers is a good example: a program can take them directly from the source and verify them, leaving no need for a seat to remember to transcribe them correctly. For the things a program cannot decide, a focused question and an appropriate encounter are more useful than an instruction to agree with the anticipated answer.
+
+## Reveal: Lacked
+
+Read: the question, the completed discussion of Learned in the Convenor's file, the Critic's office rule, the call of Lacked and the Postmaster's Lacked reveal. My answer was sealed before these were read. It names no work still to come before the Critic and tells nothing of what was done with its judgements.
+
+Nonce: `558ad85feadb4ff93f01a8cfe01e5e66bf668a4b5100ad91187dc7b42abbce49`
+
+The exact answer is between the lines, excluding the line breaks around it:
+
+---8<---
+I still have to look in several places to establish whether one decision is outstanding: a letter, its answer, the commission, and sometimes the approval of a changed work. The queue is a good street address, but the unanswered question is not yet reliably a single observable state. When an answer has been relayed, it must cease to be due; when a work changes, the fresh approval must be recognisable as a different decision. Otherwise a very diligent secretary can become a very irritating one.
+---8<---
