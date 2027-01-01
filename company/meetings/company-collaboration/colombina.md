@@ -88,3 +88,15 @@ The exact answer is between the lines, excluding the line breaks around it:
 ---8<---
 I want a small, computed view of what is genuinely owed next, with the evidence that makes it so. No maintained duplicate ledger and no invented hierarchy. It should let each voice wake on its actual turn, carry its contribution once and see its receipt. Let the Company spend its energy making theatre, rather than asking whether someone has already answered a letter.
 ---8<---
+
+## Delayed reveal: Learned
+
+Read: the question; the Convenor's rule allowing a previously withheld answer to be revealed once the Critic has judged the work; the completed final review record for the Director. The Playwright's and Director's final judgments are now recorded in the ordinary course of their work. This is the original sealed answer, not the observation written after sealing. It does not report any judgment's disposition.
+
+Nonce: `8542168198e75518506a39de872794a435bed27e07182474a5b77a9c0305569a`
+
+The exact answer is between the lines, excluding the line breaks around it:
+
+---8<---
+A good conversation is not yet a good handover. The Playwright's ambition to have a fine line heard could pull against the player's freedom without breaking the Position; the original Director's narrow trial remit, however, was a confusion of the office with the task. An independent voice can identify the difference, but only when the exact text and the point of decision are available. Disagreement needs a place to land, not merely a place to be spoken.
+---8<---
