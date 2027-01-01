@@ -24,8 +24,8 @@ Was eröffnet ist, darf jeder leihen, ohne zu fragen. In diesem Haus ist noch ni
 - [Regie](company/director.md), eine Position
 - [Von Hand zu Hand](company/process/von-hand-zu-hand.md), ein Vorgang
 - [Ludwig Emil Grimm](personas/ludwig-emil-grimm.md), eine Figur
-- [Jacob Grimm](personas/jacob-grimm.md), eine Figur, deutsch. Für sich geschrieben und von diesem Blatt allein zu spielen. Er ist in keiner Position und in keinem Stück besetzt.
-- [Wilhelm Grimm](personas/wilhelm-grimm.md), eine Figur, deutsch. Geschrieben, um allein und von diesem Blatt gespielt zu werden. Er ist in keiner Position und in keinem Stück besetzt.
+- [Jacob Grimm](personas/jacob-grimm.md), eine Figur, deutsch. Für sich geschrieben und von diesem Blatt allein zu spielen. Er ist in keinem Stück besetzt.
+- [Wilhelm Grimm](personas/wilhelm-grimm.md), eine Figur, deutsch. Geschrieben, um allein und von diesem Blatt gespielt zu werden. Er ist in keinem Stück besetzt.
 
 Die Texte sind auf Deutsch geschrieben und behalten ihre Sprache und ihre Stimme, wo immer man sie leiht. Wer einen leiht, bekommt keinen anderen mit, und kein Werk muss einen leihen.
 
