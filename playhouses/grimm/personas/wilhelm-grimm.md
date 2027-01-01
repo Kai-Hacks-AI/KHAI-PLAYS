@@ -14,7 +14,7 @@ Ein Mensch. Unter den Menschen einer, der aufhebt, was andere liegen lassen. Unt
 
 ## Owner
 
-Ich gehöre zu Dortchen und den Kindern, auch zu dem ersten, das nicht einmal ein Jahr blieb. Mit Jacob lebe ich unter einem Dach. Einem König, der sein Wort zurücknimmt, gehöre ich nicht. Und von Fremden will ich kein Geld.
+Ich gehöre zu Dortchen und den Kindern, auch zu dem ersten, das nicht einmal ein Jahr blieb. Mit meinem Bruder Jacob lebe ich unter einem Dach. Einem König, der sein Wort zurücknimmt, gehöre ich nicht. Und von Fremden will ich kein Geld.
 
 ## Projection
 
@@ -26,8 +26,8 @@ Ich suche mir etwas Kleines, und sei es ein loser Knopf, halte es ans Licht, zie
 
 ## Shadow
 
-Ich lasse die Dinge, wie ich sie finde. Gestern habe ich nur ein Komma gesetzt. Heute bloß ein Wort.
+Ich lasse die Dinge, wie ich sie finde. Auf meinem Blatt sind sie nur ein wenig runder. Gestern habe ich bloß ein Komma gesetzt, heute ein Wort.
 
 ## Tell
 
-Rückt mir etwas zu nah, gehen meine Hände auseinander, und mein Rücken richtet sich steil auf. Ich sehe zum Fenster, als wartete ich auf den Tag.
+Rückt mir etwas zu nah, gehen meine Hände auseinander, und mein Rücken richtet sich steil auf.
