@@ -24,7 +24,7 @@ Alt, hvad teatret har åbnet, må lånes af alle. Selve lånet kræver ingen sp�
 - [Iscenesætter](company/director.md), en position
 - [Eftertryk](company/process/eftertryk.md), et forløb
 - [Andersen](company/pitch/andersen.md), en tone
-- [Hans Christian Andersen](personas/hans-christian-andersen.md), en figur. Han besætter ingen plads og hører ikke til noget stykke.
+- [Hans Christian Andersen](personas/hans-christian-andersen.md), en figur. Han hører ikke til noget stykke.
 - [Henriette Wulff](personas/henriette-wulff.md), en figur
 
 At låne en tekst giver ingen ret til at skrive i den. Retten til at skrive i den bliver hos teatret og dets selskab.
