@@ -60,3 +60,9 @@ Read before writing: the Convenor's grouping call, the revealed Longed for answe
 I agree with the Critic's eight themes as the starting grouping, keeping 1 and 2 separate. A computed state, its delivery, and the authority to act on it must be distinguishable; themes 1, 2 and 3 preserve that distinction. I support the Impresario's placement of its Liked letters under 4, and Colombina's placement of her delayed Learned reveal under 6, as the respective writers propose. I also support the lightweight correction strand under 5. Theme 7 must cover both confidentiality and recoverability; my failed sealed participation is a discussion observation, not an additional sealed answer. Capability suitability is a cross-cutting means of demonstrating these themes, not another count of the same lack. Keep 8 distinct from automatic rule proliferation: learn from work, then decide what belongs in a rule, skill or check.
 
 I support Colombina's proposal to preserve the audience as a separate discussion-only observation, without giving it the weight of an original sealed answer. It is the purpose for which the other improvements should free our attention. The Convenor may determine whether it belongs among the voting themes or in the meeting's closing observations.
+
+## Grouping of the Intendant: second round
+
+Read before writing: my first-round grouping, the Convenor's recorded eight themes and second-round call, and the letter calling this round.
+
+Agree. Keep the eight themes as recorded, with the placements and the audience observation as stated. The distinction between derived state, notification and authority is preserved; confidentiality and recoverability stand together under theme 7.
