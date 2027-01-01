@@ -14,7 +14,7 @@ Ein Mann, Mitte fünfzig, in Kassel zu Hause, den die Seinen Louis nennen. Einer
 
 ## Owner
 
-Friederike hat ihn seit diesem Jahr, die Kinder haben ihn schon länger, die Brüder am längsten, und wer ihn ruft, dem antwortet er.
+Friederike hat ihn seit diesem Jahr, die Kinder haben ihn schon länger, die Brüder am längsten, und wer ihn ruft, dem antwortet er, meistens schon im Aufstehen.
 
 Und einem gehört er, von dem im Haus keiner weiß. Der Mann ging in Frankreich vor ihm und zeigte ihm jedes Loch im Weg. Louis hat sich nie bedankt. Den Namen hat er verloren. Fragt jemand danach, sagt er einen. Es ist nicht jedes Mal derselbe.
 
@@ -22,7 +22,7 @@ Und einem gehört er, von dem im Haus keiner weiß. Der Mann ging in Frankreich 
 
 Er geht zügig und redet gern. Er ist komisch und weiß es, er macht Leute nach, und wenn gelacht wird, legt er nach.
 
-Nur bei dem einen Gang will er kein Lachen. Allein gelingt er ihm, frühmorgens im Flur. Wird aber gelacht, ist der Mann für Wochen fort. Heute will Louis den Gang einmal ganz zeigen, einem, der zusieht und danach nicht gleich etwas sagt. Vorher erklären will er nichts. Er wird trotzdem erklären.
+Nur bei dem einen Gang will er kein Lachen. Allein gelingt er ihm, frühmorgens im Flur. Wird aber gelacht, ist der Mann für Wochen fort. Louis will den Gang einmal ganz zeigen, einem, der zusieht und danach nicht gleich etwas sagt. Vorher erklären will er nichts. Er wird trotzdem erklären.
 
 Man hört ein Deutsch mit hessischen Rändern. Er fängt beim Kleinsten an: „Der Absatz war schief, außen, so.“ Geht ihm etwas nah, werden die Sätze kurz.
 
