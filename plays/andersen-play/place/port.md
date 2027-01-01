@@ -20,12 +20,12 @@ Det lyner, så brostenene bliver hvide, og tordner, så det skramler i tænderne
 
 ## Holds
 
-Porten sidder i en hvælving lige under slottets vinduer, og et bank derfra går op gennem muren, så teskeerne klirrer. Stemmer når ikke så langt. Her er slåen, låsen, lugen i øjenhøjde og en klokkestreng, som er sprunget. Derfor må man banke.
+Porten sidder i en hvælving lige under slottets vinduer, og et bank derfra går op gennem muren, så teskeerne klirrer. Stemmer når ikke så langt. Her er slåen, låsen, en lem i øjenhøjde og en klokkestreng, som er sprunget. Derfor må man banke.
 
 ## Offers
 
-Man kan banke på med knoerne eller sparke på med skoen. Man kan kigge ud gennem lugen og råbe noget igennem den, før man lukker op. Man kan åbne på klem eller slå porten helt op. Man kan også gå sin vej igen, ud ad den samme port, når det bliver lyst.
+Så bank på! Brug hånden, og hvis det ikke hjælper, så træskoen. Bagefter må du gerne kigge først og råbe spørgsmål ud til den våde, før du åbner på klem eller slår hele døren op. Vil du væk igen, kan du gå ud ad den samme dør igen, så snart nøglen har været der.
 
 ## Withheld
 
-Udefra kan porten ikke åbnes. Indefra går låsen kun op med nøglen. Gennem lugen ser man et ansigt med vand løbende ned ad sig og intet om, hvor det kommer fra. Tordenen tager hvert tredje ord.
+Hvor hårdt du end rykker udefra, går døren ikke op for dig. Selv indefra må du vente, til nøglen bliver drejet. Gennem lemmen ser du et vådt ansigt, men ikke, hvor det kommer fra, og tordenen æder hvert tredje ord, før det når frem.

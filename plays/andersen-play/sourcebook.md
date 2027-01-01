@@ -66,7 +66,7 @@ Stykket sætter desuden sine egne grænser. Det afgør ikke, om gæsten er en pr
 
 **Udledt.** At prinsens søgen efter fejl kan spilles som en iver, der står i vejen for ham selv, at kongen føler ansvar for den, han har lukket ind, og at dronningen morer sig, er læsninger, som trykket ikke siger.
 
-**Opdigtet.** At enhver i rummet må fortælle undervejs, er et valg for dette stykke. Gæstens kongerige den anden vej, rejsebogen med de anførte prinsesser, suppen, stigen, byportens luge og ærtekrukken er opfundet. Ingen af delene er historiske påstande. Rollerne har intet fremmed modersmål.
+**Opdigtet.** At enhver i rummet må fortælle undervejs, er et valg for dette stykke. Gæstens kongerige den anden vej, rejsebogen med de anførte prinsesser, suppen, stigen, lemmen i byporten og ærtekrukken er opfundet. Ingen af delene er historiske påstande. Rollerne har intet fremmed modersmål.
 
 **Tonen.** Eventyrets overdrivelser er båret videre i egne ord: vejret, vandet gennem skoene, de blå mærker, antallet af prinsesser. Hver rolle har noget komisk at gøre, og ingen har en forhistorie, der skal forklares, for eventyret har ingen.
 
