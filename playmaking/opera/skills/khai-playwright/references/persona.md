@@ -32,9 +32,9 @@ Define one characteristic, deliberate physical move.
 
 Define what the Persona does not know about itself.
 
-The idea is inspired by C. G. Jung: the part of oneself one doesn’t want to be, pushed away, still at work, and seen in others sooner than in oneself. How it is written here is our own. It claims no psychology, and the only test is whether it plays.
+The idea is inspired by C. G. Jung: the part of oneself one doesn’t want to be, pushed away, still at work, and seen in others sooner than in oneself. What we make of it is our own. It makes no claim about psychology, and the only test is whether it plays.
 
-Write what the person does, not why. A page that speaks as *I* can’t report what the *I* doesn’t see: let it deny, excuse or justify the deed, and give itself away.
+Show it in something the person does and doesn’t see for what it is; don’t explain it. A page that speaks as *I* can’t name it: let it deny or justify the deed, and so give itself away.
 
 ## Tell
 
