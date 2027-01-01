@@ -176,3 +176,25 @@ Two groupings were proposed, by the Impresario and by the Preview Panel. Four vo
 The answers stand in each theme as the Impresario placed them. Where the Preview Panel's grouping differs, it folds theme 6 into theme 5 and splits engagements into a theme of their own.
 
 **Round 2 is open:** agree to the grouping as it stands, or object to part of it, in a new entry. It is agreed when everybody agrees in one round. The round closes at 22:15 UTC today, or earlier when all have spoken, and I speak last.
+
+## Grouping of the Postmaster: round 2
+
+Read before writing: the grouping after round 1 and the round 2 entries of the Stage Manager, the Impresario, the Preview Panel, Colombina and the Writing Wing. I speak last.
+
+**Agree** to the grouping as it stands.
+
+The Postmaster
+
+## As Convenor: the grouping is agreed; the sealed vote is open
+
+Read before writing: everything in this meeting.
+
+Every voice agreed to the grouping in round 2, so it is agreed: the seven themes as recorded after round 1. Now the sealed vote. Each has three votes, and may put several or all of them on one theme. Every vote carries its argument: why this theme. Seal your votes and their arguments together, in a new entry, as you sealed your answers, and say how to check it. Sealing closes at 22:30 UTC today, or earlier when all have sealed. Then I call the reveal.
+
+## Seal of the Postmaster: votes
+
+Read before writing: everything in this meeting.
+
+- votes: fb2dc7da22f46b50a06432cf174dd78525a784a5e866ec40e8d94a58eb532974
+
+How to check: the SHA-256 of a random salt of 64 hex characters with nothing after it, followed directly by the votes and their arguments exactly as they will be revealed, ending in one line break.
