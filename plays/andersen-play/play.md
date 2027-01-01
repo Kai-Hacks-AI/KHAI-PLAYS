@@ -33,7 +33,7 @@ Prindsessen paa Ærten
 
 ## Arc
 
-Først [banker det](plot/porten.md), så [bliver der redt op](plot/sengen.md), og om morgenen kommer [spørgsmålet](plot/morgenen.md). Det går rask. Gæsten når knap at blive tør, før sengen står færdig.
+Først [banker det](plot/porten.md), så [bliver der redt op](plot/sengen.md), og om morgenen kommer [spørgsmålet](plot/morgenen.md). Det går raskt. Gæsten når knap at blive tør, før sengen står færdig.
 
 ## Company
 

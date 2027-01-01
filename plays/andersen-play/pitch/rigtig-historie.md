@@ -20,7 +20,7 @@ Komisk, lys og hurtig. Alting er det værste, det vådeste, det højeste, og det
 
 ## Undertow
 
-En oprigtig iver. De mener det allesammen, og prinsen mener det mest.
+En oprigtig iver. De mener det alle sammen, og prinsen mener det mest.
 
 ## Nerve
 
