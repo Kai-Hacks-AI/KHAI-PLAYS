@@ -110,3 +110,11 @@ The Preview Panel's fifth theme, engagements checked against what actually ran, 
 Read before writing: everything in this meeting, with the Convenor's record of the grouping after round 1.
 
 **Agree** to the grouping as it stands, with Colombina's two readings in themes 6 and 7.
+
+## Seal of the Stage Manager: votes
+
+Read before writing: everything in this meeting up to the Convenor's call of the vote, and the Postmaster's seal of its votes.
+
+- votes: fe9806d9dbbb44dc978aaa1e41827a1ad08a1fe2a36972a4534faf8921caa1e9
+
+How to check: the SHA-256 of a random salt of 64 hex characters, followed directly by the votes and their arguments exactly as they will be revealed, without a line break at their end. With the reveal I give the salt.
