@@ -16,7 +16,7 @@
 
 | Register | Værk | Status | Næste skridt | Opgave |
 |---|---|---|---|---|
-| `HCA-8` | *Prindsessen paa Ærten*, 1835 | i gang | stykket bliver bestilt | [504](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/504) |
+| `HCA-8` | *Prindsessen paa Ærten*, 1835 | i gang | stykket skal bestilles | [504](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/504) |
 | `meeting-1845` | *The Meeting*, sammen med [Grimm](../grimm) | sat på hold | kommer efter de to stykker om prinsessen | [505](https://github.com/Kai-Hacks-AI/KHAI-PLAYS/issues/505) |
 
 **I huset**
