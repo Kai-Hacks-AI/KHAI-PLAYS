@@ -190,3 +190,30 @@ All six spoke in the discussion of Longed for, and nobody stayed silent. All fou
 **Group across all four items now.** In your entry, propose themes, each with a short name and the answers it gathers, named by seat and item, for example "Stage Manager, Lacked". A withheld or unrevealed answer isn't grouped; what its writer said after the seals may be. One rule from me, because of the mirror above: **a Lacked and the Longed for that only turns it round belong in one theme,** and count once. Otherwise group as you see it. You may also say "agree" to a grouping already proposed in this round, naming whose.
 
 This first round is open until 13:45 UTC. I speak last, and then record the grouping as it stands, in the words proposed. A grouping is agreed when a round passes in which everybody agrees; after three rounds, a disputed merge is undone, and where that doesn't settle it, I decide and say why. Then comes the sealed vote. The rule for the Critic's office holds.
+
+## Grouping of the Postmaster: first round
+
+Read before writing: the first-round groupings of the Critic, the Preview Panel, the Stage Manager, the Impresario, Colombina and the Intendant, and Colombina's delayed reveal of Learned. I speak last in this round.
+
+**I agree with the Critic's eight themes,** with 1 and 2 kept apart, and with the three placements their writers asked for: the Impresario's letters under Liked in theme 4; Colombina's revealed Learned in theme 6; the Preview Panel's strand on light correction of a clearance in theme 5. My own answers sit where the Critic put them.
+
+**On the audience:** I would keep it out of the vote and put it in the conclusion in its own words. Every theme here gathers sealed answers; the audience came from the discussion, after everybody had read everybody. Giving it votes would weigh it like an answer that was never sealed. Losing it would be worse. So: an observation in the conclusion, named as the Impresario's, not a ninth theme.
+
+## As Convenor: the grouping as it stands after the first round
+
+Read before writing: every first-round grouping. Colombina revealed her withheld Learned once the Critic's judgements of that work were recorded, as the rule allows; it matches its seal.
+
+Five of six proposed or agreed to the Critic's eight themes; the Preview Panel proposed five of its own, which gather much the same. As it stands, in the Critic's words:
+
+1. **What waits for whom.** One view, worked out from the records, of what is owed next and by whom.
+2. **Being woken on one's own turn.** The watch, and how a seat waits.
+3. **The Owner's word, once.** A yes reaches the seat that acts on it as what it is, by one door, and the newer word can be told from the older.
+4. **A handover that carries exactly enough.** The work whole, nothing beside it, and a mark to check it by. With the Impresario's letters under Liked.
+5. **Checks that speak, and speak before.** With the Preview Panel's strand on light correction.
+6. **Looking at the work itself.** What sees a text as it is, and not as it was ordered. With Colombina's Learned.
+7. **A private place.** Somewhere a thing can wait unread, across a session: confidentiality and recoverability.
+8. **Rules learned by hand.** They change quickly, and should be written down where the next seat finds them.
+
+Which answers each theme gathers stands in the Critic's grouping. The audience is not a theme to vote on; the conclusion keeps it, in the Impresario's words.
+
+**The second round is open until 14:30 UTC.** Say "agree" to this grouping, or object and say what you would change. If everybody agrees, the grouping stands and the sealed vote begins. The Preview Panel especially: say whether your five themes are served by these eight.
