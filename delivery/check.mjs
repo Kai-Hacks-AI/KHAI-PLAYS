@@ -1779,6 +1779,92 @@ function requireCompany(unit, files) {
 // leaves the registration as it is, so that the next step needs no new one. Every other unit closes before it opens.
 const standing = ({ unit }) => /^playmaking\/[^/]+\/skills\/[^/]+(?![\s\S])/.test(unit ?? '');
 
+// A new or changed Company or Playhouse text lands in its Rehearsal only when the commission queue holds a valid
+// delivered or closed commission history whose latest delivery is a Preview Panel record naming that file and its
+// exact SHA-256 on a standalone line. Letters, comments, and records of other seats never count.
+const previewClearLine = /^Preview: clear (\S+) ([0-9a-f]{64})[ \t]*$/;
+const previewDeliveredHeader = new RegExp(`^Position: ${seats['preview-panel']}, delivered \\| `);
+
+function previewedTexts(route) {
+  const cleared = new Set();
+  const seen = new Set();
+  const items = new Map();
+  const invalidItems = new Set();
+  const queueTip = trackingCommit(`refs/remotes/${route.remote ?? 'origin'}/${itemQueue}`);
+  const sources = [route.defaultFiles, queueTip ? filesAt(queueTip) : null].filter(Boolean);
+  for (const files of sources) {
+    for (const [path, entry] of files) {
+      if (seen.has(path)) continue;
+      const record = recordAt(path);
+      if (!record) continue;
+      seen.add(path);
+      if (!/^100644 blob /.test(entry ?? '')) {
+        invalidItems.add(record.item);
+        continue;
+      }
+      items.set(record.item, [...items.get(record.item) ?? [], { number: record.number, bytes: blob(oid(entry)) }]);
+    }
+  }
+  const parents = new Map();
+  const valid = new Map();
+  for (const [item, list] of items) {
+    if (invalidItems.has(item)) continue;
+    const standing = itemStanding(item, list, other => items.has(other) && !invalidItems.has(other));
+    if (standing.problem) continue;
+    parents.set(item, standing.partOf);
+    if (standing.state === 'delivered' || standing.state === 'closed') valid.set(item, { standing, list });
+  }
+  const cyclic = item => {
+    const trail = new Set();
+    for (let one = item; one; one = parents.get(one)) {
+      if (trail.has(one) || !parents.has(one)) return true;
+      trail.add(one);
+    }
+    return false;
+  };
+  for (const [item, { standing, list }] of valid) {
+    if (cyclic(item)) continue;
+    const sorted = list.toSorted((a, b) => a.number - b.number);
+    const lastDelivery = standing.state === 'closed' ? sorted.at(-2) : sorted.at(-1);
+    if (!lastDelivery) continue;
+    const text = lastDelivery.bytes.toString('utf8').replaceAll('\r\n', '\n');
+    const first = text.split('\n', 1)[0];
+    if (readLetter(text).sender !== seats['preview-panel'] || !previewDeliveredHeader.test(first)) continue;
+    for (const line of text.split('\n')) {
+      const match = previewClearLine.exec(line);
+      if (match) cleared.add(`${match[1]}\0${match[2]}`);
+    }
+  }
+  return cleared;
+}
+
+function needsPreview(path, unit, mergeFiles) {
+  return (unit === standingCompany || unit?.startsWith('playhouses/')) &&
+    path.endsWith('.md') &&
+    isRegularFile(mergeFiles.get(path)) &&
+    !doorOf(path) &&
+    !/(?:^|\/)(?:README|AGENTS)\.md$/i.test(path) &&
+    !path.startsWith(`${unit}/commissions/`) &&
+    !path.startsWith(`${unit}/evaluation/`) &&
+    !path.startsWith(`${unit}/raw/`) &&
+    !isPostPath(path) && !isMeetingPath(path) && !isRegisterPath(path) && !isEngagementPath(path);
+}
+
+function checkPreviewed(paths, route, unit) {
+  const targets = paths.filter(path => needsPreview(path, unit, route.mergeFiles));
+  if (!targets.length) return;
+  const cleared = previewedTexts(route);
+  for (const path of targets) {
+    const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
+    if (!cleared.has(`${path}\0${actual}`)) {
+      reject(
+        `Missing valid delivered Preview Panel clearance for ${path} (SHA-256 ${actual}). Preview Panel must hold the latest delivery in a valid delivered or closed commission history before this text lands in its Rehearsal.`,
+        `Have the Preview Panel push a valid delivered commission-queue record containing "Preview: clear ${path} ${actual}", then re-run the Delivery route check without pushing a new commit (GitHub Actions "Re-run failed jobs" or "gh run rerun --failed" / "gh run rerun <run-id>").`,
+      );
+    }
+  }
+}
+
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
   const opening = to === defaultBranch && from.startsWith('rehearsal/');
@@ -1889,6 +1975,7 @@ function checkNewRoute(route, paths) {
     reject('Hotfix Casting requires an existing unit.', 'Use a Workshop branch for a new unit.');
   }
   checkPreservation(paths, route, unit, !hotfix);
+  checkPreviewed(paths, route, unit);
   return hotfix ? 'Hotfix Casting' : 'Casting';
 }
 
