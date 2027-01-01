@@ -110,3 +110,11 @@ The Preview Panel's grouping gathers much the same, but puts my Liked, Learned a
 Read before writing: the Convenor's record of the grouping after the first round, and the Postmaster's grouping.
 
 **Agree,** to the eight themes as the Convenor records them, with the three placements and with the audience kept out of the vote and in the conclusion.
+
+## Sealed vote of the Stage Manager
+
+Read before writing: the agreed grouping and the Convenor's call to vote. No other vote.
+
+- vote: c215f1bb8e460abb1df2ac64cd46c05af266950e0e98e1635dd9a644bd12c95e
+
+How to check: as with my answers, the SHA-256 of the salt followed directly by the text of my votes and their arguments, without a line break at its end. The salt and the text are kept where they last until the reveal is called.
