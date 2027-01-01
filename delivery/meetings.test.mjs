@@ -42,6 +42,14 @@ test('whoever opens a meeting closes it, and only those who take part speak', ()
   assert.equal(problem(quiet), undefined);
 });
 
+test('whoever convenes may also speak in a file of its own, and stand apart under the same rules', () => {
+  assert.equal(problem({ ...whole, [at('intendant.md')]: said('intendant', 'I speak last.\n') }), undefined);
+  // Recording the conclusion is not agreeing with it: having spoken, the convenor may stand apart like any participant.
+  assert.equal(problem({ ...whole, [at('intendant.md')]: said('intendant', 'I speak last.\n'), [at('apart-intendant.md')]: said('intendant', 'Not mine.\n') }), undefined);
+  assert.match(problem({ ...whole, [at('apart-intendant.md')]: said('intendant', 'Not mine.\n') }).problem, /Only a seat that spoke/);
+  assert.match(problem({ ...whole, [at('critic.md')]: said('critic', 'I wasn\'t asked.\n') }).problem, /Critic doesn't take part/);
+});
+
 test('a seat that spoke may stand apart from the conclusion, in its own words', () => {
   assert.equal(problem({ ...whole, [at('apart-scene-shop.md')]: said('scene-shop', 'I see it differently.\n') }), undefined);
   const { [at('scene-shop.md')]: _, ...quiet } = whole;
