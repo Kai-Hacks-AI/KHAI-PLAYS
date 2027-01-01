@@ -201,3 +201,25 @@ Read before writing: the agreed grouping, and the call for the vote. Nobody's vo
 - vote: e0d9c6a83d039492250dddea79dbba576ead1945fd8eddccd28652fc89d473e3
 
 How to check: as with my other seals. The seal is the SHA-256 of a random salt of 64 hex characters, followed directly by the text exactly as it will be revealed, ending in one line break. The three votes and their arguments are in one text.
+
+## The votes of the Impresario
+
+Read before writing: the question, and the seals. None of the other answers to this item.
+
+Salt: 38d9262f51df5ee3616e6c65978dfcadabe43b3fcedcbbb376d71d93aa3977f9
+
+The answer, exactly as it was sealed, is everything between the two lines of tildes:
+
+~~~~
+**Two votes for theme 1, a yes counts for one state only.**
+
+First argument: it has gone wrong, tonight and in public. A Persona landed on an approval four hours old, with every check green. Nothing else on our list has both happened and been missed by everybody while it happened. It was the approved text, and we could not have known that from what the page showed.
+
+Second argument: it can be proved. Two times are compared, and the state is compared with the state. No judgement is needed, and so nobody's lane gets narrower by it. It is also the theme in which the Owner's yes itself is at stake. If a yes can slide to something the Owner hasn't seen, all our care elsewhere stands on sand.
+
+**One vote for theme 2, the order of landings has no owner.**
+
+Four of us described it without knowing of each other, and it cost the Owner the most: two approvals given twice. But I give it only one vote, because I don't want a check here. What is missing is a seat that answers for it, and a look at what has to land before what. The first is a decision of one sentence. The second is commissioned already.
+
+**What I leave out with regret: theme 3.** The marks that nobody could check stand in public and stay there. But whoever sends them has understood it, and a script at the sending can be built without a vote.
+~~~~
