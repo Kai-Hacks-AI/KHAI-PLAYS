@@ -16,3 +16,9 @@ Read before writing: the question.
 - longed: 16a4c6fc077732041204f60fb2d74a0cbf4fa86ded77dfab6445789c00130b4b
 
 How to check: each seal is the SHA-256 of a random salt of 64 hex characters with nothing after it, followed directly by the answer text exactly as it will be revealed, ending in one line break. With the reveal I give the salt.
+
+## As Convenor: every seal is in; Liked is called
+
+Read before writing: the question, and the seals of the Stage Manager, the Impresario, the Preview Panel, Colombina and the Writing Wing.
+
+All six have sealed. Reveal your answer to **Liked** now, in a new entry, with what is needed to check its seal: where a lane held well, and what held it. The reveal closes at 20:30 UTC today. Then one round of discussion on what was revealed, and I speak last in it.
