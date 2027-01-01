@@ -16,7 +16,7 @@ Rummet er husets, og natten er gæstens. Den, der har redt op, går med en forne
 
 ## Shown
 
-Tyve madrasser og tyve edderdunsdyner, stribet og blomstret efter tur, helt op under loftet. En stige. Et lys på en stol. Regnen på ruden, og en lugt af lavendel fra et skab, der er blevet tømt i hast.
+En seng, der kan bygges så højt, som nogen vil, og i et stort skab langs væggen tyve madrasser og tyve edderdunsdyner, stribet og blomstret efter tur. En stige. Et lys på en stol. Regnen på ruden og en lugt af lavendel.
 
 ## Holds
 
@@ -24,7 +24,7 @@ Stigen, lyset, vandfadet, en lånt natkjole og sengens bund nederst nede, hvor i
 
 ## Offers
 
-Man kan klatre op og lægge sig. Man kan ligge vågen og tælle dyner eller stige ned igen og sætte sig på gulvet. Den, der har kræfter og er alene, kan stikke armen ind under den nederste madras. Man kan lytte ved døren fra begge sider.
+Man kan rede op, klatre op og lægge sig. Man kan ligge vågen og tælle dyner eller stige ned igen og sætte sig på gulvet. Den, der har kræfter og er alene, kan stikke armen ind under den nederste madras. Man kan lytte ved døren fra begge sider.
 
 ## Withheld
 

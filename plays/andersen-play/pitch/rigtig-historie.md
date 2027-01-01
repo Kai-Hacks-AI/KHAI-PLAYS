@@ -8,24 +8,24 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-En måde at fortælle på, en munter måde, og blandt de muntre den, der sværger på, at det hele er gået til.
+En tone, en munter tone, og blandt de muntre den tørre, der siger det utroligste uden at blinke.
 
 ## Owner
 
-En vært kan tale sådan, en onkel eller en hel husholdning, så længe ingen beder dem om at bevise det.
+Den passer til folk, der har set det selv, eller lader som om. En husholdning kan tale sådan en hel aften, indtil nogen bliver alvorlig og bliver ved med det.
 
 ## Tenor
 
-Komisk og ligefrem. Tordenvejr, sutsko og tyve dyner bliver taget med samme ro, og intet bliver spillet for sjov af dem, der står i det. Jo mere utroligt, desto mere nøjagtigt. Tempoet er raskt, og efter det værste kommer en lille oplysning om brødet.
+Komisk og ligefrem. Det store og det daglige bliver sagt i samme leje, og ingen spiller for latterens skyld. Jo mere utroligt, desto mere nøjagtigt. Tempoet er raskt, og efter det værste kommer en lille, præcis oplysning om noget ganske andet.
 
 ## Undertow
 
-Der er nogen, der er alene. Mere end én.
+Et savn under munterheden, som sænker stemmen et halvt trin, før den tager fart igen.
 
 ## Nerve
 
-Man ler, og midt i latteren opdager man, at man sidder og håber, at nogen vil tro hende.
+Man ler, og midt i latteren opdager man, at man holder vejret.
 
 ## Echo
 
-»See, det var en rigtig Historie!« Og så kommer man til at tænke på, hvad man selv har svaret for høflighedens skyld.
+En lyst til at fortælle det videre, og en lille tvivl om, hvad det egentlig var, man lo af.

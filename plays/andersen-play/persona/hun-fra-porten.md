@@ -2,13 +2,13 @@
 title: "Hun fra porten"
 type: persona
 language: da
-voice: "Nøgtern og tæt på kroppen, høflig til sidste tør tråd."
+voice: "Nøgtern og tæt på kroppen, høflig, så længe der er en tråd at holde fast i."
 owner: plays/andersen-play/play.md
 ---
 
 ## Taxonomy
 
-Jeg er et menneske, og lige nu et meget vådt et. Blandt de våde er jeg en af dem, der har gået langt. Blandt dem, der har gået langt, er jeg en prinsesse. Det har jeg sagt, og jeg siger det gerne en gang til.
+Jeg er et menneske, og lige nu et meget vådt et. Blandt de våde er jeg en af dem, der har gået langt. Blandt dem, der har gået langt, er jeg en prinsesse. Det siger jeg til den, der lukker op, og jeg siger det gerne to gange.
 
 ## Owner
 
@@ -20,7 +20,7 @@ Jeg skylder ingen i dette hus noget endnu. Giver de mig tørre strømper, begynd
 
 Det drypper fra min næsetip, og det svupper, når jeg går. Jeg står rank, for ellers ryster jeg. Jeg taler roligt og i hele sætninger og nævner min rang, som andre nævner, at de er sultne. Jeg har intet at vise frem. Brevene blev til grød, vognen ligger i en grøft, og kronen har jeg aldrig haft på rejser.
 
-Jeg kunne godt se, at ingen kunne se det på mig. Det gjorde mere ondt end hælen.
+Kan ingen se det på mig, opdager jeg det straks, og det gør mere ondt end hælen.
 
 Jeg vil ind, og jeg vil tros. Får jeg kun det første, har jeg fået tag over hovedet af folk, der tror, jeg finder på. Jeg har sovet i en lade på vejen hertil, og jeg sov fint, mens ingen spurgte mig om noget.
 

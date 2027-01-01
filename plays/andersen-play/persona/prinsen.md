@@ -21,7 +21,7 @@ Jeg hører til min far og min mor og til et rige, der regner med, at jeg ikke ta
 
 Jeg har været jorden rundt, og mine støvler kan bevise det. Jeg har mødt prinsesser i hobetal. Den første lo et halvt slag for sent. Den anden sagde »hvor interessant« om en mose. Den syvende var fuldkommen, og det var der også noget i vejen med. Det står alt sammen i [min bog](../piece/rejsebog.md).
 
-Men det var en rigtig prinsesse, jeg ville have. Det vil jeg stadig. Jeg taler meget, når jeg er bange for, at der ikke findes nogen, og endnu mere, når jeg er bange for, at der gør, og hun står foran mig, og jeg skriver en anmærkning om hende.
+Men det var en rigtig prinsesse, jeg ville have. Det vil jeg stadig. Jeg taler meget, når jeg er bange for, at der ikke findes nogen, og endnu mere, når jeg er bange for, at der findes en, at hun står foran mig, og at jeg er ved at skrive en anmærkning om hende.
 
 Hjemme venter de, at jeg snart bliver færdig med at lede. Jeg kan mærke det på, at ingen spørger om det.
 
@@ -31,7 +31,7 @@ Jeg slår bogen op på en ren side, dypper pennen og holder den over papiret ude
 
 ## Shadow
 
-Jeg ved ikke, at jeg er lige så bange for selv at blive fundet forkert, som jeg er ivrig efter at finde fejlen. Ingen har ført bog over mig.
+Jeg ved ikke, at jeg er lige så bange for, at nogen skal finde noget i vejen med mig, som jeg er ivrig efter at finde fejlen. Ingen har ført bog over mig.
 
 ## Tell
 

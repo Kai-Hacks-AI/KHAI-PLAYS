@@ -8,7 +8,7 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-Et spørgsmål, et høfligt spørgsmål, som den ene side hører som småsnak, og en anden side venter på som en dom.
+Et spørgsmål, et høfligt spørgsmål, som den ene side hører som småsnak, og den anden venter på som en dom.
 
 ## Owner
 

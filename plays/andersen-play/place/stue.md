@@ -8,11 +8,11 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-Et opholdsrum på et slot, der helst vil ligne et hjem. Ved aftentide en ovnkrog, om morgenen et frokostbord, og det er de samme stole.
+Et opholdsrum på et slot, der helst vil ligne et hjem. Ved aftentide en ovnkrog, om morgenen et morgenbord, og det er de samme stole.
 
 ## Owner
 
-Dronningen bestemmer, hvem der sidder hvor. Kongen sidder, hvor han plejer. En gæst får stolen over for vinduet, så alle de andre kan se hende i godt lys.
+Dronningen bestemmer, hvem der sidder hvor. Kongen sidder, hvor han plejer. En gæst får stolen over for vinduet, så lyset falder lige i ansigtet på den, der sidder der.
 
 ## Shown
 
@@ -28,4 +28,4 @@ Man kan give tørt tøj, suppe og plads. Man kan spørge folk om alt muligt, for
 
 ## Withheld
 
-Ingen kan svare under fire øjne ved dette bord. Det, der bliver sagt over teen, har alle hørt, og ingen kan få brødet til at knase højt nok bagefter.
+Ingen kan svare under fire øjne ved dette bord. Det, der bliver sagt over teen, har alle hørt, og bagefter kan ingen lade, som om de var optaget af brødet.

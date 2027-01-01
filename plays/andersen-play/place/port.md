@@ -12,7 +12,7 @@ Et sted, hvor ude holder op. En tærskel i en mur, og i muren en port af egetræ
 
 ## Owner
 
-Byen har muren. Porten har den, der har nøglen, og i aften hænger den i kongens slåbroklomme. Vejret anser det hele for sit.
+Byen har muren. Porten adlyder den, der har nøglen, og i aften ligger nøglen i kongens slåbroklomme. Vejret anser det hele for sit.
 
 ## Shown
 
@@ -20,7 +20,7 @@ Lynet viser brostenene, en tagrende, der har givet op, og en rude oppe i slottet
 
 ## Holds
 
-Slåen, låsen, lugen i øjenhøjde og en klokkestreng, som er knækket. Derfor må man banke.
+Slåen, låsen, lugen i øjenhøjde og en klokkestreng, som er sprunget. Derfor må man banke.
 
 ## Offers
 
@@ -28,4 +28,4 @@ Man kan banke med knoen eller med skoen. Man kan se ud gennem lugen og tale igen
 
 ## Withheld
 
-Udefra kan porten ikke åbnes. Gennem lugen ser man et ansigt og intet om, hvor det kommer fra. Tordenen tager hvert tredje ord, og den, der spørger om hvad, får ikke altid det samme svar to gange.
+Udefra kan porten ikke åbnes. Gennem lugen ser man et ansigt og intet om, hvor det kommer fra. Tordenen tager hvert tredje ord, og beder man om at få det gentaget, lyder det ikke altid ens anden gang.

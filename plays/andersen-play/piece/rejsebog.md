@@ -2,7 +2,7 @@
 title: "Rejsebogen"
 type: piece
 language: da
-voice: "Tætskrevet og pertentlig, med understregninger."
+voice: "Tætskrevet og pertentlig, side for side."
 owner: plays/andersen-play/play.md
 ---
 
@@ -12,11 +12,11 @@ Et skrift, en notesbog, en liste over mennesker, indbundet i læder til en prins
 
 ## Owner
 
-Den er prinsens, og han bærer den tæt på kroppen. Den, der læser i den, har pludselig også en mening om den.
+Den er prinsens, og han bærer den tæt på kroppen. Den, der læser i den, får pludselig en mening om ham.
 
 ## Place
 
-Den ligger på skrivebordet i [stuen](../place/stue.md), når den ikke ligger på prinsens hjerte.
+Den ligger på skrivebordet i [stuen](../place/stue.md), når den ikke ligger inderst i prinsens frakke.
 
 ## Load Bearing
 

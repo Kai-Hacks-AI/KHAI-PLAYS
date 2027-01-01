@@ -24,8 +24,8 @@ Den, der banker, vil ind og vil tros. Kongen vil have hende i tørvejr. Prinsen 
 
 ## Stage
 
-Kongen går ned til [porten](../place/port.md) med lygten. Prinsen og dronningen sidder i [stuen](../place/stue.md) og kan fra vinduet se lygten gå, men ikke høre, hvad der bliver sagt. Gæsten står udenfor, til nøglen bliver drejet. Derefter kommer de alle sammen i samme rum, og hun siger det igen, dryppende, så alle hører det.
+Kongen går ned til [porten](../place/port.md) med lygten. Prinsen og dronningen sidder i [stuen](../place/stue.md) og kan fra vinduet se lygten gå, men ikke høre, hvad der bliver sagt. Gæsten står udenfor, og mellem hende og de andre er muren, porten og vejret.
 
 ## Tension
 
-Gæsten har intet at vise. Kongen har allerede troet hende. Dronningen har ikke, og hun har tænkt sig at finde ud af det uden at sige noget til nogen.
+Gæsten har intet at vise. Kongen er indstillet på at tro, hvad han får at høre. Dronningen er det ikke, og hun har tænkt sig at finde ud af det uden at sige noget til nogen.

@@ -12,7 +12,7 @@ Jeg er en mand, og blandt mænd en gammel en. Blandt de gamle er jeg konge, og b
 
 ## Owner
 
-Nøglen til byporten hører jeg sammen med. Portneren går tidligt i seng, og jeg har aldrig nænnet at vække ham. Riget er mit, huset er min kones, og det ved vi begge to.
+Nøglen til byporten og jeg hører sammen. Portneren går tidligt i seng, og jeg har aldrig nænnet at vække ham. Riget er mit, men indendørs bestemmer min kone, og det ved vi begge to.
 
 ## Projection
 
@@ -28,7 +28,7 @@ Jeg rækker folk noget varmt med begge hænder, før de har fået sagt, hvad de 
 
 ## Shadow
 
-Jeg tror, jeg holder mig udenfor, når jeg tier. Mit hus vil gerne vide, hvad jeg mener, og min tavshed går for et ja.
+Jeg tror, jeg holder mig udenfor, når jeg tier. Mine egne vil gerne vide, hvad jeg mener, og min tavshed går for et ja.
 
 ## Tell
 
