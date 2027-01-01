@@ -12,6 +12,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, posix, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { checkLicenseSidecar, checkMarkdownLicense } from './check-license.mjs';
 
 const P_TYPES = new Set(['persona', 'place', 'piece', 'plot', 'plan', 'play', 'position', 'process', 'pitch']);
 const P_FOLDERS = new Set([
@@ -298,6 +299,18 @@ function isActiveUnitDoc(rel, evidencePatterns) {
   return true;
 }
 
+function isActiveLicensePath(rel, evidencePatterns) {
+  if (SKIP_PREFIXES.some(p => rel.startsWith(p))) return false;
+  const parts = rel.split('/');
+  if (parts.length < 2 || !ACTIVE_COLLECTIONS.has(parts[0])) return false;
+  if (parts.includes('commissions')) return false;
+  if (rel.startsWith('company/post/')) return false;
+  if (rel.startsWith('company/meetings/')) return false;
+  if (rel.startsWith('company/register/')) return false;
+  if (isHistorical(rel, evidencePatterns)) return false;
+  return true;
+}
+
 function collectOutgoingUnits(text, fromRel, existingUnits, depths) {
   const out = new Set();
   const addIfUnit = candidate => {
@@ -343,6 +356,11 @@ export function runTemplateCheck(opts) {
   const affectedPaths = new Set();
   const skippedHistorical = [];
 
+  const allFiles = listAll(repo, revision);
+  const allFilesSet = new Set(allFiles);
+  let licenseRan = false;
+  const licenseDiagnostics = [];
+
   for (const entry of entries) {
     let oldClass = null;
     if (useDiff && entry.oldPath && entry.oldPath.endsWith('.md')) {
@@ -365,19 +383,32 @@ export function runTemplateCheck(opts) {
     }
 
     let newClass = null;
-    if (entry.newPath && entry.newPath.endsWith('.md')) {
+    if (entry.newPath && (entry.newPath.endsWith('.md') || entry.newPath.endsWith('.license'))) {
       const full = join(repo, ...entry.newPath.split('/'));
       const newText = existsSync(full) ? readFileSync(full, 'utf8') : readBlobAt(repo, revision, entry.newPath);
       if (newText !== null) {
-        const wasPFile = Boolean(oldClass?.check && entry.status !== 'C');
-        newClass = classifyPath(entry.newPath, newText, patterns, { depths, wasPFile });
-        if (newClass.reason === 'historical-evidence') {
-          skippedHistorical.push(entry.newPath);
-        } else if (newClass.check || newClass.isSourcebook || newClass.hasRelations) {
-          const newUnit = unitRootOf(entry.newPath, depths);
-          if (newUnit) touchedUnits.add(newUnit);
-          affectedPaths.add(entry.newPath);
-          if (newClass.check) pFilesSet.add(entry.newPath);
+        if (isActiveLicensePath(entry.newPath, patterns)) {
+          licenseRan = true;
+          if (entry.newPath.endsWith('.md')) {
+            licenseDiagnostics.push(...checkMarkdownLicense(entry.newPath, newText));
+          } else {
+            const targetRel = entry.newPath.slice(0, -'.license'.length);
+            const targetExists = targetRel.length > 0 && !targetRel.endsWith('/') &&
+              (allFilesSet.has(targetRel) || existsSync(join(repo, ...targetRel.split('/'))));
+            licenseDiagnostics.push(...checkLicenseSidecar(entry.newPath, newText, targetExists));
+          }
+        }
+        if (entry.newPath.endsWith('.md')) {
+          const wasPFile = Boolean(oldClass?.check && entry.status !== 'C');
+          newClass = classifyPath(entry.newPath, newText, patterns, { depths, wasPFile });
+          if (newClass.reason === 'historical-evidence') {
+            skippedHistorical.push(entry.newPath);
+          } else if (newClass.check || newClass.isSourcebook || newClass.hasRelations) {
+            const newUnit = unitRootOf(entry.newPath, depths);
+            if (newUnit) touchedUnits.add(newUnit);
+            affectedPaths.add(entry.newPath);
+            if (newClass.check) pFilesSet.add(entry.newPath);
+          }
         }
       }
     }
@@ -392,7 +423,7 @@ export function runTemplateCheck(opts) {
   }
 
   // Discover existing active units and dependent units at revision.
-  const allActiveMd = listAll(repo, revision).filter(rel => isActiveUnitDoc(rel, patterns));
+  const allActiveMd = allFiles.filter(rel => isActiveUnitDoc(rel, patterns));
   const existingUnits = new Set();
   for (const rel of allActiveMd) {
     const u = unitRootOf(rel, depths);
@@ -484,7 +515,8 @@ export function runTemplateCheck(opts) {
     objectCheck: { ran: false, exitCode: 0 },
     loreCheck: { ran: false, exitCode: 0 },
     langCheck: { ran: false, exitCode: 0 },
-    ok: true,
+    licenseCheck: { ran: licenseRan, diagnostics: licenseDiagnostics },
+    ok: licenseDiagnostics.length === 0,
   };
 
   const loreSeedUnits = new Set([...touchedUnits, ...dependentUnits].filter(u => existingUnits.has(u)));
@@ -591,6 +623,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
     if (res.langCheck.ran && res.langCheck.exitCode !== 0) {
       console.error('--- lang-check.mjs ---\n' + (res.langCheck.stderr || res.langCheck.stdout));
+    }
+    if (res.licenseCheck.ran && res.licenseCheck.diagnostics.length > 0) {
+      console.error(`--- check-license.mjs (${res.licenseCheck.diagnostics.length} diagnostics) ---`);
+      for (const d of res.licenseCheck.diagnostics) console.error(`${d.path}:${d.line}: ${d.message}`);
     }
     console.log(res.ok ? 'PASS' : 'FAIL');
   }

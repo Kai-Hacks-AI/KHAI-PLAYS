@@ -68,7 +68,9 @@ jobs:
             playmaking/opera/skills/khai-dramaturg \
             playmaking/opera/shared/lang-check \
             delivery/units.json \
-            delivery/check-templates.mjs | tar -x -C "$tools_dir"
+            delivery/check-templates.mjs \
+            delivery/check-license.mjs \
+            delivery/spdx-licenses.json | tar -x -C "$tools_dir"
 
           for pkg in khai-playwright khai-dramaturg; do
             (cd "$tools_dir/playmaking/opera/skills/$pkg" && npm ci --ignore-scripts --no-audit --no-fund)
