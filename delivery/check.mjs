@@ -1844,6 +1844,7 @@ function needsPreview(path, unit, mergeFiles) {
     isRegularFile(mergeFiles.get(path)) &&
     !doorOf(path) &&
     !/(?:^|\/)(?:README|AGENTS)\.md$/i.test(path) &&
+    !(unit.startsWith('playhouses/') && (path === `${unit}/repertoire.md` || path === `${unit}/sourcebook.md`)) &&
     !path.startsWith(`${unit}/commissions/`) &&
     !path.startsWith(`${unit}/evaluation/`) &&
     !path.startsWith(`${unit}/raw/`) &&
