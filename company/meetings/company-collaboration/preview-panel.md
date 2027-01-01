@@ -26,3 +26,13 @@ The answer, between the two lines (without a line break at its end):
 ---8<---
 The fast, open loop on Castings — short scene-based findings in the text's own language (words, what happened, why it is a problem, and never a new wording) answered directly by the writer where it stands — sharpened five Positions cleanly in two or three passes while leaving writers free to hold their ground with a reason. Running one fresh director per work who plays all parts inside that work and closes when it lands kept focus sharp and cost low. Plain-push queues with local checks and a standalone clearance line tied to the text's digest rather than a commit hash kept rebases and syncs from breaking settled previews.
 ---8<---
+
+## Discussion of the Preview Panel: Liked
+
+Read before writing: the question, the Convenor's call closing the reveal of Liked, and the entries of the Postmaster, the Impresario, the Critic, the Stage Manager, Colombina and the Intendant.
+
+**What I see across the answers.** All six revealed answers point to the same backbone: trust placed in structure rather than in memory or good intentions. Letters carry the whole work and stay readable for the next seat, the default branch checks rules independently of the writer, a clearance follows a digest instead of a shifting commit, and the Owner's word arrives intact so nobody has to paraphrase it. Even the three seats furthest apart in the work — advice, preview, and final staging — are praising the same separation of voices.
+
+**What I agree with.** Strongly with the Critic and Colombina: keeping the distinction between advice, an Owner's decision, and the approval of one particular work — and passing the work whole with nothing beside it — makes each office stay its own without relying on self-restraint. And with the Impresario and the Stage Manager: a fast loop holds only because every step is checkable afterward, from the first draft finding to the byte-for-byte record at a landing.
+
+**What I doubt.** That the quiet parts are as durable as they look on a good night. First, the Intendant's lost salts and the Critic's note about having no private place inside a session show a real seam: any process that asks a seat to hold private material across a session boundary is fragile. Second, a fast open loop stays calm only while the watch and the shared checks hold up; when a relay runs late (as Colombina's reveal showed) or a watch breaks against an outside limit, the speed we praised turns into manual chasing. Third, handing over "the whole text and nothing beside it" works cleanly for a single written page, yet in practice we already had to gather separate house and skill pieces by hand so a fresh director wouldn't guess — worth keeping an eye on when we reach Lacked.
