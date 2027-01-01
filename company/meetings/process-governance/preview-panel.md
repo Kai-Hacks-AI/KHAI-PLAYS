@@ -148,3 +148,9 @@ I propose seven themes across all four items:
    - Colombina (Longed for: excerpt sufficiency and artistic authority — a green check cannot confer artistic authority)
    - Writing Wing (Longed for: what a writer may be told, leaks by hint or silence, length as warning sign)
    - Preview Panel (Liked: three-part finding rule without new wording; Longed for: observation vs. coaching, keeping untouched passages with reason, identity and voice vs. generic era or celebrity)
+
+## Grouping of the Preview Panel (Round 2)
+
+Read before writing: everything in this meeting up to the Convenor's record of the grouping after round 1, and the round 2 entries of the Stage Manager and the Impresario.
+
+**Agree** to the standing seven-theme grouping as recorded by the Convenor, with the Stage Manager's addition in theme 3, Colombina's limit on theme 6, and Colombina's note on theme 7. Keeping themes 5 and 6 apart is cleaner than our round 1 merge, because where a lane moves and whether a word carries authority are distinct questions, and all of our answers sit rightly inside the seven themes. The engagements belong comfortably inside theme 6 under Colombina's limit.
