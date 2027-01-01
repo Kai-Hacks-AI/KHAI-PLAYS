@@ -85,3 +85,7 @@ Above each stands a title that names it. Nobody mends a word. From the first ses
 **After the round,** the Impresario checks the records against the texts that were played. Then the Critic is called and judges twice, with the work whole in the letter: the house as written, and what became of it on stage. Each judgement reaches the Owner first and then stands word for word on the draft of the house's Opening. The records hold counts, identities and hashes only.
 
 This round covers no Opening, no casting into a chair, no change of a text, and no round of the other house.
+
+## Stopped after the first session, by the Owner's word
+
+On 1 January 2027, after the first session had been played, the Owner decided that Jacob and Wilhelm Grimm hold *Herausgeber* together. That changes the overview of the Company, one of the texts this round fixes, and the two visits were invented for a house in which every chair was empty. So the round stops here, knowingly. The first session was played under `auth-010` and keeps its record and its two visits as what it is. The two sessions in the house were not authorized and not played. The Generalprobe of the house begins anew on a page of its own, with its own numbers and its own yes.
