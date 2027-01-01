@@ -2,7 +2,7 @@
 title: "Der Saal am Tor"
 type: place
 language: de
-voice: "Wie man ein Zimmer beim Hereinkommen merkt, an Zugluft, Licht und Abständen"
+voice: "Wie man ein Zimmer beim Hereinkommen wahrnimmt, an Zugluft, Licht und Abständen"
 owner: plays/grimm-play/play.md
 ---
 
@@ -28,4 +28,4 @@ Wer hier sitzt, hört jedes Wort, auch das leise. Wer am Tor steht, kann es zuma
 
 ## Withheld
 
-Niemand im Saal weiß, woher jemand wirklich kommt, der durchs Tor tritt. Das Wort, das es beweisen könnte, liegt viele Länder weit fort. Allein sprechen kann man hier nur, wenn man die anderen wegschickt, und das darf nur der König, und die Königin tut es trotzdem.
+Niemand im Saal weiß, woher jemand wirklich kommt, der durchs Tor tritt. Das Wort, das es beweisen könnte, liegt viele Länder weit fort. Allein sprechen kann man hier nur, wenn die anderen hinausgehen, und wegschicken darf sie nur der König.

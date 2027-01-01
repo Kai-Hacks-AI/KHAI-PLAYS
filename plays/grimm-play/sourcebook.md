@@ -20,7 +20,7 @@ publications:
 
 ## Line of Work
 
-Das Stück erprobt, was geschieht, wenn eine Fremde nichts vorzeigen kann als ihr Wort und ein Haus ihr Wort nicht nimmt, sondern eine Probe, von der sie nichts weiß.
+Das Stück erprobt, was geschieht, wenn eine Fremde nichts vorzeigen kann als ihr Wort und ein Haus sich damit nicht begnügt, sondern sie ohne ihr Wissen auf die Probe stellt.
 
 ## Origin
 
@@ -54,4 +54,4 @@ Erfunden sind die Bezeichnung „die Fremde“, die Namen der Orte, die Motive, 
 
 Offen bleibt, ob die Fremde die Erbsen spürt, was sie am Morgen sagt und was das Haus daraus macht. Das Ende des Drucks darf kommen. Vorgeschrieben ist es nicht.
 
-Aus dem Märchen zitiert sind drei Stellen: „so bekomm ich am Ende gar keine Frau“ bei der Rolle des Prinzen, „das Glück steht oft vor der Thüre, man braucht sie nur aufzumachen.“ bei der Königin und „eine Gesandtschaft kann nicht so schnell reisen, wie du.“ in der Ankunft. Ausgeliehen ist nichts. Aus früheren oder privaten Arbeiten des Auftraggebers ist nichts übernommen.
+Aus dem Märchen zitiert sind vier Stellen: „so bekomm ich am Ende gar keine Frau“ bei der Rolle des Prinzen, „Das Gefolge hätte mich nur aufgehalten“ bei der Rolle der Fremden, „das Glück steht oft vor der Thüre, man braucht sie nur aufzumachen.“ bei der Königin und „eine Gesandtschaft kann nicht so schnell reisen, wie du.“ in der Ankunft. Ausgeliehen ist nichts. Aus früheren oder privaten Arbeiten des Auftraggebers ist nichts übernommen.

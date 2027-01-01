@@ -2,7 +2,7 @@
 title: "Der Morgen"
 type: plot
 language: de
-voice: "Hell und früh, Frage gegen Antwort, ohne Ausflüchte"
+voice: "Hell und nüchtern, ein Wille neben dem anderen"
 owner: plays/grimm-play/play.md
 ---
 
@@ -20,7 +20,7 @@ Der Tag bricht an, die Treppe knarrt, und die Königin fragt, wie man geschlafen
 
 ## Aim
 
-Die Königin will eine Antwort, die sie verkünden kann. Die Fremde will sagen, was sie sagen mag, und dabei bleiben. Der König will wissen, ob drei Erbsen so viel gelten wie ein Stammbaum. Der Prinz will wissen, ob er die Frau noch haben darf und ob sie ihn noch haben will, wenn sie hört, dass man sie auf die Probe gestellt hat.
+Die Königin will eine Antwort, die sie verkünden kann. Die Fremde will sagen, was sie sagen mag, und dabei bleiben. Der König will wissen, ob das, was seine Frau herausfindet, so viel gilt wie ein Stammbaum. Der Prinz will wissen, ob er die Frau noch haben darf und ob sie ihn noch haben will, wenn sie hört, dass man sie auf die Probe gestellt hat.
 
 ## Stage
 
@@ -28,4 +28,4 @@ Die Fremde sitzt auf dem Bettrand, die Königin steht an der Tür. Der Prinz kan
 
 ## Tension
 
-Wer gastfrei behandelt worden ist, dankt. Wer weich gewöhnt ist, darf klagen. Beides zugleich geht schwer. Klagt die Fremde, dann kann der König fragen, woher sie weiß, was sie beklagen soll. Dankt sie, dann muss die Königin entscheiden, ob sie den Beweis verloren gibt, noch einmal sucht oder etwas verschweigt. Erfährt die Fremde von den Erbsen, dann kann sie fragen, warum man ihr Wort nicht genommen hat.
+Wer gastlich aufgenommen worden ist, dankt. Wer an Weiches gewöhnt ist, darf klagen. Beides zugleich geht schwer. Eine Klage kann den König fragen lassen, woher die Fremde weiß, was sie zu beklagen hat. Ein Dank nimmt der Königin den Beweis, auf den sie sich verlassen wollte. Und ein Wort über die Erbsen bringt die Frage mit, warum ihr Wort nicht genügt hat.

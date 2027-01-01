@@ -24,8 +24,8 @@ Wer das Blatt vorzeigt, zeigt, woher die Reise kam und für wen. Hält man es ne
 
 ## Apparent
 
-Ein Bogen, einmal gefaltet, vom Regen gewellt. Darauf ein junger Mann mit klarem Blick und ebenmäßigem Mund, darunter, in großen Buchstaben, dass eine Prinzessin gesucht wird. Man kann es glattstreichen, falten, ans Licht halten, verbrennen.
+Ein Bogen, einmal gefaltet. Darauf ein junger Mann mit klarem Blick und ebenmäßigem Mund, darunter, in großen Buchstaben, dass eine Prinzessin gesucht wird. Man kann es glattstreichen, falten, ans Licht halten, verbrennen.
 
 ## Yearbook
 
-Beim Malen hat der Maler das Kinn gerader gemacht, als es ist. Dann ging es hinaus an alle Höfe, und viele kamen seinetwegen. Eins davon nahm eine Königstochter an sich und trug es auf dem Leib durch den Regen, bis die Tinte an den Rändern lief. Heute Abend ist es wieder im Haus.
+Der Maler hat das Kinn gerader gemacht, als es ist. Dann gingen die Bogen an alle Höfe, und viele kamen ihretwegen. Wer einen an sich nimmt und durch den Regen trägt, bringt ihn gewellt zurück, mit Tinte, die an den Rändern läuft.

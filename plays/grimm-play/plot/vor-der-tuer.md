@@ -2,7 +2,7 @@
 title: "Vor der Tür"
 type: plot
 language: de
-voice: "Stoßweise, wie Regen ans Fenster schlägt, Satz auf Satz"
+voice: "In der Gegenwart, drängend, ein Wille gegen den anderen"
 owner: plays/grimm-play/play.md
 ---
 
@@ -28,4 +28,4 @@ Die Fremde steht auf der Schwelle, das Wasser läuft ihr in die Schuhe. Der Kön
 
 ## Tension
 
-Die Fremde weiß, dass ihr Vater nicht weiß, ob er sie noch will. Eine Botschaft an ihn wäre ihr Beweis, und sie bietet sie an, obwohl sie nicht weiß, was zurückkäme. Der König weiß, dass er bisher jede fortgehen ließ, die ihre Herkunft nicht belegen konnte, und dass er auf Nachricht von fern nicht warten will: „eine Gesandtschaft kann nicht so schnell reisen, wie du.“ Schickt er dennoch Boten, dann reisen sie und lassen sich nicht mehr zurückrufen.
+Die Fremde weiß nicht, ob ihr Vater sie noch will. Eine Botschaft an ihn wäre ihr Beweis, und sie kann sie anbieten, obwohl sie nicht weiß, was zurückkäme. Der König weiß, dass er bisher jede fortgehen ließ, die ihre Herkunft nicht belegen konnte, und dass er auf Nachricht von fern nicht warten will: „eine Gesandtschaft kann nicht so schnell reisen, wie du.“ Schickt er dennoch Boten, dann reisen sie und lassen sich nicht mehr zurückrufen.
