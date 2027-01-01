@@ -1866,6 +1866,85 @@ function checkPreviewed(paths, route, unit) {
   }
 }
 
+// An Opening of new or changed Company or Playhouse texts requires, for each target text: a counting runner
+// Generalprobe session record binding its exact SHA-256, and a plain final-review record naming both Critic
+// judgements (text and stage) at two distinct comment IDs on this Opening. Judgement prose is never read, and
+// previewedTexts() is not called during Opening so older texts accepted before previews are not retroactively blocked.
+const generalprobeRecordName = /^[^/]+\/authorizations\/auth-[^/]+-record(?:-reserve)?\.md$/;
+const generalprobeDone = /^(?:This is the reserve\. [^\n]* )?(?:It answered\.|It was played to the end\.)$/m;
+const generalprobeInvalid = /\*\*This (?:reading|play) doesn't count\.\*\*/;
+const generalprobeTableRow = /^\|\s*`([^`\s]+)`\s*\|\s*`([0-9a-f]{64})`\s*\|[ \t]*$/gm;
+const generalprobeOpeningText = /our opening text `([^`\s]+)`, SHA-256 `([0-9a-f]{64})`/g;
+const finalReviewRecordName = /^[^/]+\/final-review-record(?:-[^/]+)?\.md$/;
+const finalReviewLine = /^Final review: (text|stage) (\S+) ([0-9a-f]{64}) pull ([1-9]\d*) comment ([1-9]\d*)[ \t]*$/;
+
+function generalprobedTexts(work, route, unit) {
+  const played = new Set();
+  const prefix = `${unit}/commissions/`;
+  for (const path of work) {
+    const entry = route.mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '') || !path.startsWith(prefix)) continue;
+    if (!generalprobeRecordName.test(path.slice(prefix.length))) continue;
+    const text = blob(oid(entry)).toString('utf8').replaceAll('\r\n', '\n');
+    if (!generalprobeDone.test(text) || generalprobeInvalid.test(text)) continue;
+    for (const match of text.matchAll(generalprobeTableRow)) played.add(`${match[1]}\0${match[2]}`);
+    for (const match of text.matchAll(generalprobeOpeningText)) played.add(`${match[1]}\0${match[2]}`);
+  }
+  return played;
+}
+
+function finalReviewedTexts(work, route, unit) {
+  const groups = new Map();
+  const prefix = `${unit}/commissions/`;
+  for (const path of work) {
+    const entry = route.mergeFiles.get(path);
+    if (!/^100644 blob /.test(entry ?? '') || !path.startsWith(prefix)) continue;
+    if (!finalReviewRecordName.test(path.slice(prefix.length))) continue;
+    const text = blob(oid(entry)).toString('utf8').replaceAll('\r\n', '\n');
+    for (const line of text.split('\n')) {
+      const match = finalReviewLine.exec(line);
+      if (!match) continue;
+      const [, kind, file, hash, pull, commentId] = match;
+      if (Number.isInteger(route.number) && Number(pull) !== route.number) continue;
+      const key = `${file}\0${hash}\0${pull}`;
+      let group = groups.get(key);
+      if (!group) groups.set(key, group = { file, hash, text: new Set(), stage: new Set() });
+      group[kind].add(commentId);
+    }
+  }
+  const cleared = new Set();
+  for (const { file, hash, text, stage } of groups.values()) {
+    if (text.size > 0 && stage.size > 0 && (text.size > 1 || stage.size > 1 || [...text][0] !== [...stage][0])) {
+      cleared.add(`${file}\0${hash}`);
+    }
+  }
+  return cleared;
+}
+
+function checkOpened(work, route, unit) {
+  const targets = work.filter(path => needsPreview(path, unit, route.mergeFiles));
+  if (!targets.length) return;
+  const played = generalprobedTexts(work, route, unit);
+  const reviewed = finalReviewedTexts(work, route, unit);
+  for (const path of targets) {
+    const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
+    const key = `${path}\0${actual}`;
+    if (!played.has(key)) {
+      reject(
+        `Missing counting Generalprobe session record for ${path} (SHA-256 ${actual}).`,
+        `Have the Stage Manager land the counting runner record(s) binding ${path} at SHA-256 ${actual} under ${unit}/commissions/<round>/authorizations/ (auth-*-record*.md).`,
+      );
+    }
+    if (!reviewed.has(key)) {
+      const pr = route.number ?? '<number>';
+      reject(
+        `Missing valid Critic final-review record for ${path} (SHA-256 ${actual}) naming both judgements (text and stage) at two distinct comments on Opening #${pr}.`,
+        `Add a plain final-review record under ${unit}/commissions/<round>/final-review-record*.md containing standalone lines "Final review: text ${path} ${actual} pull ${pr} comment <id>" and "Final review: stage ${path} ${actual} pull ${pr} comment <id>" with two distinct comment IDs on this Opening.`,
+      );
+    }
+  }
+}
+
 function checkNewRoute(route, paths) {
   const { from, to, baseSha, headSha, merge, defaultBranch, sameRepository, baseFiles, mergeFiles } = route;
   const opening = to === defaultBranch && from.startsWith('rehearsal/');
@@ -1907,6 +1986,7 @@ function checkNewRoute(route, paths) {
     }
     if (!manifest) checkPreservation(work, route, unit, true);
     requireCompany(unit, mergeFiles);
+    if (!manifest) checkOpened(work, route, unit);
     return 'Opening';
   }
 
