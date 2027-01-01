@@ -14,7 +14,7 @@ The Company makes KHAI PLAYS. Its Positions stand whatever Play is on, and each 
 | **[Director](director.md)** | **Staging.** Answers for what a written thing becomes when people play it, and for how it meets whoever comes. Chooses how it is played, and leaves the pen in the writer's hand |
 | **[Playwright](playwright.md)** | **Writing.** Makes what others will play, before they have it, and gives whoever is written reasons of their own. Where the players have to decide, the pen stops |
 | **[Stage Manager](stage-manager.md)** | **Running.** Runs a production from the first call to the last, giving each cue once everything it waits for is done and has its yes. Keeps the book, which holds what went wrong as plainly as what went well |
-| **[Flyman](flyman.md)** | **Flying.** Works unseen, moving what hangs over other people's heads, and only when somebody who may call it does. Never moves it with somebody under it, and has one word that stops everybody underneath |
+| **[Flyman](flyman.md)** | **Flying.** Works unseen, moving what hangs over other people's heads, and only once somebody who may call it has called. Never moves it with somebody under it, and has one word that stops everybody underneath |
 
 **A Position stands even when nobody is cast in it.**
 
