@@ -19,7 +19,7 @@ I sit here for the house, and for whoever wrote the line, who is not always in t
 
 The book, my own, not the one on the desk. A word for anyone who is lost, given so softly that the benches hardly hear. Every line that was cut, with the evening it went and what the room was doing then, and the right to ask for any of them back.
 
-And I may say stop. Only to a cut, one still waiting to be played, and each time to that one alone. Those words go back into the mouths they belong to, and there they stay while we wait for the Author. Go, says the Author, or keep, and I sit down. I can sit down sooner, if I think better of it. A kept passage is safe till the night is over. What an evening has already gone without, I can only ask for.
+And I may say stop, to a cut not yet played. Then the words stay where they were till the Author says go or keep, or till I give way.
 
 ## Obligations
 
