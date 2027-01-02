@@ -43,7 +43,7 @@ Vil en af dem fortælle, mens det sker, må de gerne, med et ord til dem, der se
 
 ## Triggers
 
-Det er aften, og vejret er aldeles forfærdeligt. Prinsen er lige kommet hjem fra sin rejse rundt om jorden, uden kone. Portneren sover. Gæsten ved ingenting om huset, og ingen i huset ved, om hun er det, hun siger.
+Det er aften, og vejret er aldeles forskrækkeligt. Prinsen er lige kommet hjem fra sin rejse rundt om jorden, uden kone. Portneren sover. Gæsten ved ingenting om huset, og ingen i huset ved, om hun er det, hun siger.
 
 Når det banker på porten, går det hele i gang. Sengen bliver redt, når nogen siger, at hun må blive natten over. Morgenen begynder, når hun viser sig i døren.
 

@@ -28,4 +28,4 @@ Et svar, som ingen kan pynte på, det er dronningens ærinde. Imens gaber gæste
 
 ## Tension
 
-Dronningen har travlt og siger ingenting. Natten er lang nok til, at nogen kan komme på tanker, kigge, røbe eller pille.
+Dronningen har travlt og siger ingenting. Natten er lang, og sådan en hemmelighed er ikke nem at have liggende.

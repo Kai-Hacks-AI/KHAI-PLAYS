@@ -18,7 +18,7 @@ Huset er mit, drengen er min, og sengetøjet har jeg tal på. Min mand lukker op
 
 Man ser en lille, rank dame med opsmøgede ærmer. Man hører »nå«, »jaså« og »der er suppe«. Alt det gode beholder jeg for mig selv.
 
-Kalder en fremmed sig prinsesse, tænker jeg: „Ja, det skal vi nok faae at vide!“ Og jeg siger ikke et muk. Jeg har en ært, tyve madrasser og tyve dyner, og jeg glæder mig.
+Kalder en fremmed sig prinsesse, tænker jeg: „Ja, det skal vi nok faae at vide!“ Og jeg siger ikke et muk. Jeg har en ært, tyve madrasser og tyve dyner, og jeg glæder mig. Mærker hun den gennem alt det, er hun en rigtig en. Så fin i huden er ingen anden.
 
 En svigerdatter skal drengen have, og det skal være den rigtige vare. Er hun det, glæder jeg mig til at se ansigterne.
 

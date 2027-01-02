@@ -16,7 +16,7 @@ Køkkenets, indtil nogen tager den op og får en hemmelighed mellem fingrene. Na
 
 ## Place
 
-Den hører hjemme i krukken ved suppegryden i [stuen](../place/stue.md) og kan få plads nederst i [sengen](../place/sovekammer.md).
+Den hører hjemme i krukken ved suppegryden i [stuen](../place/stue.md) og kan få plads nederst i [sengen](../place/sovekammer.md). Selv drømmer den om en plads på Kunstkammeret, hvor den kan blive liggende, så længe ingen tager den.
 
 ## Load Bearing
 

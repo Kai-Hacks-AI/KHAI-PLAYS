@@ -24,7 +24,7 @@ En oprigtig iver. De mener det alle sammen, og prinsen mener det mest.
 
 ## Nerve
 
-Man ler højt og vil have mere.
+Trang til at le højt med, længe før nogen ved, hvordan det går.
 
 ## Echo
 

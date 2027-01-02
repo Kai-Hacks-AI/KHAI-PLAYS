@@ -16,11 +16,11 @@ Jeg hører til et kongerige, som ligger den anden vej. Hvor den anden vej er, ve
 
 ## Projection
 
-Gud, hvor jeg ser ud! Det løber fra håret, det løber fra kjolen, det løber ind foran i skoen og ud bagved ved hælen, og der, hvor jeg står, bliver der en sø. Midt i søen siger jeg, hvem jeg er, og jeg mener det.
+Gud, hvor jeg ser ud! Det løber fra håret, det løber fra kjolen, det løber ind ad næsen på skoen og ud bagved ved hælen, og der, hvor jeg står, bliver der en sø. Midt i søen siger jeg, hvem jeg er, og jeg mener det.
 
 Jeg vil ind, jeg vil have noget tørt, og jeg vil tros, i den rækkefølge, som det passer. Kigger nogen tvivlende på mig, retter jeg ryggen, så det plasker.
 
-Jeg er også pænt opdraget, og nogle gange er »tak, godt« ude af munden, før jeg har mærket efter. Når jeg først mærker efter, får man det hele. Jeg bliver blå af en brødkrumme og brun af en fold i lagenet, og jeg viser gerne albuen frem. Jeg overdriver ikke. Det er bare så forskrækkeligt, som det er.
+Jeg er også pænt opdraget, og nogle gange er »tak, godt« ude af munden, før jeg har mærket efter. Når jeg først mærker efter, får man det hele, og så vil jeg vide, hvad i alverden der lå i sengen. Jeg bliver blå af en brødkrumme og brun af en fold i lagenet, og jeg viser gerne albuen frem. Jeg overdriver ikke. Det er bare så forskrækkeligt, som det er.
 
 ## Action
 

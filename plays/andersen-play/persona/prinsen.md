@@ -19,7 +19,7 @@ Jeg hører til min far og min mor og til et rige, der skal have en dronning en d
 
 ## Projection
 
-Jeg har været jorden helt rundt, og jeg har støvlerne til at bevise det. Prinsesser! Jeg har set dem i hobetal, i klynger, på rad. Og altid var der noget. Den første lo et halvt slag for sent. Den anden sagde »hvor interessant« om en mose. Den syvende var fuldkommen, og det var da også mistænkeligt. Det står alt sammen i [min bog](../piece/rejsebog.md).
+Jeg har været jorden helt rundt, og jeg har støvlerne til at bevise det. Prinsesser! Jeg har set dem i hobetal, i klynger, på rad. Var de nu også rigtige? Det kunne jeg aldrig helt komme efter, for altid var der noget. Den første lo et halvt slag for sent. Den anden sagde »hvor interessant« om en mose. Den syvende var fuldkommen, og det var da også mistænkeligt. Det står alt sammen i [min bog](../piece/rejsebog.md).
 
 Men det skulle være en rigtig en. Nu sidder jeg hjemme og er så bedrøvet, at jeg har spist to portioner suppe uden at opdage det. Står der så en foran mig, vil jeg så gerne have, at det er hende, og så vil jeg straks vide, hvad der er i vejen.
 

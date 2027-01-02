@@ -16,7 +16,7 @@ Byen har muren. Porten adlyder nøglen, og i aften ligger nøglen i kongens slå
 
 ## Shown
 
-Det lyner, så brostenene bliver hvide, og tordner, så det skramler i tænderne. Regnen kommer ned i spandevis, og tagrenden har opgivet. Det er ganske forfærdeligt. På indersiden er der et halvtag, som ikke hjælper, og en krog til lygten.
+Det lyner, så brostenene bliver hvide, og tordner, så det skramler i tænderne. Regnen kommer ned i spandevis, og tagrenden har opgivet. Det er ganske forskrækkeligt. På indersiden er der et halvtag, som ikke hjælper, og en krog til lygten.
 
 ## Holds
 
