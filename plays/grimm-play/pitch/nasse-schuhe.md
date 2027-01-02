@@ -12,7 +12,7 @@ Komisch wird erzählt, flink und ohne Umschweife.
 
 ## Owner
 
-So erzählt, wer weiß, dass alle zuhören wollen, wie eine Dame sich über ein Bett beschwert.
+So erzählt, wer seine Freude daran hat, dass ein Bett zur Streitsache werden kann.
 
 ## Tenor
 
@@ -24,8 +24,8 @@ Darunter liegt die schlichte Sorge, dass wieder nichts aus der Hochzeit wird.
 
 ## Nerve
 
-Man soll lachen, wenn die Pfütze den Stuhl des Königs erreicht, und die Luft anhalten, wenn die Frage nach der Nacht kommt.
+Eine Pfütze kriecht auf den Stuhl des Königs zu, und an einer höflichen Frage nach der Nacht hängt eine Hochzeit.
 
 ## Echo
 
-Es bleibt die Lust, beim nächsten harten Stuhl laut zu klagen und dafür gekrönt zu werden.
+Zurück bleibt vielleicht die Frage, was ein schlechter Schlaf beweist.

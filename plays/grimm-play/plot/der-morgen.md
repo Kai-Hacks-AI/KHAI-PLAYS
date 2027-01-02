@@ -16,7 +16,7 @@ Am Morgen haben es die Fremde mit ihrer Antwort und die Königin mit ihrem Verst
 
 ## Cue
 
-Kaum ist es hell, steht die Königin schon in der Kammer. Das Mädchen ist wach. „Wie hast du geschlafen?“
+Kaum ist es hell, steht die Königin schon in der Kammer. Das Mädchen ist wach. „Wie hast du geschlafen, mein Töchterchen?“
 
 ## Aim
 
@@ -28,4 +28,4 @@ Die Fremde sitzt oben auf ihrem Bettenberg, die Königin steht darunter. Der Pri
 
 ## Tension
 
-Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Klagt sie über lauter blaue Flecken, muss es jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Bedankt sie sich höflich, steht die Königin ohne ihren Beweis da und kann gestehen, eine zweite Probe ersinnen oder schweigen, und der Prinz kann der Fremden verraten, worauf sie gelegen hat.
+Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Sie kann „Erbärmlich“ antworten und gleich noch eins drauflegen: „es war als wenn ich auf lauter Erbsen läge.“ Das muss jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Glaubt ihr die Königin, liegen königliche Kleider bereit, Perlen und Edelsteine, statt der verschossenen. Bedankt sie sich höflich, steht die Königin mit leeren Händen da, und dem Prinzen liegt auf der Zunge, worauf die Fremde geschlafen hat.

@@ -24,7 +24,7 @@ uses:
 
 ## Estate
 
-Was hier gespielt wird, stammt aus [einem Märchen](sourcebook.md#origin) und ist von einem Herausgeber für KHAI PLAYS bearbeitet worden, der dafür geradesteht. Das Märchen selbst ist frei, und was dazugekommen ist, haben wir dazugetan.
+Was hier gespielt wird, stammt aus dem Märchen [„Die Erbsenprobe“](sourcebook.md#origin) in der Fassung von 1843 und ist von einem Herausgeber für KHAI PLAYS bearbeitet worden, der dafür geradesteht. Das Märchen selbst ist frei, und was dazugekommen ist, haben wir dazugetan.
 
 ## Name
 

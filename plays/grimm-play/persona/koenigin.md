@@ -30,4 +30,4 @@ Neugierig, ich? Ich stehe nur zufällig immer dort, wo gerade etwas herauskommt.
 
 ## Tell
 
-Was ich verschweige, kommt als Fürsorge heraus: Hat auch wirklich jeder warme Füße?
+Fragt einer nach, rutscht mir die Sorge heraus: Hat auch wirklich jeder warme Füße?

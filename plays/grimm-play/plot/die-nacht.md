@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Geprüft wird im Liegen. Die Geprüfte hat davon nichts erfahren.
+Geprüft wird im Liegen. Womit, hat der Geprüften keiner gesagt.
 
 ## Owner
 
@@ -24,7 +24,7 @@ Die Königin will, dass ihr keiner die Probe verdirbt. Der König will etwas fü
 
 ## Stage
 
-Die Königin steigt selbst hinauf, legt die Erbsen auf die unterste Matratze, eine oben hin, eine in die Mitte, eine unten hin, und lässt sechs weiche darüber breiten. Die Diener sehen nur Matratzen. Die Treppe sieht man vom Tisch aus, und so sehen Prinz und König sie mit geschlossener Faust hinauf- und mit offener herunterkommen. Dann führt sie die Fremde hinauf. Der König bleibt bei seiner Liste und kann fragen, was in der Faust war, oder doch noch einen Boten aus dem Bett holen.
+Die Königin steigt selbst hinauf, legt die Erbsen auf die unterste Matratze, eine oben hin, eine in die Mitte, eine unten hin, und lässt sechs weiche darüber breiten. Die Diener sehen nur Matratzen. Die Treppe sieht man vom Tisch aus, und so sehen Prinz und König sie mit geschlossener Faust hinauf- und mit offener herunterkommen. Dann führt sie die Fremde hinauf. Der König bleibt bei seiner Liste und will wissen, was in der Faust war.
 
 ## Tension
 

@@ -30,4 +30,4 @@ Manche Gäste sollen sich ja aufdrängen. Rückt mir jetzt bitte jemand den Stuh
 
 ## Tell
 
-Dem Zweifler drücke ich meinen Ärmel in die Hand, er soll ihn halten.
+Mein Arm ist schneller als ich: Ehe ich es merke, hält der Zweifler meinen Ärmel.
