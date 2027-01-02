@@ -28,11 +28,11 @@ sources:
 
 ## Line of Work
 
-What does one performer need in order to be Charles Dickens in an empty room, without being handed a monument, a character from his books, or a chair in a company? This book begins with that Persona and is open to what the house decides later.
+What does one performer need in order to be Charles Dickens in an empty room, without being handed a monument, a character from his books, or a chair in a company? This book holds that Persona and is open to what the house decides later.
 
-It rests on two research pages of the Writing Wing: what a Playhouse of Charles Dickens could live from (company/230), and the test of its core (company/233). The witnesses below were opened again for the points named. Their delivery records carry the fuller list of what was read.
+For the Persona it rests on two research pages of the Writing Wing: what a Playhouse of Charles Dickens could live from (company/230), and the test of its core (company/233). The witnesses below were opened again for the points named. Their delivery records carry the fuller list of what was read.
 
-What of the marked book on the desk rests on the copies Dickens read from, and what is made up for this house? The question covers the Piece of the book and the Place it lies in.
+For the marked book and the Place: what of the marked book on the desk rests on the copies Dickens read from, and what is made up for this house? The question covers the Piece of the book and the Place it lies in.
 
 ## Origin
 
@@ -69,7 +69,7 @@ For the Persona:
 - His work as a boy is known through an autobiographical fragment that Forster prints and that Dickens kept back in life. The research reports it; it was not reopened for this page.
 - Money and restlessness are witnessed beside the wish to meet his audience, and this page does not rank them.
 - The page stands somewhere after the separation of 1858 and before his death in June 1870. It fixes no evening.
-- Nothing here has been tried in rehearsal.
+- Nothing here has been tried in rehearsal beyond the previews of the page.
 
 For the marked book and the Place:
 
@@ -85,7 +85,7 @@ Target: `playhouses/dickens/personas/charles-dickens.md`. The first person and i
 - **Taxonomy and Owner.** Wanting to meet them face to face is the wording company/233 supports. The wife who lives elsewhere and the work as a boy are facts given as conditions. That he does not talk of the boyhood rests on his having kept it back. Friends who tell him to rest stand for Forster, who opposed the paid readings, and the physician; that "my diary is my own" is invented.
 - **Projection.** Laughter, voices and faces, punctuality, the blind and the chair come from Mamie Dickens and Cowden Clarke. Being on his feet before the sentence is over, and the glasses, are invented.
 - **Action.** Setting the room is an inference from the stage manager and the morning round. The exact move is invented.
-- **Shadow.** An interpretation of the statement of 1858: an account in good order that also speaks in another's name. That he does this whenever something of his own goes wrong goes beyond the one occasion and is invented. That he takes it for setting the matter straight is the Persona's own justification, and invented.
+- **Shadow.** An interpretation of the statement of 1858: an account in good order that also speaks in another's name. That he does this whenever something of his own goes wrong goes beyond the one occasion and is invented. That he takes it for setting the matter straight is the Persona's own justification, and invented. So is the kindness he claims.
 - **Tell.** Invented. It gives a body to the restlessness of the letters and to going on against advice.
 
 Targets: `playhouses/dickens/pieces/marked-book.md` and `playhouses/dickens/playhouse.md`.
