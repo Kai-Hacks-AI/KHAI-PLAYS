@@ -35,6 +35,8 @@ Neither judgement is an approval or a bar. The Owner decides the Opening.
 
 **A limit of the round.** The check for overlap with Andersen's tale was run over the landed text before the first session and found no shared run of nine words or more. It compared the text with two machine texts of the tale, not with the print of 1835 itself.
 
+**What both playings did that no text asks for.** One performer played all four people. In both playings of this Play, and in both of *Die Erbsenprobe*, the guest asks at the end for a single mattress for the next night (here: »Jeg vil have én madras.« and »Med én madras?«). No text of the Play asks for it. Where it comes from, the tale, the model or the Play, this record doesn’t decide.
+
 ## For the delivery check
 
 Round: plays/andersen-play/commissions/plays-andersen-play/round-play-generalprobe.md
