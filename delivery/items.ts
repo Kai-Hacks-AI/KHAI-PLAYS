@@ -17,12 +17,15 @@ const usage = `usage: node delivery/items.ts <seat>                 what this se
        node delivery/items.ts queue                    what the next landing brings
        node delivery/items.ts check <file>...          whether records can be delivered
 Steps: ${steps.slice(1).join(', ')}. Once something is created, name the creation you looked at.
+A note adds a word to an open commission, from whoever commissioned or holds it, and changes nothing else.
 A commission is named by its folder, such as playhouses/grimm/casting-regie, or by its identity.
 Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
 
 const find = (wanted: string, { standings }: Found): Standing => standings.find(({ folder }) => folder === wanted.replace(/^delivery\/items\//, '').replace(/\/$/, ''))
   ?? byIdentity(wanted, standings, ({ commission }) => commission);
-const line = (one: Standing) => `- ${one.folder}, ${one.state}${one.holder && one.state !== 'Closed' ? `, held by ${seats[one.holder]}` : ''}: ${one.subject}${one.creation ? `\n  creation ${one.creation}, ${one.reviewed}` : ''}`;
+const isOpen = ({ state }: Standing) => state !== 'Closed' && state !== 'Withdrawn';
+const notes = (one: Standing) => isOpen(one) ? one.notes.map(({ from, sent, body }) => `\n  note by ${seats[from]}, ${sent.slice(0, 10)}: ${body.trim().split('\n')[0]}`).join('') : '';
+const line = (one: Standing) => `- ${one.folder}, ${one.state}${one.holder && one.state !== 'Closed' ? `, held by ${seats[one.holder]}` : ''}: ${one.subject}${one.creation ? `\n  creation ${one.creation}, ${one.reviewed}` : ''}${notes(one)}`;
 
 function desk(name: string): string {
   const found = collect();

@@ -14,15 +14,15 @@ export const targets = {
   opening: ['~DEFAULT_BRANCH'],
   rehearsal: ['refs/heads/repertoire/**/*'],
   'rehearsal-v2': ['refs/heads/rehearsal/**/*'],
-  queues: ['refs/heads/queue/commission', 'refs/heads/queue/communication'],
+  queues: ['refs/heads/queue/commission', 'refs/heads/queue/communication', 'refs/heads/queue/engagement'],
   'queue-names': ['refs/heads/queue', 'refs/heads/queue/**/*'],
 };
 
-// Letters and the records of commissions are pushed to their queues without a pull request. `queues` keeps the two
-// branches from being rewritten or deleted. `queue-names` refuses to create any other branch under queue/, and the two
-// queues are its exclusions. What reaches the default branch is judged like everything else.
+// Letters, the records of commissions and the engagements are pushed to their queues without a pull request. `queues`
+// keeps the three branches from being rewritten or deleted. `queue-names` refuses to create any other branch under
+// queue/, and the three queues are its exclusions. The engagements never reach the default branch. What reaches the default branch is judged like everything else.
 export const queueRules = { queues: ['deletion', 'non_fast_forward'], 'queue-names': ['creation'] };
-export const exclusions = { 'queue-names': ['refs/heads/queue/commission', 'refs/heads/queue/communication'] };
+export const exclusions = { 'queue-names': ['refs/heads/queue/commission', 'refs/heads/queue/communication', 'refs/heads/queue/engagement'] };
 
 // Canonical form for comparison: object keys sorted, and arrays sorted (every array in a ruleset is a set:
 // targets, merge methods, rules, checks, bypass actors), so order never decides MATCH or DIFFERS.

@@ -84,3 +84,21 @@ test('a program makes identities and names that every machine can keep', () => {
   for (const good of ['casting-regie', '0805-both-houses', 'a1']) assert.ok(isSafeName(good), good);
   for (const bad of ['', 'Regie', 'ø', 'a b', 'a--b', '-a', 'a-', 'a.b', 'con', 'aux', 'lpt9', 'com1', 'nul', 'prn', 'a'.repeat(65)]) assert.ok(!isSafeName(bad), bad);
 });
+
+test('the Stage Manager is a seat of the new post as well', async () => {
+  const { isSeat, seats } = await import('./envelope.ts');
+  assert.equal(isSeat('stage-manager'), true);
+  assert.equal(seats['stage-manager'], 'Stage Manager');
+});
+
+test('the Fly Floor is a seat of the new post as well', async () => {
+  const { isSeat, seats } = await import('./envelope.ts');
+  assert.equal(isSeat('fly-floor'), true);
+  assert.equal(seats['fly-floor'], 'Fly Floor');
+});
+
+test('the Dramaturg is a seat of the new post as well', async () => {
+  const { isSeat, seats } = await import('./envelope.ts');
+  assert.equal(isSeat('dramaturg'), true);
+  assert.equal(seats['dramaturg'], 'Dramaturg');
+});

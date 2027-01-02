@@ -2,6 +2,8 @@ name: Delivery
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited, ready_for_review]
+  merge_group:
+    types: [checks_requested]
 
 permissions:
   contents: read
@@ -12,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - name: Validate event identities
@@ -28,9 +30,26 @@ jobs:
           done
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
           fetch-depth: 0
           persist-credentials: false
+      # A merge queue names its pull request only by number. The checker needs GitHub's record of it, to know where it comes from.
+      - name: Read the queued pull request
+        if: github.event_name == 'merge_group'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUED_REF: ${{ github.event.merge_group.head_ref }}
+        run: |
+          queue="refs/heads/gh-readonly-queue/$DEFAULT_BRANCH/pr-"
+          if [[ "$QUEUED_REF" != "$queue"* || ! "${QUEUED_REF#"$queue"}" =~ ^([1-9][0-9]*)-[0-9a-f]{40}$ ]]; then
+            echo 'Delivery route refused: The merge queue did not name one pull request into the default branch. Take the pull request out of the queue and add it again.'
+            exit 1
+          fi
+          record="$RUNNER_TEMP/queued-pull-request.json"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}" > "$record"
+          printf 'Delivery queued pull request=%s record=%s\n' "${BASH_REMATCH[1]}" "$(sha256sum "$record" | cut -d ' ' -f 1)"
+          printf 'QUEUED_PULL_REQUEST=%s\n' "$record" >> "$GITHUB_ENV"
       - name: Check proposed merge
         shell: bash
         run: |
@@ -38,7 +57,7 @@ jobs:
           git check-ref-format "refs/heads/$DEFAULT_BRANCH"
           git fetch --prune --no-tags --no-recurse-submodules --no-write-fetch-head origin '+refs/heads/*:refs/remotes/origin/*'
           default_tip="$(git rev-parse --verify "refs/remotes/origin/$DEFAULT_BRANCH^{commit}")"
-          if [[ "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" && "$BASE_SHA" != "$default_tip" ]]; then
+          if [[ ( "$GITHUB_EVENT_NAME" == merge_group || "$GITHUB_BASE_REF" == "$DEFAULT_BRANCH" ) && "$BASE_SHA" != "$default_tip" ]]; then
             echo 'Delivery route refused: The default branch advanced. Update the branch to regenerate the test merge.'
             exit 1
           fi
@@ -46,6 +65,10 @@ jobs:
           for sha in "$BASE_SHA" "$HEAD_SHA" "$GITHUB_SHA"; do
             [[ "$(git rev-parse --verify "$sha^{commit}")" == "$sha" ]]
           done
+          # A merge queue names the commit it would land. The head of its pull request is that commit's second parent.
+          if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then
+            HEAD_SHA="$(git rev-parse --verify "$GITHUB_SHA^2")"
+          fi
           parents="$(git show -s --format=%P "$GITHUB_SHA")"
           printf 'Delivery evidence head=%s base=%s merge=%s parents=%s\n' "$HEAD_SHA" "$BASE_SHA" "$GITHUB_SHA" "$parents"
           if [[ "$parents" != "$BASE_SHA $HEAD_SHA" ]]; then
