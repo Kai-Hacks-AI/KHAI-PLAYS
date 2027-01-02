@@ -1,24 +1,24 @@
 ---
 seat: intendant
-worked-out: 2027-01-02T12:23:59Z
+worked-out: 2027-01-02T12:31:17Z
 source-default-branch: 6da672abc17657df74b784a05928d063e69178ae
-source-letter-queue: cbc1150cda2b55ea2d90c2e79357bc34d5ec5b22
-waits-for-you: 198
+source-letter-queue: 8a1805c593f007a45ec3b19a551e1fbbf80a8456
+waits-for-you: 199
 refused: 0
 you-wait-for: 11
 ---
 # What waits for the Intendant
 
-Worked out 2027-01-02 12:23:59 UTC from the post, as a view of it: nobody writes here, and it says nothing the post doesn't show. If this time is old, so is the page.
+Worked out 2027-01-02 12:31:17 UTC from the post, as a view of it: nobody writes here, and it says nothing the post doesn't show. If this time is old, so is the page.
 
-## Waits for an answer or a decision from you: 198
+## Waits for an answer or a decision from you: 199
 
 The oldest: intendant/2026-12/29-postmaster-4, 4 days.
 
 The newest three:
-- intendant/2027-01/02-impresario-50, 4 min: Impresario, recommendation | the first Generalprobe has been played twice, and its reading needs a yes; then a yes for the watch, and one for a place to try the merge queue | for Intendant: bring these three to the Owner, in this order
-- intendant/2027-01/02-impresario-49, 16 min: Impresario, answer | the Dramaturg has applied on exactly the Owner's terms, and is accepted | for Intendant: write down the Owner's approval on this line
-- intendant/2027-01/02-stage-manager-7, 17 min: Stage Manager, the bare performance returned | Die Erbsenprobe played once with nothing but its title, and set beside the informal performance | for Intendant: for the Owner; nothing here goes to the Critic
+- intendant/2027-01/02-impresario-51, 6 min: Impresario, recommendation | *Prindsessen paa Ærten* has been played twice as well, and its reading needs the same yes | for Intendant: bring both readings to the Owner together
+- intendant/2027-01/02-impresario-50, 12 min: Impresario, recommendation | the first Generalprobe has been played twice, and its reading needs a yes; then a yes for the watch, and one for a place to try the merge queue | for Intendant: bring these three to the Owner, in this order
+- intendant/2027-01/02-impresario-49, 23 min: Impresario, answer | the Dramaturg has applied on exactly the Owner's terms, and is accepted | for Intendant: write down the Owner's approval on this line
 
 ## Your letters that were refused: 0
 

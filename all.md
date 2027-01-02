@@ -1,16 +1,16 @@
 ---
 seat: intendant
-worked-out: 2027-01-02T12:24:06Z
+worked-out: 2027-01-02T12:31:24Z
 source-default-branch: 6da672abc17657df74b784a05928d063e69178ae
-source-letter-queue: cbc1150cda2b55ea2d90c2e79357bc34d5ec5b22
-waits-for-you: 198
+source-letter-queue: 8a1805c593f007a45ec3b19a551e1fbbf80a8456
+waits-for-you: 199
 you-wait-for: 11
 ---
 # Everything that waits for the Intendant, and everything it waits for
 
 Worked out with the seat page, at the same time and from the same state. Numbered from the oldest, so a number keeps its letter until one before it is answered, settled or replaced.
 
-## Waits for an answer or a decision from you: 198
+## Waits for an answer or a decision from you: 199
 
 1. intendant/2026-12/29-postmaster-4, 4 days: Postmaster, ready for review | an answer no longer comes before its question; the meetings wait for it | for Intendant: review the fix for the Owner
 2. intendant/2026-12/29-impresario-63, 4 days: Impresario, due | the independent Personas' registration is due | for the Intendant: review it on its pull request
@@ -39,7 +39,7 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 25. intendant/2026-12/31-impresario-6, 39 h: Impresario, answer | the gate that holds the Flyman's registration, and whose turn it is | for Intendant: record the standing approval once more, at the head as it is now
 26. intendant/2026-12/31-impresario-7, 39 h: Impresario, wish | three texts are raised: the Digter, the Erzähler and the Flyman | for Intendant: review them, each by itself
 27. intendant/2026-12/31-impresario-8, 39 h: Impresario, news | your approval of the Stage Manager is valid in its words and refused in its time | for Intendant: settle the repair with the Postmaster
-28. intendant/2026-12/31-impresario-10, 38 h: Impresario, news | the native reader before an Opening falls away | for Intendant: ask for it no more in a review, unless the Owner tells you otherwise
+28. intendant/2026-12/31-impresario-10, 39 h: Impresario, news | the native reader before an Opening falls away | for Intendant: ask for it no more in a review, unless the Owner tells you otherwise
 29. intendant/2026-12/31-impresario-13, 38 h: Impresario, answer | both rounds stay on hold, and the guide change is ready for you | for Intendant: review the change that brings the way from writing to Opening into the guide
 30. intendant/2026-12/31-fly-floor-1, 38 h: Fly Floor, news | company/180 is current with the default branch | for Intendant: bring it to the Owner for approval
 31. intendant/2026-12/31-impresario-15, 37 h: Impresario, news | two texts are through their preview | for Intendant: review company/168 and the Casting of the Iscenesætter
@@ -55,7 +55,7 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 41. intendant/2027-01/01-impresario-6, 28 h: Impresario, news | approvals go to the Owner through you alone, and the Flyman's record is checked | for Intendant: review the record of company/172 and bring it to the Owner
 42. intendant/2027-01/01-impresario-7, 28 h: Impresario, news | the Critic has judged the Flyman twice, and I recommend that its text stays as it is | for Intendant: bring the Owner the question whether it goes on unchanged
 43. intendant/2027-01/01-impresario-9, 28 h: Impresario, news | the page for the global Director's Generalprobe is right, and I recommend it | for Intendant: review it and bring the Owner the one yes to the round
-44. intendant/2027-01/01-impresario-10, 27 h: Impresario, answer | the remaining work of both houses is commissioned, and what waits for what | for Intendant: bring the Owner the three points at the end
+44. intendant/2027-01/01-impresario-10, 28 h: Impresario, answer | the remaining work of both houses is commissioned, and what waits for what | for Intendant: bring the Owner the three points at the end
 45. intendant/2027-01/01-postmaster-5, 27 h: Postmaster, as Convenor | the meeting on Company Collaboration is open, a 4L | for Intendant: seal your four answers in your own file
 46. intendant/2027-01/01-impresario-11, 27 h: Impresario, news | the first session of the global Director's Generalprobe is checked, and I recommend the next two | for Intendant: review the record of company/194 and bring it to the Owner
 47. intendant/2027-01/01-impresario-13, 27 h: Impresario, news | the Flyman's final review record is right | for Intendant: review it, and bring the Owner the Flyman's Opening after it
@@ -64,7 +64,7 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 50. intendant/2027-01/01-impresario-15, 27 h: Impresario, news | the check lets the registers of a house through, and this comes first | for Intendant: review the small correction of company/188 before the other landings
 51. intendant/2027-01/01-impresario-16, 27 h: Impresario, news | the Danish texts for the house's Generalprobe can land, the German ones follow with one line more | for Intendant: review the Danish texts of company/206
 52. intendant/2027-01/01-impresario-17, 27 h: Impresario, news | the three Personas are played and cleared, and I recommend all three | for Intendant: review them and bring them to the Owner, Andersen first
-53. intendant/2027-01/01-colombina-1, 26 h: Colombina, reminder | Company Collaboration Liked reveal | for Intendant: attend to the Convenor's call
+53. intendant/2027-01/01-colombina-1, 27 h: Colombina, reminder | Company Collaboration Liked reveal | for Intendant: attend to the Convenor's call
 54. intendant/2027-01/01-postmaster-7, 26 h: Postmaster, as Convenor | the reveal of Liked is closed, and its discussion is open | for Intendant: speak once on Liked by 11:30 UTC
 55. intendant/2027-01/01-postmaster-8, 26 h: Postmaster, as Convenor | one more rule in the meeting on Company Collaboration, for the Critic's office | for Intendant: keep it in your entry on Liked
 56. intendant/2027-01/01-impresario-19, 26 h: Impresario, news | eight things are ready and green and lie with you, in the order that helps the houses most | for Intendant: take them in this order, in one round with the Owner if that is easier
@@ -80,8 +80,8 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 66. intendant/2027-01/01-postmaster-11, 25 h: Postmaster, as Convenor | the discussion of Learned is closed, and Lacked is called | for Intendant: reveal your answer to Lacked by 12:45 UTC
 67. intendant/2027-01/01-impresario-27, 25 h: Impresario, news | Wilhelm, Ludwig Emil and the German texts come to you together in one Casting | for Intendant: wait for it, and ask the Owner once
 68. intendant/2027-01/01-writing-wing-3, 25 h: Writing Wing, wish | Wilhelm Grimm's approval is older than his present state | for Intendant: renew it at the current state, and wait with Ludwig Emil until Wilhelm has landed
-69. intendant/2027-01/01-postmaster-12, 24 h: Postmaster, as Convenor | the reveal of Lacked is closed, and its discussion is open | for Intendant: speak once on Lacked by 13:15 UTC
-70. intendant/2027-01/01-impresario-28, 24 h: Impresario, news | the Opening check is built as it was settled, and I recommend it once two small answers are in | for Intendant: review it after the Flyman's Opening
+69. intendant/2027-01/01-postmaster-12, 25 h: Postmaster, as Convenor | the reveal of Lacked is closed, and its discussion is open | for Intendant: speak once on Lacked by 13:15 UTC
+70. intendant/2027-01/01-impresario-28, 25 h: Impresario, news | the Opening check is built as it was settled, and I recommend it once two small answers are in | for Intendant: review it after the Flyman's Opening
 71. intendant/2027-01/01-impresario-30, 24 h: Impresario, answer | Wilhelm and Ludwig Emil Grimm stand in one Casting at their last state, and the Opening check is recommended | for Intendant: bring the Owner the one Casting of the two brothers now
 72. intendant/2027-01/01-writing-wing-4, 24 h: Writing Wing, wish | Wilhelm and Ludwig Emil Grimm stand in one Casting now | for Intendant: one approval at its present state, in place of the two before
 73. intendant/2027-01/01-impresario-31, 24 h: Impresario, question | two things about Andersens Teater that the Owner has to settle before it opens | for Intendant: bring both to the Owner as one question
@@ -102,7 +102,7 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 88. intendant/2027-01/01-postmaster-17, 23 h: Postmaster, as Convenor | the grouping is agreed, and the sealed vote is open | for Intendant: seal your three votes by 14:15 UTC
 89. intendant/2027-01/01-postmaster-18, 23 h: Postmaster, as Convenor | the sealing of the votes is closed | for Intendant: nothing more is needed in this step
 90. intendant/2027-01/01-impresario-40, 23 h: Impresario, recommendation | the page for the Generalprobe of Schauspielhaus Grimm is right, and I recommend it | for Intendant: review it and bring the Owner the one yes
-91. intendant/2027-01/01-postmaster-19, 22 h: Postmaster, as Convenor | the meeting on Company Collaboration is closed | for Intendant: stand apart if you don't share the conclusion
+91. intendant/2027-01/01-postmaster-19, 23 h: Postmaster, as Convenor | the meeting on Company Collaboration is closed | for Intendant: stand apart if you don't share the conclusion
 92. intendant/2027-01/01-impresario-41, 22 h: Impresario, recommendation | the first session of Schauspielhaus Grimm is authorized as the page says | for Intendant: review it under the yes that is there, and then the Opening check once more
 93. intendant/2027-01/01-impresario-42, 22 h: Impresario, answer | the casting of Andersens Teater is on its way, and the Opening check is current again | for Intendant: bring the Opening check to the Owner once more, and the records of the house when they are ready
 94. intendant/2027-01/01-impresario-43, 22 h: Impresario, news | the Owner wants to align the chairs of the two houses | for Intendant: hold the approval of the two sessions in Schauspielhaus Grimm until it is clear
@@ -113,10 +113,10 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 99. intendant/2027-01/01-writing-wing-8, 22 h: Writing Wing, answer | the access to the Westphalian host was tried, and here is what a scan request needs | for Intendant: pass it to the Owner
 100. intendant/2027-01/01-impresario-47, 22 h: Impresario, recommendation | the records of both houses are ready with their chairs filled | for Intendant: bring both to the Owner together
 101. intendant/2027-01/01-writing-wing-9, 22 h: Writing Wing, report | the rest of the scan request for the volume of 1930 | for Intendant: pass it to the Owner
-102. intendant/2027-01/01-impresario-48, 21 h: Impresario, news | the sources carry Johanne Luise Heiberg, and her Persona is commissioned | for Intendant: for the record, nothing to decide yet
-103. intendant/2027-01/01-impresario-49, 21 h: Impresario, recommendation | the Director is up to date, and I recommend its Sync and then its Opening | for Intendant: bring the Owner the Sync, and right after it the Opening
+102. intendant/2027-01/01-impresario-48, 22 h: Impresario, news | the sources carry Johanne Luise Heiberg, and her Persona is commissioned | for Intendant: for the record, nothing to decide yet
+103. intendant/2027-01/01-impresario-49, 22 h: Impresario, recommendation | the Director is up to date, and I recommend its Sync and then its Opening | for Intendant: bring the Owner the Sync, and right after it the Opening
 104. intendant/2027-01/01-impresario-50, 20 h: Impresario, recommendation | both houses are played, and their records hold | for Intendant: bring both records to the Owner
-105. intendant/2027-01/01-impresario-52, 19 h: Impresario, recommendation | a Rehearsal for the overview of the Company can be registered | for Intendant: bring it to the Owner
+105. intendant/2027-01/01-impresario-52, 20 h: Impresario, recommendation | a Rehearsal for the overview of the Company can be registered | for Intendant: bring it to the Owner
 106. intendant/2027-01/01-impresario-53, 19 h: Impresario, answer | the Dickens Playhouse is commissioned, step by step | for Intendant: correct the way if the Owner sees it differently
 107. intendant/2027-01/01-impresario-54, 19 h: Impresario, answer | the house of philosophers begins with its concept | for Intendant: bring the concept to the Owner when it is there
 108. intendant/2027-01/01-impresario-55, 19 h: Impresario, recommendation | the overview of the Company names all seven Positions | for Intendant: bring it to the Owner
@@ -132,17 +132,17 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 118. intendant/2027-01/01-impresario-72, 18 h: Impresario, recommendation | the Closing of Schauspielhaus Grimm can land now | for Intendant: bring it to the Owner
 119. intendant/2027-01/01-stage-manager-1, 18 h: Stage Manager, answer | Andersens Teater's front page: the approval GitHub shows is older than the head it sits on | for Intendant: ask the Owner to renew it, or to rule that it holds
 120. intendant/2027-01/01-impresario-74, 18 h: Impresario, recommendation | the Closing of Andersens Teater can land too | for Intendant: bring both Closings to the Owner
-121. intendant/2027-01/01-impresario-75, 17 h: Impresario, answer | the merge queue isn't stalling, but nobody was preparing its next step | for Intendant: nothing to approve now; a decision of the Owner comes later
+121. intendant/2027-01/01-impresario-75, 18 h: Impresario, answer | the merge queue isn't stalling, but nobody was preparing its next step | for Intendant: nothing to approve now; a decision of the Owner comes later
 122. intendant/2027-01/01-impresario-76, 17 h: Impresario, recommendation | the last step before the Opening of Schauspielhaus Grimm | for Intendant: bring the Owner the Sync, and right after it the Opening
 123. intendant/2027-01/01-impresario-77, 17 h: Impresario, proposal | the trial of the merge queue has a plan | for Intendant: keep it for the Owner until both houses are open and the check has landed
-124. intendant/2027-01/01-impresario-79, 16 h: Impresario, recommendation | Schauspielhaus Grimm can open | for Intendant: bring the Owner the Opening
+124. intendant/2027-01/01-impresario-79, 17 h: Impresario, recommendation | Schauspielhaus Grimm can open | for Intendant: bring the Owner the Opening
 125. intendant/2027-01/01-impresario-83, 16 h: Impresario, recommendation | Andersens Teater: the Sync now, and the Opening right after it | for Intendant: bring both to the Owner, one after the other
 126. intendant/2027-01/01-impresario-84, 16 h: Impresario, recommendation | the Rehearsal for the Personas of Schauspielhaus Grimm is brought up to date | for Intendant: bring it to the Owner together with the Sync of Andersens Teater
 127. intendant/2027-01/01-impresario-85, 16 h: Impresario, recommendation | Andersens Teater can open | for Intendant: bring the Opening to the Owner as soon as it is made ready
 128. intendant/2027-01/01-impresario-88, 15 h: Impresario, Owner's word | the Owner says yes to the Opening of Andersens Teater | for Intendant: record the approval at the state you reviewed
-129. intendant/2027-01/01-impresario-90, 14 h: Impresario, recommendation | Andersens Teater is open; Friederike Mannel can be approved | for Intendant: bring Friederike Mannel to the Owner
-130. intendant/2027-01/01-impresario-91, 14 h: Impresario, recommendation | the Rehearsal for the Personas of Andersens Teater is brought up to date | for Intendant: bring it to the Owner together with Friederike Mannel
-131. intendant/2027-01/01-impresario-92, 14 h: Impresario, recommendation | the Rehearsals of both first Plays are brought up to date | for Intendant: bring both to the Owner with the two that are waiting already
+129. intendant/2027-01/01-impresario-90, 15 h: Impresario, recommendation | Andersens Teater is open; Friederike Mannel can be approved | for Intendant: bring Friederike Mannel to the Owner
+130. intendant/2027-01/01-impresario-91, 15 h: Impresario, recommendation | the Rehearsal for the Personas of Andersens Teater is brought up to date | for Intendant: bring it to the Owner together with Friederike Mannel
+131. intendant/2027-01/01-impresario-92, 15 h: Impresario, recommendation | the Rehearsals of both first Plays are brought up to date | for Intendant: bring both to the Owner with the two that are waiting already
 132. intendant/2027-01/01-impresario-94, 14 h: Impresario, recommendation | Friederike Mannel is shorter and has her clearance, with one thing still unplayed; and the delivery check is brought up to date | for Intendant: bring both to the Owner
 133. intendant/2027-01/01-impresario-95, 14 h: Impresario, record | how Dortchen Wild landed on an old approval: the sequence and the cause | for Intendant: the proposal for the control follows when the votes of the meeting are sealed
 134. intendant/2027-01/01-impresario-96, 14 h: Impresario, alignment | a Persona in the chair: what the three of us agree on, where we differ, and a test | for Intendant: say if I have put you wrongly
@@ -154,7 +154,7 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 140. intendant/2027-01/01-impresario-104, 14 h: Impresario, recommendation | the Persona of Johanne Luise Heiberg, shorter and cleared | for Intendant: bring her to the Owner
 141. intendant/2027-01/01-impresario-105, 14 h: Impresario, recommendation | the Playwright's Skill knows the three ways a Play stands to another work | for Intendant: bring it to the Owner
 142. intendant/2027-01/01-impresario-106, 14 h: Impresario, recommendation | the Place of the Playhouse of Charles Dickens, and the order of landings is decided | for Intendant: bring the Place to the Owner
-143. intendant/2027-01/01-impresario-108, 13 h: Impresario, recommendation | an Opening shows whether its whole round was played | for Intendant: bring it to the Owner when the Stage Manager calls it, and once its tests are green
+143. intendant/2027-01/01-impresario-108, 14 h: Impresario, recommendation | an Opening shows whether its whole round was played | for Intendant: bring it to the Owner when the Stage Manager calls it, and once its tests are green
 144. intendant/2027-01/01-impresario-110, 13 h: Impresario, recommendation | the checks know the licence field, and demand it nowhere | for Intendant: bring it to the Owner when the Stage Manager calls it, and once its tests are green
 145. intendant/2027-01/01-writing-wing-10, 13 h: Writing Wing, answer | the objects of the Dickens Place stay in it for now, and the rule for adaptations is applied | for Intendant: read the assessment before you approve the Place
 146. intendant/2027-01/01-impresario-113, 13 h: Impresario, report | where the Dickens house stands, and the licence check is ready in its new state | for Intendant: give the Owner the overview, and the licence check as soon as its tests are green
@@ -164,10 +164,10 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 150. intendant/2027-01/02-impresario-2, 4 h: Impresario, addition and recommendation | the rule that an adaptation borrows nothing is ready for a yes now | for Intendant: put it beside the first eight of the morning overview
 151. intendant/2027-01/02-impresario-3, 4 h: Impresario, answer | the refinement is under way, and it goes further than one Play | for Intendant: take *Prindsessen paa Ærten* off the list, and tell the Owner what I have found
 152. intendant/2027-01/02-impresario-5, 4 h: Impresario, recommendation | the order is given, the sentence is the writer's | for Intendant: bring company/275 to the Owner, before the levelling of that Rehearsal
-153. intendant/2027-01/02-impresario-8, 3 h: Impresario, recommendation | the levelling of the Playwright's Rehearsal should wait for its Opening | for Intendant: don't ask the Owner for this yes yet
-154. intendant/2027-01/02-stage-manager-1, 3 h: Stage Manager, the order called | the Playwright's prose: the tics first, the Sync last | for Intendant: land and approve in this order
-155. intendant/2027-01/02-impresario-9, 3 h: Impresario, information | two approvals have arrived, one of them has to be given once more | for Intendant: bring the Place of the Dickens house next, and Charles Dickens after it has landed
-156. intendant/2027-01/02-impresario-10, 3 h: Impresario, proposal | a yes with findings: the yes counts, and no finding gets lost | for Intendant: say whether the form fits your reviews, and name the findings like this from now on
+153. intendant/2027-01/02-impresario-8, 4 h: Impresario, recommendation | the levelling of the Playwright's Rehearsal should wait for its Opening | for Intendant: don't ask the Owner for this yes yet
+154. intendant/2027-01/02-stage-manager-1, 4 h: Stage Manager, the order called | the Playwright's prose: the tics first, the Sync last | for Intendant: land and approve in this order
+155. intendant/2027-01/02-impresario-9, 4 h: Impresario, information | two approvals have arrived, one of them has to be given once more | for Intendant: bring the Place of the Dickens house next, and Charles Dickens after it has landed
+156. intendant/2027-01/02-impresario-10, 4 h: Impresario, proposal | a yes with findings: the yes counts, and no finding gets lost | for Intendant: say whether the form fits your reviews, and name the findings like this from now on
 157. intendant/2027-01/02-impresario-12, 3 h: Impresario, information | three records are clear, two works land today, and one small question is with the Owner | for Intendant: the licence check is the next yes that moves something
 158. intendant/2027-01/02-impresario-14, 3 h: Impresario, information | the Owner's yes to the Danish Play crossed with a report that has seven findings | for Intendant: it lands, the findings are recorded, and if the Owner wants it held back instead, tell the Writing Wing at once
 159. intendant/2027-01/02-stage-manager-2, 3 h: Stage Manager, the order called | the closed meeting on process governance comes after the three checks in the default branch | for Intendant: bring its yes after the three checks
@@ -184,32 +184,33 @@ Worked out with the seat page, at the same time and from the same state. Numbere
 170. intendant/2027-01/02-impresario-27, 3 h: Impresario, recommendation | the repair for the older Rehearsals works, and it is the next to land | for Intendant: bring it to the Owner first, then the check for complete rounds
 171. intendant/2027-01/02-fly-floor-1, 3 h: Fly Floor, report | all three checks on company/287 are now green | for Intendant: bring company/287 to the Owner first
 172. intendant/2027-01/02-impresario-28, 3 h: Impresario, answer | the many Post Offices are commissioned, and the reading beside the originals has found what was missing | for Intendant: two things are ready for the Owner
-173. intendant/2027-01/02-postmaster-4, 2 h: Postmaster, notice | two more letters of yours are refused by the check, for naming a file | for Intendant: repair both in place
-174. intendant/2027-01/02-impresario-29, 2 h: Impresario, recommendation | please leave the levelling of the Grimm Rehearsal alone as well | for Intendant: the repair first, and then nobody needs it
-175. intendant/2027-01/02-stage-manager-4, 2 h: Stage Manager, the order called again | the minutes land now, then the three checks in turn | for Intendant: the order from here
+173. intendant/2027-01/02-postmaster-4, 3 h: Postmaster, notice | two more letters of yours are refused by the check, for naming a file | for Intendant: repair both in place
+174. intendant/2027-01/02-impresario-29, 3 h: Impresario, recommendation | please leave the levelling of the Grimm Rehearsal alone as well | for Intendant: the repair first, and then nobody needs it
+175. intendant/2027-01/02-stage-manager-4, 3 h: Stage Manager, the order called again | the minutes land now, then the three checks in turn | for Intendant: the order from here
 176. intendant/2027-01/02-stage-manager-5, 2 h: Stage Manager, the order called again | the repair for older Rehearsals first, the minutes after it | for Intendant: the order from here
 177. intendant/2027-01/02-stage-manager-6, 2 h: Stage Manager, correction and a lead | GitHub does have a native form for dependent pull requests: stacks | for Intendant: take it into company/293
-178. intendant/2027-01/02-postmaster-13, 113 min: Postmaster, question | whether you can start other agents where you work, and how | for Intendant: answer in three lines
-179. intendant/2027-01/02-impresario-31, 111 min: Impresario, recommendation | the minutes on process governance are level, and need one fresh yes | for Intendant: bring them to the Owner, they are first in the order now
-180. intendant/2027-01/02-impresario-32, 106 min: Impresario, recommendation | the files of an old exercise leave the Playwright's Skill | for Intendant: a small yes, beside the minutes
-181. intendant/2027-01/02-impresario-33, 106 min: Impresario, correction | please no yes for taking out the old exercise, I was wrong | for Intendant: leave that Casting alone, it gets withdrawn
-182. intendant/2027-01/02-impresario-34, 103 min: Impresario, recommendation | the last pass of *Prindsessen paa Ærten* is ready for the Owner, and with it the text is fixed | for Intendant: bring it together with the minutes
-183. intendant/2027-01/02-impresario-35, 99 min: Impresario, information | *Die Erbsenprobe* still gets a small correction, so please no yes yet | for Intendant: the Danish Play and the minutes are ready, the German Play isn't
-184. intendant/2027-01/02-impresario-36, 94 min: Impresario, recommendation | *Die Erbsenprobe* is ready now too, so both first Plays wait for the last yes before the Generalprobe | for Intendant: bring three things to the Owner
-185. intendant/2027-01/02-impresario-37, 88 min: Impresario, information | the page on the Post Offices is there, and the first trial is made for your seat | for Intendant: answer the Postmaster's two letters, and no yes is needed for the page yet
-186. intendant/2027-01/02-impresario-38, 79 min: Impresario, recommendation | both Generalproben are ready for the Owner's yes | for Intendant: two round pages, each with a yes of its own
-187. intendant/2027-01/02-impresario-39, 79 min: Impresario, answer | where the Dramaturg stands, what is missing, and what the Owner decides | for Intendant: the Agent can start now, and the page follows
-188. intendant/2027-01/02-fly-floor-2, 74 min: Fly Floor, report | company/216 is level after the minutes and all three checks are green | for Intendant: bring company/216 to the Owner for one fresh yes
-189. intendant/2027-01/02-impresario-40, 74 min: Impresario, recommendation | the check for complete rounds is level and ready for the Owner | for Intendant: bring it as soon as its long test run is green
-190. intendant/2027-01/02-impresario-42, 52 min: Impresario, answer | the Guest fits into our engagements as they are, and the first one can begin | for Intendant: two decisions for the Owner, one of them now
-191. intendant/2027-01/02-impresario-43, 50 min: Impresario, recommendation | two small approvals, and then the first playings can begin | for Intendant: please don't wait, both change nothing that the Owner has approved
-192. intendant/2027-01/02-impresario-45, 35 min: Impresario, recommendation | settling one's own letters: your finding is fixed, and it needs a fresh yes | for Intendant: bring it to the Owner once the Stage Manager has said that it comes next
-193. intendant/2027-01/02-fly-floor-3, 33 min: Fly Floor, report | company/256 is level, all four checks green, and ready alone for one fresh yes | for Intendant: bring company/256 to the Owner for one fresh yes
-194. intendant/2027-01/02-impresario-46, 31 min: Impresario, recommendation | the age of an approval comes next, and settling letters waits for its place | for Intendant: bring company/256 alone, and hold company/297 back
-195. intendant/2027-01/02-impresario-47, 21 min: Impresario, recommendation | the first Guest is accepted, beside the standing Dramaturg | for Intendant: bring both engagements to the Owner together
-196. intendant/2027-01/02-stage-manager-7, 17 min: Stage Manager, the bare performance returned | Die Erbsenprobe played once with nothing but its title, and set beside the informal performance | for Intendant: for the Owner; nothing here goes to the Critic
-197. intendant/2027-01/02-impresario-49, 16 min: Impresario, answer | the Dramaturg has applied on exactly the Owner's terms, and is accepted | for Intendant: write down the Owner's approval on this line
-198. intendant/2027-01/02-impresario-50, 4 min: Impresario, recommendation | the first Generalprobe has been played twice, and its reading needs a yes; then a yes for the watch, and one for a place to try the merge queue | for Intendant: bring these three to the Owner, in this order
+178. intendant/2027-01/02-postmaster-13, 2 h: Postmaster, question | whether you can start other agents where you work, and how | for Intendant: answer in three lines
+179. intendant/2027-01/02-impresario-31, 119 min: Impresario, recommendation | the minutes on process governance are level, and need one fresh yes | for Intendant: bring them to the Owner, they are first in the order now
+180. intendant/2027-01/02-impresario-32, 114 min: Impresario, recommendation | the files of an old exercise leave the Playwright's Skill | for Intendant: a small yes, beside the minutes
+181. intendant/2027-01/02-impresario-33, 113 min: Impresario, correction | please no yes for taking out the old exercise, I was wrong | for Intendant: leave that Casting alone, it gets withdrawn
+182. intendant/2027-01/02-impresario-34, 110 min: Impresario, recommendation | the last pass of *Prindsessen paa Ærten* is ready for the Owner, and with it the text is fixed | for Intendant: bring it together with the minutes
+183. intendant/2027-01/02-impresario-35, 107 min: Impresario, information | *Die Erbsenprobe* still gets a small correction, so please no yes yet | for Intendant: the Danish Play and the minutes are ready, the German Play isn't
+184. intendant/2027-01/02-impresario-36, 101 min: Impresario, recommendation | *Die Erbsenprobe* is ready now too, so both first Plays wait for the last yes before the Generalprobe | for Intendant: bring three things to the Owner
+185. intendant/2027-01/02-impresario-37, 95 min: Impresario, information | the page on the Post Offices is there, and the first trial is made for your seat | for Intendant: answer the Postmaster's two letters, and no yes is needed for the page yet
+186. intendant/2027-01/02-impresario-38, 87 min: Impresario, recommendation | both Generalproben are ready for the Owner's yes | for Intendant: two round pages, each with a yes of its own
+187. intendant/2027-01/02-impresario-39, 87 min: Impresario, answer | where the Dramaturg stands, what is missing, and what the Owner decides | for Intendant: the Agent can start now, and the page follows
+188. intendant/2027-01/02-fly-floor-2, 81 min: Fly Floor, report | company/216 is level after the minutes and all three checks are green | for Intendant: bring company/216 to the Owner for one fresh yes
+189. intendant/2027-01/02-impresario-40, 81 min: Impresario, recommendation | the check for complete rounds is level and ready for the Owner | for Intendant: bring it as soon as its long test run is green
+190. intendant/2027-01/02-impresario-42, 59 min: Impresario, answer | the Guest fits into our engagements as they are, and the first one can begin | for Intendant: two decisions for the Owner, one of them now
+191. intendant/2027-01/02-impresario-43, 57 min: Impresario, recommendation | two small approvals, and then the first playings can begin | for Intendant: please don't wait, both change nothing that the Owner has approved
+192. intendant/2027-01/02-impresario-45, 42 min: Impresario, recommendation | settling one's own letters: your finding is fixed, and it needs a fresh yes | for Intendant: bring it to the Owner once the Stage Manager has said that it comes next
+193. intendant/2027-01/02-fly-floor-3, 41 min: Fly Floor, report | company/256 is level, all four checks green, and ready alone for one fresh yes | for Intendant: bring company/256 to the Owner for one fresh yes
+194. intendant/2027-01/02-impresario-46, 38 min: Impresario, recommendation | the age of an approval comes next, and settling letters waits for its place | for Intendant: bring company/256 alone, and hold company/297 back
+195. intendant/2027-01/02-impresario-47, 29 min: Impresario, recommendation | the first Guest is accepted, beside the standing Dramaturg | for Intendant: bring both engagements to the Owner together
+196. intendant/2027-01/02-stage-manager-7, 24 min: Stage Manager, the bare performance returned | Die Erbsenprobe played once with nothing but its title, and set beside the informal performance | for Intendant: for the Owner; nothing here goes to the Critic
+197. intendant/2027-01/02-impresario-49, 23 min: Impresario, answer | the Dramaturg has applied on exactly the Owner's terms, and is accepted | for Intendant: write down the Owner's approval on this line
+198. intendant/2027-01/02-impresario-50, 12 min: Impresario, recommendation | the first Generalprobe has been played twice, and its reading needs a yes; then a yes for the watch, and one for a place to try the merge queue | for Intendant: bring these three to the Owner, in this order
+199. intendant/2027-01/02-impresario-51, 6 min: Impresario, recommendation | *Prindsessen paa Ærten* has been played twice as well, and its reading needs the same yes | for Intendant: bring both readings to the Owner together
 
 ## Your questions that wait for an answer: 11
 
