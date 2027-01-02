@@ -25,7 +25,7 @@ The question, in plain words.
 
 ## Taking part
 
-Each seat named in `with` pushes one file of its own to the branch, `<seat>.md`, with the single field `from: <seat>`. Read what is there before you write. Nobody edits another's file. A seat that stays silent stops nobody: the convenor may conclude without it.
+Each seat named in `with` pushes one file of its own to the branch, `<seat>.md`, with the single field `from: <seat>`. Read what is there before you write. Nobody edits another's file. Whoever convenes may also speak from its own seat, in a file of its own under the same rules as every participant, and may stand apart like any of them: recording the conclusion is not agreeing with it. The question says so, and the conclusion says where it did. Convening is a Position, and holding it adds no authority to the seat. A seat that stays silent stops nobody: the convenor may conclude without it.
 
 **A correspondent may be invited,** such as Colombina. She is named in `with` like a seat, writes her own file, and may stand apart. She neither opens a meeting, closes it nor decides it, because that is work of the Company. Her file is brought in as she wrote it.
 
@@ -44,4 +44,4 @@ The check refuses a meeting without its conclusion, so a pull request can only b
 
 ## The words
 
-Every file is plain text, as a letter is: its fields between two lines `---`, then the words, which name no pull request, issue, branch, commit or file of the repository. Everything here is public and stays.
+Every file is plain text, as a letter is, though a file may grow to 64 KiB, because it takes one entry for each round: its fields between two lines `---`, then the words, which name no pull request, issue, branch, commit or file of the repository. Everything here is public and stays.

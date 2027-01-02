@@ -42,10 +42,25 @@ test('whoever opens a meeting closes it, and only those who take part speak', ()
   assert.equal(problem(quiet), undefined);
 });
 
+test('whoever convenes may also speak in a file of its own, and stand apart under the same rules', () => {
+  assert.equal(problem({ ...whole, [at('intendant.md')]: said('intendant', 'I speak last.\n') }), undefined);
+  // Recording the conclusion is not agreeing with it: having spoken, the convenor may stand apart like any participant.
+  assert.equal(problem({ ...whole, [at('intendant.md')]: said('intendant', 'I speak last.\n'), [at('apart-intendant.md')]: said('intendant', 'Not mine.\n') }), undefined);
+  assert.match(problem({ ...whole, [at('apart-intendant.md')]: said('intendant', 'Not mine.\n') }).problem, /Only a seat that spoke/);
+  assert.match(problem({ ...whole, [at('critic.md')]: said('critic', 'I wasn\'t asked.\n') }).problem, /Critic doesn't take part/);
+});
+
 test('a seat that spoke may stand apart from the conclusion, in its own words', () => {
   assert.equal(problem({ ...whole, [at('apart-scene-shop.md')]: said('scene-shop', 'I see it differently.\n') }), undefined);
   const { [at('scene-shop.md')]: _, ...quiet } = whole;
   assert.match(problem({ ...quiet, [at('apart-scene-shop.md')]: said('scene-shop', 'Later.\n') }).problem, /Only a seat that spoke/);
+});
+
+test('a meeting file may grow larger than a letter, round by round, up to its own limit', () => {
+  const rounds = 'An entry for one more round of the meeting. '.repeat(700);
+  assert.ok(Buffer.byteLength(rounds) > 16 * 1024);
+  assert.equal(problem({ ...whole, [at('tech-table.md')]: said('tech-table', rounds + '\n') }), undefined);
+  assert.match(problem({ ...whole, [at('tech-table.md')]: said('tech-table', rounds.repeat(3) + '\n') }).problem, /larger than 65536 bytes/);
 });
 
 test('its files have their fields in one way, and plain words like a letter', () => {
@@ -121,4 +136,10 @@ test('the Fly Floor may be named in a meeting and speak there', () => {
   const withFlyFloor = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, fly-floor]' }),
     [at('fly-floor.md')]: said('fly-floor', 'The routes hold.\n') };
   assert.equal(problem(withFlyFloor), undefined);
+});
+
+test('the Dramaturg may be named in a meeting and speak there', () => {
+  const withDramaturg = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, dramaturg]' }),
+    [at('dramaturg.md')]: said('dramaturg', 'The thread holds.\n') };
+  assert.equal(problem(withDramaturg), undefined);
 });

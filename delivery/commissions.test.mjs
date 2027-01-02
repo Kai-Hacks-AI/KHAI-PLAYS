@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -1218,6 +1218,38 @@ test('a Playhouse closes and opens only with a Company of its own', t => {
   const files = (extra, mark) => ({ [b]: 'original', [c1]: json({ ...record, ...mark }), ...extra });
   const place = { [`${house}/playhouse.md`]: 'place' };
   const company = { [`${house}/company/README.md`]: 'overview' };
+  const sha = text => createHash('sha256').update(text).digest('hex');
+  const cleared = [
+    `Preview: clear ${house}/playhouse.md ${sha('place')}`,
+    `Preview: clear ${house}/company/host.md ${sha('position')}`,
+  ].join('\n');
+  f.ref('queue/commission', f.tree({
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the texts\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\n${cleared}\n`,
+  }, f.start));
+  const openingRecords = {
+    [`${house}/commissions/c1/authorizations/auth-001-record.md`]: [
+      '# Record of the reading under auth-001',
+      '',
+      'It answered.',
+      '',
+      '| File | SHA-256 |',
+      '| --- | --- |',
+      `| \`${house}/playhouse.md\` | \`${sha('place')}\` |`,
+      `| \`${house}/company/host.md\` | \`${sha('position')}\` |`,
+      '',
+    ].join('\n'),
+    [`${house}/commissions/c1/final-review-record.md`]: [
+      '# Final review',
+      '',
+      `Final review: text ${house}/playhouse.md ${sha('place')} pull 42 comment 101`,
+      `Final review: stage ${house}/playhouse.md ${sha('place')} pull 42 comment 102`,
+      `Final review: text ${house}/company/host.md ${sha('position')} pull 42 comment 101`,
+      `Final review: stage ${house}/company/host.md ${sha('position')} pull 42 comment 102`,
+      '',
+    ].join('\n'),
+  };
   for (const [id, work, passes] of [
     ['without a Company', place, false],
     ['with Positions and no overview', { ...place, [`${house}/company/host.md`]: 'position' }, false],
@@ -1226,8 +1258,9 @@ test('a Playhouse closes and opens only with a Company of its own', t => {
     ['with its Company', { ...place, ...company }, true],
     ['before its Place is written', { [`${house}/commissions/c1/commission.md`]: 'brief' }, true],
   ]) {
-    const cast = f.verdict(`Casting ${id}`, 'Casting', { base, files: files(work) });
-    const closing = f.verdict(`Closing ${id}`, passes && 'Closing Casting', { base: cast.merge, from: close, files: files(work, { spent: true }) });
+    const withRecords = id === 'before its Place is written' ? work : { ...work, ...openingRecords };
+    const cast = f.verdict(`Casting ${id}`, 'Casting', { base, files: files(withRecords) });
+    const closing = f.verdict(`Closing ${id}`, passes && 'Closing Casting', { base: cast.merge, from: close, files: files(withRecords, { spent: true }) });
     const opening = f.verdict(`Opening ${id}`, passes && 'Opening', { base, head: closing.head, from: r1, to: 'main' });
     if (!passes) for (const { stderr } of [closing, opening]) assert.match(stderr, /has no Company/);
   }

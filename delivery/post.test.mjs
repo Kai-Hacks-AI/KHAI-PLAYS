@@ -307,3 +307,9 @@ test('a question for the Owner is a letter to the Owner, and any seat that hears
   assert.equal(letterProblem('company/post/impresario/2026-12/31-colombina-1.md', Buffer.from(answer.replace('Intendant, Owner', 'Colombina, Owner').replace('The Intendant', 'Colombina')), known), undefined, 'a correspondent may write it down as well');
   assert.equal(letterProblem('company/post/impresario/2026-12/31-impresario-2.md', Buffer.from(answer.replace('Intendant, Owner', 'Impresario, Owner').replace('The Intendant', 'The Impresario').replace('for Impresario: go ahead', 'for the record')), known), undefined, 'or the one who asked');
 });
+
+test('the Dramaturg has a mailbox and sends letters', () => {
+  const known = () => true;
+  assert.equal(letterProblem('company/post/dramaturg/2026-12/31-impresario-1.md', Buffer.from('Position: Impresario, news | the reading thread is open | for the record\n\nIt is open.\n\nThe Impresario\n'), known), undefined);
+  assert.equal(letterProblem('company/post/postmaster/2026-12/31-dramaturg-1.md', Buffer.from('Position: Dramaturg, news | the thread holds | for the record\n\nAll notes are kept.\n\nThe Dramaturg\n'), known), undefined);
+});

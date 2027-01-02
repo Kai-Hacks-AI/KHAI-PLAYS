@@ -85,7 +85,7 @@ function runFixture(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
   checker = installedChecker,
   existing = [], moved, fork = false, staleEvent = false, missingMerge = false,
   number = 2, advice = false, collectors = [], adviceDivergence = false, advicePreload = [],
-  onPassedMerge, registrations = {}, repository }) {
+  onPassedMerge, registrations = {}, queueFiles, repository }) {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-delivery-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
@@ -128,6 +128,14 @@ function runFixture(t, { from = 'work/scene', to = alphaRef, changes = [alpha],
     typeof text === 'string' ? text.replaceAll('{{base}}', base).replaceAll('{{side}}', side) : text]));
   if (!incomingFiles) {
     git('update-ref', `refs/remotes/origin/${defaultBranch ?? 'main'}`, base);
+  }
+  if (queueFiles) {
+    git('switch', '-qc', 'queue-commission', base);
+    for (const [path, content] of Object.entries(queueFiles)) put(path, content);
+    git('add', '-A');
+    git('commit', '-qm', 'queue', '--allow-empty');
+    git('update-ref', 'refs/remotes/origin/queue/commission', git('rev-parse', 'HEAD'));
+    git('switch', '-q', 'fixture');
   }
 
   let incoming;
@@ -1315,6 +1323,30 @@ const editRenamed = edit => {
   return JSON.stringify(next);
 };
 
+const sha256 = content => createHash('sha256').update(content).digest('hex');
+const previewRecord = (path, content, {
+  item = 'company/188',
+  asked = 'Preview Panel',
+  sender = 'Preview Panel',
+  step = 'delivered',
+  line = `Preview: clear ${path} ${sha256(content)}`,
+  recordPath,
+  extraRecords = {},
+} = {}) => {
+  if (recordPath) {
+    return {
+      [recordPath]: `Position: ${sender}, ${step} | preview | for the record\n\n${line}\n`,
+      ...extraRecords,
+    };
+  }
+  return {
+    [`delivery/items/${item}/1.md`]: `Position: Impresario, commissioned | preview | for ${asked}: play the text\n\nPlease preview.\n`,
+    [`delivery/items/${item}/2.md`]: 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    [`delivery/items/${item}/3.md`]: `Position: ${sender}, ${step} | preview | for Impresario: review\n\n${line}\n`,
+    ...extraRecords,
+  };
+};
+
 test('RC-5 accepts the rename of houses to playhouses, and the units move with it', t => {
   const cwd = mkdtempSync(join(tmpdir(), 'plays-registry-rename-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
@@ -1328,7 +1360,10 @@ test('RC-5 accepts the rename of houses to playhouses, and the units move with i
   const into = unit => ({
     ...renamed, changes: [`${unit}/record.md`], from: `workshop/${unit}/scene/topic`, to: `rehearsal/${unit}/scene`,
   });
-  expectRoute(t, into('playhouses/probe'), 'Casting');
+  expectRoute(t, {
+    ...into('playhouses/probe'),
+    queueFiles: previewRecord('playhouses/probe/record.md', 'proposed fixture'),
+  }, 'Casting');
   expectRefusal(t, into('houses/probe'));
   expectRefusal(t, into('patterns/houses'));
   // A registry can't go back, because the pattern of the new name would be dropped.
@@ -1381,7 +1416,10 @@ test('RC-5 accepts the standing Company as one unit, once the rename has landed'
     onPassedMerge: read => writeFileSync(join(cwd, 'units.json'), read(registryPath)),
   }, 'Rigging');
   const landed = { checker: installed, baseFiles: { [registryPath]: companyRegistry } };
-  expectRoute(t, { ...landed, ...cast }, 'Casting');
+  expectRoute(t, {
+    ...landed, ...cast,
+    queueFiles: previewRecord('company/critic.md', 'proposed fixture'),
+  }, 'Casting');
   expectRefusal(t, { ...landed, ...cast, changes: ['company/critic.md', 'plays/probe/play.md'] }, /outside the registered unit company/);
   expectRefusal(t, { ...landed, ...cast, changes: ['plays/company/play.md'] }, /outside the registered unit|No delivery route owns/);
   expectRefusal(t, { ...landed, ...riggingRegistry, baseFiles: landed.baseFiles, headFiles: { [registryPath]: renamedRegistry } },
@@ -1599,3 +1637,675 @@ test('the mappings of a front matter are read with their neighbours, list items 
   const found = statedMappings('a: 1\nb:\n  repo: x\n  commit: "y"\nlist:\n  - path: p1\n    sha256: h1\n  - path: p2\n    sha256: \'h2\'\nc: z # note\n');
   assert.deepEqual(found.map(({ keys }) => keys), [{ a: '1', b: '', list: '', c: 'z' }, { repo: 'x', commit: 'y' }, { path: 'p1', sha256: 'h1' }, { path: 'p2', sha256: 'h2' }]);
 });
+
+// company/188 Request 1: Casting preview gate for Company and Playhouse texts.
+const liveCheckerDir = mkdtempSync(join(tmpdir(), 'delivery-live-preview-'));
+copyFileSync(liveChecker, join(liveCheckerDir, 'check.mjs'));
+copyFileSync(fileURLToPath(new URL('./units.json', import.meta.url)), join(liveCheckerDir, 'units.json'));
+process.on('exit', () => rmSync(liveCheckerDir, { force: true, recursive: true }));
+const livePinnedChecker = join(liveCheckerDir, 'check.mjs');
+
+const previewCase = (unit, path, content, extra = {}) => {
+  const area = unit.replaceAll('/', '-');
+  const rehearsal = `rehearsal/${area}/preview`;
+  return {
+    checker: livePinnedChecker,
+    from: `workshop/${area}/preview/change`,
+    to: rehearsal,
+    registrations: {
+      'delivery/commissions/preview-test.json': JSON.stringify({ rehearsal, unit, issue: 188 }),
+    },
+    headFiles: { [path]: content },
+    changes: [],
+    ...extra,
+  };
+};
+
+for (const [label, unit, path] of [
+  ['Company text', 'company', 'company/critic.md'],
+  ['Playhouse text', 'playhouses/probe', 'playhouses/probe/playhouse.md'],
+]) {
+  const text = '# Position\n\nPlayed words.\n';
+
+  test(`company/188 allows a ${label} cleared on origin/queue/commission`, t => {
+    expectRoute(t, previewCase(unit, path, text, { queueFiles: previewRecord(path, text) }), 'Casting');
+  });
+
+  test(`company/188 allows a ${label} cleared by an arrived record on the default tip`, t => {
+    expectRoute(t, previewCase(unit, path, text, { baseFiles: previewRecord(path, text) }), 'Casting');
+  });
+
+  test(`company/188 refuses a ${label} never played`, t => {
+    const result = runFixture(t, previewCase(unit, path, text));
+    assert.equal(result.status, 1, result.stdout);
+    const hash = sha256(text);
+    assert.match(result.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for ${path.replaceAll('/', '\\/')} \\(SHA-256 ${hash}\\)`));
+    assert.match(result.stderr, /Preview Panel/);
+    assert.match(result.stderr, /Re-run failed jobs/);
+    assert.match(result.stderr, /gh run rerun --failed/);
+    assert.match(result.stderr, /gh run rerun <run-id>/);
+  });
+
+  test(`company/188 refuses a ${label} changed after playing`, t => {
+    const changed = '# Position\n\nPlayed word.\n';
+    const result = runFixture(t, previewCase(unit, path, changed, { queueFiles: previewRecord(path, text) }));
+    assert.equal(result.status, 1, result.stdout);
+    const newHash = sha256(changed);
+    assert.match(result.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for ${path.replaceAll('/', '\\/')} \\(SHA-256 ${newHash}\\)`));
+    assert.match(result.stderr, new RegExp(`Preview: clear ${path.replaceAll('/', '\\/')} ${newHash}`));
+    assert.match(result.stderr, /gh run rerun --failed/);
+  });
+}
+
+test('company/188 keeps passing when a Workshop branch merges its Rehearsal (Update branch) without changing the text', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-preview-update-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
+  const put = (path, text) => {
+    const file = join(cwd, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+  };
+  const path = 'company/critic.md';
+  const text = '# Critic\n\nCleared words.\n';
+  const rehearsal = 'rehearsal/company/preview';
+  git('init', '-q', '--initial-branch=main');
+  put('delivery/commissions/preview-test.json', JSON.stringify({ rehearsal, unit: 'company', issue: 188 }));
+  git('add', '.');
+  git('commit', '-qm', 'base');
+  const mainTip = git('rev-parse', 'HEAD');
+  git('update-ref', 'refs/remotes/origin/main', mainTip);
+
+  git('switch', '-qc', 'queue-commission', mainTip);
+  for (const [k, v] of Object.entries(previewRecord(path, text))) put(k, v);
+  git('add', '.');
+  git('commit', '-qm', 'preview record');
+  git('update-ref', 'refs/remotes/origin/queue/commission', git('rev-parse', 'HEAD'));
+
+  git('switch', '-qc', 'workshop/company/preview/change', mainTip);
+  put(path, text);
+  git('add', '.');
+  git('commit', '-qm', 'cast text');
+
+  git('switch', '-qc', rehearsal, mainTip);
+  put('company/other.svg', '<svg/>');
+  git('add', '.');
+  git('commit', '-qm', 'rehearsal advance');
+  const base = git('rev-parse', 'HEAD');
+
+  git('switch', '-q', 'workshop/company/preview/change');
+  git('merge', '--no-edit', rehearsal);
+  const head = git('rev-parse', 'HEAD');
+  const merge = git('commit-tree', 'HEAD^{tree}', '-p', base, '-p', head, '-m', 'test merge');
+  const eventPath = join(cwd, 'event.json');
+  writeFileSync(eventPath, JSON.stringify({
+    number: 188,
+    repository: { default_branch: 'main' },
+    pull_request: {
+      base: { ref: rehearsal, sha: base, repo: { id: 1 } },
+      head: { ref: 'workshop/company/preview/change', sha: head, repo: { id: 1 } },
+    },
+  }));
+  const result = spawnSync(process.execPath, [livePinnedChecker], {
+    cwd,
+    encoding: 'utf8',
+    env: { ...withoutRepository, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: merge },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Casting.');
+});
+
+for (const [label, queueFiles, baseFiles] of [
+  ['Impresario commission record', previewRecord('company/critic.md', 'played', { sender: 'Impresario' }), {}],
+  ['Writing Wing commission record', previewRecord('company/critic.md', 'played', { sender: 'Writing Wing' }), {}],
+  ['letter in company/post', previewRecord('company/critic.md', 'played', { recordPath: 'company/post/impresario/2027-01/01-preview-panel-1.md' }), {}],
+  ['invalid step in Preview Panel header', previewRecord('company/critic.md', 'played', { step: 'noted' }), {}],
+  ['backticked non-standalone line', previewRecord('company/critic.md', 'played', { line: `\`Preview: clear company/critic.md ${sha256('played')}\`` }), {}],
+  ['arrived letter on default tip', undefined, previewRecord('company/critic.md', 'played', { recordPath: 'company/post/impresario/2027-01/01-preview-panel-1.md' })],
+  ['incomplete history (3.md alone, missing 1.md and 2.md)', {
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+  }, {}],
+  ['incomplete history (1.md and 3.md, missing 2.md claim)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\n\nPlease preview.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+  }, {}],
+  ['invalid history (commissioned for Tech Table)', previewRecord('company/critic.md', 'played', { asked: 'Tech Table' }), {}],
+  ['invalid history (forbidden PR reference #123)', previewRecord('company/critic.md', 'played', {
+    line: `See #123.\n\nPreview: clear company/critic.md ${sha256('played')}`,
+  }), {}],
+  ['invalid history (Part of cycle)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\nPart of: company/189\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+    'delivery/items/company/189/1.md': 'Position: Impresario, commissioned | parent | for Preview Panel: hold\nPart of: company/188\n\nParent.\n',
+  }, {}],
+  ['invalid history (Part of invalid parent)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\nPart of: company/189\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+    'delivery/items/company/189/2.md': 'Position: Preview Panel, claimed | broken | for the record\n\nMissing 1.md.\n',
+  }, {}],
+  ['invalid history (Part of missing parent)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\nPart of: company/999\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+  }, {}],
+  ['non-delivered Preview Panel step (claimed 2.md)', {
+    'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\n\nPlease preview.\n',
+    'delivery/items/company/188/2.md': `Position: Preview Panel, claimed | preview | for the record\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+    'delivery/items/company/188/3.md': 'Position: Preview Panel, delivered | preview | for Impresario: review\n\nDone without line.\n',
+  }, {}],
+  ['non-delivered Preview Panel step (commissioned 1.md)', {
+    'delivery/items/company/188/1.md': `Position: Preview Panel, commissioned | preview | for Preview Panel: play the text\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+    'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+    'delivery/items/company/188/3.md': 'Position: Preview Panel, delivered | preview | for Impresario: review\n\nDone without line.\n',
+  }, {}],
+  ['withdrawn commission', previewRecord('company/critic.md', 'played', {
+    extraRecords: {
+      'delivery/items/company/188/4.md': 'Position: Impresario, withdrawn | preview | for the record\n\nWithdrawn.\n',
+    },
+  }), {}],
+]) {
+  test(`company/188 ignores ${label}`, t => {
+    const result = runFixture(t, previewCase('company', 'company/critic.md', 'played', { queueFiles, baseFiles }));
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+  });
+}
+
+test('company/188 allows a valid closed Preview Panel commission', t => {
+  expectRoute(t, previewCase('company', 'company/critic.md', 'played', {
+    queueFiles: previewRecord('company/critic.md', 'played', {
+      extraRecords: {
+        'delivery/items/company/188/4.md': 'Position: Impresario, closed | preview | for the record\n\nClosed.\n',
+      },
+    }),
+  }), 'Casting');
+});
+
+test('company/188 ignores an unrelated invalid item elsewhere on queue/commission', t => {
+  expectRoute(t, previewCase('company', 'company/critic.md', 'played', {
+    queueFiles: previewRecord('company/critic.md', 'played', {
+      extraRecords: {
+        'delivery/items/company/900/2.md': 'Position: Impresario, claimed | broken #999 | for the record\n\nInvalid elsewhere.\n',
+      },
+    }),
+  }), 'Casting');
+});
+
+for (const [label, unit, headFiles, extra] of [
+  ['Company commission record', 'company', { 'company/commissions/r1/record.md': 'round\n' }],
+  ['Playhouse commission record', 'playhouses/probe', { 'playhouses/probe/commissions/r1/record.md': 'round\n' }],
+  ['Company evaluation record', 'company', { 'company/evaluation/r1.md': 'eval\n' }],
+  ['Playhouse raw record', 'playhouses/probe', { 'playhouses/probe/raw/r1.md': 'raw\n' }],
+  ['Company overview README.md', 'company', { 'company/README.md': '# Company\n' }],
+  ['Playhouse door README.md', 'playhouses/probe', { 'playhouses/probe/README.md': '# Probe\n' }],
+  ['Playhouse door AGENTS.md', 'playhouses/probe', { 'playhouses/probe/AGENTS.md': '# Probe\n' }],
+  ['Playhouse Company overview README.md', 'playhouses/probe', { 'playhouses/probe/company/README.md': '# House Company\n' }],
+  ['Playhouse repertoire.md register', 'playhouses/probe', { 'playhouses/probe/repertoire.md': '# Repertoire\n' }],
+  ['Playhouse sourcebook.md register', 'playhouses/probe', { 'playhouses/probe/sourcebook.md': '# Sourcebook\n' }],
+  ['Company non-markdown asset', 'company', { 'company/chart.svg': '<svg/>\n' }],
+  ['deletion of a Company text', 'company', {}, { baseFiles: { 'company/old.md': 'old\n' }, removed: ['company/old.md'] }],
+  ['Skill Casting', 'playmaking/opera/skills/voice', { 'playmaking/opera/skills/voice/SKILL.md': '# Voice\n' }],
+]) {
+  test(`company/188 does not require Preview Panel clearance for ${label}`, t => {
+    expectRoute(t, previewCase(unit, 'unused', 'unused', { headFiles, ...extra }), 'Casting');
+  });
+}
+
+for (const [label, unit, path] of [
+  ['Playhouse Persona', 'playhouses/probe', 'playhouses/probe/personas/role.md'],
+  ['Playhouse Company object', 'playhouses/probe', 'playhouses/probe/company/process/object.md'],
+  ['company/repertoire.md', 'company', 'company/repertoire.md'],
+]) {
+  test(`company/188 still requires Preview Panel clearance for ${label}`, t => {
+    const text = '# Played\n\nNeeds preview.\n';
+    const result = runFixture(t, previewCase(unit, path, text));
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for ${path.replaceAll('/', '\\/')} \\(SHA-256 ${sha256(text)}\\)`));
+  });
+}
+
+test('company/188 does not require Preview Panel clearance for Sync or Closing Casting', t => {
+  const rehearsal = 'rehearsal/company/preview';
+  const regPath = 'delivery/commissions/preview-test.json';
+  const reg = JSON.stringify({ rehearsal, unit: 'company', issue: 188 });
+  expectRoute(t, {
+    checker: livePinnedChecker,
+    from: 'workshop/company/preview',
+    to: rehearsal,
+    syncTopic: true,
+    incomingFiles: { 'README.md': 'updated default\n' },
+    registrations: { [regPath]: reg },
+    baseFiles: { 'company/critic.md': 'unpreviewed\n' },
+    changes: [],
+  }, 'Sync');
+
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-preview-close-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
+  const put = (path, text) => {
+    const file = join(cwd, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+  };
+  git('init', '-q', '--initial-branch=main');
+  put(regPath, reg);
+  git('add', '.');
+  git('commit', '-qm', 'main');
+  const mainTip = git('rev-parse', 'HEAD');
+  git('update-ref', 'refs/remotes/origin/main', mainTip);
+
+  git('switch', '-qc', rehearsal, mainTip);
+  put('company/critic.md', 'unpreviewed\n');
+  git('add', '.');
+  git('commit', '-qm', 'rehearsal work');
+  const base = git('rev-parse', 'HEAD');
+
+  git('switch', '-qc', 'workshop/company/preview/close', base);
+  put(regPath, reg.replace(/}$/, ',"spent":true}'));
+  git('add', '.');
+  git('commit', '-qm', 'close');
+  const head = git('rev-parse', 'HEAD');
+  const merge = git('commit-tree', 'HEAD^{tree}', '-p', base, '-p', head, '-m', 'test merge');
+  const eventPath = join(cwd, 'event.json');
+  writeFileSync(eventPath, JSON.stringify({
+    number: 188,
+    repository: { default_branch: 'main' },
+    pull_request: {
+      base: { ref: rehearsal, sha: base, repo: { id: 1 } },
+      head: { ref: 'workshop/company/preview/close', sha: head, repo: { id: 1 } },
+    },
+  }));
+  const result = spawnSync(process.execPath, [livePinnedChecker], {
+    cwd,
+    encoding: 'utf8',
+    env: { ...withoutRepository, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: merge },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Closing Casting.');
+});
+
+test('company/188 enforces Preview Panel clearance on Hotfix Casting of a Company text', t => {
+  const result = runFixture(t, previewCase('company', 'company/critic.md', 'hotfix text', {
+    from: 'hotfix/company/repair',
+    baseFiles: { 'company/critic.md': 'old text' },
+  }));
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+});
+
+function runQueueModeCase(t, queueEntries, { path = 'company/critic.md', text = 'played' } = {}) {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-preview-mode-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
+  const put = (filePath, content) => {
+    const file = join(cwd, filePath);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, content);
+  };
+  const rehearsal = 'rehearsal/company/preview';
+  git('init', '-q', '--initial-branch=main');
+  put('delivery/commissions/preview-test.json', JSON.stringify({ rehearsal, unit: 'company', issue: 188 }));
+  git('add', '.');
+  git('commit', '-qm', 'main');
+  const mainTip = git('rev-parse', 'HEAD');
+  git('update-ref', 'refs/remotes/origin/main', mainTip);
+
+  git('switch', '-qc', 'queue-commission', mainTip);
+  for (const [entryPath, value] of Object.entries(queueEntries)) {
+    const mode = typeof value === 'string' ? '100644' : value.mode;
+    const oid = typeof value === 'string' || !value.oid
+      ? execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, encoding: 'utf8', input: typeof value === 'string' ? value : value.text }).trim()
+      : value.oid;
+    git('update-index', '--add', '--cacheinfo', mode, oid, entryPath);
+  }
+  git('commit', '-qm', 'queue records');
+  git('update-ref', 'refs/remotes/origin/queue/commission', git('rev-parse', 'HEAD'));
+
+  git('switch', '-qc', 'workshop/company/preview/change', mainTip);
+  put(path, text);
+  git('add', '.');
+  git('commit', '-qm', 'cast text');
+  const head = git('rev-parse', 'HEAD');
+  const merge = git('commit-tree', 'HEAD^{tree}', '-p', mainTip, '-p', head, '-m', 'test merge');
+  const eventPath = join(cwd, 'event.json');
+  writeFileSync(eventPath, JSON.stringify({
+    number: 188,
+    repository: { default_branch: 'main' },
+    pull_request: {
+      base: { ref: rehearsal, sha: mainTip, repo: { id: 1 } },
+      head: { ref: 'workshop/company/preview/change', sha: head, repo: { id: 1 } },
+    },
+  }));
+  return spawnSync(process.execPath, [livePinnedChecker], {
+    cwd,
+    encoding: 'utf8',
+    env: { ...withoutRepository, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: merge },
+  });
+}
+
+test('company/188 refuses an executable (100755) delivered Preview Panel record', t => {
+  const records = previewRecord('company/critic.md', 'played');
+  const result = runQueueModeCase(t, {
+    ...records,
+    'delivery/items/company/188/3.md': { mode: '100755', text: records['delivery/items/company/188/3.md'] },
+  });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+});
+
+test('company/188 refuses a history with a trailing symlink (120000) record', t => {
+  const result = runQueueModeCase(t, {
+    ...previewRecord('company/critic.md', 'played'),
+    'delivery/items/company/188/4.md': { mode: '120000', text: '3.md' },
+  });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+});
+
+for (const [label, parentEntries] of [
+  ['executable (100755) 1.md', {
+    'delivery/items/company/189/1.md': { mode: '100755', text: 'Position: Impresario, commissioned | parent | for Preview Panel: hold\n\nParent.\n' },
+  }],
+  ['symlink (120000) 2.md', {
+    'delivery/items/company/189/1.md': 'Position: Impresario, commissioned | parent | for Preview Panel: hold\n\nParent.\n',
+    'delivery/items/company/189/2.md': { mode: '120000', text: '1.md' },
+  }],
+]) {
+  test(`company/188 refuses a Part of child whose parent has a ${label}`, t => {
+    const result = runQueueModeCase(t, {
+      'delivery/items/company/188/1.md': 'Position: Impresario, commissioned | preview | for Preview Panel: play the text\nPart of: company/189\n\nPlease preview.\n',
+      'delivery/items/company/188/2.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed.\n',
+      'delivery/items/company/188/3.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256('played')}\n`,
+      ...parentEntries,
+    });
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+  });
+}
+
+for (const [label, unrelatedEntry] of [
+  ['executable (100755)', { mode: '100755', text: 'Position: Impresario, commissioned | unrelated | for the record\n\nOther.\n' }],
+  ['symlink (120000)', { mode: '120000', text: 'target.md' }],
+  ['gitlink (160000)', { mode: '160000', oid: '0123456789abcdef0123456789abcdef01234567' }],
+]) {
+  test(`company/188 isolates an unrelated item with a ${label} record on queue/commission`, t => {
+    const result = runQueueModeCase(t, {
+      ...previewRecord('company/critic.md', 'played'),
+      'delivery/items/company/900/1.md': unrelatedEntry,
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Casting.');
+  });
+}
+
+// company/188 + 01-impresario-5: latest standing decides; returned clears nothing; only the last delivery counts; closed keeps it.
+for (const [label, extraRecords] of [
+  ['returned item', {
+    'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+  }],
+  ['returned then released item', {
+    'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+    'delivery/items/company/188/5.md': 'Position: Preview Panel, released | preview | for the record\n\nReleased.\n',
+  }],
+  ['returned then released then re-claimed item', {
+    'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+    'delivery/items/company/188/5.md': 'Position: Preview Panel, released | preview | for the record\n\nReleased.\n',
+    'delivery/items/company/188/6.md': 'Position: Preview Panel, claimed | preview | for the record\n\nClaimed again.\n',
+  }],
+  ['second delivery without clearance line', {
+    'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+    'delivery/items/company/188/5.md': 'Position: Preview Panel, delivered | preview | for Impresario: review\n\nDelivered again without line.\n',
+  }],
+]) {
+  test(`company/188 refuses clearance from a ${label}`, t => {
+    const result = runFixture(t, previewCase('company', 'company/critic.md', 'played', {
+      queueFiles: previewRecord('company/critic.md', 'played', { extraRecords }),
+    }));
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /Missing valid delivered Preview Panel clearance for company\/critic\.md/);
+  });
+}
+
+test('company/188 uses only the last delivery after a return (delivered and closed)', t => {
+  const oldText = 'played first';
+  const newText = 'played second';
+  const redelivered = previewRecord('company/critic.md', oldText, {
+    extraRecords: {
+      'delivery/items/company/188/4.md': 'Position: Impresario, returned | preview | for Preview Panel: look again\n\nReturned.\n',
+      'delivery/items/company/188/5.md': `Position: Preview Panel, delivered | preview | for Impresario: review\n\nPreview: clear company/critic.md ${sha256(newText)}\n`,
+    },
+  });
+  expectRoute(t, previewCase('company', 'company/critic.md', newText, { queueFiles: redelivered }), 'Casting');
+  const stale = runFixture(t, previewCase('company', 'company/critic.md', oldText, { queueFiles: redelivered }));
+  assert.equal(stale.status, 1, stale.stdout);
+  assert.match(stale.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for company\\/critic\\.md \\(SHA-256 ${sha256(oldText)}\\)`));
+
+  const closedAfterRedelivery = {
+    ...redelivered,
+    'delivery/items/company/188/6.md': 'Position: Impresario, closed | preview | for the record\n\nClosed.\n',
+  };
+  expectRoute(t, previewCase('company', 'company/critic.md', newText, { queueFiles: closedAfterRedelivery }), 'Casting');
+  const staleClosed = runFixture(t, previewCase('company', 'company/critic.md', oldText, { queueFiles: closedAfterRedelivery }));
+  assert.equal(staleClosed.status, 1, staleClosed.stdout);
+  assert.match(staleClosed.stderr, new RegExp(`Missing valid delivered Preview Panel clearance for company\\/critic\\.md \\(SHA-256 ${sha256(oldText)}\\)`));
+});
+
+// company/188 Request 2: Opening Generalprobe and Critic final-review check.
+function runOpeningCase(t, { unit = 'company', files = {}, number = 188, draft = false, standingSkill = false } = {}) {
+  const cwd = mkdtempSync(join(tmpdir(), 'plays-opening-gate-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd, env: fixtureEnv, encoding: 'utf8' }).trim();
+  const put = (filePath, content) => {
+    const file = join(cwd, filePath);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, content);
+  };
+  const area = unit.replaceAll('/', '-');
+  const rehearsal = `rehearsal/${area}/open`;
+  const regPath = 'delivery/commissions/open-test.json';
+  const reg = JSON.stringify({ rehearsal, unit, issue: 188 });
+  git('init', '-q', '--initial-branch=main');
+  put(regPath, reg);
+  git('add', '.');
+  git('commit', '-qm', 'main');
+  const mainTip = git('rev-parse', 'HEAD');
+  git('update-ref', 'refs/remotes/origin/main', mainTip);
+
+  git('switch', '-qc', rehearsal, mainTip);
+  if (!standingSkill) {
+    const regOid = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, encoding: 'utf8', input: reg.replace(/}$/, ',"spent":true}') }).trim();
+    git('update-index', '--add', '--cacheinfo', '100644', regOid, regPath);
+  }
+  for (const [entryPath, value] of Object.entries(files)) {
+    const mode = typeof value === 'string' ? '100644' : value.mode;
+    const text = typeof value === 'string' ? value : value.text;
+    const oid = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd, encoding: 'utf8', input: text }).trim();
+    git('update-index', '--add', '--cacheinfo', mode, oid, entryPath);
+  }
+  git('commit', '-qm', 'rehearsal opening');
+  const head = git('rev-parse', 'HEAD');
+  const merge = git('commit-tree', 'HEAD^{tree}', '-p', mainTip, '-p', head, '-m', 'test merge');
+  const eventPath = join(cwd, 'event.json');
+  writeFileSync(eventPath, JSON.stringify({
+    number,
+    repository: { default_branch: 'main' },
+    pull_request: {
+      draft,
+      base: { ref: 'main', sha: mainTip, repo: { id: 1 } },
+      head: { ref: rehearsal, sha: head, repo: { id: 1 } },
+    },
+  }));
+  return spawnSync(process.execPath, [livePinnedChecker], {
+    cwd,
+    encoding: 'utf8',
+    env: { ...withoutRepository, GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: merge },
+  });
+}
+
+const gpRecord = (entries, { ending = 'It answered.', extra = '' } = {}) => [
+  '# Record of the reading under auth-001',
+  '',
+  ending,
+  extra,
+  '| File | SHA-256 |',
+  '| --- | --- |',
+  ...entries.map(([path, text]) => `| \`${path}\` | \`${sha256(text)}\` |`),
+  '',
+].join('\n');
+
+const reviewRecord = (entries, { pull = 188, textComment = 201, stageComment = 202, kinds = ['text', 'stage'] } = {}) => [
+  '# Final review',
+  '',
+  ...entries.flatMap(([path, text]) =>
+    kinds.map(kind => `Final review: ${kind} ${path} ${sha256(text)} pull ${pull} comment ${kind === 'text' ? textComment : stageComment}`)),
+  '',
+].join('\n');
+
+test('company/188 Request 2 allows a Company Position Opening with valid Generalprobe and final-review records', t => {
+  const path = 'company/director.md';
+  const text = '# Director\n\nPlayed words.\n';
+  const result = runOpeningCase(t, {
+    unit: 'company',
+    files: {
+      [path]: text,
+      'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([[path, text]]),
+      'company/commissions/r1/final-review-record.md': reviewRecord([[path, text]]),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+test('company/188 Request 2 allows a multi-text Playhouse Opening without Preview Panel records using one Generalprobe and one judgement pair', t => {
+  const unit = 'playhouses/probe';
+  const texts = [
+    [`${unit}/playhouse.md`, '# Probe Playhouse\n'],
+    [`${unit}/company/author.md`, '# Author\n'],
+    [`${unit}/personas/role.md`, '# Persona\n'],
+  ];
+  const result = runOpeningCase(t, {
+    unit,
+    files: {
+      ...Object.fromEntries(texts),
+      [`${unit}/company/README.md`]: '# House Company\n',
+      [`${unit}/commissions/r1/authorizations/auth-010-record.md`]: gpRecord(texts),
+      [`${unit}/commissions/r1/final-review-record.md`]: reviewRecord(texts, { textComment: 501, stageComment: 502 }),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+test('company/188 Request 2 accepts a reserve playing record and our opening text binding', t => {
+  const path = 'company/director.md';
+  const text = '# Director\n\nReserve play.\n';
+  const reserve = [
+    '# Record of the reserve play under auth-002',
+    '',
+    'This is the reserve. The first attempt timed out. It was played to the end.',
+    '',
+    `The program read our opening text \`${path}\`, SHA-256 \`${sha256(text)}\`.`,
+    '',
+  ].join('\n');
+  const result = runOpeningCase(t, {
+    unit: 'company',
+    files: {
+      [path]: text,
+      'company/commissions/r1/authorizations/auth-002-record-reserve.md': reserve,
+      'company/commissions/r1/final-review-record-house.md': reviewRecord([[path, text]]),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+for (const [label, files, pattern, opts] of [
+  ['text changed after Generalprobe and final review', {
+    'company/director.md': '# Director\n\nChanged word.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nOriginal word.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nOriginal word.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['missing Generalprobe record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['failed reading (**This reading doesn\'t count.**)', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']], { extra: "\n**This reading doesn't count.**\n" }),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['failed play (**This play doesn\'t count.**)', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']], { ending: 'It was played to the end.', extra: "\n**This play doesn't count.**\n" }),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['missing final-review record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing valid Critic final-review record/],
+  ['missing stage judgement line', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']], { kinds: ['text'] }),
+  }, /Missing valid Critic final-review record/],
+  ['missing text judgement line', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']], { kinds: ['stage'] }),
+  }, /Missing valid Critic final-review record/],
+  ['same comment ID for text and stage', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']], { textComment: 201, stageComment: 201 }),
+  }, /Missing valid Critic final-review record/],
+  ['wrong Opening PR number (pull 999 on PR 188)', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']], { pull: 999 }),
+  }, /Missing valid Critic final-review record/],
+  ['executable (100755) Generalprobe record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': { mode: '100755', text: gpRecord([['company/director.md', '# Director\n\nText.\n']]) },
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['symlink (120000) Generalprobe record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': { mode: '120000', text: 'target.md' },
+    'company/commissions/r1/final-review-record.md': reviewRecord([['company/director.md', '# Director\n\nText.\n']]),
+  }, /Missing counting Generalprobe session record/],
+  ['executable (100755) final-review record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': { mode: '100755', text: reviewRecord([['company/director.md', '# Director\n\nText.\n']]) },
+  }, /Missing valid Critic final-review record/],
+  ['symlink (120000) final-review record', {
+    'company/director.md': '# Director\n\nText.\n',
+    'company/commissions/r1/authorizations/auth-001-record.md': gpRecord([['company/director.md', '# Director\n\nText.\n']]),
+    'company/commissions/r1/final-review-record.md': { mode: '120000', text: 'other.md' },
+  }, /Missing valid Critic final-review record/],
+  ['draft Opening missing Generalprobe and final review', {
+    'company/director.md': '# Director\n\nDraft text.\n',
+  }, /Missing counting Generalprobe session record/, { draft: true }],
+]) {
+  test(`company/188 Request 2 refuses ${label}`, t => {
+    const result = runOpeningCase(t, { unit: 'company', files, ...opts });
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, pattern);
+  });
+}
+
+for (const [label, opts] of [
+  ['Skill Opening', { unit: 'playmaking/opera/skills/voice', standingSkill: true, files: { 'playmaking/opera/skills/voice/SKILL.md': '# Voice\n' } }],
+  ['Playhouse repertoire.md Opening', { unit: 'playhouses/probe', files: { 'playhouses/probe/repertoire.md': '# Repertoire\n' } }],
+  ['Playhouse sourcebook.md Opening', { unit: 'playhouses/probe', files: { 'playhouses/probe/sourcebook.md': '# Sourcebook\n' } }],
+  ['Playhouse README.md Opening', { unit: 'playhouses/probe', files: { 'playhouses/probe/README.md': '# Probe\n' } }],
+  ['Playhouse commissions record Opening', { unit: 'playhouses/probe', files: { 'playhouses/probe/commissions/r1/note.md': '# Note\n' } }],
+]) {
+  test(`company/188 Request 2 does not block unaffected ${label}`, t => {
+    const result = runOpeningCase(t, opts);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+  });
+}
