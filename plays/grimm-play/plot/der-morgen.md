@@ -24,8 +24,8 @@ Die Königin braucht eine Antwort zum Verkünden, der König eine, die in seine 
 
 ## Stage
 
-Die Fremde sitzt oben auf ihrem Bettenberg, die Königin steht darunter. Der Prinz kann auf der Treppe horchen. Der König sitzt unten. Ist ein Bote unterwegs, kommt er erst in Jahren zurück, und bis dahin muss die Fremde irgendwo wohnen.
+Die Fremde sitzt oben auf ihrem Bettenberg, die Königin steht darunter. Der Prinz kann auf der Treppe horchen. Der König sitzt unten. Königliche Kleider, Perlen und Edelsteine hat die Königin zu vergeben, und die Fremde besitzt nur ihr verschossenes Kleid. Ist ein Bote unterwegs, kommt er erst in Jahren zurück, und bis dahin muss die Fremde irgendwo wohnen.
 
 ## Tension
 
-Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Sie kann „Erbärmlich“ antworten und gleich noch eins drauflegen: „es war als wenn ich auf lauter Erbsen läge.“ Das muss jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Glaubt ihr die Königin, liegen königliche Kleider bereit, Perlen und Edelsteine, statt der verschossenen. Bedankt sie sich höflich, steht die Königin mit leeren Händen da, und dem Prinzen liegt auf der Zunge, worauf die Fremde geschlafen hat.
+Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Sie kann „Erbärmlich“ antworten und gleich noch eins draufsetzen: „es war als wenn ich auf lauter Erbsen läge.“ Das muss jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Bedankt sie sich höflich, steht die Königin mit leeren Händen da, und dem Prinzen liegt auf der Zunge, worauf die Fremde geschlafen hat.

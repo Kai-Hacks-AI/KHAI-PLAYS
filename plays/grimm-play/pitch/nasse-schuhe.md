@@ -24,8 +24,8 @@ Darunter liegt die schlichte Sorge, dass wieder nichts aus der Hochzeit wird.
 
 ## Nerve
 
-Eine Pfütze kriecht auf den Stuhl des Königs zu, und an einer höflichen Frage nach der Nacht hängt eine Hochzeit.
+Eingeladen ist zum Kichern, weil eine Pfütze auf den Stuhl des Königs zukriecht, und zum Bangen, weil an einer höflichen Frage nach der Nacht eine Hochzeit hängt.
 
 ## Echo
 
-Zurück bleibt vielleicht die Frage, was ein schlechter Schlaf beweist.
+Zurück bleibt vielleicht die Frage, was eine schlechte Nacht beweist.

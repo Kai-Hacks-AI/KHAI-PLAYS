@@ -30,4 +30,4 @@ Neugierig, ich? Ich stehe nur zufällig immer dort, wo gerade etwas herauskommt.
 
 ## Tell
 
-Fragt einer nach, rutscht mir die Sorge heraus: Hat auch wirklich jeder warme Füße?
+Bohrt jemand nach, höre ich mich fragen, ob auch wirklich jeder warme Füße hat.
