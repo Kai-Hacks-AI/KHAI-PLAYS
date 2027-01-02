@@ -537,6 +537,7 @@ export const seats = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
   postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager', 'fly-floor': 'Fly Floor',
+  dramaturg: 'Dramaturg',
 };
 // A correspondent is a voice from outside the Company: a mailbox, letters, and a place in a meeting she is invited to.
 // She carries no work, so she commissions nothing, holds no engagement, and neither opens, closes nor decides a meeting.
@@ -1880,6 +1881,9 @@ const generalprobeTableRow = /^\|\s*`([^`\s]+)`\s*\|\s*`([0-9a-f]{64})`\s*\|[ \t
 const generalprobeOpeningText = /our opening text `([^`\s]+)`, SHA-256 `([0-9a-f]{64})`/g;
 const finalReviewRecordName = /^[^/]+\/final-review-record(?:-[^/]+)?\.md$/;
 const finalReviewLine = /^Final review: (text|stage) (\S+) ([0-9a-f]{64}) pull ([1-9]\d*) comment ([1-9]\d*)[ \t]*$/;
+const finalReviewRoundLine = /^Round: (\S+)[ \t]*$/;
+const roundSessionLine = /^Session: (auth-\d+) (\S+)[ \t]*$/;
+const roundPageName = /^round-.*\.md$/;
 
 function generalprobedTexts(work, route, unit) {
   const played = new Set();
@@ -1924,14 +1928,144 @@ function finalReviewedTexts(work, route, unit) {
   return cleared;
 }
 
+function checkRoundCompleteness(work, route, unit, targetKeys) {
+  const prefix = `${unit}/commissions/`;
+  const workSet = new Set(work);
+  for (const recordPath of work) {
+    const entry = route.mergeFiles.get(recordPath);
+    if (!/^100644 blob /.test(entry ?? '') || !recordPath.startsWith(prefix)) continue;
+    const relativeRecord = recordPath.slice(prefix.length);
+    if (!finalReviewRecordName.test(relativeRecord)) continue;
+    const text = blob(oid(entry)).toString('utf8').replaceAll('\r\n', '\n');
+    const lines = text.split('\n');
+    const coversTarget = lines.some(line => {
+      const match = finalReviewLine.exec(line);
+      if (!match) return false;
+      const [, , file, hash, pull] = match;
+      if (Number.isInteger(route.number) && Number(pull) !== route.number) return false;
+      return targetKeys.has(`${file}\0${hash}`);
+    });
+    if (!coversTarget) continue;
+
+    const commission = relativeRecord.split('/')[0];
+    const folderPrefix = `${prefix}${commission}/`;
+    const rounds = [];
+    for (const line of lines) {
+      if (!line.startsWith('Round:')) continue;
+      const match = finalReviewRoundLine.exec(line);
+      if (!match) {
+        reject(
+          `Malformed Round line in ${recordPath}: "${line}".`,
+          `Write the governing round page path on its own line as "Round: ${folderPrefix}<round-page>.md" with no extra text or spaces.`,
+        );
+      }
+      rounds.push(match[1]);
+    }
+    if (rounds.length > 1) {
+      reject(
+        `Multiple Round lines in ${recordPath}; expected exactly one.`,
+        `Keep exactly one "Round: <path>" line in ${recordPath} naming the round page that governs this Opening.`,
+      );
+    }
+
+    if (!rounds.length) {
+      for (const [path, pageEntry] of route.mergeFiles) {
+        if (!path.startsWith(folderPrefix)) continue;
+        const rel = path.slice(folderPrefix.length);
+        if (rel.includes('/') || finalReviewRecordName.test(`${commission}/${rel}`)) continue;
+        if (roundPageName.test(rel) && !/^100644 blob /.test(pageEntry ?? '')) {
+          reject(
+            `Round page ${path} is not a plain file (100644 blob).`,
+            `Commit ${path} as a regular 100644 file in the Opening.`,
+          );
+        }
+        if (!rel.endsWith('.md') || !/^100644 blob /.test(pageEntry ?? '')) continue;
+        const pageText = blob(oid(pageEntry)).toString('utf8').replaceAll('\r\n', '\n');
+        if (/^Session:/m.test(pageText)) {
+          reject(
+            `Missing Round line in ${recordPath}: commission folder ${folderPrefix} contains ${path} with Session lines.`,
+            `Add a standalone line "Round: ${folderPrefix}<round-page>.md" to ${recordPath} naming the round page that governs this Opening.`,
+          );
+        }
+      }
+      continue;
+    }
+
+    const roundPath = rounds[0];
+    const inside = roundPath.startsWith(folderPrefix) ? roundPath.slice(folderPrefix.length) : null;
+    if (!inside || inside.includes('/') || inside.includes('\\') || !roundPath.endsWith('.md') || finalReviewRecordName.test(`${commission}/${inside}`)) {
+      reject(
+        `Round line in ${recordPath} must name a markdown round page directly inside ${folderPrefix}: got "${roundPath}".`,
+        `Set "Round: ${folderPrefix}<round-page>.md" to the plain round page in the same commission folder as ${recordPath}.`,
+      );
+    }
+    const roundEntry = route.mergeFiles.get(roundPath);
+    if (!/^100644 blob /.test(roundEntry ?? '')) {
+      reject(
+        `Round page ${roundPath} named in ${recordPath} is missing or not a plain file (100644 blob).`,
+        `Commit ${roundPath} as a regular 100644 file in the Opening before citing it in ${recordPath}.`,
+      );
+    }
+    const roundText = blob(oid(roundEntry)).toString('utf8').replaceAll('\r\n', '\n');
+    const sessions = [];
+    const seenAuths = new Set();
+    for (const line of roundText.split('\n')) {
+      if (!line.startsWith('Session:')) continue;
+      const match = roundSessionLine.exec(line);
+      if (!match) {
+        reject(
+          `Malformed Session line in ${roundPath}: "${line}".`,
+          `Use the exact form "Session: auth-<digits> <name>" with no spaces in <name>.`,
+        );
+      }
+      const [, authId, name] = match;
+      if (seenAuths.has(authId)) {
+        reject(
+          `Duplicate Session authorization ${authId} in ${roundPath}.`,
+          `Give each Session line in ${roundPath} its own distinct auth-<digits> authorization.`,
+        );
+      }
+      seenAuths.add(authId);
+      sessions.push({ authId, name });
+    }
+    if (!sessions.length) {
+      reject(
+        `Named round page ${roundPath} in ${recordPath} has no Session lines.`,
+        `List at least one session on its own line as "Session: auth-<digits> <name>" in ${roundPath}.`,
+      );
+    }
+    for (const { authId, name } of sessions) {
+      const candidates = [
+        `${folderPrefix}authorizations/${authId}-record.md`,
+        `${folderPrefix}authorizations/${authId}-record-reserve.md`,
+      ];
+      const counted = candidates.some(candidate => {
+        if (!workSet.has(candidate)) return false;
+        const recordEntry = route.mergeFiles.get(candidate);
+        if (!/^100644 blob /.test(recordEntry ?? '')) return false;
+        const recordText = blob(oid(recordEntry)).toString('utf8').replaceAll('\r\n', '\n');
+        return generalprobeDone.test(recordText) && !generalprobeInvalid.test(recordText);
+      });
+      if (!counted) {
+        reject(
+          `Missing counting Generalprobe session record for ${authId} ${name} declared in ${roundPath}.`,
+          `Land a plain (100644) counting runner record at ${folderPrefix}authorizations/${authId}-record.md or ${folderPrefix}authorizations/${authId}-record-reserve.md.`,
+        );
+      }
+    }
+  }
+}
+
 function checkOpened(work, route, unit) {
   const targets = work.filter(path => needsPreview(path, unit, route.mergeFiles));
   if (!targets.length) return;
   const played = generalprobedTexts(work, route, unit);
   const reviewed = finalReviewedTexts(work, route, unit);
+  const targetKeys = new Set();
   for (const path of targets) {
     const actual = createHash('sha256').update(blob(oid(route.mergeFiles.get(path)))).digest('hex');
     const key = `${path}\0${actual}`;
+    targetKeys.add(key);
     if (!played.has(key)) {
       reject(
         `Missing counting Generalprobe session record for ${path} (SHA-256 ${actual}).`,
@@ -1946,6 +2080,7 @@ function checkOpened(work, route, unit) {
       );
     }
   }
+  checkRoundCompleteness(work, route, unit, targetKeys);
 }
 
 function checkNewRoute(route, paths) {
@@ -2063,7 +2198,51 @@ function checkNewRoute(route, paths) {
   return hotfix ? 'Hotfix Casting' : 'Casting';
 }
 
-function check(event, merge) {
+// A merge queue asks for the same verdict once more, on the commit that would land: the current default tip and one pull
+// request. Its event names only the number. Where the change comes from, repository and branch, stands in GitHub's record of
+// that pull request, which the workflow has read. The record has to agree with the event and with the repository in every
+// point, and then the pull request is judged by the branch and repository that it names.
+function queuedPullRequest({ merge_group: group, repository }, merge) {
+  const defaultBranch = repository?.default_branch;
+  const prefix = `refs/heads/gh-readonly-queue/${defaultBranch}/pr-`;
+  const named = typeof group.head_ref === 'string' && group.head_ref.startsWith(prefix) &&
+    /^([1-9]\d*)-[0-9a-f]{40}(?![\s\S])/.exec(group.head_ref.slice(prefix.length));
+  if (!named || group.base_ref !== `refs/heads/${defaultBranch}` || group.head_sha !== merge || !commit.test(merge)) {
+    reject('The merge queue did not name one pull request into the default branch.', 'Take the pull request out of the queue and add it again.');
+  }
+  const [tip, sha, ...more] = git('show', '-s', '--format=%P', merge).trim().split(' ');
+  if (!sha || more.length || tip !== group.base_sha || tip !== requiredDefaultTip({ defaultBranch })) {
+    reject('The queued merge is not the default tip with one pull request.', 'The queue builds one pull request at a time. Add it again.');
+  }
+  const number = Number(named[1]);
+  const { base, head } = recordedPullRequest(number, { id: repository.id, defaultBranch, sha });
+  const remote = 'refs/remotes/origin/';
+  if (head.repo.id === repository.id && !git('for-each-ref', '--points-at', sha, '--format=%(refname)', remote)
+    .split('\n').includes(`${remote}${head.ref}`)) {
+    reject(`The branch ${JSON.stringify(head.ref)} doesn't stand at the queued head.`, 'Add the pull request again from its current branch.');
+  }
+  return { repository, number, pull_request: {
+    base: { sha: tip, ref: base.ref, repo: { id: base.repo.id } }, head: { sha, ref: head.ref, repo: { id: head.repo.id } } } };
+}
+
+function recordedPullRequest(number, { id, defaultBranch, sha }) {
+  const refuse = why => reject(`GitHub's record of the queued pull request ${why}.`, 'Take the pull request out of the queue and add it again.');
+  let pull;
+  try {
+    pull = JSON.parse(readFileSync(process.env.QUEUED_PULL_REQUEST, 'utf8'));
+  } catch {
+    refuse('could not be read');
+  }
+  if (pull?.number !== number) refuse('has another number or none');
+  if (pull.state !== 'open') refuse('does not say that it is open');
+  if (!Number.isInteger(id) || pull.base?.repo?.id !== id || pull.base.ref !== defaultBranch) refuse('names another target');
+  if (pull.head?.sha !== sha) refuse('names another head');
+  if (!Number.isInteger(pull.head.repo?.id) || typeof pull.head.ref !== 'string' || !pull.head.ref) refuse('does not say where the change comes from');
+  return pull;
+}
+
+function check(received, merge) {
+  const event = received.merge_group ? queuedPullRequest(received, merge) : received;
   const { base, head } = event.pull_request;
   if (![base.sha, head.sha, merge].every(sha => typeof sha === 'string' && commit.test(sha))) {
     reject('The PR or test merge commit could not be identified.', 'Rerun the pull request check.');
