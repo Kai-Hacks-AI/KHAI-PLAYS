@@ -23,8 +23,16 @@ const home = 'repertoire';
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
 const bySlug = voices as Record<string, string>;
 const byName = new Map(Object.entries(bySlug).map(([slug, name]) => [name, slug]));
-const positionOf = (text: string | null | undefined) =>
-  byName.get(/^Position:\s*([^,|\n]+?)\s*,/m.exec((text ?? '').split('\n').find(line => /^Position:/.test(line.trim()))?.trim() ?? '')?.[1] ?? '');
+/**
+ * The seat a text names as its writer: a first line in the form of a letter's, wherever it stands, or else a first line
+ * that opens with the seat's name and a dash, as some approvals do.
+ */
+function positionOf(text: string | null | undefined): string | undefined {
+  const all = (text ?? '').split('\n').map(line => line.trim());
+  const position = all.find(line => line.startsWith('Position:'));
+  if (position) return byName.get(/^Position:\s*([^,|]+?)\s*,/.exec(position)?.[1] ?? '');
+  return byName.get(/^(\S[^—–,|]*?)\s+[—–-]\s/.exec(all.find(Boolean) ?? '')?.[1] ?? '');
+}
 
 /** When each letter and record first arrived, on the default branch or its queue, by the time of the commit that added it. */
 function arrivals(): Map<string, number> {
