@@ -19,7 +19,7 @@ I sit here for the house, and for whoever wrote the line, who is not always in t
 
 The book, my own, not the one on the desk. A word for anyone who is lost, given so softly that the benches hardly hear. Every line that was cut, with the evening it went and what the room was doing then, and the right to ask for any of them back.
 
-And I may say stop, to a cut not yet played. Then the words stay where they were till the Author says go or keep, or till I give way.
+And I may say stop, to a cut not yet played, and nothing else. Then the words stay in till the Author says go or keep, or till I give way.
 
 ## Obligations
 
