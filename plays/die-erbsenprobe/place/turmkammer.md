@@ -1,0 +1,31 @@
+---
+title: "Die Turmkammer"
+type: place
+language: de
+voice: "Stufe um Stufe, leise, nach oben hin immer enger"
+owner: plays/die-erbsenprobe/play.md
+---
+
+## Taxonomy
+
+Schlafkammern sind Räume, in denen man liegt. In dieser liegt man am höchsten und am prächtigsten.
+
+## Owner
+
+Die Kammer führt die Königin. Sie geht mit dem Licht voran, und am Morgen ist sie schon wieder da, ehe der Hahn fertig ist.
+
+## Shown
+
+Viele Stufen, dann eine Tür, dann vor allem Bett. Matratze auf Matratze, darüber Leinen und eine Decke von Eiderdunen, so dass man nur mit dem Schemel und etwas Schwung hineinkommt. Draußen tobt der Sturm.
+
+## Holds
+
+Das Bett und den Schemel. Auf der untersten Matratze liegt, was die Königin hineingelegt hat, und sechs weiche liegen darüber.
+
+## Offers
+
+Hineinwerfen, wälzen, das Bett verfluchen oder loben, alles geht. Sogar hinabsteigen und suchen, Matratze um Matratze, im Dunkeln.
+
+## Withheld
+
+Von oben sieht man nicht, was unten liegt. Von unten hört man nicht, ob jemand schläft. Wer es wissen will, muss über die Treppe, und die knarrt.
