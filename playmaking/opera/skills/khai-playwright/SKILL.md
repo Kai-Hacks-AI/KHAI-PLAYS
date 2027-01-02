@@ -77,6 +77,12 @@ Each reference gives a measure of length and says why. It is a direction and no 
 
 What a brief or a source knows about somebody is there for your choices. It need not all come onto the page: choose what can be played, and keep the grounds in the Sourcebook.
 
+## The order is given, the sentence is yours
+
+A reference says which chapter holds what, and in what order. It doesn’t say how the sentence goes. Classifying from general to specific is an order of thought, and each file finds its own way of putting it. A Persona’s Tell is no switch either: what escapes somebody needn’t be the same thing each time the same word comes up.
+
+A tic is a sentence shape or a gesture that arrives before you have looked at who or what you are writing. Suspect any sentence or gesture that would sit as well in another file. Suspect the first that comes to you, too: it probably comes first to other writers. These are warning signs, and whoever reads decides. What comes back because it means something may come back, and two sentences may be alike.
+
 ## Author in the declared language
 
 A text is written in one language, which the brief names. The six headings stay English and unchanged; the prose is native to its language.
@@ -91,6 +97,8 @@ A text is written in one language, which the brief names. The six headings stay 
 For a whole Play, deliver the linked set of authored files. The Play file (`play.md`) gives the reader an entry point into the work. Link the appropriate Promptbook when the brief specifies one. The Director owns both Promptbooks for their Production. For a Playhouse commission, the Director prepares the Performance Promptbook under the Impresario’s commission. Include the authored objects the brief needs. Use any applicable reference as many times as needed, and link to existing files where they already serve the Play.
 
 Before handing off, read each file for its voice and rhythm, as if you heard it spoken, and for what it lets the Company play. This needs neither audio nor a session of its own. Openness is shown by the outcome not being written; it need not be announced in an artistic file. No checker can judge this.
+
+A tic seldom shows on a single page. Where you have several files, lay the chapters they share side by side, whatever their types, and read them one after another. Where somebody else reads your work before you hand it off, such as a Cowriter, this look is part of that reading.
 
 Give each new object its own Markdown document. For a focused revision, update the requested material and any links or constraints the change affects.
 
