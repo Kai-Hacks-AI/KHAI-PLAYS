@@ -1,7 +1,7 @@
 // Tests for delivery/check-license.mjs and its integration into delivery/check-templates.mjs (company/238).
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -17,6 +17,7 @@ import { classifyPath, runTemplateCheck } from './check-templates.mjs';
 
 const DEFAULT_REGISTRY = fileURLToPath(new URL('./units.json', import.meta.url));
 const CHECK_TEMPLATES_BIN = fileURLToPath(new URL('./check-templates.mjs', import.meta.url));
+const CHECK_LICENSE_PATH = fileURLToPath(new URL('./check-license.mjs', import.meta.url));
 const SPDX_DATA_PATH = fileURLToPath(new URL('./spdx-licenses.json', import.meta.url));
 
 const TOOLS_DIR = process.env.TEMPLATE_TOOLS_DIR;
@@ -390,4 +391,114 @@ test('runTemplateCheck flags orphan .license sidecar when target file is renamed
   assert.equal(res.licenseCheck.diagnostics.length, 1);
   assert.equal(res.licenseCheck.diagnostics[0].path, 'plays/demo/source.txt.license');
   assert.match(res.licenseCheck.diagnostics[0].message, /Orphan licence sidecar/);
+});
+
+function unpackOlderWorkflow(t, { includeLicenseModule = false, includeSpdx = false } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'older-workflow-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const deliv = join(dir, 'delivery');
+  mkdirSync(deliv, { recursive: true });
+  copyFileSync(CHECK_TEMPLATES_BIN, join(deliv, 'check-templates.mjs'));
+  copyFileSync(DEFAULT_REGISTRY, join(deliv, 'units.json'));
+  if (includeLicenseModule) copyFileSync(CHECK_LICENSE_PATH, join(deliv, 'check-license.mjs'));
+  if (includeSpdx) copyFileSync(SPDX_DATA_PATH, join(deliv, 'spdx-licenses.json'));
+  return {
+    toolsDir: dir,
+    checker: join(deliv, 'check-templates.mjs'),
+    registry: join(deliv, 'units.json'),
+  };
+}
+
+test('older workflow unpacking without check-license.mjs or spdx-licenses.json passes with a single-line notice', t => {
+  const unpacked = unpackOlderWorkflow(t);
+  const r = makeRepo(
+    t,
+    { 'plays/demo/notes.txt': 'Initial notes.\n' },
+    { 'plays/demo/notes.txt': 'Updated notes.\n' },
+  );
+
+  const run = spawnSync(process.execPath, [
+    unpacked.checker,
+    '--repo', r.dir,
+    '--tools-dir', unpacked.toolsDir,
+    '--registry', unpacked.registry,
+    '--base', r.base,
+    '--revision', r.revision,
+  ], { encoding: 'utf8' });
+  assert.equal(run.status, 0, `expected exit 0, got ${run.status}\nstdout: ${run.stdout}\nstderr: ${run.stderr}`);
+  const lines = run.stdout.trim().split(/\r?\n/);
+  const skipLines = lines.filter(line => /Licence check skipped/i.test(line));
+  assert.equal(skipLines.length, 1, `expected single-line skip notice, got stdout:\n${run.stdout}`);
+  assert.match(skipLines[0], /check-license\.mjs/);
+  assert.match(skipLines[0], /spdx-licenses\.json/);
+  assert.equal(lines.at(-1), 'PASS');
+
+  const jsonRun = spawnSync(process.execPath, [
+    unpacked.checker,
+    '--repo', r.dir,
+    '--tools-dir', unpacked.toolsDir,
+    '--registry', unpacked.registry,
+    '--base', r.base,
+    '--revision', r.revision,
+    '--json',
+  ], { encoding: 'utf8' });
+  assert.equal(jsonRun.status, 0, `expected exit 0 for --json, got ${jsonRun.status}\nstderr: ${jsonRun.stderr}`);
+  const parsed = JSON.parse(jsonRun.stdout);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.licenseCheck.ran, false);
+  assert.equal(typeof parsed.licenseCheck.skippedReason, 'string');
+  assert.ok(!/[\r\n]/.test(parsed.licenseCheck.skippedReason));
+  assert.equal(parsed.licenseCheck.skippedReason, skipLines[0]);
+  assert.deepEqual(parsed.licenseCheck.diagnostics, []);
+
+  // Also ensure active-collection non-P markdown and orphan .license sidecars do not crash when license files are absent.
+  const activeRepo = makeRepo(
+    t,
+    {
+      'plays/demo/source.txt': 'Source.\n',
+      'plays/demo/source.txt.license': 'SPDX-License-Identifier: MIT\n',
+    },
+    {
+      'plays/demo/source.txt': null,
+      'productions/prod-1/notes.md': '---\nlicense: mit\n---\n\n# Notes\n',
+      'plays/demo/other.bin': 'data\n',
+      'plays/demo/other.bin.license': 'SPDX-License-Identifier: NOASSERTION\n',
+    },
+  );
+  const activeRun = spawnSync(process.execPath, [
+    unpacked.checker,
+    '--repo', activeRepo.dir,
+    '--tools-dir', unpacked.toolsDir,
+    '--registry', unpacked.registry,
+    '--base', activeRepo.base,
+    '--revision', activeRepo.revision,
+  ], { encoding: 'utf8' });
+  assert.equal(activeRun.status, 0, `expected exit 0 on active paths, got ${activeRun.status}\nstderr: ${activeRun.stderr}`);
+  assert.match(activeRun.stdout, /Licence check skipped/);
+  assert.match(activeRun.stdout, /\bPASS\b/);
+});
+
+test('older workflow unpacking with check-license.mjs but without spdx-licenses.json degrades cleanly', t => {
+  const unpacked = unpackOlderWorkflow(t, { includeLicenseModule: true, includeSpdx: false });
+  const r = makeRepo(
+    t,
+    { 'plays/demo/notes.txt': 'Initial notes.\n' },
+    { 'plays/demo/notes.txt': 'Updated notes.\n' },
+  );
+
+  const run = spawnSync(process.execPath, [
+    unpacked.checker,
+    '--repo', r.dir,
+    '--tools-dir', unpacked.toolsDir,
+    '--registry', unpacked.registry,
+    '--base', r.base,
+    '--revision', r.revision,
+  ], { encoding: 'utf8' });
+  assert.equal(run.status, 0, `expected exit 0, got ${run.status}\nstdout: ${run.stdout}\nstderr: ${run.stderr}`);
+  const lines = run.stdout.trim().split(/\r?\n/);
+  const skipLines = lines.filter(line => /Licence check skipped/i.test(line));
+  assert.equal(skipLines.length, 1, `expected single-line skip notice, got stdout:\n${run.stdout}`);
+  assert.match(skipLines[0], /check-license\.mjs/);
+  assert.match(skipLines[0], /spdx-licenses\.json/);
+  assert.equal(lines.at(-1), 'PASS');
 });
