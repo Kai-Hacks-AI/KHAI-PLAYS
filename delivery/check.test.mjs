@@ -2571,6 +2571,12 @@ for (const [label, buildFiles, pattern] of [
     [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
     [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-empty.md`),
   }), /Named round page .*round-empty\.md in .*final-review-record\.md has no Session lines/],
+  ['duplicate Session authorization on a named round page', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-001 first', 'auth-001 second']),
+    [`${base}/authorizations/auth-001-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Duplicate Session authorization auth-001 in .*round-house-generalprobe\.md/],
 ]) {
   test(`company/216 refuses ${label}`, t => {
     const fixture = houseFixture();

@@ -2008,6 +2008,7 @@ function checkRoundCompleteness(work, route, unit, targetKeys) {
     }
     const roundText = blob(oid(roundEntry)).toString('utf8').replaceAll('\r\n', '\n');
     const sessions = [];
+    const seenAuths = new Set();
     for (const line of roundText.split('\n')) {
       if (!line.startsWith('Session:')) continue;
       const match = roundSessionLine.exec(line);
@@ -2017,7 +2018,15 @@ function checkRoundCompleteness(work, route, unit, targetKeys) {
           `Use the exact form "Session: auth-<digits> <name>" with no spaces in <name>.`,
         );
       }
-      sessions.push({ authId: match[1], name: match[2] });
+      const [, authId, name] = match;
+      if (seenAuths.has(authId)) {
+        reject(
+          `Duplicate Session authorization ${authId} in ${roundPath}.`,
+          `Give each Session line in ${roundPath} its own distinct auth-<digits> authorization.`,
+        );
+      }
+      seenAuths.add(authId);
+      sessions.push({ authId, name });
     }
     if (!sessions.length) {
       reject(
