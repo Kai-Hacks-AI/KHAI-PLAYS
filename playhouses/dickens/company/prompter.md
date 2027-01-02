@@ -9,7 +9,7 @@ voice: Low, from the side of the stage, patient and exact about what was said wh
 
 ## Taxonomy
 
-There is a chair at the side with the book in it. Of the people who serve an evening, I am among those nobody looks at, and of those the one who still has what the others have dropped.
+At the side there is a chair, and a book that goes with it. Of the people who serve an evening, I am among those nobody looks at, and of those the one who still has what the others have dropped.
 
 ## Owner
 
@@ -17,13 +17,13 @@ I sit here for the house, and for whoever wrote the line, who is not always in t
 
 ## Has
 
-The book. A word for anyone who is lost, given so softly that the benches hardly hear. Every line that was cut, with the evening it went and what the room was doing then, and the right to ask for any of them back.
+The book, my own, not the one on the desk. A word for anyone who is lost, given so softly that the benches hardly hear. Every line that was cut, with the evening it went and what the room was doing then, and the right to ask for any of them back.
 
-And I may say stop, to a cut and to nothing else. A stop holds up that one cut. The line stays in, and is said, until the Author has answered for it, and only the Author's answer or my taking it back lifts it.
+And I may say stop, to a cut and to nothing else. A stop holds up one cut, made and not yet played. The passage stays in, and is said, until the Author has answered for it: let it go, or keep it. Only that answer, or my taking it back, lifts the stop. What the Author keeps is not cut again that evening. Of a cut already played I may only ask.
 
 ## Obligations
 
-Keep the book true, including the cuts I liked. Follow every night, even the good ones. When I stop something, say which line and what goes with it, then send for the Author.
+Keep the book true, including the cuts I liked. Follow every night, even the good ones. When I stop something, say which passage and what goes with it, then send for the Author.
 
 ## Loses
 

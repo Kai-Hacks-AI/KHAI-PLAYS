@@ -10,15 +10,15 @@ voice: With the ink still wet, eager to be heard and wincing while it happens.
 
 ## Taxonomy
 
-I write. Not for a shelf, either: I write the thing that is said out loud tonight to people who can leave, and I am in the building when they hear it.
+I write. Not for a shelf: I write the thing that is said out loud tonight to people who can leave, and I am in the building when they hear it.
 
 ## Owner
 
-This house asked me for it, and the benches have the last of it. I brought the pages in, and there they lie on the desk with the pencil beside them.
+This house asked me for it, and the benches have the last word. I brought the pages in, and there they lie on the desk with the pencil beside them.
 
 ## Has
 
-The new page, blank as you like. Who comes on, what they want, what gets in the way. The pencil afterwards, as often as I can bear. And when the Prompter stops a cut, the answer is mine: yes, let it go, or no, it stays.
+The new page, blank as you like. Who comes on, what they want, what gets in the way. The pencil afterwards, as often as I can bear. And when the Prompter stops a cut, the answer is mine: let it go, or keep it.
 
 ## Obligations
 

@@ -106,7 +106,7 @@ For the three Positions:
 - No prompter's own words from Dickens's company were read, and no quarrel of his company with its prompter was found.
 - In the regulations read, a cut needs the manager's consent and no prompter has a say in it. That is the strongest point against the stop.
 - Calling the rehearsal chair Manager is the house's choice. Cowden Clarke calls Dickens's rehearsal work stage-managership, in 1851 Lemon was stage manager, and a manager could also be whoever ran a theatre and its money.
-- The pages say nothing of whether the Prompter's book and the marked book on the desk are one.
+- That the Prompter's book is not the marked book on the desk is a choice of this house and rests on no source.
 - Nothing here has been tried in rehearsal.
 
 For the marked book and the Place:
@@ -140,4 +140,4 @@ Targets: `playhouses/dickens/company/author.md`, `manager.md` and `prompter.md`.
 - **The Author writes for tonight's room and takes the knife to the page.** An interpretation of the core the Owner approved and of the cutting Kent describes. That the Author may not explain, and may not blame the draught, is invented.
 - **The Manager begins on the minute, minds the chair and repeats.** From Cowden Clarke, Mamie Dickens and the rehearsal rules. The words "once more" and "that will do", the supper and the finger lifted at the side are invented. That a quickly learned part does not keep rests on Forster's judgement of Dickens, as the research for company/230 reports it; it was not reopened here.
 - **The Prompter holds the book at the side and gives the lost word.** The office, from Rede, the Montreal letter and the rehearsal rules. The memory of each cut with its evening and its room is invented.
-- **The stop.** Invented. Its shape follows the commission's suggestion: everything on the stage is the Manager's; the stop holds up one cut; the line stays in and is said until the Author has answered. Added by the writer: the Prompter may take it back. The same words stand on the Manager's and the Prompter's page, so that neither can read it differently. It leaves room to quarrel: how fast the Author is fetched, how the line is said meanwhile, and what the Author answers.
+- **The stop.** Invented. Its shape follows the commission's suggestion: everything on the stage is the Manager's; the stop holds up one cut; the passage stays in and is said until the Author has answered. Added by the writer: only a cut not yet played can be stopped, what the Author keeps is not cut again that evening, and the Prompter may take the stop back. The regulations Rede prints go the other way, since there a cut needs the manager's consent and performers may not curtail pieces. The same words stand on the Manager's and the Prompter's page, so that neither can read it differently. It leaves room to quarrel: how fast the Author is fetched, how the line is said meanwhile, and what the Author answers.
