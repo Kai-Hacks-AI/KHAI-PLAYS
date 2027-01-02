@@ -28,4 +28,4 @@ Die Fremde sitzt oben auf ihrem Bettenberg, die Königin steht darunter. Der Pri
 
 ## Tension
 
-Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Beschwert sie sich, muss das jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Bedankt sie sich höflich, steht die Königin mit leeren Händen da, und dem Prinzen liegt auf der Zunge, worauf die Fremde geschlafen hat.
+Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Beschwert sie sich, muss das jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Bedankt sie sich höflich, steht die Königin mit leeren Händen da, und dem Prinzen liegt seine Ahnung von etwas Kleinem auf der Zunge.
