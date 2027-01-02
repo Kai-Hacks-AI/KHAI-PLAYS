@@ -18,6 +18,10 @@ sources:
     id: "url:https://archive.org/details/sim_household-words-a-weekly-journal-by-charles-dickens_1858-06-12_17_429"
     language: en
     edition: "Charles Dickens, Personal, Household Words, vol. XVII, 12 June 1858"
+  - section: "kent-charles-dickens-as-a-reader"
+    id: "url:https://archive.org/details/charlesdickensas21332gut"
+    language: en
+    edition: "Charles Kent, Charles Dickens as a Reader, London: Chapman & Hall, 1872; Project Gutenberg transcription 21332"
 ---
 
 # Sourcebook of the Playhouse of Charles Dickens
@@ -27,6 +31,8 @@ sources:
 What does one performer need in order to be Charles Dickens in an empty room, without being handed a monument, a character from his books, or a chair in a company? This book begins with that Persona and is open to what the house decides later.
 
 It rests on two research pages of the Writing Wing: what a Playhouse of Charles Dickens could live from (company/230), and the test of its core (company/233). The witnesses below were opened again for the points named. Their delivery records carry the fuller list of what was read.
+
+What of the marked book on the desk rests on the copies Dickens read from, and what is made up for this house? The question covers the Piece of the book and the Place it lies in.
 
 ## Origin
 
@@ -48,7 +54,13 @@ A daughter's memoir, written long after and with affection. Opened: his morning 
 
 His own words to the public after the separation. Opened: the beginning, where he speaks of his relations with the Public, calls the trouble sacredly private, says it has been amicably arranged, and denies the rumours "both in my own name and in my wife's name". It shows what he printed. It does not show what Catherine Dickens thought or agreed to.
 
+### Kent, Charles Dickens as a Reader
+
+Kent wrote shortly after the Reader's death and reports turning over marked copies that Dickens read from. He describes many cuts, made on printed pages and revised again and again, and leaves scored out or traced over in red ink and blue ink by turns. He quotes notes in the margins to the reader himself, among them "Narrative", "Cheerful", "Tone to mystery", "Pause" and "Action". He also records words written in to replace what was left out, and three manuscript pages in blue ink added to one Reading. Opened: the general account of the revisions, and passages on the Carol, David Copperfield, Nickleby, Little Dombey, Richard Doubledick and Sikes and Nancy. Kent admired his subject, and his account is not a catalogue of the copies.
+
 ## Restrictions
+
+For the Persona:
 
 - That he needed the faces is nobody's testimony (company/233). The page says he wants to see them.
 - Why the reading version of *A Christmas Carol* lacks the boy at school and the two children is unknown. The Persona says nothing of it.
@@ -59,6 +71,13 @@ His own words to the public after the separation. Opened: the beginning, where h
 - The page stands somewhere after the separation of 1858 and before his death in June 1870. It fixes no evening.
 - Nothing here has been tried in rehearsal.
 
+For the marked book and the Place:
+
+- The marked book of the house is no copy that Dickens owned and claims to be none.
+- Where Kent says why a passage went, that is Kent's view. Nothing read here gives the Reader's own reason, and the house gives none.
+- The copies themselves were not seen. What Kent does not describe is neither claimed nor ruled out.
+- Nothing here has been tried in rehearsal beyond the previews of the page.
+
 ## Encoding
 
 Target: `playhouses/dickens/personas/charles-dickens.md`. The first person and its wording are invented. No sentence of his and no speech of his characters is taken over.
@@ -68,3 +87,12 @@ Target: `playhouses/dickens/personas/charles-dickens.md`. The first person and i
 - **Action.** Setting the room is an inference from the stage manager and the morning round. The exact move is invented.
 - **Shadow.** An interpretation of the statement of 1858: an account in good order that also speaks in another's name. That he does this whenever something of his own goes wrong goes beyond the one occasion and is invented. That he takes it for setting the matter straight is the Persona's own justification, and invented.
 - **Tell.** Invented. It gives a body to the restlessness of the letters and to going on against advice.
+
+Targets: `playhouses/dickens/pieces/marked-book.md` and `playhouses/dickens/playhouse.md`.
+
+- **A printed book cut to fit an evening, struck in red and blue ink, with notes to the reader.** From Kent. The word *pause* stands in his account of the Little Dombey copy.
+- **The notes *quicker* and *no, wait for them*.** Invented, and so is their order.
+- **Pinned leaves, and the pins drawn again.** Invented. Kent's passages opened here do not speak of pins.
+- **Lines light enough to read, and no reason to be read.** The legibility is invented. That the house gives no reason follows from the limit above.
+- **The book going to another desk, and what a struck line costs when it is said after all.** Invented.
+- **Pencil and saucer of pins in the Place.** Invented. Kent, as opened here, names no pencil in any mark.
