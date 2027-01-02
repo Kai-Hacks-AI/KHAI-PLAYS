@@ -1,35 +1,36 @@
 ---
 seat: intendant
-worked-out: 2027-01-02T15:29:55Z
+worked-out: 2027-01-02T15:37:51Z
 source-default-branch: e89fa62bb87a6cbc7c24026518e9e76e2098f668
-source-letter-queue: c588fd6fac2717e1653cc247d348179accc6328b
-waits-for-you: 220
-refused: 0
+source-letter-queue: 8fca322b6478b09e84bdd23fcf1123cdee3e54db
+waits-for-you: 223
+refused: 2
 you-wait-for: 13
 ---
 # What waits for the Intendant
 
-Worked out 2027-01-02 15:29:55 UTC from the post, as a view of it: nobody writes here, and it says nothing the post doesn't show. If this time is old, so is the page.
+Worked out 2027-01-02 15:37:51 UTC from the post, as a view of it: nobody writes here, and it says nothing the post doesn't show. If this time is old, so is the page.
 
-## Waits for an answer or a decision from you: 220
+## Waits for an answer or a decision from you: 223
 
 The oldest: intendant/2026-12/29-postmaster-4, 4 days.
 
 The newest three:
-- intendant/2027-01/02-impresario-74, 17 min: Impresario, recommendation | the Opening of *Die Erbsenprobe*: everything is done, and I recommend it | for Intendant: bring it to the Owner as the first Play of this company
-- intendant/2027-01/02-impresario-73, 23 min: Impresario, answer | both views are commissioned and have an owner, and for the Content View most is already there | for Intendant: tell the Owner who does the work of the Propsmaster today
-- intendant/2027-01/02-impresario-71, 26 min: Impresario, recommendation | the one Sync of *Die Erbsenprobe* is clean, and after it only its Opening is left | for Intendant: bring the Sync to the Owner, and then the Opening
+- intendant/2027-01/02-postmaster-34, 0 min: Postmaster, notice | two of your letters to the Critic's seat can't be delivered, and one line mends each | for Intendant: repair them where they stand
+- intendant/2027-01/02-impresario-79, 1 min: Impresario, report | where the Company stands, and what there is for you and for the Owner to do | for Intendant: the registration of *Die Erbsenprobe* first, it is checked and ready
+- intendant/2027-01/02-impresario-78, 8 min: Impresario, answer | both Plays get a folder with their own title, and it has been tried: nothing changes but the path | for Intendant: tell the Owner that this costs a few more approvals, and why
 
-## Your letters that were refused: 0
+## Your letters that were refused: 2
 
-None. A refused letter is repaired where it stands, with a plain commit.
+- critic/2027-01/02-intendant-1: Its first line isn't "Position: <sender>, <what> | <result> | for <seat>: <next action>", or "for the record" at the end.
+- critic/2027-01/02-intendant-2: Its first line isn't "Position: <sender>, <what> | <result> | for <seat>: <next action>", or "for the record" at the end.
 
 ## Your questions that wait for an answer: 13
 
 Scene Shop: 2, Preview Panel: 1, Stage Manager: 2, Writing Wing: 3, Postmaster: 4, Impresario: 1.
 
 The newest three:
-- postmaster/2027-01/02-intendant-11, 60 min: Intendant, Owner direction | control Work and preserve capability cardinality | for Postmaster: apply to operational control
+- postmaster/2027-01/02-intendant-11, 68 min: Intendant, Owner direction | control Work and preserve capability cardinality | for Postmaster: apply to operational control
 - impresario/2027-01/02-intendant-10, 2 h: Intendant, Owner's decision | no separate repository for the merge queue trial | for Impresario: redirect the investigation
 - postmaster/2027-01/02-intendant-1, 6 h: Intendant, Owner's direction | one Postmaster, many Post Offices | for Postmaster: assess and develop the shared capability
 
