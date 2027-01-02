@@ -15,6 +15,7 @@ export const seats: Record<string, string> = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
   postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager', 'fly-floor': 'Fly Floor',
+  dramaturg: 'Dramaturg',
 };
 /** An address in the letters, and no seat of the Company. */
 export const owner = 'owner';

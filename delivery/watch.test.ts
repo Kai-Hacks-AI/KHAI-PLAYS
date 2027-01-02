@@ -119,3 +119,30 @@ test('with no record, --since names at once the letters of that day and later', 
   assert.equal(run.code, 0, run.stderr);
   assert.equal(run.stdout, 'company/post/critic/2026-12/31-b-1.md\n');
 });
+
+test('the watch accepts dramaturg as a seat mailbox', async t => {
+  const server = createServer((request, response) => {
+    if (request.url === '/repos/kai/plays/contents/company/post?ref=queue%2Fcommunication') {
+      response.end(JSON.stringify([{ name: 'dramaturg', type: 'dir', sha: 'tree-dramaturg' }]));
+    } else if (request.url === '/repos/kai/plays/git/trees/tree-dramaturg?recursive=1') {
+      response.end(JSON.stringify({ tree: [{ path: '2026-12/31-impresario-1.md', type: 'blob' }], truncated: false }));
+    } else {
+      response.statusCode = 404;
+      response.end('{}');
+    }
+  });
+  await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
+  t.after(() => server.close());
+  const { port } = server.address() as { port: number };
+  const dir = mkdtempSync(join(tmpdir(), 'mailbox-watch-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const child = spawn(process.execPath, [join(here, 'watch.ts'), 'dramaturg', '--every', '0.05', '--once', '--since', '2026-12-31', '--repo', 'kai/plays', '--state', join(dir, 'dramaturg')],
+    { env: { ...process.env, MAILBOX_API: `http://127.0.0.1:${port}`, GITHUB_TOKEN: '', GH_TOKEN: '' } });
+  let stdout = '';
+  let stderr = '';
+  child.stdout.on('data', chunk => { stdout += chunk; });
+  child.stderr.on('data', chunk => { stderr += chunk; });
+  const code = await new Promise<number | null>(done => child.on('close', done));
+  assert.equal(code, 0, stderr);
+  assert.equal(stdout, 'company/post/dramaturg/2026-12/31-impresario-1.md\n');
+});
