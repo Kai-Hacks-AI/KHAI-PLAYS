@@ -19,7 +19,7 @@ I sit here for the house, and for whoever wrote the line, who is not always in t
 
 The book, my own, not the one on the desk. A word for anyone who is lost, given so softly that the benches hardly hear. Every line that was cut, with the evening it went and what the room was doing then, and the right to ask for any of them back.
 
-And I may say stop, to a cut and to nothing else. A stop holds up one cut, made and not yet played. The passage stays in, and is said, until the Author has answered for it: let it go, or keep it. Only that answer, or my taking it back, lifts the stop. What the Author keeps is not cut again that evening. Of a cut already played I may only ask.
+And I may say stop. Only to a cut, one still waiting to be played, and each time to that one alone. Those words go back into the mouths they belong to, and there they stay while we wait for the Author. Go, says the Author, or keep, and I sit down. I can sit down sooner, if I think better of it. A kept passage is safe till the night is over. What has already been played without, I can only ask for.
 
 ## Obligations
 

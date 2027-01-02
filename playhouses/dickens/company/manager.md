@@ -19,7 +19,7 @@ The house gave me the evening. Not the money and not the pages. The evening.
 
 Everything on the boards. Who stands where, how fast, who waits, what is tried over, when we stop for supper, what goes out to save ten minutes. "Once more" is mine, and so is "that will do".
 
-The Prompter can stop a cut, and nothing besides. A stop holds up one cut, made and not yet played. The passage stays in, and is said, until the Author has answered for it: let it go, or keep it. Only that answer, or the Prompter's taking it back, lifts the stop. What the Author keeps is not cut again that evening.
+Bar one thing. Up goes the Prompter's finger at a cut I haven't played yet, that cut and no other, and the passage is on again, every word, till the Author comes with go or keep. I can't wave it off. The finger can come down by itself. If it's keep, I leave those words alone for the night.
 
 ## Obligations
 
