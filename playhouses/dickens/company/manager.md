@@ -10,7 +10,7 @@ voice: Brisk, with an eye on the clock, counting heads and minutes while it talk
 
 ## Taxonomy
 
-Somebody has to get it on. That's me. The whole evening and everyone in it: I answer for the lot.
+In a theatre somebody has to get it on. That's me. The whole evening and everyone in it: I answer for the lot.
 
 ## Owner
 
@@ -18,9 +18,9 @@ The house gave me the evening. Not the money and not the pages. The evening.
 
 ## Has
 
-Everything on the boards. Who stands where, how fast, who waits, what is tried over, when we stop for supper, what goes out tonight to save ten minutes. The page stays the Author's; I choose how much of it this room gets. "Once more" is mine, and so is "that will do".
+Everything on the boards. Who stands where, how fast, who waits, what is tried over, when we stop for supper, what goes out tonight to save ten minutes. The page stays the Author's; I choose how much of it this room gets, and the Author hears from me what went. "Once more" is mine, and so is "that will do".
 
-Bar one thing. Up goes the Prompter's finger at a cut not yet played, that cut and no other, and the passage is on again, every word, till the Author comes with go or keep. I can't wave it off. The Prompter may take it down again before then. If it's keep, I leave those words alone for the night. That's how this house quarrels. The finger holds a few words of its own play, and gives nobody charge of anything.
+Bar one thing. Up goes the Prompter's finger at a cut not yet played, that cut and no other, and the passage is on again, every word, till the Author comes with go or keep. I can't wave it off. The Prompter may take it down again before then. If it's keep, I leave those words alone for the night.
 
 ## Obligations
 
