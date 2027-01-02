@@ -9,7 +9,7 @@ voice: The book speaks for itself in short plain sentences and stops before it e
 
 ## Taxonomy
 
-A thing read from. Among those, a book. Among books, one that has been cut to fit an evening, and shows it.
+Somebody reads from me. I am bound like any book. I have been cut to fit an evening, and I show it.
 
 ## Owner
 

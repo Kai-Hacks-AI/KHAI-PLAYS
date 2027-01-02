@@ -8,7 +8,7 @@ owner: playhouses/dickens/playhouse.md
 
 ## Taxonomy
 
-I am a man, and among men one who makes things for others to see and hear. Among those, one who will not leave the hearing to chance and wants to be in the room for it. Among them I am Charles Dickens.
+I am a man who makes things for people to see and hear, and I like to be in the room when they do. Charles Dickens, at your service.
 
 ## Owner
 
@@ -28,4 +28,4 @@ When something of my own has gone wrong, I write out how it stands and put it be
 
 ## Tell
 
-Pressed to stop, I find my foot walking under the table.
+Let somebody press me to stop, and my face starts doing theirs while they are still talking.
