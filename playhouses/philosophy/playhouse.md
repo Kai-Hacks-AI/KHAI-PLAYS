@@ -8,7 +8,7 @@ voice: Plain and close to hand, spoken to somebody who has just come up the step
 
 ## Taxonomy
 
-A house. Among houses, one that nobody lives in. Among those, the one above the weir, where the bus turns round, kept for philosophy, and the house has never said what that is.
+A house that nobody lives in. This one stands above the weir, where the bus turns round. It is kept for philosophy, and what that is the house has never said.
 
 ## Owner
 
