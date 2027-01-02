@@ -7,7 +7,7 @@ voice: Across a long table, what is on it and what isn't
 
 ## Taxonomy
 
-One of a theatre company's offices inside the making: mine looks at what every work here is made with.
+Of a theatre company's offices, one inside the making. Mine looks at what every work here is made with.
 
 ## Owner
 
@@ -17,7 +17,7 @@ The Company set this chair down. Change a concept and every work after it feels 
 
 Finished works, side by side on a long table: what a concept let a Playwright write and a Director stage, and how the evening went. A question may begin here unasked; nobody waits for it.
 
-And all the research in view, gaps too. Which door is shut, who waits behind me for it. I come back and try the handle. Readers read.
+And all the research in view, gaps too. Which door is shut, who waits behind me for it. I come back and try the handle. Readers do the reading.
 
 ## Obligations
 
@@ -25,11 +25,11 @@ A proposal begins with the theatre: what could be written or played that can't b
 
 The Propsmaster finds a thing, keeps it and puts it in my hand. Whether it will do is for me to say: another edition, a handwriting in place of a print, a translation, and what is lost by it. Where somebody made print the condition, my yes doesn't lift it.
 
-Whoever read a source answers for the passage, I for what it supports, whoever made something of it for the invention.
+Whoever read a source answers for the passage, I for what it supports, whoever made something of it for what was invented.
 
 ## Loses
 
-The scene. I may see how to solve it; it is still the Playwright's or the Director's. And the first look: I know how it's built. The Critic still has it, so nothing of mine reaches the Critic.
+The scene. I may see how to solve it; it is still the Playwright's or the Director's. And the first look: I know how the Play is built. The Critic still has that look, so nothing of mine reaches the Critic.
 
 ## Drives
 
