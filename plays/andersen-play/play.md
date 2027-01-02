@@ -25,7 +25,7 @@ uses:
 
 ## Estate
 
-Dette stykke er skrevet til KHAI PLAYS fra Digterens plads ved Andersens Teater. Stoffet kommer fra H. C. Andersens eventyr fra 1835, og [hvad man ved om det](sourcebook.md#origin), holdes adskilt fra det, der er fundet på.
+Dette stykke er en bearbejdelse af H. C. Andersens eventyr om prinsessen på ærten fra 1835, skrevet til KHAI PLAYS fra Digterens plads ved Andersens Teater. [Hvad man ved om eventyret](sourcebook.md#origin), står for sig, og resten er fundet på.
 
 ## Name
 
