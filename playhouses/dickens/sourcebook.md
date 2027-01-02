@@ -22,6 +22,18 @@ sources:
     id: "url:https://archive.org/details/charlesdickensas21332gut"
     language: en
     edition: "Charles Kent, Charles Dickens as a Reader, London: Chapman & Hall, 1872; Project Gutenberg transcription 21332"
+  - section: "pemberton-charles-dickens-and-the-stage"
+    id: "url:https://archive.org/details/charlesdickensst00pembrich"
+    language: en
+    edition: "T. Edgar Pemberton, Charles Dickens and the Stage, London, 1888"
+  - section: "fitz-gerald-dickens-and-the-drama"
+    id: "url:https://archive.org/details/dickensanddrama01fitzgoog"
+    language: en
+    edition: "S. J. Adair Fitz-Gerald, Dickens and the Drama, London, 1910"
+  - section: "rede-the-road-to-the-stage"
+    id: "url:https://archive.org/details/roadtostageconta00rede"
+    language: en
+    edition: "Leman Thomas Rede, The Road to the Stage, 1836"
 ---
 
 # Sourcebook of the Playhouse of Charles Dickens
@@ -33,6 +45,8 @@ What does one performer need in order to be Charles Dickens in an empty room, wi
 For the Persona it rests on two research pages of the Writing Wing: what a Playhouse of Charles Dickens could live from (company/230), and the test of its core (company/233). The witnesses below were opened again for the points named. Their delivery records carry the fuller list of what was read.
 
 For the marked book and the Place: what of the marked book on the desk rests on the copies Dickens read from, and what is made up for this house? The question covers the Piece of the book and the Place it lies in.
+
+For the three Positions of Author, Manager and Prompter (company/317): what did an author, a manager and a prompter do in the theatre of that time, what is known of Dickens in each place, and what do the three chairs of this house take from it and what do they make up?
 
 ## Origin
 
@@ -58,6 +72,20 @@ His own words to the public after the separation. Opened: the beginning, where h
 
 Kent wrote shortly after the Reader's death and reports turning over marked copies that Dickens read from. He describes many cuts, made on printed pages and revised again and again, and leaves scored out or traced over in red ink and blue ink by turns. He quotes notes in the margins to the reader himself, among them "Narrative", "Cheerful", "Tone to mystery", "Pause" and "Action". He also records words written in to replace what was left out, and three manuscript pages in blue ink added to one Reading. Opened: the general account of the revisions, and passages on the Carol, David Copperfield, Nickleby, Little Dombey, Richard Doubledick and Sikes and Nancy. Kent admired his subject, and his account is not a catalogue of the copies.
 
+### Pemberton, Charles Dickens and the Stage
+
+Written after Dickens's death, from printed letters, bills and other people's recollections. Opened: his letter from Montreal, that he had plots of scenery and lists of properties nailed up by the prompter's chair, prompted himself when he was off and made the theatre's prompter his deputy when he was on (p. 99); his rules for rehearsals, among them that the imperfect take their words from the prompter (p. 104); R. H. Horne's recollection that Dickens was general manager, Mark Lemon stage manager and a professional was taken for prompter, no amateur being trusted with it, with the bill naming him as Mr. Coe (pp. 118-121); his letter to Fechter of 16 September 1867, that in going over the prompt book he found a change that struck out the best known line of Lytton's play, objected on Lytton's behalf, stipulated that it be restored and wrote to Lytton (pp. 228-229); his letter of January 1868 that he would have taken the best part of an hour out of a play he could not rehearse (p. 92). The page numbers were read from the running heads of the scan.
+
+Mary Cowden Clarke was also opened again for the chairs: the small table to one side of the stage with its orderly box, his authority exerted firmly without dictatorialness (pp. 300-301), and a footnote naming Wilmot, the veteran prompter engaged for all the acting tours (about p. 329). She acted in that company and wrote some thirty years later.
+
+### Fitz-Gerald, Dickens and the Drama
+
+A later compilation. Opened: a passage it quotes from F. G. Kitton, that the manuscripts and the prompt book of *The Frozen Deep*, Wilkie Collins's play, hold many additions and corrections in Dickens's hand. The conclusion that much of the drama was his is Kitton's. Neither manuscript nor prompt book was seen.
+
+### Rede, The Road to the Stage
+
+A handbook for someone going on the stage. Opened: the newcomer asks first for the prompter, who takes them to the stage manager, and the prompter's boy shows the way and calls (pp. 28-29); a printed regulation fines whoever takes the prompt book out of the theatre (about p. 68). It gives rules, not what anyone did.
+
 ## Restrictions
 
 For the Persona:
@@ -70,6 +98,15 @@ For the Persona:
 - Money and restlessness are witnessed beside the wish to meet his audience, and this page does not rank them.
 - The page stands somewhere after the separation of 1858 and before his death in June 1870. It fixes no evening.
 - Nothing here has been tried in rehearsal beyond the previews of the page.
+
+For the three Positions:
+
+- Nothing read gives a prompter a right to stop a cut, or the task of remembering across evenings what a Play was. Both are this house's invention, approved in the proposal and the commission.
+- The letter about Lytton's line shows Dickens guarding an absent author's words. He did it as the author's friend and not as a prompter.
+- No prompter's own words from Dickens's company were read, and no quarrel of his company with its prompter was found.
+- A manager in that time could also be whoever ran a theatre and its money. The house's Manager answers for the evening only.
+- The pages say nothing of whether the Prompter's book and the marked book on the desk are one.
+- Nothing here has been tried in rehearsal.
 
 For the marked book and the Place:
 
@@ -96,3 +133,10 @@ Targets: `playhouses/dickens/pieces/marked-book.md` and `playhouses/dickens/play
 - **Lines light enough to read, and no reason to be read.** The legibility is invented. That the house gives no reason follows from the limit above.
 - **The book going to another desk, and what a struck line costs when it is said after all.** Invented.
 - **Pencil and saucer of pins in the Place.** Invented. Kent, as opened here, names no pencil in any mark.
+
+Targets: `playhouses/dickens/company/author.md`, `manager.md` and `prompter.md`. All first persons and their wording are invented.
+
+- **The Author writes for tonight's room and takes the knife to the page.** An interpretation of the core the Owner approved and of the cutting Kent describes. That the Author may not explain, and may not blame the draught, is invented.
+- **The Manager begins on the minute, minds the chair and repeats.** From Cowden Clarke, Mamie Dickens and the rehearsal rules. The words "once more" and "that will do", the supper and the finger lifted at the side are invented. That a quickly learned part does not keep rests on Forster's judgement of Dickens, as the research for company/230 reports it; it was not reopened here.
+- **The Prompter holds the book at the side and gives the lost word.** The office, from Rede, the Montreal letter and the rehearsal rules. The memory of each cut with its evening and its room is invented.
+- **The stop.** Invented. Its shape follows the commission's suggestion: everything on the stage is the Manager's; the stop holds up one cut; the line stays in and is said until the Author has answered. Added by the writer: the Prompter may take it back. The same words stand on the Manager's and the Prompter's page, so that neither can read it differently. It leaves room to quarrel: how fast the Author is fetched, how the line is said meanwhile, and what the Author answers.
