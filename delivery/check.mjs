@@ -537,6 +537,7 @@ export const seats = {
   intendant: 'Intendant', impresario: 'Impresario', critic: 'Critic',
   'preview-panel': 'Preview Panel', 'scene-shop': 'Scene Shop', 'tech-table': 'Tech Table',
   postmaster: 'Postmaster', 'writing-wing': 'Writing Wing', 'stage-manager': 'Stage Manager', 'fly-floor': 'Fly Floor',
+  dramaturg: 'Dramaturg',
 };
 // A correspondent is a voice from outside the Company: a mailbox, letters, and a place in a meeting she is invited to.
 // She carries no work, so she commissions nothing, holds no engagement, and neither opens, closes nor decides a meeting.
@@ -2063,7 +2064,51 @@ function checkNewRoute(route, paths) {
   return hotfix ? 'Hotfix Casting' : 'Casting';
 }
 
-function check(event, merge) {
+// A merge queue asks for the same verdict once more, on the commit that would land: the current default tip and one pull
+// request. Its event names only the number. Where the change comes from, repository and branch, stands in GitHub's record of
+// that pull request, which the workflow has read. The record has to agree with the event and with the repository in every
+// point, and then the pull request is judged by the branch and repository that it names.
+function queuedPullRequest({ merge_group: group, repository }, merge) {
+  const defaultBranch = repository?.default_branch;
+  const prefix = `refs/heads/gh-readonly-queue/${defaultBranch}/pr-`;
+  const named = typeof group.head_ref === 'string' && group.head_ref.startsWith(prefix) &&
+    /^([1-9]\d*)-[0-9a-f]{40}(?![\s\S])/.exec(group.head_ref.slice(prefix.length));
+  if (!named || group.base_ref !== `refs/heads/${defaultBranch}` || group.head_sha !== merge || !commit.test(merge)) {
+    reject('The merge queue did not name one pull request into the default branch.', 'Take the pull request out of the queue and add it again.');
+  }
+  const [tip, sha, ...more] = git('show', '-s', '--format=%P', merge).trim().split(' ');
+  if (!sha || more.length || tip !== group.base_sha || tip !== requiredDefaultTip({ defaultBranch })) {
+    reject('The queued merge is not the default tip with one pull request.', 'The queue builds one pull request at a time. Add it again.');
+  }
+  const number = Number(named[1]);
+  const { base, head } = recordedPullRequest(number, { id: repository.id, defaultBranch, sha });
+  const remote = 'refs/remotes/origin/';
+  if (head.repo.id === repository.id && !git('for-each-ref', '--points-at', sha, '--format=%(refname)', remote)
+    .split('\n').includes(`${remote}${head.ref}`)) {
+    reject(`The branch ${JSON.stringify(head.ref)} doesn't stand at the queued head.`, 'Add the pull request again from its current branch.');
+  }
+  return { repository, number, pull_request: {
+    base: { sha: tip, ref: base.ref, repo: { id: base.repo.id } }, head: { sha, ref: head.ref, repo: { id: head.repo.id } } } };
+}
+
+function recordedPullRequest(number, { id, defaultBranch, sha }) {
+  const refuse = why => reject(`GitHub's record of the queued pull request ${why}.`, 'Take the pull request out of the queue and add it again.');
+  let pull;
+  try {
+    pull = JSON.parse(readFileSync(process.env.QUEUED_PULL_REQUEST, 'utf8'));
+  } catch {
+    refuse('could not be read');
+  }
+  if (pull?.number !== number) refuse('has another number or none');
+  if (pull.state !== 'open') refuse('does not say that it is open');
+  if (!Number.isInteger(id) || pull.base?.repo?.id !== id || pull.base.ref !== defaultBranch) refuse('names another target');
+  if (pull.head?.sha !== sha) refuse('names another head');
+  if (!Number.isInteger(pull.head.repo?.id) || typeof pull.head.ref !== 'string' || !pull.head.ref) refuse('does not say where the change comes from');
+  return pull;
+}
+
+function check(received, merge) {
+  const event = received.merge_group ? queuedPullRequest(received, merge) : received;
   const { base, head } = event.pull_request;
   if (![base.sha, head.sha, merge].every(sha => typeof sha === 'string' && commit.test(sha))) {
     reject('The PR or test merge commit could not be identified.', 'Rerun the pull request check.');
