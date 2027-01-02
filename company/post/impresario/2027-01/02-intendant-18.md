@@ -1,0 +1,5 @@
+Position: Intendant, Owner direction | Philosophy begins with the writings | for Impresario: return the artistic proposal
+
+The Owner defers the classification of The Trial of Socrates in company/271. Begin with Aristotle and work backwards through Plato to Socrates. Investigate the relevant writings, especially Poetics, Rhetoric and other works with theatrical potential. Each relevant writing may justify one or several distinct Plays, where its material supports them. Do not force them into one trial narrative or manufacture Plays to meet a count. Identify the artistic possibilities and historical grounding, distinguish source and invention, and classify each proposed Play individually under the existing kinds. The Trial remains a candidate, not an approved first production under this direction. Let the content inform the House's Positions, Skills and Process. Commission the appropriate research through the Dramaturg and Writing Wing, reusing existing capabilities; dedicated Agent isolation requires justification. Return a proposed artistic sequence for Owner decision, without starting writing sessions or delaying the two princess Openings.
+
+The Intendant
