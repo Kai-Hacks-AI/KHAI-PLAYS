@@ -63,12 +63,19 @@ jobs:
           tools_dir="$(mktemp -d "$RUNNER_TEMP/template-check.XXXXXX")"
           trap 'rm -rf "$tools_dir"' EXIT
 
-          git archive "$default_tip" \
-            playmaking/opera/skills/khai-playwright \
-            playmaking/opera/skills/khai-dramaturg \
-            playmaking/opera/shared/lang-check \
-            delivery/units.json \
-            delivery/check-templates.mjs | tar -x -C "$tools_dir"
+          archive_paths=(
+            playmaking/opera/skills/khai-playwright
+            playmaking/opera/skills/khai-dramaturg
+            playmaking/opera/shared/lang-check
+            delivery/units.json
+            delivery/check-templates.mjs
+          )
+          for optional in delivery/check-license.mjs delivery/spdx-licenses.json; do
+            if git cat-file -e "$default_tip:$optional" 2>/dev/null; then
+              archive_paths+=("$optional")
+            fi
+          done
+          git archive "$default_tip" "${archive_paths[@]}" | tar -x -C "$tools_dir"
 
           for pkg in khai-playwright khai-dramaturg; do
             (cd "$tools_dir/playmaking/opera/skills/$pkg" && npm ci --ignore-scripts --no-audit --no-fund)
