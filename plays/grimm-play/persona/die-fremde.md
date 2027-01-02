@@ -30,4 +30,4 @@ Für einen Gast bin ich ausgesprochen bescheiden. Den Stuhl am Feuer nehme ich b
 
 ## Tell
 
-Zweifelt man an mir, gerät mir die Antwort zum Befehl, als stünde hinter mir ein Hofstaat.
+Ehe ich mich versehe, hält der Zweifler meinen nassen Ärmel, auf Befehl.

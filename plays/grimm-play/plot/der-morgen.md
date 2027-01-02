@@ -20,7 +20,7 @@ Kaum ist es hell, steht die Königin schon in der Kammer. Das Mädchen ist wach.
 
 ## Aim
 
-Die Königin will eine Antwort, die sie unten verkünden kann. Die Fremde will sagen, was sie meint. Der König will wissen, ob man so etwas in eine Liste schreiben kann. Der Prinz will Hochzeit.
+Die Königin braucht eine Antwort zum Verkünden, der König eine, die in seine Liste passt. Die Fremde sagt, was sie meint, und der Prinz denkt nur an Hochzeit.
 
 ## Stage
 

@@ -26,8 +26,8 @@ Ich lecke die Feder an, halte sie über die Liste und schreibe noch nichts.
 
 ## Shadow
 
-Eine sauber ausgefüllte Zeile macht mich zufriedener als ein voller Hochzeitstisch. Ich nenne das Sorgfalt.
+Keiner ist so rücksichtsvoll wie ich: Jede Abgewiesene streiche ich mit dem Lineal durch.
 
 ## Tell
 
-Passt etwas in keine Spalte, suchen meine Augen meine Frau.
+Mitten im Satz läuft mir der Blick davon, hinüber zu meiner Frau.

@@ -24,7 +24,7 @@ Das Bett und den Schemel. Auf der untersten Matratze liegt, was die Königin hin
 
 ## Offers
 
-Man kann sich hineinwerfen, sich von einer Seite auf die andere wälzen und das Bett verfluchen oder loben. Man kann auch hinabsteigen und suchen, Matratze um Matratze, im Dunkeln.
+Hineinwerfen, wälzen, das Bett verfluchen oder loben, alles geht. Sogar hinabsteigen und suchen, Matratze um Matratze, im Dunkeln.
 
 ## Withheld
 

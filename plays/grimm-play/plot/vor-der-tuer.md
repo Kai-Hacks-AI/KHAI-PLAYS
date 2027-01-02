@@ -20,7 +20,7 @@ Es gießt, der Wind wirft sich gegen die Fenster, und jemand schlägt ans Tor. D
 
 ## Aim
 
-Die Fremde will hinein und den Prinzen. Der König will Beweise. Der Prinz will, dass endlich eine bleibt. Die Königin will den Fußboden retten und die Fremde nicht fortlassen, ehe sie weiß, woran sie ist.
+Hinein will die Fremde, und zum Prinzen. Der König verlangt Beweise, der Prinz hofft, dass endlich eine bleibt, und die Königin möchte den Fußboden retten, ohne die Fremde fortzulassen, ehe sie weiß, woran sie ist.
 
 ## Stage
 

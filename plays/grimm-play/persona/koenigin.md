@@ -26,8 +26,8 @@ Ich nehme das Licht, sage „mein Kind“ und gehe voran, ohne mich umzusehen.
 
 ## Shadow
 
-Das alles tue ich nur der Ordnung halber. Dass ich dabei so vergnügt die Treppe hinauflaufe, hat damit nichts zu schaffen.
+Mit Neugier hat das nichts zu tun. Ich frage der Ordnung halber, am liebsten noch vor dem Frühstück.
 
 ## Tell
 
-Verschweige ich etwas, werde ich auf einmal sehr fürsorglich und biete Decken an.
+Mitten im Verschweigen liegt meine Decke schon um anderer Leute Schultern.
