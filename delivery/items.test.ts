@@ -85,3 +85,22 @@ test('the board shows four columns, the same for the same commits, and names wha
   ref('queue/commission', commit({ [made.path]: made.page.replace('Some words', 'Other words') }, tip));
   assert.match(run('items', ['board']).stderr, /one identity and say different things/);
 });
+
+test('a note waits where the holder looks first, and leaves the turn where it was', t => {
+  const { cwd, run, send, git } = repository(t);
+  git('config', 'remote.origin.url', cwd);
+  git('config', 'remote.origin.fetch', '+refs/remotes/origin/*:refs/remotes/origin/*');
+  send('items', songs);
+  send('items', by('claimed', 'scene-shop'));
+  assert.match(run('items', by('noted', 'critic'), 'A word.\n').stderr, /Only Impresario or Scene Shop can say "noted"/);
+  send('items', by('noted', 'scene-shop'), 'Low or High German?\nThe commission leaves it open.\n');
+  send('items', by('noted', 'impresario'), 'Low German, as in the first act.\n');
+  assert.match(run('items', ['scene-shop']).stdout,
+    /You hold: 1\n- playhouses\/grimm\/songs, Claimed, held by Scene Shop: [^\n]*\n {2}note by Scene Shop, \d{4}-\d\d-\d\d: Low or High German\?\n {2}note by Impresario, \d{4}-\d\d-\d\d: Low German, as in the first act\.\n/);
+  assert.match(run('items', ['impresario']).stdout, /Waits for your acceptance: nothing/);
+  assert.match(run('items', ['read', folder]).stdout, /3\.md\n[^\n]*noted by Scene Shop\n\nLow or High German\?\nThe commission leaves it open\.\n[^]*4\.md\n[^\n]*noted by Impresario/);
+  assert.match(run('items', ['board']).stdout, /held by Scene Shop<br>2 notes/);
+  const made = send('items', by('created', 'scene-shop', '--revision', 'HEAD'));
+  send('items', by('closed', 'impresario', '--creation', made.id));
+  assert.doesNotMatch(run('items', ['read', folder]).stdout.split('\n')[0] + run('items', ['impresario']).stdout, /note by/);
+});
