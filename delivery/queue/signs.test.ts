@@ -39,13 +39,14 @@ test('a called seat is never silent', () => {
   assert.equal(stateOf('critic', [sign('critic', 900)], [wait('critic', 600)]), 'called');
 });
 
-test('for the Critic only whether and when it gave a sign is shown, and how much waits since when', () => {
+test('for the Critic only whether and when it gave a sign is shown, how much came since when, and whom a letter is from', () => {
   const [row] = rows(['critic'], [sign('critic', 90, 'letter', 'postmaster/2027-01/01-critic-4')], [wait('critic', 30, 'critic/2027-01/02-postmaster-1')],
     new Map([['critic', ['company/999']]]), now, 20 * min, new Set());
   const text = show(row, 'Critic', now);
   assert.match(text, /last sign .*90 min ago$/m);
-  assert.match(text, /waits since then: 1, the oldest for 30 min/);
-  assert.doesNotMatch(text, /letter|company\/999|postmaster\//);
+  assert.match(text, /came since then: 1, the oldest for 30 min/);
+  assert.match(text, /^  - from impresario, 30 min, since the last sign$/m);
+  assert.doesNotMatch(text, /letter \S|company\/999|postmaster\/|critic\//);
 });
 
 test('for another seat the sign and each thing that waits are named', () => {
@@ -53,5 +54,14 @@ test('for another seat the sign and each thing that waits are named', () => {
   const text = show(row, 'Intendant', now);
   assert.match(text, /^Intendant: silent$/m);
   assert.match(text, /review of pull request 921/);
-  assert.match(text, /- letter intendant\/2027-01\/02-impresario-1, 30 min/);
+  assert.match(text, /^  - intendant\/2027-01\/02-impresario-1, 30 min, since the last sign$/m);
+});
+
+test('open letters that ask something stay in sight, though a sign given elsewhere makes the seat quiet', () => {
+  const [row] = rows(['intendant'], [sign('intendant', 5, 'review of pull request', '833')], [wait('intendant', 40), wait('intendant', 30, 'intendant/2027-01/02-impresario-2')], new Map(), now, 20 * min);
+  assert.equal(row.state, 'quiet');
+  const text = show(row, 'Intendant', now);
+  assert.match(text, /open letters that ask something: 2, the oldest for 40 min/);
+  assert.match(text, /^  - intendant\/2027-01\/02-impresario-1, 40 min$/m);
+  assert.match(text, /^  - intendant\/2027-01\/02-impresario-2, 30 min$/m);
 });

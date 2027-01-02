@@ -7,7 +7,7 @@ export type Sign = { seat: string; at: number; kind: string; what: string };
 /** Something that waits for a seat, since when: an open letter to it, or a commission where it is next. */
 export type Wait = { seat: string; at: number; kind: 'letter' | 'commission'; what: string; from?: string };
 export type State = 'alive' | 'at work' | 'quiet' | 'silent' | 'called';
-export type Row = { seat: string; state: State; sign?: Sign; waiting: Wait[]; held: string[] };
+export type Row = { seat: string; state: State; sign?: Sign; waiting: Wait[]; open: Wait[]; held: string[] };
 
 /**
  * Seats that run only when somebody starts them. Their silence is no fault, so they are never silent. Each seat says once
@@ -29,7 +29,8 @@ export function lastSigns(signs: Iterable<Sign>): Map<string, Sign> {
  * Where each seat stands. What waits counts only if it came after the seat's last sign, since what came before it the seat
  * has seen, and a letter it has not answered is for the post to show, not a fault. A seat that holds a claimed commission is
  * at work, whatever waits. Nothing waiting is quiet. Waiting longer than `limit` with nothing claimed is silent. Waiting
- * less is alive.
+ * less is alive. Open letters that ask something stay in sight whatever the state, since a sign given elsewhere, such as a
+ * review, shows that somebody is there and not that the post has been read.
  */
 export function rows(seats: string[], signs: Iterable<Sign>, waits: Iterable<Wait>, held: ReadonlyMap<string, string[]>,
   now: number, limit: number, called: ReadonlySet<string> = calledSeats): Row[] {
@@ -44,7 +45,8 @@ export function rows(seats: string[], signs: Iterable<Sign>, waits: Iterable<Wai
       : !since.length ? 'quiet'
       : now - since[0].at > limit ? 'silent'
       : 'alive';
-    return { seat, state, sign, waiting: since, held: claimed };
+    const open = (waiting.get(seat) ?? []).filter(({ kind }) => kind === 'letter').sort((a, b) => a.at - b.at);
+    return { seat, state, sign, waiting: since, open, held: claimed };
   });
 }
 
@@ -54,17 +56,28 @@ const minutes = (ms: number) => {
 };
 const clock = (at: number) => new Date(at).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
 
-/** One block a seat, for people. For the Critic, only whether and when it gave a sign, and how much waits since when. */
+/**
+ * One block a seat, for people. For the Critic, only whether and when it gave a sign, how much came since when, and of each
+ * open letter from whom and since when.
+ */
 export function show(row: Row, name: string, now: number): string {
-  const { seat, state, sign, waiting, held } = row;
+  const { seat, state, sign, waiting, open, held } = row;
   const hidden = signOnly.has(seat);
   const head = `${name}: ${state}`;
   const signLine = sign ? `  last sign ${clock(sign.at)}, ${minutes(now - sign.at)} ago${hidden ? '' : `: ${sign.kind} ${sign.what}`}` : '  no sign in the time looked at';
   const out = [head, signLine];
   if (held.length && !hidden) out.push(`  holds, claimed: ${held.join(', ')}`);
   if (waiting.length) {
-    out.push(`  waits since then: ${waiting.length}, the oldest for ${minutes(now - waiting[0].at)}`);
-    if (!hidden) for (const { kind, what, at } of waiting) out.push(`  - ${kind} ${what}, ${minutes(now - at)}`);
+    out.push(`  came since then: ${waiting.length}, the oldest for ${minutes(now - waiting[0].at)}`);
+    if (!hidden) for (const { what, at } of waiting.filter(({ kind }) => kind === 'commission')) out.push(`  - commission ${what}, ${minutes(now - at)}`);
+  }
+  if (open.length) {
+    out.push(`  open letters that ask something: ${open.length}, the oldest for ${minutes(now - open[0].at)}`);
+    for (const wait of open) {
+      const after = sign && wait.at > sign.at ? ', since the last sign' : '';
+      // Of a letter to the Critic only that it exists, from whom and since when.
+      out.push(`  - ${hidden ? `from ${wait.from ?? 'somebody'}` : wait.what}, ${minutes(now - wait.at)}${after}`);
+    }
   }
   return out.join('\n');
 }
