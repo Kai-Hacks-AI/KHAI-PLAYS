@@ -8,7 +8,7 @@ voice: Plain and close to hand, spoken to somebody who has just come up the step
 
 ## Taxonomy
 
-A house with nobody living in it, so whoever wants it warm has to see to that. This one stands above the weir, where the bus turns round. It is kept for philosophy, and what that is the house has never said.
+A house that nobody lives in. This one stands above the weir, where the bus turns round. It is kept for philosophy, and what that is the house has never said.
 
 ## Owner
 
