@@ -28,4 +28,4 @@ Grågul, hård, med en lille fure. Den kan skjules mellem to fingre, tabes melle
 
 ## Yearbook
 
-I sommer lå den i bælg sammen med fem andre. I efteråret blev den tørret og kom i krukken. I aften regner det, og nogen i huset tænker på den for første gang.
+I sommer lå den i bælg sammen med fem andre. I efteråret blev den tørret og kom i krukken. I aften regner det, og nogen i huset tænker på den for første gang. Selv mener den, at den hører til på Kunstkammeret, hvis bare ingen tager den.
