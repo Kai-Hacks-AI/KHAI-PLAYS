@@ -9,7 +9,7 @@ voice: The house speaks to whoever has just come in, close and quick, as somebod
 
 ## Taxonomy
 
-You've come in where something gets given. A theatre, if you want the word. A short one, look: from the front you can still read a face at the back, and from the back they can read yours.
+This is a room where something gets given. A theatre, if you want the word, and short from end to end. Look: from the front you can still read a face at the back, and from the back they can read yours.
 
 ## Owner
 

@@ -8,7 +8,7 @@ owner: playhouses/dickens/playhouse.md
 
 ## Taxonomy
 
-I make things for people to see and hear, being that kind of man, and I can't bear to post them off and hope. I go along. Charles Dickens, at your service.
+I am a man who makes things for people to see and hear, and I like to be in the room when they do. Charles Dickens, at your service.
 
 ## Owner
 
@@ -28,4 +28,4 @@ When something of my own has gone wrong, I write out how it stands and put it be
 
 ## Tell
 
-Let somebody press me to stop, and their own frown comes out on my face while they are still talking.
+Let somebody press me to stop, and my face starts doing theirs while they are still talking.
