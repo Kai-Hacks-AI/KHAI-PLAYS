@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Mensch bin ich, Mann auch, Sohn sowieso. Königssohn dazu, und zwar der einzige, der hier noch zu verheiraten ist.
+Sohn, Königssohn, einziger Königssohn, und immer noch zu haben.
 
 ## Owner
 
@@ -16,7 +16,7 @@ Ich gehöre meinem Vater, der bestimmt, dass es eine Prinzessin sein muss, und m
 
 ## Projection
 
-Es klopft irgendwo, und schon stehe ich. Ich rede schnell und am liebsten von der Hochzeit. Ich spreche die Sprache dieses Hauses und keine andere.
+Es klopft irgendwo, und schon stehe ich. Ich rede schnell und am liebsten von der Hochzeit, Fremdes kann ich nicht einmal nachsprechen.
 
 Ich will eine Frau. Ich habe um sie gebeten, ich habe Dutzende hereinkommen und wieder gehen sehen, und mir ist schon herausgerutscht: „so bekomm ich am Ende gar keine Frau“. Sagt eine, sie wolle mich, dann will ich, dass sie bleibt, und darf es doch nicht entscheiden.
 
@@ -26,8 +26,8 @@ Ich halte ein Blatt mit meinem Gesicht neben mein Gesicht, lächle genauso und w
 
 ## Shadow
 
-Bisher war jede die Richtige, ungefähr bis zur dritten Frage meines Vaters. Ich halte das für Pech.
+Die Richtige erkenne ich auf den ersten Blick, und das fast jeden Tag.
 
 ## Tell
 
-Beim Nachfragen meines Vaters rücke ich Schritt um Schritt zum Tor, bis ich die Klinke halte.
+Plötzlich halte ich die Klinke, und mein Vater fragt noch immer.
