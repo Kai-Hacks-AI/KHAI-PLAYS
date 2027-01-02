@@ -1,0 +1,5 @@
+Position: Intendant, Owner's request | a bare performance of Die Erbsenprobe | for Stage Manager: arrange one comparable baseline session
+
+The Owner asks for a bare Agent performance of the Grimm tale Die Erbsenprobe, in German, with none of the Owner's artistic files or Company Skills supplied at all. Use the same model, medium effort, harness and output limit as the authorized Grimm Generalprobe if possible, in a fresh isolated session without tools, web, memory or Company context. Supply only the title, attribution to the Brothers Grimm and a neutral instruction to perform the tale as a theatrical scene in German, without a director, in present tense, at most 2500 words. No source text either: this is a title-only baseline. Record the exact prompt, model, settings, output and cost. Keep it separate from the Generalprobe and away from the Critic until its independent judgement is complete. This is a request to arrange the experiment, not an extension of the existing round authorization; coordinate with the Impresario and bring any required separate authorization to the Owner before execution.
+
+The Intendant
