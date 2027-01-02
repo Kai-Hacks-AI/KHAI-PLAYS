@@ -20,11 +20,11 @@ Gæsten er våd og uden andet sted at sove. Nogen skal rede op, og dronningen er
 
 ## Aim
 
-Dronningen vil have et svar, som ingen kan pynte på. Gæsten vil sove. Prinsen vil gerne være sikker, og kongen vil gerne i seng.
+Et svar, som ingen kan pynte på, det er dronningens ærinde. Imens gaber gæsten efter en pude, og kongen efter sin egen. Kun prinsen ligger ikke til at få i seng, før han er sikker.
 
 ## Stage
 
-[Sovekammeret](../place/sovekammer.md) har en dør til [stuen](../place/stue.md). Dronningen tager ærten i krukken og går gennem stuen med den i hånden. Den, der får øje på krukken uden låg eller på den knyttede hånd, kan spørge eller gætte. Kun hun ved fra begyndelsen, hvad der bliver lagt nederst. Siden går gæsten derind, og de andre har natten.
+[Sovekammeret](../place/sovekammer.md) har en dør til [stuen](../place/stue.md). Dronningen tager ærten i krukken og går gennem stuen med den i hånden. Får nogen øje på krukken uden låg eller på den knyttede hånd, er der frit slag til at spørge eller gætte. Kun hun ved fra begyndelsen, hvad der bliver lagt nederst. Siden går gæsten derind, og de andre har natten.
 
 ## Tension
 

@@ -25,11 +25,11 @@ Men det skulle være en rigtig en. Nu sidder jeg hjemme og er så bedrøvet, at 
 
 ## Action
 
-Jeg slår bogen op på en ren side, dypper pennen og holder den over papiret uden at skrive, mens jeg ser på den, der taler.
+Jeg slår bogen op på en ren side, dypper pennen og holder den over papiret uden at skrive, mens jeg ser på, hvem der nu taler.
 
 ## Shadow
 
-Så snart en prinsesse smiler til mig, dypper jeg pennen. Det er ren ordenssans.
+Pennen? Den dypper sig nærmest selv, når en prinsesse smiler. Jeg har altid haft ordenssans.
 
 ## Tell
 

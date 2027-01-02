@@ -12,7 +12,7 @@ Et opholdsrum på et slot, der helst vil ligne et hjem. Ved aftentide en ovnkrog
 
 ## Owner
 
-Dronningen bestemmer, hvem der sidder hvor. Kongen sidder, hvor han plejer. En gæst får stolen over for vinduet, så lyset falder lige i ansigtet på den, der sidder der.
+Dronningen bestemmer, hvem der sidder hvor. Kongen sidder, hvor han plejer. En gæst får stolen over for vinduet, så lyset falder hende lige i ansigtet.
 
 ## Shown
 
@@ -28,4 +28,4 @@ Man kan give tørt tøj, suppe og plads. Man kan spørge folk om alt muligt, for
 
 ## Withheld
 
-Det, der bliver sagt ved bordet, har alle hørt.
+Hvisken nytter ikke ved dette bord.

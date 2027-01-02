@@ -16,7 +16,7 @@ Den passer til folk, der har set det selv, eller lader som om. En husholdning ka
 
 ## Tenor
 
-Komisk, lys og hurtig. Alting er det værste, det vådeste, det højeste, og det siges uden at blinke. Ingen dvæler. Kommer der en pause, byder nogen straks på noget at spise.
+Komisk, lys og hurtig. Alting er det værste, det vådeste, det højeste, og det siges uden at blinke. Ingen dvæler. Går snakken i stå, får nogen den idé at byde på mad. Venter man på et svar, holder selv suppen mund.
 
 ## Undertow
 

@@ -12,7 +12,7 @@ Et skrift, en notesbog, en liste over mennesker, indbundet i læder til en prins
 
 ## Owner
 
-Den er prinsens, og han bærer den tæt på kroppen. Den, der læser i den, får pludselig en mening om ham.
+Prinsens egen, båret tæt på kroppen. Kigger andre i den, får de hurtigt en mening om ham.
 
 ## Place
 
@@ -20,7 +20,7 @@ Den ligger på skrivebordet i [stuen](../place/stue.md), når den ikke ligger in
 
 ## Load Bearing
 
-Den gør det muligt at sige nej uden at se nogen i øjnene. Hver side giver grunden til, at en prinsesse ikke blev til noget. Får en gæst den at se, ved hun, hvad hun går ind til. Bliver den lukket eller lagt i ovnen, har prinsen kun sine øjne at dømme med.
+Her kan man sige nej uden at se nogen i øjnene, for grunden står på siden, side efter side. Vil en gæst vide, hvad hun går ind til, skal hun bare bladre. Og ryger bogen i ovnen? Så må prinsen bruge øjnene.
 
 ## Apparent
 

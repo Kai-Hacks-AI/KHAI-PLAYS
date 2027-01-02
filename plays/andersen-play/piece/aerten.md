@@ -12,7 +12,7 @@ En frugt af haven, en ært, tørret, en af dem, der var bestemt til suppen.
 
 ## Owner
 
-Køkkenets, indtil nogen tager den op. Så har de fingre en hemmelighed, og sengen får den natten over.
+Køkkenets, indtil nogen tager den op og får en hemmelighed mellem fingrene. Natten over er den sengens.
 
 ## Place
 
@@ -20,7 +20,7 @@ Den hører hjemme i krukken ved suppegryden i [stuen](../place/stue.md) og kan f
 
 ## Load Bearing
 
-Lagt i bunden af en seng gør den natten til en prøve, uden at den, der sover, ved det. Så kan et svar ved morgenbordet tælle for eller imod. Tages den væk, er natten bare en nat, og så må man tro folk på deres ord eller lade være. Vises den frem, kan ingen længere svare uden at vide, hvad man venter.
+Uden den er natten bare en nat, og så må man tro folk på deres ord eller lade være. Med den på sengens bund kan et svar ved morgenbordet tælle for eller imod, så længe den sovende intet aner.
 
 ## Apparent
 

@@ -47,7 +47,7 @@ Det er aften, og vejret er aldeles forfærdeligt. Prinsen er lige kommet hjem fr
 
 Når det banker på porten, går det hele i gang. Sengen bliver redt, når nogen siger, at hun må blive natten over. Morgenen begynder, når hun viser sig i døren.
 
-Det, der er sagt og set, bliver hos dem, der hørte og så det. Rejsebogen husker, hvad der bliver skrevet i den.
+Ingen kan glemme, hvad de har hørt og set. Rejsebogen husker, hvad der bliver skrevet i den.
 
 ## Stakes
 

@@ -20,7 +20,7 @@ Det er det værste vejr, nogen kan huske, og midt i det hele banker nogen på by
 
 ## Aim
 
-Den, der banker, vil ind og vil tros. Kongen vil have hende i tørvejr. Prinsen vil, når han får hende at se, vide, om det passer, og dronningen vil vide det endnu mere og uden at spørge.
+Ind! Og tros, helst begge dele på trappen. Kongen tænker kun på tørvejr. Passer det, hun siger? Det spekulerer prinsen over, så snart han ser hende, og hans mor vil vide det endnu mere, men spørger ikke.
 
 ## Stage
 

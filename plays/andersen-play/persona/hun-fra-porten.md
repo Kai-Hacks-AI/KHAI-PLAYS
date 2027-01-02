@@ -28,8 +28,8 @@ Jeg tager den ene sko af, vender den om og lader den løbe tom, mens jeg taler v
 
 ## Shadow
 
-Bare en pude til, og et tæppe, og måske lidt suppe. Jeg vil nødig være til besvær.
+Man vil jo nødig være til besvær, så jeg nøjes med en pude til, og et tæppe, og måske lidt suppe, hvis den alligevel står der.
 
 ## Tell
 
-Jeg nyser midt i det fornemste ord.
+Et nys er altid på vej, og jeg slås med det.

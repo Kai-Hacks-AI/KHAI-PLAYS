@@ -12,7 +12,7 @@ Et sted, hvor ude holder op. En tærskel i en mur, og i muren en port af egetræ
 
 ## Owner
 
-Byen har muren. Porten adlyder den, der har nøglen, og i aften ligger nøglen i kongens slåbroklomme. Vejret anser det hele for sit.
+Byen har muren. Porten adlyder nøglen, og i aften ligger nøglen i kongens slåbroklomme. Vejret anser det hele for sit.
 
 ## Shown
 

@@ -24,11 +24,11 @@ En svigerdatter skal drengen have, og det skal være den rigtige vare. Er hun de
 
 ## Action
 
-Jeg napper en ært af krukken ved suppegryden, går med den i hånden forbi min familie, som ingenting ved, lægger den på bunden af sengen og slæber madrasser og dyner op ovenpå, en for en, til stigen ikke rækker.
+Jeg napper en ært af krukken ved suppegryden, går med den i hånden forbi min familie, som ingenting ved, og lægger den på bunden af sengen. Så slæber jeg op med et øre på døren, og banker nogen på, er jeg bare i gang med at ryste en uskyldig pude, mens de spørger, og jeg svarer, hvad der falder mig ind.
 
 ## Shadow
 
-Jeg tæller dynerne en gang til, endskønt de var tyve før. Man skylder drengen at være grundig.
+Tyve dyner var der, men skulle en mor måske sjuske med drengen? Altså tæller jeg dem en gang til.
 
 ## Tell
 

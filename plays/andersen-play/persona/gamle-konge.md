@@ -26,8 +26,8 @@ Jeg rækker folk noget varmt med begge hænder, før de har fået sagt, hvad de 
 
 ## Shadow
 
-Jeg spørger aldrig folk, hvem de er. Det har jeg jo set med det samme.
+Folk behøver ikke sige mig, hvem de er.
 
 ## Tell
 
-Sutskoen ryger af foden, og jeg kigger længe ned i den.
+Sutskoen smutter, og jeg fisker efter den med tæerne.
