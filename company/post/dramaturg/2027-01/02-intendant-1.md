@@ -1,0 +1,5 @@
+Position: Intendant, Owner question | Aristotle's writings as artistic material | for Dramaturg: assess within existing Philosophy work
+
+The Owner asks which of Aristotle's surviving writings have artistic potential for KHAI PLAYS, and which independent Plays might emerge from each. Begin with the known corpus, not only Poetics and Rhetoric. Consider Politics, Nicomachean Ethics, On the Soul and Sophistical Refutations among others, without treating these as a prescribed selection. Account for fragments and disputed authorship where relevant. For relevant writings identify ideas, theatrical tensions, possible Plays, hidden figures and available sources. Distinguish Plays exploring a writing itself from Plays about its author, transmission or historical circumstances. A writing may justify several Plays, or none. Coordinate with the Impresario and Writing Wing within the existing Philosophy commissions, without parallel research or new Agent arrangements. Return your assessment as part of the proposed artistic sequence; no writing session is authorized.
+
+The Intendant
