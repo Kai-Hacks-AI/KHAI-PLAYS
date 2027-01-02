@@ -74,7 +74,7 @@ Kent wrote shortly after the Reader's death and reports turning over marked copi
 
 ### Pemberton, Charles Dickens and the Stage
 
-Written after Dickens's death, from printed letters, bills and other people's recollections. Opened: his letter from Montreal, that he had plots of scenery and lists of properties nailed up by the prompter's chair, prompted himself when he was off and made the theatre's prompter his deputy when he was on (p. 99); his rules for rehearsals, among them that the imperfect take their words from the prompter (p. 104); R. H. Horne's recollection that Dickens was general manager, Mark Lemon stage manager and a professional was taken for prompter, no amateur being trusted with it, with the bill naming him as Mr. Coe (pp. 118-121); his letter to Fechter of 16 September 1867, that in going over the prompt book he found a change that struck out the best known line of Lytton's play, objected on Lytton's behalf, stipulated that it be restored and wrote to Lytton (pp. 228-229); his letter of January 1868 that he would have taken the best part of an hour out of a play he could not rehearse (p. 92). The page numbers were read from the running heads of the scan.
+Written after Dickens's death, from printed letters, bills and other people's recollections. Opened: his letter from Montreal, that he had plots of scenery and lists of properties nailed up by the prompter's chair, prompted himself when he was off and made the theatre's prompter his deputy when he was on (p. 99); his letter to Felton of 21 May 1842, that as stage manager and universal director he was trying to bring somebody to some understanding of a prompter's duties (p. 203); his rules for rehearsals, among them that the imperfect take their words from the prompter (p. 104); R. H. Horne's recollection that Dickens was general manager, Mark Lemon stage manager and a professional was taken for prompter, no amateur being trusted with it, with the bill naming him as Mr. Coe (pp. 118-121); his letter to Fechter of 16 September 1867, that in going over the prompt book he found a change that struck out the best known line of Lytton's play, objected on Lytton's behalf, stipulated that it be restored and wrote to Lytton (pp. 228-229); his letter of January 1868 that he would have taken the best part of an hour out of a play he could not rehearse (p. 92). The page numbers were read from the running heads of the scan.
 
 Mary Cowden Clarke was also opened again for the chairs: the small table to one side of the stage with its orderly box, his authority exerted firmly without dictatorialness (pp. 300-301), and a footnote naming Wilmot, the veteran prompter engaged for all the acting tours (about p. 329). She acted in that company and wrote some thirty years later.
 
@@ -84,7 +84,7 @@ A later compilation. Opened: a passage it quotes from F. G. Kitton, that the man
 
 ### Rede, The Road to the Stage
 
-A handbook for someone going on the stage. Opened: the newcomer asks first for the prompter, who takes them to the stage manager, and the prompter's boy shows the way and calls (pp. 28-29); a printed regulation fines whoever takes the prompt book out of the theatre (about p. 68). It gives rules, not what anyone did.
+A handbook for someone going on the stage. Opened: the newcomer asks first for the prompter, who takes them to the stage manager, and the prompter's boy shows the way and calls (pp. 28-29); a printed regulation fines whoever takes the prompt book out of the theatre (about p. 68); other regulations fine whoever leaves out or puts in a scene or song without the manager's consent, and forbid performers on benefit nights to curtail pieces (about pp. 18-19). It gives rules, not what anyone did.
 
 ## Restrictions
 
@@ -104,7 +104,8 @@ For the three Positions:
 - Nothing read gives a prompter a right to stop a cut, or the task of remembering across evenings what a Play was. Both are this house's invention, approved in the proposal and the commission.
 - The letter about Lytton's line shows Dickens guarding an absent author's words. He did it as the author's friend and not as a prompter.
 - No prompter's own words from Dickens's company were read, and no quarrel of his company with its prompter was found.
-- A manager in that time could also be whoever ran a theatre and its money. The house's Manager answers for the evening only.
+- In the regulations read, a cut needs the manager's consent and no prompter has a say in it. That is the strongest point against the stop.
+- Calling the rehearsal chair Manager is the house's choice. Cowden Clarke calls Dickens's rehearsal work stage-managership, in 1851 Lemon was stage manager, and a manager could also be whoever ran a theatre and its money.
 - The pages say nothing of whether the Prompter's book and the marked book on the desk are one.
 - Nothing here has been tried in rehearsal.
 
