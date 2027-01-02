@@ -1,0 +1,16 @@
+{
+  "contract": 1,
+  "command": "scripts/for-the-runner.ts",
+  "author": { "gets": ["patterns/", "playhouses/"] },
+  "types": {
+    "persona": { "prose": "references/persona.md", "lines": "templates/element.json" },
+    "place": { "prose": "references/place.md", "lines": "templates/element.json" },
+    "piece": { "prose": "references/piece.md", "lines": "templates/element.json" },
+    "plot": { "prose": "references/plot.md", "lines": "templates/element.json" },
+    "plan": { "prose": "references/plan.md", "lines": "templates/element.json" },
+    "position": { "prose": "references/position.md", "lines": "templates/element.json" },
+    "process": { "prose": "references/process.md", "lines": "templates/element.json" },
+    "pitch": { "prose": "references/pitch.md", "lines": "templates/element.json" },
+    "play": { "prose": "references/play.md" }
+  }
+}

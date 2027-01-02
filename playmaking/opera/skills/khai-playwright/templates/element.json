@@ -1,0 +1,8 @@
+{
+  "title": { "from": "page" },
+  "type": { "from": "type" },
+  "language": { "from": "brief" },
+  "voice": { "from": "page", "optional": true },
+  "owner": { "from": "authorization", "optional": true },
+  "guid": { "from": "new" }
+}

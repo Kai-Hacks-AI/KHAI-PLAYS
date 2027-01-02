@@ -4,15 +4,11 @@ The showing of pressure.
 
 Give one performer enough to find their bearings and take a concrete action from this file alone. Give the Place enough pressure to shape a choice. Different starting conditions at one location can define distinct Places with shared Taxonomy. Performers manage changes during play. Link related objects for navigation.
 
-The opening Play or Plot sets what is present. For an element in a Play or Playhouse directory, name that unit's Play or Playhouse in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Place may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; keep the body clean Markdown without HTML, leave names and short foreign words or signs unmarked, and declare longer passages in another language via front-matter `sections:` (listing only real exceptions) or a separate file.
+Write it from inside, in a voice of its own, and short. The Place speaks as itself, as a house, a room or a shore would. The page is no tour from outside and no stage direction. No other Place sounds like it.
 
-```yaml
----
-title: Place name
-type: place
-owner: plays/example/play.md
----
-```
+About 200 words, counted under the six headings, carry a Place, and 300 are long. A performer has to find the way about in it while playing, and what the page leaves open can be found there. Define the Place alone. Who is there, and what happened between them, belongs in a Plot, a thing with a weight of its own in a Piece, and a change that runs on in a Process.
+
+The opening Play or Plot sets what is present. Write the title, then one line on the voice, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. Names and short foreign words or signs stay as they are, and a longer passage in another language gets a chapter or a file of its own.
 
 ## Taxonomy
 
@@ -20,7 +16,7 @@ Classify from general to specific. Each category must be a specialisation of its
 
 ## Owner
 
-Let the relation of custody, claim, belonging or control in the Place be perceptible in its own voice; file ownership and provenance belong in the front matter and records.
+Let the relation of custody, claim, belonging or control in the Place be perceptible in its own voice. Who owns the file, and where it comes from, belongs in the records.
 
 ## Shown
 

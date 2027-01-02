@@ -6,15 +6,11 @@ Define the standing that can be held, apart from the identity of its holder. Any
 
 Link related objects for navigation. The casting establishes the opening holders or vacancy, the concrete remit and any counterparts or conditions that matter. Performers carry forward changes in holding and their consequences during Performance. The authored Position continues to define the same standing.
 
-For an element in a Play or Playhouse directory, name that unit's Play or Playhouse in `owner`. In a flat Play folder, omit `owner` where the folder itself establishes ownership. If a more general object of the same type exists and is relevant, name it in `kind`; otherwise omit `kind`. Record the technical relation in YAML (`owner`, optional `kind`, `uses`, `lenders`). Write any prose link around words the sentence already needs. Keep the body as clean natural prose with no keyword lines. Use these headings in order and begin with this front matter. This Position may declare a BCP 47 `language` field, and must declare it when shared across Plays with different languages; standing does not imply linguistic competence or cultural belonging.
+Write it from inside, in a voice of its own, and short. The chair speaks as itself, as somebody would who sits in it. The page is no job description and no instruction to the holder. No other Position sounds like it.
 
-```yaml
----
-title: Position name
-type: position
-owner: plays/example/play.md
----
-```
+About 200 words, counted under the six headings, carry a Position, and 300 are long. Whoever takes it on has to know at any moment what it grants, asks and costs. Define the standing alone. Who holds it belongs in a Persona and in the casting, what a holder has set out to do in a Plan, and what happens between holders in a Plot.
+
+Write the title, then one line on the voice, then these chapters in this order under their English headings. Keep the body plain prose, without HTML and without keyword lines, and place any link around words the sentence already needs. Standing does not imply linguistic competence or cultural belonging.
 
 ## Taxonomy
 
@@ -22,7 +18,7 @@ Classify the standing from general to specific. Each category must be a speciali
 
 ## Owner
 
-Identify the work or project responsible for this interpretation. Distinguish that responsibility from original authorship and source provenance.
+Let it be perceptible, in the Position’s own voice, whom the standing answers to and who entrusted it. Who owns the file, and where it comes from, belongs in the records.
 
 ## Has
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
@@ -92,14 +92,12 @@ for (const type of ['persona', 'place', 'piece'] as const) {
 
   test('derives ' + type + ' heading names from its reference', () => {
     const changed = reference.replace('## ' + sections[0] + '\n', '## Renamed section\n');
-    assert.deepEqual(readContract(changed, type).sections, ['Renamed section', ...sections.slice(1)]);
+    assert.deepEqual(readContract(changed).sections, ['Renamed section', ...sections.slice(1)]);
   });
 
   test('rejects a malformed ' + type + ' reference contract', () => {
-    assert.throws(() => readContract(reference.replace('type: ' + type, 'type: incorrect'), type), /reference YAML type/u);
-    assert.throws(() => readContract(reference.replace('title:', 'name:'), type), /needs title and type/u);
-    assert.throws(() => readContract(reference.replace('## ' + sections[0] + '\n', ''), type), /six distinct/u);
-    assert.throws(() => readContract(reference.replace('## ' + sections[0] + '\n', '## ' + sections[1] + '\n'), type), /six distinct/u);
+    assert.throws(() => readContract(reference.replace('## ' + sections[0] + '\n', '')), /six distinct/u);
+    assert.throws(() => readContract(reference.replace('## ' + sections[0] + '\n', '## ' + sections[1] + '\n')), /six distinct/u);
   });
 }
 
@@ -207,7 +205,7 @@ const addedTypes = ['position', 'process', 'pitch'] as const;
 for (const type of types) {
   test('derives the complete ' + type + ' contract', () => {
     const reference = readFileSync(new URL('../references/' + type + '.md', import.meta.url), 'utf8');
-    assert.deepEqual(readContract(reference, type).sections, contracts[type]);
+    assert.deepEqual(readContract(reference).sections, contracts[type]);
   });
 }
 
@@ -345,24 +343,6 @@ test('requires a textual Play description and permits optional voice', t => {
     'with-voice.md: Play structure check passed.',
     'without-voice.md: Play structure check passed.',
   ]);
-});
-
-test('requires description and language in the Play reference YAML example and allows optional language on elements', () => {
-  const playReference = readFileSync(new URL('../references/play.md', import.meta.url), 'utf8');
-  assert.throws(() => readContract(playReference.replace(/^description:.*\r?\n/mu, ''), 'play'),
-    /needs title, type, description and language/u);
-  assert.throws(() => readContract(playReference.replace(/^language:.*\r?\n/mu, ''), 'play'),
-    /needs title, type, description and language/u);
-
-  const personaReference = readFileSync(new URL('../references/persona.md', import.meta.url), 'utf8');
-  assert.deepEqual(
-    readContract(personaReference.replace('type: persona', 'type: persona\nlanguage: de'), 'persona').sections,
-    contracts.persona,
-  );
-  assert.throws(
-    () => readContract(personaReference.replace('type: persona', 'type: persona\nextra: value'), 'persona'),
-    /needs title and type/u,
-  );
 });
 
 test('automatically checks all nine types in both line endings in one batch', t => {
@@ -609,43 +589,6 @@ test('still refuses translated headings on German Play and Persona files', t => 
   assert.match(result.stderr, /persona\.md:\d+: Add the required "## Projection"/u);
 });
 
-test('accepts optional titles and sections in Play and sections in non-Play reference contracts', () => {
-  const playReference = readFileSync(new URL('../references/play.md', import.meta.url), 'utf8');
-  assert.deepEqual(readContract(playReference, 'play').sections, contracts.play);
-  assert.deepEqual(
-    readContract(
-      playReference.replace('language: de', 'language: de\nsections:\n  Arc: da'),
-      'play',
-    ).sections,
-    contracts.play,
-  );
-  assert.throws(
-    () => readContract(playReference.replace('en: The Pot on the Table', 'en: " "'), 'play'),
-    /non-empty text mappings/u,
-  );
-  assert.throws(
-    () => readContract(playReference.replace('language: de', 'language: de\nsections:\n  Name: en'), 'play'),
-    /Do not list "Name" in "sections"/u,
-  );
-
-  const plotReference = readFileSync(new URL('../references/plot.md', import.meta.url), 'utf8');
-  assert.deepEqual(
-    readContract(
-      plotReference.replace('type: plot', 'type: plot\nlanguage: de\nsections:\n  Stage: da'),
-      'plot',
-    ).sections,
-    contracts.plot,
-  );
-  assert.throws(
-    () => readContract(plotReference.replace('type: plot', 'type: plot\ntitles:\n  en: Example'), 'plot'),
-    /needs title and type/u,
-  );
-  assert.throws(
-    () => readContract(plotReference.replace('type: plot', 'type: plot\nsections: {}'), 'plot'),
-    /non-empty text mappings/u,
-  );
-});
-
 test('validates optional front-matter titles (Play only) and sections (template headings only)', t => {
   const cwd = workspace(t);
   writeFileSync(
@@ -769,56 +712,6 @@ test('missing template diagnostic uses a native filesystem path without URL enco
   assert.doesNotMatch(result.stderr, /\/[A-Za-z]:\//, `unexpected leading slash before drive letter: ${result.stderr}`);
 });
 
-test('readContract accepts source, owner, kind, uses (including sections), and lenders and rejects invalid shapes', () => {
-  const mkRef = (type: string, yamlExtra: string) => [
-    `# ${type}`,
-    '',
-    '```yaml',
-    '---',
-    `title: Sample ${type}`,
-    `type: ${type}`,
-    yamlExtra,
-    '---',
-    '```',
-    '',
-    '## A\n\n## B\n\n## C\n\n## D\n\n## E\n\n## F',
-  ].join('\n');
-
-  const personaRef = mkRef('persona', [
-    'language: de',
-    'owner: playhouses/probe/playhouse.md',
-    'kind: patterns/language/persona/speaker.md',
-    'uses:',
-    '  required:',
-    '    - patterns/tongues/position/de.md',
-    '  optional:',
-    '    - patterns/language/process/reading/deciphered.md',
-    '  sections:',
-    '    projection:',
-    '      required:',
-    '        - patterns/language/process/speaking/mother-tongue.md',
-    'lenders:',
-    '  andersen-playhouse: ' + 'a'.repeat(40),
-  ].join('\n'));
-  assert.equal(readContract(personaRef, 'persona').sections.length, 6);
-
-  const playRef = mkRef('play', [
-    'description: One sentence describing the Play.',
-    'language: de',
-    'source: plays/example/sourcebook.md#origin',
-    'uses:',
-    '  required:',
-    '    - plays/example/persona/a.md',
-    'lenders:',
-    '  grimm: ' + 'b'.repeat(40),
-  ].join('\n'));
-  assert.equal(readContract(playRef, 'play').sections.length, 6);
-
-  assert.equal(readContract(mkRef('play', 'description: One.\nlanguage: de\nowner: plays/example/play.md'), 'play').sections.length, 6);
-  assert.throws(() => readContract(mkRef('persona', 'source: original'), 'persona'));
-  assert.throws(() => readContract(mkRef('persona', 'uses:\n  requird:\n    - patterns/tongues/position/de.md'), 'persona'));
-});
-
 test('check-object CLI accepts valid new-form Play and Persona (including non-SHA lender text) and rejects malformed shapes', t => {
   const cwd = workspace(t);
   const mkPlay = (extra: string) => [
@@ -897,4 +790,39 @@ test('check-object CLI accepts valid new-form Play and Persona (including non-SH
   const rUsesKey = run(cwd, 'bad-uses-key.md');
   assert.equal(rUsesKey.status, 1);
   assert.match(rUsesKey.stderr, /"uses"/);
+});
+
+test('what an author reads speaks of prose and of no technical line', () => {
+  const page = (path: string) => readFileSync(new URL('../' + path, import.meta.url), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/u, '');
+  // The Sourcebook has technical lines of its own, and three Skills share its page.
+  const pages = ['SKILL.md', ...readdirSync(new URL('../references/', import.meta.url)).filter(name => name !== 'sourcebook.md').map(name => 'references/' + name)];
+  assert.equal(pages.length, 12);
+  for (const path of pages) assert.doesNotMatch(page(path), /front.matter|YAML|metadata|BCP 47|\bguid\b|`(?:owner|uses|lenders|language|sections|voice|kind|source|titles)\b|check-object|npm |\.ts\b/iu, path);
+  assert.match(page('SKILL.md'), /\[Delivering the files\]\(delivering\.md\)/u);
+});
+
+test('every type tells its author how long it is, that it speaks from inside and stands alone, and where the rest belongs', () => {
+  for (const type of ['persona', 'position', 'place', 'piece', 'process', 'plot', 'plan', 'pitch', 'play']) {
+    const intro = readFileSync(new URL('../references/' + type + '.md', import.meta.url), 'utf8').split('\n## ')[0];
+    const measure = intro.match(/\nAbout ([\d,]+) words, counted under the six headings, carry a (\w+).*? ([\d,]+) are long/u);
+    assert.ok(measure, type);
+    assert.equal(measure[2].toLowerCase(), type);
+    assert.ok(Number(measure[1].replace(',', '')) < Number(measure[3].replace(',', '')), type);
+    assert.match(intro, /Write it from inside, in a voice of its own, and short\./u, type);
+    assert.match(intro, /\balone\b/u, type);
+    assert.match(intro, /belongs? in/u, type);
+  }
+});
+
+test('a Persona has its own point of view, its pronoun stays open, and its chapters stay as distinct as they were', () => {
+  const page = readFileSync(new URL('../references/persona.md', import.meta.url), 'utf8');
+  assert.match(page, /the person’s own point of view and in the person’s own voice\. First person is optional\./u);
+  assert.match(page, /earn a file of their own/u);
+  const chapter = (name: string) => page.split('\n## ' + name + '\n')[1].split('\n## ')[0].split('\n\n').map(part => part.trim()).filter(Boolean);
+  assert.deepEqual(chapter('Action'), ['Define one characteristic, deliberate physical move.']);
+  // The definition stays first. After it: where the idea comes from, and how to write it (company/254).
+  assert.equal(chapter('Shadow')[0], 'Define what the Persona does not know about itself.');
+  assert.equal(chapter('Shadow').length, 3);
+  assert.equal(chapter('Tell')[0], 'Define one involuntary physical signal that emerges under pressure, distinct from Action.');
+  assert.match(page, /Projection reaches the room\. Shadow stays outside the Persona's awareness\. Action is chosen\. Tell escapes\./u);
 });
