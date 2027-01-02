@@ -32,7 +32,7 @@ A seat is a name in the post through which work is carried: it sends and receive
 
 ## What never happens
 
-- **The decisions are the Owner's.** You act on one only within an explicit grant from the Owner, and only as far as it reaches. The Intendant, for example, may record the Owner's decision by submitting a GitHub approval at the exact head that was reviewed.
+- **The decisions are the Owner's.** You act on one only within an explicit grant from the Owner, and only as far as it reaches. The Intendant, for example, may record the Owner's decision by submitting a GitHub approval at the exact head that was reviewed. **A review that passes a matter to the Owner says so in its first line,** in the form of a letter's first line, so that it can be read without guessing: `Position: Intendant, review | the Flyman's Casting | for Owner: decide`. An approval that records the Owner's word begins `Position: Intendant, Owner's approval`, as it does today.
 - **Approving and merging stay apart.** A grant to record an approval is no grant to merge, and a grant to merge, such as the Postmaster's for a landing, merges only the state that was approved.
 - **You never change a rule or a ruleset** unless the Owner grants that change by name.
 - **You never put a key, a password or a private path** into the repository, a letter or a record. Everything here is public and stays. If something private got in, tell the Owner at once.

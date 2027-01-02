@@ -1,5 +1,6 @@
 // The meetings of the Company: the route meeting/<name> in check.mjs.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { meetingProblem, readFields } from './check.mjs';
 import { repository } from './queue-fixture.mjs';
@@ -41,10 +42,25 @@ test('whoever opens a meeting closes it, and only those who take part speak', ()
   assert.equal(problem(quiet), undefined);
 });
 
+test('whoever convenes may also speak in a file of its own, and stand apart under the same rules', () => {
+  assert.equal(problem({ ...whole, [at('intendant.md')]: said('intendant', 'I speak last.\n') }), undefined);
+  // Recording the conclusion is not agreeing with it: having spoken, the convenor may stand apart like any participant.
+  assert.equal(problem({ ...whole, [at('intendant.md')]: said('intendant', 'I speak last.\n'), [at('apart-intendant.md')]: said('intendant', 'Not mine.\n') }), undefined);
+  assert.match(problem({ ...whole, [at('apart-intendant.md')]: said('intendant', 'Not mine.\n') }).problem, /Only a seat that spoke/);
+  assert.match(problem({ ...whole, [at('critic.md')]: said('critic', 'I wasn\'t asked.\n') }).problem, /Critic doesn't take part/);
+});
+
 test('a seat that spoke may stand apart from the conclusion, in its own words', () => {
   assert.equal(problem({ ...whole, [at('apart-scene-shop.md')]: said('scene-shop', 'I see it differently.\n') }), undefined);
   const { [at('scene-shop.md')]: _, ...quiet } = whole;
   assert.match(problem({ ...quiet, [at('apart-scene-shop.md')]: said('scene-shop', 'Later.\n') }).problem, /Only a seat that spoke/);
+});
+
+test('a meeting file may grow larger than a letter, round by round, up to its own limit', () => {
+  const rounds = 'An entry for one more round of the meeting. '.repeat(700);
+  assert.ok(Buffer.byteLength(rounds) > 16 * 1024);
+  assert.equal(problem({ ...whole, [at('tech-table.md')]: said('tech-table', rounds + '\n') }), undefined);
+  assert.match(problem({ ...whole, [at('tech-table.md')]: said('tech-table', rounds.repeat(3) + '\n') }).problem, /larger than 65536 bytes/);
 });
 
 test('its files have their fields in one way, and plain words like a letter', () => {
@@ -76,4 +92,54 @@ test('a meeting travels alone, once, and on no other route', t => {
   ref('repertoire', landed);
   assert.match(judge(commit({ [at('critic.md')]: said('critic', 'Late.\n') }, landed), { tip: landed }), /has arrived already/);
   assert.match(judge(commit({ [at('tech-table.md')]: said('tech-table', 'Changed.\n') }, landed), { from: 'rigging/x', tip: landed }), /part of a meeting/);
+});
+
+test('the Postmaster checks a meeting on its branch: open while it lacks only its conclusion, closed once the full check passes', t => {
+  const { cwd, commit, base, ref } = repository(t, 'meeting/whose-turn');
+  const script = new URL('./skills/khai-postmaster/scripts/meeting-check.mjs', import.meta.url).pathname;
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' });
+  const { [at('conclusion.md')]: _, [at('scene-shop.md')]: __, ...open } = whole;
+  ref('meeting/whose-turn', commit(open, base));
+  const opened = run('whose-turn');
+  assert.equal(opened.status, 0, opened.stderr);
+  assert.match(opened.stdout, /^whose-turn: open\. The question and 1 other file\(s\) are in order\. The meeting is still open\. Intendant, who opened it, closes it with the conclusion\. That is expected until then\.\n$/);
+  // While it is open, anything else that is wrong is still wrong.
+  const wrong = run('whose-turn', commit({ ...open, [at('critic.md')]: said('critic', 'Me too.\n') }, base));
+  assert.equal(wrong.status, 1);
+  assert.match(wrong.stdout, /critic\.md: Critic doesn't take part/);
+  // A conclusion from the wrong seat is no closing.
+  const usurped = run('whose-turn', commit({ ...whole, [at('conclusion.md')]: said('tech-table', 'Done.\n') }, base));
+  assert.equal(usurped.status, 1);
+  assert.match(usurped.stdout, /Whoever opens a meeting closes it/);
+  const closed = run('whose-turn', commit(whole, base));
+  assert.equal(closed.status, 0);
+  assert.match(closed.stdout, /^whose-turn: closed, and it passes the full check\. It can be raised\.\n$/);
+});
+
+test('the Stage Manager is a seat that may be named in a meeting and speak there', () => {
+  const withStageManager = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, stage-manager]' }),
+    [at('stage-manager.md')]: said('stage-manager', 'I hold the cue until everyone has spoken.\n') };
+  assert.equal(problem(withStageManager), undefined);
+});
+
+test('a correspondent may be named in a meeting and speak, but neither opens, closes nor decides it', () => {
+  const withColombina = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, colombina]' }),
+    [at('colombina.md')]: said('colombina', 'From outside, it reads like this.\n') };
+  assert.equal(problem(withColombina), undefined);
+  assert.equal(problem({ ...withColombina, [at('apart-colombina.md')]: said('colombina', 'I see it otherwise.\n') }), undefined);
+  assert.match(problem({ ...withColombina, [at('question.md')]: question({ from: 'colombina', with: '[tech-table, scene-shop]' }) }).problem, /Only a seat opens a meeting and closes it/);
+  assert.match(problem({ ...withColombina, [at('question.md')]: question({ with: '[tech-table, scene-shop, colombina]', decides: 'colombina' }) }).problem, /"decides" is together, owner, or a seat that takes part/);
+  assert.match(problem({ ...whole, [at('colombina.md')]: said('colombina', 'Uninvited.\n') }).problem, /Colombina doesn't take part/);
+});
+
+test('the Fly Floor may be named in a meeting and speak there', () => {
+  const withFlyFloor = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, fly-floor]' }),
+    [at('fly-floor.md')]: said('fly-floor', 'The routes hold.\n') };
+  assert.equal(problem(withFlyFloor), undefined);
+});
+
+test('the Dramaturg may be named in a meeting and speak there', () => {
+  const withDramaturg = { ...whole, [at('question.md')]: question({ with: '[tech-table, scene-shop, dramaturg]' }),
+    [at('dramaturg.md')]: said('dramaturg', 'The thread holds.\n') };
+  assert.equal(problem(withDramaturg), undefined);
 });

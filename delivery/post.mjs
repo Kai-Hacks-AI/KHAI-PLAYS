@@ -5,7 +5,7 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { letterAt, letterProblem, postQueue, readLetter, seats } from './check.mjs';
+import { addressees, letterAt, letterProblem, postQueue, readLetter, voices as seats } from './check.mjs';
 
 export const home = 'repertoire';
 
@@ -14,7 +14,7 @@ const usage = `usage: node delivery/post.mjs <seat>                 what waits f
        node delivery/post.mjs queue                   what the next pull request brings
        node delivery/post.mjs next <sender> <seat>    the path for a new letter
        node delivery/post.mjs check <file>...         whether letters can be delivered
-Seats: ${Object.keys(seats).join(', ')}. Fetch first: git fetch --prune`;
+Seats and correspondents: ${Object.keys(seats).join(', ')}. A letter may also be for the owner. Fetch first: git fetch --prune`;
 export const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
 
 /** Every letter that has arrived or waits in the queue, as last fetched, and the names that stand for two different letters. */
@@ -88,7 +88,7 @@ function show(seat, today) {
   }
   const gone = takenBack(letters);
   if (gone.length) parts.push(`Changed or taken back in the queue: ${gone.length}. The history of ${postQueue} still has them.${gone.map(path => `\n- ${path}`).join('')}`);
-  return [seats[seat], ...parts].join('\n\n');
+  return [addressees[seat], ...parts].join('\n\n');
 }
 
 /** One letter with what led to it, the oldest first, so that nobody has to look through the whole post. */
@@ -169,11 +169,12 @@ function check(files) {
 function main(argv) {
   const { positionals: [action, ...rest] } = parseArgs({ args: argv, allowPositionals: true });
   const isSeat = name => Object.hasOwn(seats, name);
+  const isAddressee = name => Object.hasOwn(addressees, name);
   const today = new Date().toISOString().slice(0, 10);
-  if (action && isSeat(action) && !rest.length) return show(action, today);
+  if (action && isAddressee(action) && !rest.length) return show(action, today);
   if (action === 'read' && rest.length === 1) return read(rest[0]);
   if (action === 'queue' && !rest.length) return queued();
-  if (action === 'next' && rest.length === 2 && rest.every(isSeat)) return next(...rest, today);
+  if (action === 'next' && rest.length === 2 && isSeat(rest[0]) && isAddressee(rest[1])) return next(...rest, today);
   if (action === 'check' && rest.length) return check(rest);
   throw new Error(usage);
 }

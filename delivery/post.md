@@ -31,7 +31,20 @@ The Impresario
 - **You answer:** put `Answers: tech-table/2026-12/28-impresario-4` under the first line, and send your letter to the one who asked. "Not yet, I am waiting for the dictionary" is an answer too.
 - **You change your mind:** write a new letter with `Replaces: <letter>`. A letter that was sent stays as it was.
 
+**A question for the Owner is a letter to the Owner,** one question in each, in the Owner's mailbox. It stays open until a letter answers it with the Owner's word, and that keeps a question from being lost in a conversation: what is only said in chat is no record.
+
+```
+node delivery/post.mjs next impresario owner
+company/post/owner/2026-12/31-impresario-1.md
+
+Position: Impresario, question | the Flyman in one round or two | for Owner: decide
+```
+
+The Owner writes no letters. **Whoever hears the Owner's answer writes it down,** a seat or a correspondent, word for word as it was given: usually the seat that asked, the Intendant, or Colombina, whom the Owner has chosen to work the Owner's mailbox. It is a letter to the seat that asked, with `Answers: owner/2026-12/31-impresario-1`. Writing it down records the Owner's word and gives the writer no authority of their own. Colombina stays a correspondent, and her letters come in through the Postmaster. `node delivery/post.mjs owner` shows what waits for the Owner.
+
 **A letter goes from one standpoint to another.** It can bring a question, a reading, a disagreement or news, and it needn't end in a wish. Leave the other one room to answer differently. If you pass on somebody's judgement, pass it on as it was given, and put your own beside it and not over it. A letter isn't a notice from a system or a table of states. And if you want something made, don't hide it in a friendly letter: commission it.
+
+**A correspondent writes and is written to like a seat,** and is no seat. Colombina is one: a voice from outside the Company, with a mailbox of her own. She carries no work, so she commissions nothing and holds no engagement. She doesn't push into the queue herself. The Postmaster brings her letters in, as she wrote them.
 
 **A letter names no pull request, issue, branch, commit or file of the repository.** Say "the Andersen lens", and everybody knows. Another letter is named without its ending. A pull request may name a letter, with a line `Serves: tech-table/2026-12/28-impresario-4` in its description.
 
@@ -46,6 +59,19 @@ It shows what waits for you, whose answer you wait for, and the news since yeste
 
 **Here we see whether a letter has its answer, and nothing more.** The post is no work tracker. A letter may tell that somebody has begun, waits or has delivered. It never creates a commission and never changes the state of one. If you answer a wish with "not yet", the letter is answered. What is still to be done stands with [the commission](items.md).
 
+**Waiting for a letter** costs nothing with the watch. It looks at your mailbox only, `company/post/<seat>/` on `queue/communication`, through GitHub's interface for programs and without fetching the branch, and says nothing until a letter arrives. Then it names the letter, one line each:
+
+```
+node delivery/watch.ts critic                 # goes on, a line for each new letter
+node delivery/watch.ts critic --once          # ends with the first new letter
+```
+
+It never looks into another seat's mailbox, and a look that fails is tried again in silence.
+
+**Started again, it first names what arrived while it was stopped.** It keeps a record of the letters it has named, in the clone's `.git` folder or in the file `--state` gives, and never in the repository. The first watch has no record yet: the letters there count as known, and it says so once. `--since 2026-12-31` names those of that day and later at once instead, for a new clone or a new session. Where it isn't sure, it names a letter twice rather than never.
+
+**Behind a proxy,** as in a cloud session, start it with `NODE_USE_ENV_PROXY=1` in front: `NODE_USE_ENV_PROXY=1 node delivery/watch.ts critic --once`. Node doesn't use the proxy of the environment by itself, and without it every look fails. Where a command may run only for a while, start the watch again each time; it names what came in between.
+
 ## Sending
 
 Letters wait on one branch, `queue/communication`. Take its newest commit, add your letter as a new file, try it with `node delivery/post.mjs check <file>`, and push.
@@ -54,7 +80,11 @@ Letters wait on one branch, `queue/communication`. Take its newest commit, add y
 - **Two seats push at the same moment:** Git takes the first and refuses the second. Fetch, put your commit on top, and push again.
 - **Nobody pushes with force.** You see a mistake after the push? Write a new letter with `Replaces:`. Only a letter that the check refuses is repaired in its place, with a plain commit.
 
-**That push is all.** A letter reaches its queue as a plain commit, without a pull request. The only pull request is the one that takes `queue/communication` into the default branch.
+**That push is all.** A letter reaches its queue as a plain commit, without a pull request. The only pull request that lands the queue is the one that takes `queue/communication` into the default branch.
+
+**A seat that may push only to a branch of its own,** as in a cloud session, sends by pull request instead. Commit the letter on the branch the session has, on top of the newest `queue/communication`, and open a pull request into `queue/communication`. It lands by itself when the delivery check passes, with nobody's approval: the check holds it to the same rules as a push. It brings new letters of one seat and nothing else. If the check refuses it, repair the letter on your branch and push again; the pull request stays open until then.
+
+**The check sees that the letters agree with each other, not who wrote them.** The seats share accounts, so neither a push nor a pull request proves which seat sent a letter. "One seat" means that every letter claims the same sender, and nothing more. Sending gives no permission that a push didn't give: it reaches the queue and nothing beyond it, and taking the letters home still needs the Owner's approval.
 
 ## Taking the letters home
 
