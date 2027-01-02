@@ -1,7 +1,6 @@
 // Central SPDX licence validator and REUSE .license sidecar checker (company/238).
-// Uses the shared yaml 2.9.1 front-matter parser from check-templates.mjs and pinned SPDX data from delivery/spdx-licenses.json.
+// Receives the shared yaml 2.9.1 front-matter parser via opts.parseFrontMatter with no sibling-module imports; reads pinned SPDX data from delivery/spdx-licenses.json.
 import { readFileSync } from 'node:fs';
-import { parseFrontMatter } from './check-templates.mjs';
 
 const SPDX_DATA = JSON.parse(
   readFileSync(new URL('./spdx-licenses.json', import.meta.url), 'utf8'),
@@ -77,7 +76,10 @@ export function validateSpdxIdentifier(raw) {
 
 export function checkMarkdownLicense(rel, text, opts = {}) {
   if (typeof text !== 'string') return [];
-  const fm = parseFrontMatter(text, { toolsDir: opts.toolsDir, allowDocumentEnd: true });
+  if (typeof opts.parseFrontMatter !== 'function') {
+    throw new TypeError('checkMarkdownLicense requires a parseFrontMatter function in opts.');
+  }
+  const fm = opts.parseFrontMatter(text, { toolsDir: opts.toolsDir, allowDocumentEnd: true });
   if (!fm.hasFm || fm.unclosed) return [];
 
   if (fm.errors.length > 0) {

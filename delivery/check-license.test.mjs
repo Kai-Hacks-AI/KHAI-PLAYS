@@ -13,7 +13,9 @@ import {
   checkMarkdownLicense,
   validateSpdxIdentifier,
 } from './check-license.mjs';
-import { classifyPath, runTemplateCheck } from './check-templates.mjs';
+import { classifyPath, parseFrontMatter, runTemplateCheck } from './check-templates.mjs';
+
+const checkMd = (rel, text, opts = {}) => checkMarkdownLicense(rel, text, { parseFrontMatter, ...opts });
 
 const DEFAULT_REGISTRY = fileURLToPath(new URL('./units.json', import.meta.url));
 const CHECK_TEMPLATES_BIN = fileURLToPath(new URL('./check-templates.mjs', import.meta.url));
@@ -118,18 +120,18 @@ test('validateSpdxIdentifier rejects invalid values with plain-English messages 
 });
 
 test('checkMarkdownLicense accepts valid, quoted, commented, and absent license fields', { skip: SKIP_REASON }, () => {
-  assert.deepEqual(checkMarkdownLicense('a.md', '# No front matter\n\nBody.\n'), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', '---\ntitle: Demo\n---\n\nBody.\n'), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', '---\ntitle: Demo\nlicense: MIT\n---\n'), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', '---\nlicense: CC-BY-NC-SA-4.0\n...\n'), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', "---\nlicense: 'MIT'\n---\n"), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', '---\nlicense: "CC-BY-NC-SA-4.0"\n---\n'), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', '---\nlicense: MIT # repo notice\n---\n'), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', '---\nlicense: "Apache-2.0" # quoted note\n---\n'), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', '---\nlicense: LicenseRef-KHAI-Custom\n---\n'), []);
-  assert.deepEqual(checkMarkdownLicense('a.md', '\uFEFF---\r\nlicense: CC0-1.0\r\n---\r\n'), []);
+  assert.deepEqual(checkMd('a.md', '# No front matter\n\nBody.\n'), []);
+  assert.deepEqual(checkMd('a.md', '---\ntitle: Demo\n---\n\nBody.\n'), []);
+  assert.deepEqual(checkMd('a.md', '---\ntitle: Demo\nlicense: MIT\n---\n'), []);
+  assert.deepEqual(checkMd('a.md', '---\nlicense: CC-BY-NC-SA-4.0\n...\n'), []);
+  assert.deepEqual(checkMd('a.md', "---\nlicense: 'MIT'\n---\n"), []);
+  assert.deepEqual(checkMd('a.md', '---\nlicense: "CC-BY-NC-SA-4.0"\n---\n'), []);
+  assert.deepEqual(checkMd('a.md', '---\nlicense: MIT # repo notice\n---\n'), []);
+  assert.deepEqual(checkMd('a.md', '---\nlicense: "Apache-2.0" # quoted note\n---\n'), []);
+  assert.deepEqual(checkMd('a.md', '---\nlicense: LicenseRef-KHAI-Custom\n---\n'), []);
+  assert.deepEqual(checkMd('a.md', '\uFEFF---\r\nlicense: CC0-1.0\r\n---\r\n'), []);
   // Unclosed front matter is skipped cleanly (template compliance owns malformed front matter).
-  assert.deepEqual(checkMarkdownLicense('a.md', '---\nlicense: bogus\n'), []);
+  assert.deepEqual(checkMd('a.md', '---\nlicense: bogus\n'), []);
 });
 
 test('checkMarkdownLicense rejects empty, block, list, mapping, duplicate, malformed, and invalid values', { skip: SKIP_REASON }, () => {
@@ -157,14 +159,14 @@ test('checkMarkdownLicense rejects empty, block, list, mapping, duplicate, malfo
   ];
 
   for (const [label, text, expectedLine] of cases) {
-    const diags = checkMarkdownLicense('plays/demo/doc.md', text);
+    const diags = checkMd('plays/demo/doc.md', text);
     assert.ok(diags.length >= 1, `expected failure for ${label}`);
     assert.equal(diags[0].path, 'plays/demo/doc.md', `wrong path for ${label}`);
     assert.equal(diags[0].line, expectedLine, `wrong line for ${label}: ${JSON.stringify(diags)}`);
   }
-  const dup = checkMarkdownLicense('plays/demo/doc.md', '---\nlicense: MIT\nlicense: Apache-2.0\n---\n');
+  const dup = checkMd('plays/demo/doc.md', '---\nlicense: MIT\nlicense: Apache-2.0\n---\n');
   assert.match(dup[0].message, /Duplicate/i);
-  const wrongCase = checkMarkdownLicense('plays/demo/doc.md', '---\nlicense: mit\n---\n');
+  const wrongCase = checkMd('plays/demo/doc.md', '---\nlicense: mit\n---\n');
   assert.match(wrongCase[0].message, /MIT/);
 });
 
@@ -507,44 +509,44 @@ test('older workflow unpacking with check-license.mjs but without spdx-licenses.
 test('checkMarkdownLicense uses yaml 2.9.1 for flow style, escapes, comments, block strip, aliases, and duplicate non-license keys', { skip: SKIP_REASON }, () => {
   // Flow-style front matter
   assert.deepEqual(
-    checkMarkdownLicense('plays/demo/doc.md', '---\n{ type: piece, title: "Act I: The Pea", license: MIT }\n---\n'),
+    checkMd('plays/demo/doc.md', '---\n{ type: piece, title: "Act I: The Pea", license: MIT }\n---\n'),
     [],
   );
-  const flowBad = checkMarkdownLicense('plays/demo/doc.md', '---\n{ type: piece, license: mit }\n---\n');
+  const flowBad = checkMd('plays/demo/doc.md', '---\n{ type: piece, license: mit }\n---\n');
   assert.equal(flowBad.length, 1);
   assert.equal(flowBad[0].line, 2);
   assert.match(flowBad[0].message, /MIT/);
 
   // Double-quoted Unicode escapes and inline comments
   assert.deepEqual(
-    checkMarkdownLicense('plays/demo/doc.md', '---\nlicense: "\\u004d\\u0049\\u0054"\n---\n'),
+    checkMd('plays/demo/doc.md', '---\nlicense: "\\u004d\\u0049\\u0054"\n---\n'),
     [],
   );
   assert.deepEqual(
-    checkMarkdownLicense('plays/demo/doc.md', '---\nlicense: "\\u004d\\u0049\\u0054" # unicode MIT\n---\n'),
+    checkMd('plays/demo/doc.md', '---\nlicense: "\\u004d\\u0049\\u0054" # unicode MIT\n---\n'),
     [],
   );
   assert.deepEqual(
-    checkMarkdownLicense('plays/demo/doc.md', '---\ntitle: "Act I: \\"The Pea\\"" # quoted colon and escaped quotes\nlicense: MIT\n---\n'),
+    checkMd('plays/demo/doc.md', '---\ntitle: "Act I: \\"The Pea\\"" # quoted colon and escaped quotes\nlicense: MIT\n---\n'),
     [],
   );
 
   // Strip block scalar (|-) has no trailing newline, still must be rejected as a block scalar
-  const blockStrip = checkMarkdownLicense('plays/demo/doc.md', '---\nlicense: |-\n  MIT\n---\n');
+  const blockStrip = checkMd('plays/demo/doc.md', '---\nlicense: |-\n  MIT\n---\n');
   assert.equal(blockStrip.length, 1);
   assert.equal(blockStrip[0].line, 2);
   assert.match(blockStrip[0].message, /block scalar/i);
 
   // YAML anchors & aliases refused (maxAliasCount: 0)
-  const aliasLicense = checkMarkdownLicense('plays/demo/doc.md', '---\na: &x MIT\nlicense: *x\n---\n');
+  const aliasLicense = checkMd('plays/demo/doc.md', '---\na: &x MIT\nlicense: *x\n---\n');
   assert.equal(aliasLicense.length, 1);
   assert.match(aliasLicense[0].message, /alias/i);
-  const aliasOther = checkMarkdownLicense('plays/demo/doc.md', '---\na: &x foo\nb: *x\n---\n');
+  const aliasOther = checkMd('plays/demo/doc.md', '---\na: &x foo\nb: *x\n---\n');
   assert.equal(aliasOther.length, 1);
   assert.match(aliasOther[0].message, /alias/i);
 
   // Duplicate non-license key refused (uniqueKeys: true)
-  const dupOther = checkMarkdownLicense('plays/demo/doc.md', '---\nlanguage: en\nlanguage: de\nlicense: MIT\n---\n');
+  const dupOther = checkMd('plays/demo/doc.md', '---\nlanguage: en\nlanguage: de\nlicense: MIT\n---\n');
   assert.equal(dupOther.length, 1);
   assert.equal(dupOther[0].line, 3);
   assert.match(dupOther[0].message, /Duplicate/i);
@@ -625,4 +627,100 @@ test('older workflow unpacking with only check-templates.mjs, units.json, and la
   assert.equal(parsed.ok, false);
   assert.match(parsed.licenseCheck.skippedReason ?? '', /Licence check skipped/i);
 });
+
+test('standalone check-license.mjs works without check-templates.mjs on disk', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'standalone-license-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  copyFileSync(CHECK_LICENSE_PATH, join(dir, 'check-license.mjs'));
+  copyFileSync(SPDX_DATA_PATH, join(dir, 'spdx-licenses.json'));
+
+  const script = `
+    import assert from 'node:assert/strict';
+    import { pathToFileURL } from 'node:url';
+    import { join } from 'node:path';
+    const mod = await import(pathToFileURL(join(process.argv[1], 'check-license.mjs')).href);
+
+    // 1 & 2. validateSpdxIdentifier works standalone
+    assert.deepEqual(mod.validateSpdxIdentifier('MIT'), { ok: true, kind: 'spdx', value: 'MIT' });
+    const badCase = mod.validateSpdxIdentifier('mit');
+    assert.equal(badCase.ok, false);
+    assert.match(badCase.message, /MIT/);
+
+    // 3. checkLicenseSidecar passes valid sidecar and fails invalid/orphan sidecars
+    assert.deepEqual(
+      mod.checkLicenseSidecar('plays/demo/a.bin.license', 'SPDX-License-Identifier: MIT\\n', true),
+      [],
+    );
+    const badSidecar = mod.checkLicenseSidecar('plays/demo/a.bin.license', 'SPDX-License-Identifier: NOASSERTION\\n', true);
+    assert.equal(badSidecar.length, 1);
+    const orphan = mod.checkLicenseSidecar('plays/demo/missing.bin.license', 'SPDX-License-Identifier: MIT\\n', false);
+    assert.equal(orphan.length, 1);
+    assert.match(orphan[0].message, /Orphan licence sidecar/);
+
+    // 4. Missing opts.parseFrontMatter throws TypeError
+    assert.throws(
+      () => mod.checkMarkdownLicense('a.md', '---\\nlicense: MIT\\n---\\n'),
+      err => err instanceof TypeError,
+    );
+
+    // 5. Injected stub parser validates valid SPDX and rejects invalid SPDX
+    const makeStub = value => () => {
+      const key = { value: 'license', range: [0, 7] };
+      const val = { value, type: 'PLAIN' };
+      return {
+        hasFm: true,
+        unclosed: false,
+        errors: [],
+        yaml: {
+          isMap: node => node && node.kind === 'MAP',
+          isSeq: () => false,
+          isScalar: node => node && node.kind !== 'MAP',
+        },
+        document: { contents: { kind: 'MAP', items: [{ key, value: val }] } },
+        lineCounter: { linePos: () => ({ line: 1, col: 1 }) },
+      };
+    };
+    assert.deepEqual(
+      mod.checkMarkdownLicense('a.md', '---\\nlicense: MIT\\n---\\n', { parseFrontMatter: makeStub('MIT') }),
+      [],
+    );
+    const badMd = mod.checkMarkdownLicense('a.md', '---\\nlicense: mit\\n---\\n', { parseFrontMatter: makeStub('mit') });
+    assert.equal(badMd.length, 1);
+    assert.equal(badMd[0].line, 2);
+    assert.match(badMd[0].message, /MIT/);
+  `;
+
+  const run = spawnSync(process.execPath, ['--input-type=module', '-e', script, dir], { encoding: 'utf8' });
+  assert.equal(run.status, 0, `standalone check-license.mjs failed:\nstdout: ${run.stdout}\nstderr: ${run.stderr}`);
+});
+
+test('standalone check-templates.mjs without check-license.mjs still fails malformed YAML and prints skip notice', { skip: SKIP_REASON }, t => {
+  const unpacked = unpackOlderWorkflow(t, { includeLicenseModule: false, includeSpdx: false, includeLangCheck: true });
+  symlinkSync(join(TOOLS_DIR, 'khai-playwright'), join(unpacked.toolsDir, 'khai-playwright'));
+  symlinkSync(join(TOOLS_DIR, 'khai-dramaturg'), join(unpacked.toolsDir, 'khai-dramaturg'));
+  const env = { ...process.env };
+  delete env.TEMPLATE_TOOLS_DIR;
+  delete env.TEMPLATE_REGISTRY;
+
+  const badRepo = makeRepo(
+    t,
+    {},
+    { 'plays/demo/cast/hero.md': '---\ntype: play\ntype: persona\n---\n\n## Broken\n' },
+  );
+  const run = spawnSync(process.execPath, [
+    unpacked.checker,
+    '--repo', badRepo.dir,
+    '--tools-dir', unpacked.toolsDir,
+    '--registry', unpacked.registry,
+    '--base', badRepo.base,
+    '--revision', badRepo.revision,
+  ], { encoding: 'utf8', env });
+
+  assert.notEqual(run.status, 0, `expected non-zero exit, got ${run.status}\nstdout: ${run.stdout}`);
+  const lines = run.stdout.trim().split(/\r?\n/);
+  const skipLines = lines.filter(line => /Licence check skipped/i.test(line));
+  assert.equal(skipLines.length, 1, `expected single-line skip notice, got:\n${run.stdout}`);
+  assert.equal(lines.at(-1), 'FAIL');
+});
+
 

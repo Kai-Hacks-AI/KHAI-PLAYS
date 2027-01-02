@@ -572,7 +572,9 @@ export async function runTemplateCheck(opts) {
         if (licenseModule && isActiveLicensePath(entry.newPath, patterns)) {
           if (entry.newPath.endsWith('.md')) {
             licenseRan = true;
-            licenseDiagnostics.push(...licenseModule.checkMarkdownLicense(entry.newPath, newText, { toolsDir }));
+            licenseDiagnostics.push(
+              ...licenseModule.checkMarkdownLicense(entry.newPath, newText, { toolsDir, parseFrontMatter }),
+            );
           } else if (!checkedLicensePaths.has(entry.newPath)) {
             checkedLicensePaths.add(entry.newPath);
             licenseRan = true;
