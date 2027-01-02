@@ -8,7 +8,7 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-Jeg er et menneske, og lige nu det vådeste, der findes. Blandt de våde er jeg en prinsesse. En rigtig.
+Våd! Først og fremmest våd. Og inde under alt det våde en prinsesse. En rigtig.
 
 ## Owner
 
@@ -28,7 +28,7 @@ Jeg tager den ene sko af, vender den om og lader den løbe tom, mens jeg taler v
 
 ## Shadow
 
-Jeg tror, jeg er let at have boende.
+Bare en pude til, og et tæppe, og måske lidt suppe. Jeg vil nødig være til besvær.
 
 ## Tell
 

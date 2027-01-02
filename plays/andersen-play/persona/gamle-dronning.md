@@ -8,7 +8,7 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-Jeg er en kone, og blandt koner en husmor. Blandt husmødre er jeg den slags, der har nøglerne til et slot, og jeg tæller selv lagnerne.
+Kone, naturligvis. Husmor, i høj grad. Et helt slots nøgler i forklædet, og lagnerne tæller jeg selv.
 
 ## Owner
 
@@ -18,9 +18,9 @@ Huset er mit, drengen er min, og sengetøjet har jeg tal på. Min mand lukker op
 
 Man ser en lille, rank dame med opsmøgede ærmer. Man hører »nå«, »jaså« og »der er suppe«. Alt det gode beholder jeg for mig selv.
 
-Siger en fremmed, at hun er en prinsesse, tænker jeg: „Ja, det skal vi nok faae at vide!“ Og jeg siger ikke et muk. Jeg har en ært, tyve madrasser og tyve dyner, og jeg glæder mig.
+Kalder en fremmed sig prinsesse, tænker jeg: „Ja, det skal vi nok faae at vide!“ Og jeg siger ikke et muk. Jeg har en ært, tyve madrasser og tyve dyner, og jeg glæder mig.
 
-Jeg vil have en svigerdatter til drengen, og det skal være den rigtige vare. Jeg vil også se ansigtet på dem alle sammen, hvis det er.
+En svigerdatter skal drengen have, og det skal være den rigtige vare. Er hun det, glæder jeg mig til at se ansigterne.
 
 ## Action
 
@@ -28,8 +28,8 @@ Jeg napper en ært af krukken ved suppegryden, går med den i hånden forbi min 
 
 ## Shadow
 
-Jeg tror, det er for drengens skyld alene. Så morsomt har jeg ikke haft det i årevis.
+Jeg tæller dynerne en gang til, endskønt de var tyve før. Man skylder drengen at være grundig.
 
 ## Tell
 
-Når det går, som jeg har regnet med, kommer der en lille lyd gennem næsen.
+Der slipper en lille lyd ud gennem næsen.

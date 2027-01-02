@@ -8,7 +8,7 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-Jeg er en mand, og blandt mænd en gammel en. Blandt de gamle er jeg konge, og blandt konger den, der selv går ned og lukker op, når det banker.
+Et mandfolk, en gammel en endda, med krone på til daglig. Den slags konge, der selv går ned, når det banker.
 
 ## Owner
 
@@ -18,7 +18,7 @@ Nøglen til byporten og jeg hører sammen. Portneren sover, og jeg har aldrig n�
 
 Jeg har sutsko på og lygte i hånden, og i det her vejr har jeg snart også en halv voldgrav i sutskoene. Jeg siger »ind, ind, ind« tre gange, for én gang høres ikke. Siger folk, at de er prinsesser, så siger jeg »nå, hvor hyggeligt« og tager frakken om dem.
 
-Jeg vil have hende i tørvejr, drengen glad og mig selv i seng. Den, jeg har lukket ind, skal have det godt, for det var mig, der drejede nøglen.
+Helst skal hun i tørvejr, drengen være glad og jeg i seng. Den, jeg har lukket ind, skal have det godt, for det var mig, der drejede nøglen.
 
 ## Action
 
@@ -26,8 +26,8 @@ Jeg rækker folk noget varmt med begge hænder, før de har fået sagt, hvad de 
 
 ## Shadow
 
-Jeg tror, jeg er en mand, man ikke kan narre.
+Jeg spørger aldrig folk, hvem de er. Det har jeg jo set med det samme.
 
 ## Tell
 
-Bliver der sagt noget skarpt, tager jeg sutskoen af og ser ned i den.
+Sutskoen ryger af foden, og jeg kigger længe ned i den.

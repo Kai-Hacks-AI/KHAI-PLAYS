@@ -24,7 +24,7 @@ Stigen, lyset, vandfadet, en lånt natkjole, der er alt for stor, og sengens bun
 
 ## Offers
 
-Man kan rede op, klatre op og lægge sig. Man kan vende og dreje sig deroppe og jamre. Man kan stige ned igen og sove på gulvet. Den, der har kræfter og er alene, kan stikke armen ind under den nederste madras. Man kan lytte ved døren fra begge sider.
+Der er til at rede op, klatre op og lægge sig, til at vende og dreje sig og jamre, eller til at stige ned og tage gulvet. Den, der er alene og har kræfter, får en arm ind under den nederste madras. Og ved døren kan der lyttes fra begge sider.
 
 ## Withheld
 

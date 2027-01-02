@@ -8,11 +8,11 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-Et spørgsmål, et høfligt spørgsmål, som den ene side hører som småsnak, og den anden venter på som en dom.
+Et høfligt spørgsmål, småsnak for den, der spørges, og en dom for den, der venter.
 
 ## Owner
 
-Bordet bærer det. Den, der stiller spørgsmålet, opdager måske for sent, at det nu er hans eller hendes eget.
+Morgenbordets. Den, der spørger, opdager måske for sent, hvad han eller hun har sat i gang.
 
 ## Cue
 

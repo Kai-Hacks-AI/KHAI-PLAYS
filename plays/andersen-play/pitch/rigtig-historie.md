@@ -8,7 +8,7 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-En tone, en munter tone, og blandt de muntre den, der sværger på det utroligste med store øjne.
+Munterhed af den slags, der sværger på det utroligste med store øjne.
 
 ## Owner
 

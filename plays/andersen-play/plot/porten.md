@@ -8,11 +8,11 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-En ankomst, en ankomst uden papirer, og en påstand, der skal tages imod eller afvises på stedet.
+Nogen ankommer uden et eneste papir, og påstanden må tages imod eller afvises på trappestenen.
 
 ## Owner
 
-Det er nattens, og porten bærer det. Den, der holder nøglen, bærer det videre ind i huset.
+Natten har stelt det an, og den med nøglen får det med sig ind i huset.
 
 ## Cue
 

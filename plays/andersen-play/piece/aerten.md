@@ -12,7 +12,7 @@ En frugt af haven, en ært, tørret, en af dem, der var bestemt til suppen.
 
 ## Owner
 
-Den er køkkenets, til nogen tager den op. Derefter bærer den, der har den mellem fingrene, på en hemmelighed, og sengen kan bære den en hel nat.
+Køkkenets, indtil nogen tager den op. Så har de fingre en hemmelighed, og sengen får den natten over.
 
 ## Place
 

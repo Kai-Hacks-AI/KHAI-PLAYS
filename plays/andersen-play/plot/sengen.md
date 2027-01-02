@@ -8,11 +8,11 @@ owner: plays/andersen-play/play.md
 
 ## Taxonomy
 
-En prøve, en hemmelig prøve, lagt ind i en gæstfrihed.
+En gæstfrihed med en hemmelig prøve indeni.
 
 ## Owner
 
-Den er dronningens. Hun bærer den med ind i sovekammeret, og siden må sengen bære den.
+Dronningens påfund. Bagefter ligger det i sengen og passer sig selv.
 
 ## Cue
 

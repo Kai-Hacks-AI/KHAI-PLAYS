@@ -11,7 +11,7 @@ uses:
 
 ## Taxonomy
 
-Jeg er en søn, og blandt sønner en prins. Blandt prinser er jeg en af dem, der har rejst for at finde en kone, og blandt de rejsende er jeg ham, der kom alene hjem.
+Søn af huset, prins af fødsel, og ingen prins har rejst så langt efter en kone og haft så lidt med hjem.
 
 ## Owner
 
@@ -29,8 +29,8 @@ Jeg slår bogen op på en ren side, dypper pennen og holder den over papiret ude
 
 ## Shadow
 
-Jeg tror, jeg ved, hvordan en rigtig prinsesse ser ud. Våd havde jeg ikke tænkt mig.
+Så snart en prinsesse smiler til mig, dypper jeg pennen. Det er ren ordenssans.
 
 ## Tell
 
-Når nogen behager mig, bliver mine ører røde.
+Ørerne gløder, så det kan ses tværs over stuen.
