@@ -9,12 +9,15 @@ export type Sign = { seat: string; at: number; kind: string; what: string };
 export type Wait = { seat: string; at: number; kind: 'letter' | 'commission'; what: string; from?: string };
 /** A commission a seat has claimed and not yet delivered or released, since when. */
 export type Claim = { seat: string; at: number; what: string };
+/** One kind of agent an engagement holds the seat with, as its application names it. No count: as many as the work needs. */
+export type Agent = { count?: number; model: string; effort: string; allowances: string[] };
 /**
  * Whether somebody should be there, as the engagements say: standing (held, and there all the time), called (held, and run
- * only when somebody starts it), or vacant (nobody holds the role).
+ * only when somebody starts it), vacant (nobody holds the role), or unknown (the engagements can't be read, and `why` says
+ * so). Each engagement keeps its own agents, each kind with its own allowances.
  */
-export type Presence = { there: 'standing' | 'called' | 'vacant'; holders: number };
-export type State = 'silent' | 'alive' | 'at work' | 'quiet' | 'called' | 'vacant';
+export type Presence = { there: 'standing' | 'called' | 'vacant' | 'unknown'; engagements: Agent[][]; why?: string };
+export type State = 'silent' | 'alive' | 'at work' | 'quiet' | 'called' | 'vacant' | 'unknown';
 export type Row = { seat: string; state: State; presence: Presence; sign?: Sign; owed: Wait[]; claims: Claim[] };
 
 /** The word in an engagement's allowances that says its holder runs only when somebody starts it. */
@@ -23,10 +26,20 @@ export const calledWord = 'called';
 /** The Critic meets a finished work and nothing of its making: of what it owes, only from whom and since when. */
 export const signOnly = new Set(['critic']);
 
-/** Where each role stands by its engagements: how many hold it, and whether any holder is there all the time. */
-export function presence(held: { allowances: string[] }[]): Presence {
-  if (!held.length) return { there: 'vacant', holders: 0 };
-  return { there: held.every(({ allowances }) => allowances.includes(calledWord)) ? 'called' : 'standing', holders: held.length };
+/** Where each role stands by the engagements that hold it now: called only when every kind of agent in every one is called. */
+export function presence(engagements: Agent[][]): Presence {
+  if (!engagements.length) return { there: 'vacant', engagements };
+  const called = engagements.every(agents => agents.every(({ allowances }) => allowances.includes(calledWord)));
+  return { there: called ? 'called' : 'standing', engagements };
+}
+
+/** How many agents the engagements hold: fixed counts add up, and a kind without a count is as many as its work needs. */
+export function agentCount(engagements: Agent[][]): string {
+  const all = engagements.flat();
+  const fixed = all.reduce((sum, { count }) => sum + (count ?? 0), 0);
+  const open = all.filter(({ count }) => count === undefined).length;
+  const agents = (n: number) => `${n} agent${n === 1 ? '' : 's'}`;
+  return open ? `${fixed ? `${agents(fixed)}, and ` : ''}as many as the work needs of ${open} kind${open === 1 ? '' : 's'}` : agents(fixed);
 }
 
 /** The last sign of each seat. */
@@ -52,11 +65,12 @@ export function rows(seats: string[], presences: ReadonlyMap<string, Presence>, 
   const owedBy = Map.groupBy([...waits], ({ seat }) => seat);
   const claimedBy = Map.groupBy([...claims], ({ seat }) => seat);
   return seats.map(seat => {
-    const there = presences.get(seat) ?? { there: 'vacant', holders: 0 };
+    const there: Presence = presences.get(seat) ?? { there: 'vacant', engagements: [] };
     const sign = last.get(seat);
     const owed = [...owedBy.get(seat) ?? []].sort((a, b) => a.at - b.at);
     const held = [...claimedBy.get(seat) ?? []].sort((a, b) => a.at - b.at);
-    const state: State = there.there === 'vacant' ? 'vacant'
+    const state: State = there.there === 'unknown' ? 'unknown'
+      : there.there === 'vacant' ? 'vacant'
       : there.there === 'called' ? 'called'
       : !owed.length ? 'quiet'
       : sign && now - sign.at <= limit ? 'alive'
@@ -79,10 +93,15 @@ const clock = (at: number) => new Date(at).toISOString().replace('T', ' ').slice
  * each letter owed from whom and since when, and how many commissions wait, unnamed.
  */
 export function show(row: Row, name: string, now: number, all = false): string {
-  const { seat, state, presence: { there, holders }, sign, owed, claims } = row;
+  const { seat, state, presence: { there, engagements, why }, sign, owed, claims } = row;
   const hidden = signOnly.has(seat);
   const out = [`${name}: ${state}`];
-  out.push(there === 'vacant' ? '  nobody holds the role' : `  ${there}, held by ${holders}`);
+  if (there === 'unknown') out.push(`  whether somebody should be there is unknown: ${why ?? 'the engagements can\'t be read'}`);
+  else if (there === 'vacant') out.push('  nobody holds the role');
+  else {
+    out.push(`  ${there}, ${engagements.length} engagement${engagements.length === 1 ? '' : 's'}, ${agentCount(engagements)}`);
+    for (const agents of engagements) out.push(`  - ${agents.map(({ count, model, effort, allowances }) => `${count ?? 'n'} ${model} ${effort} (${allowances.join(', ') || 'no allowances'})`).join('; ')}`);
+  }
   out.push(sign ? `  last sign ${clock(sign.at)}, ${minutes(now - sign.at)} ago${hidden ? '' : `: ${sign.kind} ${sign.what}`}` : '  no sign in the time looked at');
   if (claims.length && !hidden) for (const { what, at } of claims) out.push(`  claimed ${what}, ${minutes(now - at)} ago`);
   const letters = owed.filter(({ kind }) => kind === 'letter');

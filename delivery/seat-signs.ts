@@ -13,10 +13,10 @@ import { presence, rows, show, type Claim, type Presence, type Sign, type Wait }
 
 const usage = `usage: node delivery/seat-signs.ts [--after <minutes>] [--claim <hours>] [--days <n>] [--github] [--all]
   For each seat three things apart: whether somebody should be there (standing, called or vacant, as the engagements
-  say), its last sign and which, and everything it owes (open letters that ask something of it, commissions where it is
+  say, with each engagement's agents; unknown if they can't be read), its last sign and which, and everything it owes (open letters that ask something of it, commissions where it is
   next), with their ages, whatever it has done since. Then one state: silent (somebody should be there, no sign for a
   while, something owed), alive (a sign lately), at work (a claim younger than --claim), quiet (nothing owed), called
-  (it runs only when somebody starts it, so silence is no fault) or vacant. Each claim is shown with its age.
+  (it runs only when somebody starts it, so silence is no fault), vacant, or unknown. Each claim is shown with its age.
   --after   minutes without a sign, and that the oldest thing owed has waited, before a seat is silent (default 20)
   --claim   hours a claim keeps a seat at work without a sign (default 4)
   --days    how far back to look for signs (default 14)
@@ -52,17 +52,32 @@ function arrivals(): Map<string, number> {
   return first;
 }
 
-/** Whether somebody should hold each seat, from its engagement file on the queue. A seat with no file is vacant. */
+/**
+ * Whether somebody should hold each seat, from its engagement file on the queue. A seat with no file there is vacant. If the
+ * queue isn't there or a file can't be read, that is unknown, and said aloud, never taken for vacant.
+ */
 function presences(): Map<string, Presence> {
   const found = new Map<string, Presence>();
   const ref = `refs/remotes/origin/${engagementQueue}`;
+  const unknown = (why: string): Presence => ({ there: 'unknown', engagements: [], why });
   let paths: string[];
-  try { paths = git('ls-tree', '-r', '-z', '--name-only', '--full-tree', ref, 'company/engagements/').split('\0').filter(Boolean); } catch { return found; }
+  try { paths = git('ls-tree', '-r', '-z', '--name-only', '--full-tree', ref, 'company/engagements/').split('\0').filter(Boolean); }
+  catch {
+    console.error(`${engagementQueue} can't be read here, so nobody is known to hold any seat. Fetch first.`);
+    for (const seat of Object.keys(bySlug)) found.set(seat, unknown(`${engagementQueue} can't be read`));
+    return found;
+  }
   for (const path of paths) {
     const seat = /^company\/engagements\/([a-z-]+)\.md$/.exec(path)?.[1];
     if (!seat || !Object.hasOwn(bySlug, seat)) continue;
-    const lines = readFile(path, execFileSync('git', ['show', `${ref}:${path}`], { maxBuffer: 1 << 26 }));
-    found.set(seat, presence(heldAt(lines).map(({ agents }) => ({ allowances: (readAgents(agents) ?? []).flatMap(one => one.allowances) }))));
+    try {
+      const lines = readFile(path, execFileSync('git', ['show', `${ref}:${path}`], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] }));
+      const engagements = heldAt(lines).map(({ agents }) => readAgents(agents ?? '') ?? (() => { throw new Error(`agents "${agents}" can't be read`); })());
+      found.set(seat, presence(engagements));
+    } catch (error: any) {
+      console.error(`${path} can't be read, so whether somebody should hold the ${bySlug[seat]} is unknown: ${error.message}`);
+      found.set(seat, unknown(`its engagements can't be read`));
+    }
   }
   return found;
 }
@@ -93,15 +108,25 @@ function githubSigns(days: number): Sign[] {
   const repo = /github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?\s*$/.exec(git('remote', 'get-url', 'origin'))?.[1];
   if (!repo) return [];
   const api = (path: string) => JSON.parse(execFileSync('gh', ['api', `repos/${repo}/${path}`], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 60_000 }));
+  // Every page, a hundred at a time, until a page comes back short, or `enough` says the rest is older than wanted.
+  const all = (path: string, enough = (_: any[]) => false) => {
+    const found: any[] = [];
+    for (let page = 1; ; page++) {
+      const part = api(`${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`) as any[];
+      found.push(...part);
+      if (part.length < 100 || enough(part)) return found;
+    }
+  };
   const since = Date.now() - days * 86_400_000;
   const signs: Sign[] = [];
-  for (const pull of api('pulls?state=all&sort=updated&direction=desc&per_page=50') as any[]) {
+  const pulls = all('pulls?state=all&sort=updated&direction=desc', part => Date.parse(part.at(-1).updated_at) < since);
+  for (const pull of pulls) {
     if (Date.parse(pull.updated_at) < since) break;
-    for (const review of api(`pulls/${pull.number}/reviews?per_page=100`) as any[]) {
+    for (const review of all(`pulls/${pull.number}/reviews`)) {
       const seat = positionOf(review.body);
       if (seat) signs.push({ seat, at: Date.parse(review.submitted_at), kind: 'review of pull request', what: String(pull.number) });
     }
-    for (const comment of api(`issues/${pull.number}/comments?per_page=100`) as any[]) {
+    for (const comment of all(`issues/${pull.number}/comments`)) {
       const seat = positionOf(comment.body);
       if (seat) signs.push({ seat, at: Date.parse(comment.created_at), kind: 'comment on pull request', what: String(pull.number) });
     }
@@ -153,7 +178,7 @@ function main(): void {
     if (state === 'claimed' && holder && byName.has(holder) && at) claims.push({ seat: byName.get(holder)!, at, what: item });
   }
 
-  const order = ['silent', 'alive', 'at work', 'quiet', 'called', 'vacant'];
+  const order = ['silent', 'unknown', 'alive', 'at work', 'quiet', 'called', 'vacant'];
   const table = rows(Object.keys(bySlug), presences(), signs, waits, claims, now, limit, claimLimit).sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
   const silent = table.filter(({ state }) => state === 'silent').map(({ seat }) => bySlug[seat]);
   console.log(silent.length ? `Silent: ${silent.join(', ')}. Tell the Owner which session to open, in one sentence.` : 'No seat is silent.');

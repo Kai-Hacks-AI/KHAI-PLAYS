@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { lastSigns, presence, rows, show, type Claim, type Presence, type Sign, type Wait } from './signs.ts';
+import { agentCount, lastSigns, presence, rows, show, type Agent, type Claim, type Presence, type Sign, type Wait } from './signs.ts';
 
 const min = 60_000;
 const now = 10_000 * min;
-const standing: Presence = { there: 'standing', holders: 1 };
+const agent = (allowances: string[], count: number | undefined = 1, model = 'model-a'): Agent => ({ count, model, effort: 'medium', allowances });
+const standing: Presence = presence([[agent(['web'])]]);
 const sign = (seat: string, ago: number, kind = 'commit on', what = 'queue/communication'): Sign => ({ seat, at: now - ago * min, kind, what });
 const wait = (seat: string, ago: number, what = `${seat}/2027-01/02-impresario-1`): Wait => ({ seat, at: now - ago * min, kind: 'letter', what, from: 'impresario' });
 const claim = (seat: string, ago: number, what = 'company/252'): Claim => ({ seat, at: now - ago * min, what });
@@ -17,10 +18,26 @@ test('the last sign of a seat is its newest, whatever its kind', () => {
   assert.equal(last.get('impresario')?.kind, 'letter');
 });
 
-test('who should be there comes from the engagements: vacant, called only when every holder is, else standing', () => {
-  assert.deepEqual(presence([]), { there: 'vacant', holders: 0 });
-  assert.deepEqual(presence([{ allowances: ['called', 'web'] }]), { there: 'called', holders: 1 });
-  assert.deepEqual(presence([{ allowances: ['called'] }, { allowances: ['web'] }]), { there: 'standing', holders: 2 });
+test('who should be there comes from the engagements: vacant, called only when every agent of every one is, else standing', () => {
+  assert.equal(presence([]).there, 'vacant');
+  assert.equal(presence([[agent(['called', 'web'])]]).there, 'called');
+  assert.equal(presence([[agent(['called'])], [agent(['web'])]]).there, 'standing');
+  assert.equal(presence([[agent(['called']), agent(['web'], 3, 'model-b')]]).there, 'standing');
+});
+
+test('agents are counted, not engagements, and each kind keeps its own allowances', () => {
+  assert.equal(agentCount([[agent(['web'], 4), agent(['none'], 1, 'model-b')], [agent(['web'])]]), '6 agents');
+  assert.equal(agentCount([[{ model: 'model-a', effort: 'medium', allowances: ['web'] }], [agent(['web'], 1, 'model-b')]]), '1 agent, and as many as the work needs of 1 kind');
+  const row = rowOf('writing-wing', [sign('writing-wing', 5)], [], [], presence([[agent(['queue-push', 'own-branch-push'], 1), agent(['own-branch-push'], 3, 'model-b')]]));
+  const text = show(row, 'Writing Wing', now);
+  assert.match(text, /^  standing, 1 engagement, 4 agents$/m);
+  assert.match(text, /^  - 1 model-a medium \(queue-push, own-branch-push\); 3 model-b medium \(own-branch-push\)$/m);
+});
+
+test('engagements that can\'t be read are unknown, said aloud, and never taken for vacant or silent', () => {
+  const row = rowOf('intendant', [], [wait('intendant', 600)], [], { there: 'unknown', engagements: [], why: 'queue/engagement can\'t be read' });
+  assert.equal(row.state, 'unknown');
+  assert.match(show(row, 'Intendant', now), /^  whether somebody should be there is unknown: queue\/engagement can't be read$/m);
 });
 
 test('a letter owed stays owed after the seat has done something else: busy elsewhere, it is alive, and the letter shows', () => {
@@ -52,8 +69,8 @@ test('a fresh claim keeps a seat at work without a sign; an old one no longer do
 });
 
 test('called and vacant come from the engagements and are never silent', () => {
-  assert.equal(stateOf('critic', [sign('critic', 900)], [wait('critic', 600)], [], { there: 'called', holders: 1 }), 'called');
-  const row = rowOf('colombina', [], [wait('colombina', 600)], [], { there: 'vacant', holders: 0 });
+  assert.equal(stateOf('critic', [sign('critic', 900)], [wait('critic', 600)], [], presence([[agent(['called'])]])), 'called');
+  const row = rowOf('colombina', [], [wait('colombina', 600)], [], presence([]));
   assert.equal(row.state, 'vacant');
   assert.match(show(row, 'Colombina', now), /^  nobody holds the role$/m);
 });
@@ -72,7 +89,7 @@ test('for another seat the sign, the engagement and each thing owed are named', 
   const row = rowOf('intendant', [sign('intendant', 60, 'review of pull request', '921')], [wait('intendant', 30)]);
   const text = show(row, 'Intendant', now);
   assert.match(text, /^Intendant: silent$/m);
-  assert.match(text, /^  standing, held by 1$/m);
+  assert.match(text, /^  standing, 1 engagement, 1 agent$/m);
   assert.match(text, /review of pull request 921/);
   assert.match(text, /^  - intendant\/2027-01\/02-impresario-1, 30 min, since the last sign$/m);
 });
