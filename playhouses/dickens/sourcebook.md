@@ -48,7 +48,7 @@ What does one performer need in order to be Charles Dickens in an empty room, wi
 
 It also holds the Persona of Kate Field, and asks the same of her: what does one performer need in order to be her in an empty room, where Dickens may never be mentioned?
 
-For the Persona it rests on two research pages of the Writing Wing: what a Playhouse of Charles Dickens could live from (company/230), and the test of its core (company/233). The witnesses below were opened again for the points named. Their delivery records carry the fuller list of what was read.
+For the Persona of Charles Dickens it rests on two research pages of the Writing Wing: what a Playhouse of Charles Dickens could live from (company/230), and the test of its core (company/233). The witnesses on him were opened again for the points named. Their delivery records carry the fuller list of what was read. The entry on Kate Field starts from the research on three women who saw him (company/263), and her books and the biography were opened again for the points named under Origin.
 
 For the marked book and the Place: what of the marked book on the desk rests on the copies Dickens read from, and what is made up for this house? The question covers the Piece of the book and the Place it lies in.
 
@@ -82,7 +82,7 @@ Her own book on the Readings, printed while he was still reading in America. Ope
 
 ### Whiting, Kate Field: A Record
 
-A friendly biography, made after her death, from diaries and letters that Lilian Whiting chose and printed. It is her editor's choice and not her papers. Opened: her diary of 1868 (pp. 173-184, with her question whether she shall ever be independent in pocket, p. 177); passages of childhood, dependence on an aunt and uncle, London and her throat; a letter refusing her uncle's money on condition that she give up appearing in public (pp. 355-358); passages on Utah, on her weekly Kate Field's Washington, begun in January 1890, on a rehearsal at Drury Lane where she began at once to take notes, and on Hawaii and her death in 1896. Much else was only searched or not read. Her saying that the Mormons are serfs is reported there as speech to an interviewer.
+A friendly biography, made after her death, from diaries and letters that Lilian Whiting chose and printed. It is her editor's choice and not her papers. Opened: her diary of 1868 (pp. 173-184, with her question whether she shall ever be independent in pocket, p. 177); passages of childhood, dependence on an aunt and uncle, London and her throat; a letter refusing her uncle's money on condition that she give up appearing in public (pp. 355-358); passages on Utah, on her weekly Kate Field's Washington, begun in January 1890, on a rehearsal at Drury Lane where she began at once to take notes, and on Hawaii and her death in 1896. Much else was only searched or not read. Her saying that the Mormons are serfs is reported there (pp. 432-433) as her answer to a young man at a seaside cottage, who teased that she should be interviewed about the unrest in Utah.
 
 ### Field, Hap-Hazard
 
@@ -94,7 +94,7 @@ Her own travel book. Only a few passages met by searching; nothing on the page r
 
 ## Restrictions
 
-For the Persona:
+For the Persona of Charles Dickens:
 
 - That he needed the faces is nobody's testimony (company/233). The page says he wants to see them.
 - Why the reading version of *A Christmas Carol* lacks the boy at school and the two children is unknown. The Persona says nothing of it.
@@ -111,7 +111,7 @@ For the Persona of Kate Field:
 - Her private papers are known here only as Whiting chose them.
 - She admired Dickens. Nothing read here is a quarrel with him, and the page makes none.
 - Her views on the Mormons, and on the peoples of Hawaii, are hers. The house does not take them for true.
-- The usual story sets her before him and beside her own career. Her mother, an actress who lived with her until 1871, and the aunt and uncle whose money came with wishes of their own, stand in the record too (Whiting; Pen Photographs on the Smike). They have no file here.
+- The usual story puts her in front of Dickens and beside her own career. Her mother, an actress who lived with her until 1871, and the aunt and uncle whose money came with wishes of their own, stand in the record too (Whiting; Pen Photographs on the Smike). They have no file here.
 - The page fixes no year. It gathers the diary of 1868 and the refusal of the money with the editor of the 1890s, and her mother's death and the weekly's end are left off it.
 
 For the marked book and the Place:
@@ -131,10 +131,10 @@ Target: `playhouses/dickens/personas/charles-dickens.md`. The first person and i
 - **Shadow.** An interpretation of the statement of 1858: an account in good order that also speaks in another's name. That he does this whenever something of his own goes wrong goes beyond the one occasion and is invented. That he takes it for setting the matter straight is the Persona's own justification, and invented. So is the kindness he claims.
 - **Tell.** Invented. The face-making that Mamie Dickens watched at his desk becomes something that escapes him when he is told to stop. The restlessness of the letters still lies behind the wish to go on.
 
-Target: `playhouses/dickens/personas/kate-field.md`. The first person and its wording are invented. Her question about being independent in pocket is kept in her own words; nothing else is quoted.
+Target: `playhouses/dickens/personas/kate-field.md`. The first person and its wording are invented. Three things are kept in her reported words: the question about being independent in pocket, serfs, and "I'd have the truth told".
 
-- **Taxonomy and Owner.** Journalist and lecturer come from Whiting, parents on the stage from Whiting and her own book. The offer of money for silence condenses her uncle's offer, which asked her to give up public appearances. Telling what is got up from what has come is invented.
-- **Projection.** Curls and a trained voice, singing, Italian and French are reported in Whiting. The hat rests on a doctor's compliment she passed on. Speaking before softening follows the biographer's word that she had more frankness than tact. The Mormons are her reported judgement. That she gets out to hear more of herself in a paper of her own name joins her wish for an art organ to the weekly she later had.
+- **Taxonomy and Owner.** Journalist and lecturer come from Whiting, parents on the stage from Whiting and her own book. The offer of money for silence condenses her uncle's offer, which asked her to give up public appearances. Telling what is got up from what has come, and answering to her readers, are invented.
+- **Projection.** Curls, a trained voice, singing and lecturing are reported in Whiting. Italian and French getting into an argument rests on one letter from Florence that mixes them with English. The hat rests on a doctor's compliment she passed on. Speaking before softening follows the biographer's word that she had more frankness than tact. The Mormons are her reported judgement. The line about a paper of her own joins her diary's wish for control of an art organ, where she would have the truth told (1868), to the weekly she later had.
 - **Action.** From the notes she began at once at a rehearsal, and from writing on the Readings while they were going on. Putting the worth before the reasons is invented.
 - **Shadow.** An interpretation of how her faults-finding in Pen Photographs comes with an allowance, and of the gratitude she gives as her motive. That she does this for whoever she has taken to, and calls it giving all the facts, goes beyond the witnesses.
 - **Tell.** Invented. Her throat was treated in London, which only suggested the place.
