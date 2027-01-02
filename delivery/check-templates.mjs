@@ -12,7 +12,13 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, posix, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { checkLicenseSidecar, checkMarkdownLicense } from './check-license.mjs';
+const licenseModuleUrl = new URL('./check-license.mjs', import.meta.url);
+const spdxDataUrl = new URL('./spdx-licenses.json', import.meta.url);
+const licenseMissingReason =
+  'Licence check skipped: delivery/check-license.mjs or delivery/spdx-licenses.json was not unpacked alongside check-templates.mjs (older Rehearsal workflow).';
+const licenseModule = (existsSync(licenseModuleUrl) && existsSync(spdxDataUrl))
+  ? await import(licenseModuleUrl.href)
+  : null;
 
 const P_TYPES = new Set(['persona', 'place', 'piece', 'plot', 'plan', 'play', 'position', 'process', 'pitch']);
 const P_FOLDERS = new Set([
@@ -383,7 +389,7 @@ export function runTemplateCheck(opts) {
       }
     }
 
-    if (useDiff && (entry.status === 'D' || entry.status === 'R') && entry.oldPath && !entry.oldPath.endsWith('.license')) {
+    if (licenseModule && useDiff && (entry.status === 'D' || entry.status === 'R') && entry.oldPath && !entry.oldPath.endsWith('.license')) {
       const orphanSidecar = `${entry.oldPath}.license`;
       if (
         isActiveLicensePath(orphanSidecar, patterns) &&
@@ -394,7 +400,7 @@ export function runTemplateCheck(opts) {
         checkedLicensePaths.add(orphanSidecar);
         licenseRan = true;
         const sidecarText = readBlobAt(repo, revision, orphanSidecar) ?? '';
-        licenseDiagnostics.push(...checkLicenseSidecar(orphanSidecar, sidecarText, false));
+        licenseDiagnostics.push(...licenseModule.checkLicenseSidecar(orphanSidecar, sidecarText, false));
       }
     }
 
@@ -403,16 +409,16 @@ export function runTemplateCheck(opts) {
       const full = join(repo, ...entry.newPath.split('/'));
       const newText = existsSync(full) ? readFileSync(full, 'utf8') : readBlobAt(repo, revision, entry.newPath);
       if (newText !== null) {
-        if (isActiveLicensePath(entry.newPath, patterns)) {
+        if (licenseModule && isActiveLicensePath(entry.newPath, patterns)) {
           if (entry.newPath.endsWith('.md')) {
             licenseRan = true;
-            licenseDiagnostics.push(...checkMarkdownLicense(entry.newPath, newText));
+            licenseDiagnostics.push(...licenseModule.checkMarkdownLicense(entry.newPath, newText));
           } else if (!checkedLicensePaths.has(entry.newPath)) {
             checkedLicensePaths.add(entry.newPath);
             licenseRan = true;
             const targetRel = entry.newPath.slice(0, -'.license'.length);
             const targetExists = targetRel.length > 0 && !targetRel.endsWith('/') && allFilesSet.has(targetRel);
-            licenseDiagnostics.push(...checkLicenseSidecar(entry.newPath, newText, targetExists));
+            licenseDiagnostics.push(...licenseModule.checkLicenseSidecar(entry.newPath, newText, targetExists));
           }
         }
         if (entry.newPath.endsWith('.md')) {
@@ -532,7 +538,9 @@ export function runTemplateCheck(opts) {
     objectCheck: { ran: false, exitCode: 0 },
     loreCheck: { ran: false, exitCode: 0 },
     langCheck: { ran: false, exitCode: 0 },
-    licenseCheck: { ran: licenseRan, diagnostics: licenseDiagnostics },
+    licenseCheck: licenseModule
+      ? { ran: licenseRan, diagnostics: licenseDiagnostics }
+      : { ran: false, skippedReason: licenseMissingReason, diagnostics: [] },
     ok: licenseDiagnostics.length === 0,
   };
 
@@ -641,7 +649,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (res.langCheck.ran && res.langCheck.exitCode !== 0) {
       console.error('--- lang-check.mjs ---\n' + (res.langCheck.stderr || res.langCheck.stdout));
     }
-    if (res.licenseCheck.ran && res.licenseCheck.diagnostics.length > 0) {
+    if (res.licenseCheck.skippedReason) {
+      console.log(res.licenseCheck.skippedReason);
+    } else if (res.licenseCheck.ran && res.licenseCheck.diagnostics.length > 0) {
       console.error(`--- check-license.mjs (${res.licenseCheck.diagnostics.length} diagnostics) ---`);
       for (const d of res.licenseCheck.diagnostics) console.error(`${d.path}:${d.line}: ${d.message}`);
     }
