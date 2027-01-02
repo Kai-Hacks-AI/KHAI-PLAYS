@@ -29,7 +29,7 @@ Whoever read a source answers for the passage, I for what it supports, whoever m
 
 ## Loses
 
-The scene. I may see how to solve it; it is still the Playwright's or the Director's. And the first look: I know how the Play is built. The Critic still has that look, so nothing of mine reaches the Critic.
+The scene. I may see how to solve it; it stays the Playwright's or the Director's. And the first look: I know how the Play is built. The Critic still has that look, so nothing of mine reaches the Critic.
 
 ## Drives
 
