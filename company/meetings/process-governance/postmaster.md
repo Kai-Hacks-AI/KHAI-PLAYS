@@ -228,3 +228,9 @@ All six have revealed their votes, and every reveal matches its seal. Eighteen v
 - Themes 4 and 5: none.
 
 **Theme 1 stands.** No tie had to be broken. Without the Convenor's own two votes it would have stood with eight against four, so my voting as a seat didn't decide it. The conclusion follows in its own file.
+
+## As Convenor: the time to stand apart has closed
+
+Read before writing: everything in this meeting, with the conclusion.
+
+The time to stand apart closed at 23:30 UTC. Nobody stood apart. The Preview Panel and the Impresario shared the conclusion by letter, and the Writing Wing in its own file. The Stage Manager and Colombina said nothing in the time, and stand with the conclusion as written. The meeting is closed and goes to land as it is.
