@@ -21,7 +21,8 @@ By Owner direction before Opening (`company/323`), every Play lives at `plays/<a
 - **Body lines changed:** `0`. Every line below the closing `---` YAML front-matter delimiter in all `14` files is byte-for-byte identical to `2cb60452`.
 - **Remaining `plays/grimm-play` occurrences in Play files:** `0`.
 - **Revert check:** `14/14 PASS`. Replacing `plays/die-erbsenprobe/` back to `plays/grimm-play/` in each of the `14` Play files restores the exact original SHA-256 on `2cb60452`.
-- **Historical commission records:** `16/16 PASS`. Every file under `commissions/plays-grimm-play/` is copied byte-for-byte under its original folder name and original paths with identical SHA-256.
+- **Total files in this move:** `28` (`14` Play files + `13` carried historical records + `1` `relocation.md`).
+- **Historical commission records:** `13` carried along, `3` kept in the old Rehearsal (`rehearsal/plays/grimm-play` at `2cb60452e1dd793ea255c8b1e3cb334d716eb633`). Every carried record under `commissions/plays-grimm-play/` is copied byte-for-byte under its original folder name and original paths with identical SHA-256 (`13/13 PASS`).
 
 ## Play files (14)
 
@@ -143,20 +144,17 @@ All `26` changed lines are YAML front-matter path references (`owner:`, `source:
 
 **Transparency on session inputs:** The Generalprobe authorizations (`auth-001`, `auth-002`, `auth-003`) and the Critic's first judgement supplied the `13` Play `.md` files whole (including their YAML front-matter headers), so those `26` YAML relation-path lines were present in the headers of the supplied files (listed in full above). The separate prompt/transcript files (`reading-play-playing.md`, `reading-play-reading.md`, `text-play-playing-1.md`, `text-play-playing-2.md`) contain `0` occurrences of `plays/grimm-play`.
 
-## Historical records (16, byte-for-byte identical)
+## Historical records carried along (13, byte-for-byte identical)
 
-Copied untouched under their original folder name `commissions/plays-grimm-play/` and original internal paths as history:
+Copied untouched under their original folder name `commissions/plays-grimm-play/` and original internal paths as history (`13/13 PASS`):
 
 | Old path | New path | Bytes | SHA-256 | Match (`2cb60452`) |
 | --- | --- | ---: | --- | --- |
 | `plays/grimm-play/commissions/plays-grimm-play/acceptance.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/acceptance.md` | 6503 | `b36543a91941ab77b7acf05f24764cdf57432fcb3f098cad15408f0e2ab284c3` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/author-brief.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/author-brief.md` | 18382 | `6f03ecb34e4411b4adc4def7a4a14595740cb2f047c5261c801d5a4e005fcbda` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001-record.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/authorizations/auth-001-record.md` | 2890 | `11be79270b5d7619a22b9289d37bee6cf571253fd0b3d036e2b3a1b41d3b1e94` | PASS |
-| `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/authorizations/auth-001.md` | 4353 | `0bca01e36adea1067c0ec69da806eb6bf7d0d1cfd7db3535f53f22a4ca04d91d` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-002-record.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/authorizations/auth-002-record.md` | 2890 | `7f4c27dc3fa21b18d9cfa40bbe1dd3d69c3c34aa2741657862d27e1b6e4cc91e` | PASS |
-| `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-002.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/authorizations/auth-002.md` | 4365 | `9f6755cf04a9d0548012d623c70e17e09df9cafd5e5e52df28f2f1aae538fcc4` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-003-record.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/authorizations/auth-003-record.md` | 3178 | `1729e995434073ae81c3f9bf7b8c7735f71b5ca26401871921b1dc4aac1cc351` | PASS |
-| `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-003.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/authorizations/auth-003.md` | 4330 | `30ae64fb3f14c7b0c98fa6d000a55b35f4097aa140b2cd9e09adb6a239a85171` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/commission.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/commission.md` | 2758 | `fafdf7a851d5fd83154256196656fd6317f893a5d8d965aa4a67ab4e2cf4c7fe` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/final-review-record.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/final-review-record.md` | 6421 | `5891c8d24d39e4d18c629821e0a8791c45b72c22b95cd69a87abbc3385fb8bbe` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/operator-brief.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/operator-brief.md` | 8047 | `107054edd381055b25c808388ab503c7c45b157e86ab086c1ab62769e5d102b1` | PASS |
@@ -165,3 +163,13 @@ Copied untouched under their original folder name `commissions/plays-grimm-play/
 | `plays/grimm-play/commissions/plays-grimm-play/round-play-generalprobe.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/round-play-generalprobe.md` | 7608 | `6f0f82f7cec18a08c1fc17b5a276e74bd8708dc2057b51e17419f45d90666af0` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/text-play-playing-1.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/text-play-playing-1.md` | 15429 | `a125dc0db840fee4fdfee6c8115d4935bb1888d16e62c2ab0ce0d24979121464` | PASS |
 | `plays/grimm-play/commissions/plays-grimm-play/text-play-playing-2.md` | `plays/die-erbsenprobe/commissions/plays-grimm-play/text-play-playing-2.md` | 15758 | `fe71a619f1d9612349625c97c3996d673f7b730bdd895c4a0eee95f7bc77b145` | PASS |
+
+## Authorizations kept in the old Rehearsal (3)
+
+These three authorizations name states that exist only in the old Rehearsal (`rehearsal/plays/grimm-play`), so they are kept there unchanged rather than loosening the delivery check.
+
+| Old path | SHA-256 checksum | Old Rehearsal state |
+| --- | --- | --- |
+| `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-001.md` | `0bca01e36adea1067c0ec69da806eb6bf7d0d1cfd7db3535f53f22a4ca04d91d` | `rehearsal/plays/grimm-play` at `2cb60452e1dd793ea255c8b1e3cb334d716eb633` |
+| `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-002.md` | `9f6755cf04a9d0548012d623c70e17e09df9cafd5e5e52df28f2f1aae538fcc4` | `rehearsal/plays/grimm-play` at `2cb60452e1dd793ea255c8b1e3cb334d716eb633` |
+| `plays/grimm-play/commissions/plays-grimm-play/authorizations/auth-003.md` | `30ae64fb3f14c7b0c98fa6d000a55b35f4097aa140b2cd9e09adb6a239a85171` | `rehearsal/plays/grimm-play` at `2cb60452e1dd793ea255c8b1e3cb334d716eb633` |
