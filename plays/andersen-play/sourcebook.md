@@ -54,7 +54,7 @@ Det er uafklaret, hvordan stofferne er blevet overleveret, hvem der har påvirke
 
 Kilderne viser ikke, hvordan et bestemt menneske talte, udtalte ordene eller opførte sig. Eventyret er oprindelig skrevet på dansk. Historisk stavning hører til den enkelte skriftlige kilde og viser ikke i sig selv, hvordan der blev talt. Den, der skriver stykket, vælger stavningen og beslutter, hvad der overtages, ændres eller opfindes. Sådanne valg er ikke historiske kendsgerninger. En lånt tekst forbliver uændret, og dens herkomst og vilkår står adskilt fra arbejdet med selve stykket. Kilderne kræver ikke, at noget bliver lånt, oversat eller udgivet. Kilderne fastslår heller ikke, hvilken kunstnerisk værdi den valgte fortællemåde har. Det er ikke afgjort, om stykket nogensinde bliver udgivet.
 
-Stykket sætter desuden sine egne grænser. Det afgør ikke, om gæsten er en prinsesse, og en nat med eller uden søvn afgør det heller ikke for den, der spiller. Dronningens egen morgen er opdigtet og må ikke læses som noget, et vidne fortæller.
+Stykket sætter desuden sine egne grænser. Det afgør ikke, om gæsten er en prinsesse, og en nat med eller uden søvn afgør det heller ikke for den, der spiller.
 
 ## Encoding
 
