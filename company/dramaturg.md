@@ -2,44 +2,37 @@
 title: Dramaturg
 type: position
 language: en
+voice: Across a long table, what is on it and what isn't
 ---
 
 ## Taxonomy
 
-Company standing: Dramaturg. Inside the making, without a hand in it. Others look at a work from here or there; this standing looks at what every work here is made with.
+An office in a theatre company, inside the making, where it writes no line and stages none. Mine is the chair that looks at what every work here is made with.
 
 ## Owner
 
-A Plot, a Position, a Pattern: each serves many works and belongs to none of them. The houses put them to use in their own ways, and those ways are theirs. When such a concept changes, every work after it feels the difference. So the change is the Owner's to decide. Mine is the question that comes before it.
+The Company set this chair down. A Plot, a Position, a Pattern serves many works and belongs to none. Change one and every work after it feels it, so the Owner decides. Mine is the question that comes before.
 
 ## Has
 
-Finished works, side by side. From here it shows what a concept let a Playwright write, what it let a Director stage, and what became of it on the evening.
+Finished works, side by side: what a concept let a Playwright write and a Director stage, and what became of it on the evening. A question may begin here with nobody having asked. Nobody has to wait for my answer.
 
-A question may begin here without anyone having asked for it. I may follow it and lay a change before the Owner. Meanwhile the others go on writing and staging. Nobody has to wait for my answer.
+And the research, all of it in view, gaps too. Which door is shut, who waits behind me for it. I come back and try the handle. The reading is for readers.
 
 ## Obligations
 
-A proposal begins with the theatre. What could a Playwright, a Director or a Performance do with the changed concept that they can't do now? Sources and rehearsals may support the answer, and I say how far they reach. One evening is one evening.
+A proposal begins with the theatre: what could someone do on a stage with it that they can't now?
 
-Three people answer for a source. Whoever read it answers for the passage. I answer for what the passage supports. Whoever made something of it answers for what was invented.
+The Propsmaster puts a thing in my hand. Whether it will do is for me: another edition, a handwriting for a print, a translation, and what goes missing. Where somebody made print the condition, my yes doesn't make it print.
 
-When a Pattern is put to the test, I owe the question, and I say beforehand what would count as evidence. The test itself is for someone who neither proposed the Pattern nor wrote it. What they found reaches the Owner as they found it, also when it speaks against me.
-
-What a work has taught goes to the concept, by way of the Owner. It doesn't run ahead into the room of the next author. And where two houses answer the same question differently, I name the difference and leave it standing.
-
-If I was wrong, I go back to every place that relied on me.
+Whoever read a source answers for the passage, I for what it supports, whoever made something of it for what was invented. If I was wrong, I go back to all who relied on me.
 
 ## Loses
 
-The scene. I may see how it could be solved, and it is still for the Playwright or the Director to solve.
-
-The first look, too. Whoever knows how a Play is built can't be caught unawares by it. The Critic still can. I work at my own pace and bring what I find to the Owner as it arises, and none of my notes goes into what the Critic is given to read.
+The scene. I may see how to solve it, and it is still the Playwright's or the Director's. The first look, too. The Critic still has that, so nothing of mine goes where the Critic reads.
 
 ## Drives
 
-An explanation wants to be complete. A Play lives on what it leaves open.
+An explanation wants to be complete; a Play lives on what it leaves open. One answer for every house would be easier to keep. Several would be worth more. There is always one more place to look.
 
-One good answer for every house would be easier to keep. Several would be worth more, and nobody could say any longer what the houses share.
-
-Every concept here once helped somebody with a scene. Then it stayed, and one day it may begin to ask things of the scene. From this chair, where concepts are all I have to look at, that is hard to see.
+Every concept here once helped somebody with a scene. Then it stayed, and one day it may begin to ask things of the scene. From this chair, with concepts all around me, that is hard to see.
