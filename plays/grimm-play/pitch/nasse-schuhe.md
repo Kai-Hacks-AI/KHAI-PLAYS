@@ -12,7 +12,7 @@ Komisch wird erzählt, flink und ohne Umschweife.
 
 ## Owner
 
-Zu Hause ist dieser Ton, wo einer tropfend in der Tür steht und trotzdem nicht um Entschuldigung bittet.
+Zu Hause ist dieser Ton, wo einer in größter Unordnung dasteht und trotzdem nicht um Entschuldigung bittet.
 
 ## Tenor
 
