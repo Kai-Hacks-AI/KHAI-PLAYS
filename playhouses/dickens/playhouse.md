@@ -9,7 +9,7 @@ voice: The house speaks to whoever has just come in, close and quick, as somebod
 
 ## Taxonomy
 
-A room where something is given. Among those, a theatre. Among theatres, one built short from end to end, so that a face at the back can still be read from the front, and the front from the back.
+You've come in where something gets given. A theatre, if you want the word. A short one, look: from the front you can still read a face at the back, and from the back they can read yours.
 
 ## Owner
 

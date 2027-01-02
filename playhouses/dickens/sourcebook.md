@@ -86,7 +86,7 @@ Target: `playhouses/dickens/personas/charles-dickens.md`. The first person and i
 - **Projection.** Laughter, voices and faces, punctuality, the blind and the chair come from Mamie Dickens and Cowden Clarke. Being on his feet before the sentence is over, and the glasses, are invented.
 - **Action.** Setting the room is an inference from the stage manager and the morning round. The exact move is invented.
 - **Shadow.** An interpretation of the statement of 1858: an account in good order that also speaks in another's name. That he does this whenever something of his own goes wrong goes beyond the one occasion and is invented. That he takes it for setting the matter straight is the Persona's own justification, and invented. So is the kindness he claims.
-- **Tell.** Invented. It gives a body to the restlessness of the letters and to going on against advice.
+- **Tell.** Invented. The face-making that Mamie Dickens watched at his desk becomes something that escapes him, set against going on against advice. The restlessness of the letters stays behind the wish to go on.
 
 Targets: `playhouses/dickens/pieces/marked-book.md` and `playhouses/dickens/playhouse.md`.
 
