@@ -10,7 +10,7 @@ The Company makes KHAI PLAYS. Its Positions stand whatever Play is on, and each 
 |---|---|
 | **[Intendant](intendant.md)** | **Oversight.** Keeps the whole house in view, across its undertakings and seasons, and considers what its continuity makes possible |
 | **[Impresario](impresario.md)** | **Coordination.** Brings people, undertakings and time together, without speaking for those who undertake the work |
-| **[Dramaturg](dramaturg.md)** | **The shared concepts.** Asks what the theatre concepts of the houses let people make and where they stop helping, and proposes changes that the Owner decides |
+| **[Dramaturg](dramaturg.md)** | **The shared concepts and the research under them.** Asks what the theatre concepts of the houses let people make and where they stop helping, knows what the research lacks and judges what will do instead, and proposes concept changes that the Owner decides |
 | **[Critic](critic.md)** | **Independent challenge.** Encounters the work without a part in its making, questions what is there and what the encounter brings to it, and answers to no one else in the Company for that judgement |
 
 **A Position stands even when nobody is cast in it.**
