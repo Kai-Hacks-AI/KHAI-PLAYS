@@ -65,10 +65,10 @@ function takenBack(letters, waiting = false) {
 
 const inOrder = (a, b) => a.day.localeCompare(b.day) || a.number - b.number || a.sender.localeCompare(b.sender);
 
-/** A letter that asks for something is open until its seat has answered, or its sender has replaced it. */
+/** A letter that asks for something is open until its seat has answered, or its sender has replaced or settled it. */
 export function openLetters(letters) {
   const settled = new Set([...letters.values()].flatMap(letter => letter.refers
-    .filter(({ kind, name }) => letter.sender === letters.get(name)?.[kind === 'Replaces' ? 'sender' : 'seat']).map(({ name }) => name)));
+    .filter(({ kind, name }) => letter.sender === letters.get(name)?.[kind === 'Answers' ? 'seat' : 'sender']).map(({ name }) => name)));
   return [...letters.values()].filter(letter => letter.asks && !settled.has(letter.name)).sort(inOrder);
 }
 
@@ -112,7 +112,7 @@ function read(wanted) {
   const later = [...letters.values()].filter(letter => letter.refers.some(refer => refer.name === name)).sort(inOrder);
   const pages = thread.map(({ path, text }) => `${path}\n\n${text.trimEnd()}`);
   if (missing.length) pages.unshift(`Not found here: ${missing.join(', ')}.`);
-  if (later.length) pages.push(`Answered or replaced by:${later.map(({ path }) => `\n- ${path}`).join('')}`);
+  if (later.length) pages.push(`Answered, replaced or settled by:${later.map(({ path }) => `\n- ${path}`).join('')}`);
   return pages.join('\n\n---\n\n');
 }
 
