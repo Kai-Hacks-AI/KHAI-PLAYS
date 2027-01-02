@@ -104,3 +104,143 @@ test('every check that a merge queue has to wait for listens to the merge queue'
   }
   assert.ok(verdict.includes('if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then\n            HEAD_SHA="$(git rev-parse --verify "$GITHUB_SHA^2")"\n'));
 });
+
+function parseWayOfWorkYaml(yaml) {
+  const unquote = raw => {
+    const trimmed = raw.trim();
+    if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+      return JSON.parse(trimmed);
+    }
+    if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+      const inner = trimmed.slice(1, -1).trim();
+      return inner ? inner.split(',').map(part => unquote(part)) : [];
+    }
+    return trimmed;
+  };
+  const top = {};
+  const sections = {};
+  let currentSection = null;
+  let currentItem = null;
+  for (const line of yaml.split('\n')) {
+    if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    const itemStart = /^  - ([a-z_]+):(.*)$/.exec(line);
+    if (itemStart && currentSection) {
+      currentItem = { [itemStart[1]]: unquote(itemStart[2]) };
+      sections[currentSection].push(currentItem);
+      continue;
+    }
+    const itemField = /^    ([a-z_]+):(.*)$/.exec(line);
+    if (itemField && currentItem) {
+      currentItem[itemField[1]] = unquote(itemField[2]);
+      continue;
+    }
+    const topLine = /^([a-z_]+):(.*)$/.exec(line);
+    if (topLine) {
+      const [, key, rest] = topLine;
+      currentItem = null;
+      if (!rest.trim()) {
+        currentSection = key;
+        sections[key] = [];
+      } else {
+        currentSection = null;
+        top[key] = unquote(rest);
+      }
+      continue;
+    }
+    throw new Error(`Unexpected YAML line in delivery/way-of-work.md: ${line}`);
+  }
+  return { top, sections };
+}
+
+test('delivery/way-of-work.md keeps its YAML front matter and Mermaid diagram in lockstep with nothing beside it', () => {
+  const siblings = readdirSync(new URL('.', import.meta.url)).filter(name => /^way-of-work/i.test(name));
+  assert.deepEqual(siblings, ['way-of-work.md']);
+
+  const text = readFileSync(new URL('./way-of-work.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  assert.ok(text.startsWith('---\n'), 'way-of-work.md must begin with YAML front matter');
+  const endFm = text.indexOf('\n---\n', 4);
+  assert.ok(endFm > 0, 'way-of-work.md front matter must close with ---');
+  const yaml = text.slice(4, endFm);
+  const body = text.slice(endFm + 5);
+
+  const { top, sections } = parseWayOfWorkYaml(yaml);
+  assert.equal(top.authority, 'descriptive-only');
+  assert.equal(sections.queues?.length, 3);
+  assert.ok(sections.steps?.length > 0);
+  assert.ok(sections.edges?.length > 0);
+  assert.ok(sections.divergences?.length > 0);
+
+  const requiredStepFields = ['id', 'label', 'who', 'in', 'out', 'to', 'decides', 'recorded', 'status', 'evidence'];
+  const stepMap = new Map();
+  for (const step of sections.steps) {
+    for (const field of requiredStepFields) {
+      assert.ok(step[field] !== undefined && step[field] !== '', `Step ${step.id ?? '?'} missing ${field}`);
+    }
+    assert.ok(Array.isArray(step.to) && step.to.length > 0, `Step ${step.id} field "to" must be a non-empty list`);
+    assert.ok(step.status === 'today' || step.status === 'proposed', `Invalid status on ${step.id}: ${step.status}`);
+    assert.ok(!stepMap.has(step.id), `Duplicate step id ${step.id}`);
+    stepMap.set(step.id, step);
+  }
+
+  for (const edge of sections.edges) {
+    assert.ok(stepMap.has(edge.from), `Edge source ${edge.from} not in steps`);
+    assert.ok(stepMap.has(edge.to), `Edge target ${edge.to} not in steps`);
+    assert.ok(edge.status === 'today' || edge.status === 'proposed', `Invalid edge status: ${edge.status}`);
+    assert.ok(['flow', 'rework', 'question', 'proposed'].includes(edge.kind), `Invalid edge kind: ${edge.kind}`);
+  }
+
+  const mermaidBlocks = [...body.matchAll(/^```mermaid\n([\s\S]*?)^```$/gm)];
+  assert.equal(mermaidBlocks.length, 1, 'Expected exactly one mermaid block');
+  const mermaidLines = mermaidBlocks[0][1].split('\n');
+
+  const nodes = [];
+  const edges = [];
+  let subgraph = null;
+  for (const raw of mermaidLines) {
+    const line = raw.trim();
+    if (!line || line === 'flowchart TD' || line.startsWith('classDef ')) continue;
+    const subMatch = /^subgraph (today|proposed)\[/.exec(line);
+    if (subMatch) {
+      subgraph = subMatch[1];
+      continue;
+    }
+    if (line === 'end') {
+      subgraph = null;
+      continue;
+    }
+    const nodeMatch = /^([A-Za-z0-9_]+)\["(.*)"\]:::(today|proposed)$/.exec(line);
+    if (nodeMatch) {
+      const [, id, label, cls] = nodeMatch;
+      assert.equal(subgraph, cls, `Node ${id} class ${cls} must match its subgraph ${subgraph}`);
+      nodes.push({ id, label, status: cls });
+      continue;
+    }
+    const edgeMatch = /^([A-Za-z0-9_]+) (-->|-\.->)\|"(.*)"\| ([A-Za-z0-9_]+)$/.exec(line);
+    if (edgeMatch) {
+      const [, from, arrow, label, to] = edgeMatch;
+      edges.push({ from, arrow, label, to });
+      continue;
+    }
+    throw new Error(`Unrecognized Mermaid line in delivery/way-of-work.md: ${raw}`);
+  }
+
+  assert.deepEqual(
+    nodes.map(n => n.id),
+    sections.steps.map(s => s.id),
+    'Mermaid nodes must match front-matter steps in order',
+  );
+  for (const node of nodes) {
+    const step = stepMap.get(node.id);
+    assert.equal(node.status, step.status, `Node ${node.id} status mismatch`);
+    assert.equal(node.label, `${step.id}: ${step.label}`, `Node ${node.id} label mismatch`);
+  }
+
+  const expectedEdges = sections.edges.map(e => ({
+    from: e.from,
+    arrow: e.kind === 'flow' ? '-->' : '-.->',
+    label: e.label,
+    to: e.to,
+  }));
+  assert.deepEqual(edges, expectedEdges, 'Mermaid edges must match front-matter edges exactly');
+});
+
