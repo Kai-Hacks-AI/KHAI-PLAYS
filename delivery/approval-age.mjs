@@ -307,7 +307,22 @@ export function computeTiming({
   };
 }
 
-export function formatCheckRunSummary({ pr, headSha, ownerLogin, result, timing }) {
+/**
+ * Parse the pull request number from a GitHub merge queue ref.
+ */
+export function parseQueuedPullRequestNumber(headRef, defaultBranch) {
+  if (typeof headRef !== 'string' || typeof defaultBranch !== 'string' || defaultBranch.length === 0) {
+    return null;
+  }
+  const prefix = `refs/heads/gh-readonly-queue/${defaultBranch}/pr-`;
+  if (!headRef.startsWith(prefix)) {
+    return null;
+  }
+  const match = /^([1-9]\d*)-[0-9a-f]{40}(?![\s\S])/.exec(headRef.slice(prefix.length));
+  return match ? match[1] : null;
+}
+
+export function formatCheckRunSummary({ pr, headSha, checkSha = null, ownerLogin, result, timing }) {
   const verdict = result.ok ? 'PASS (fresh)' : `FAIL (${result.state})`;
   const lines = [
     `### Approval age — ${verdict}`,
@@ -318,6 +333,7 @@ export function formatCheckRunSummary({ pr, headSha, ownerLogin, result, timing 
     '| --- | --- |',
     `| Pull request | #${pr} |`,
     `| Head SHA | \`${headSha}\` |`,
+    ...(checkSha && checkSha !== headSha ? [`| Merge group commit | \`${checkSha}\` |`] : []),
     `| Owner login | \`${ownerLogin}\` |`,
     `| Arrival time | ${result.arrival?.ok ? `\`${result.arrival.at}\`` : 'unavailable'} |`,
     `| Arrival source | ${result.arrival?.ok ? `\`${result.arrival.source}\`` : (result.arrival?.reason ?? 'unavailable')} |`,
@@ -417,10 +433,11 @@ async function fetchAllPages(initialUrl, { token, extract }) {
   return items;
 }
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const opts = {
     repo: null,
     pr: null,
+    checkSha: null,
     owner: DEFAULT_OWNER_LOGIN,
     dryRun: false,
     publish: false,
@@ -443,6 +460,7 @@ function parseArgs(argv) {
     } else if (
       arg === '--repo'
       || arg === '--pr'
+      || arg === '--check-sha'
       || arg === '--owner'
       || arg === '--event'
       || arg === '--run-id'
@@ -453,6 +471,7 @@ function parseArgs(argv) {
       }
       if (arg === '--repo') opts.repo = value;
       else if (arg === '--pr') opts.pr = value;
+      else if (arg === '--check-sha') opts.checkSha = value;
       else if (arg === '--owner') opts.owner = value;
       else if (arg === '--event') opts.event = value;
       else if (arg === '--run-id') opts.runId = value;
@@ -466,6 +485,9 @@ function parseArgs(argv) {
   }
   if (!opts.pr || !/^[1-9]\d*$/.test(opts.pr)) {
     throw new Error('Missing or invalid --pr <number>');
+  }
+  if (opts.checkSha !== null && !SHA_RE.test(opts.checkSha)) {
+    throw new Error('Invalid --check-sha <40-hex>');
   }
   if (opts.runId !== null && !/^[1-9]\d*$/.test(opts.runId)) {
     throw new Error('Invalid --run-id <id>');
@@ -546,12 +568,13 @@ async function main(argv) {
   const summary = formatCheckRunSummary({
     pr: opts.pr,
     headSha,
+    checkSha: opts.checkSha,
     ownerLogin: opts.owner,
     result,
     timing,
   });
 
-  // 4. Publish check-run on exact head SHA (re-checking live PR first).
+  // 4. Publish check-run on exact head SHA (or merge group commit when --check-sha is given), re-checking live PR first.
   if (opts.publish) {
     const { data: latestPr } = await githubRequest(prUrl, { token });
     const latestHeadSha = latestPr?.head?.sha;
@@ -567,7 +590,7 @@ async function main(argv) {
       method: 'POST',
       body: {
         name: CHECK_RUN_NAME,
-        head_sha: headSha,
+        head_sha: opts.checkSha ?? headSha,
         status: 'completed',
         conclusion: result.ok ? 'success' : 'failure',
         output: {

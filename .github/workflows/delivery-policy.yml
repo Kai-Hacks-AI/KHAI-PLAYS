@@ -2,6 +2,8 @@ name: Delivery policy tests
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited, ready_for_review]
+  merge_group:
+    types: [checks_requested]
 
 permissions:
   contents: read
@@ -10,18 +12,57 @@ jobs:
   policy:
     name: Delivery policy tests
     if: >-
-      github.base_ref == github.event.repository.default_branch &&
-      github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id &&
-      (startsWith(github.head_ref, 'rigging/') ||
-      (github.event.number == 1 && github.head_ref == 'setup/ground-zero'))
+      (github.event_name == 'pull_request' &&
+        github.base_ref == github.event.repository.default_branch &&
+        github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id &&
+        (startsWith(github.head_ref, 'rigging/') ||
+        (github.event.number == 1 && github.head_ref == 'setup/ground-zero'))) ||
+      (github.event_name == 'merge_group' &&
+        github.event.merge_group.base_ref == format('refs/heads/{0}', github.event.repository.default_branch))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # A merge queue names its pull request only by number. Ask GitHub whether it is a same-repository Rigging request; other routes pass as a no-op.
+      - id: scope
+        name: Check whether queued pull request is Rigging
+        if: github.event_name == 'merge_group'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUED_REF: ${{ github.event.merge_group.head_ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPO_ID: ${{ github.event.repository.id }}
+        run: |
+          queue="refs/heads/gh-readonly-queue/$DEFAULT_BRANCH/pr-"
+          if [[ "$QUEUED_REF" != "$queue"* || ! "${QUEUED_REF#"$queue"}" =~ ^([1-9][0-9]*)-[0-9a-f]{40}$ ]]; then
+            echo 'Delivery policy tests refused: The merge queue did not name one pull request into the default branch.'
+            exit 1
+          fi
+          pr_number="${BASH_REMATCH[1]}"
+          {
+            IFS= read -r pr_state
+            IFS= read -r base_ref
+            IFS= read -r base_repo_id
+            IFS= read -r head_ref
+            IFS= read -r head_repo_id
+          } < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr_number" --jq '.state, .base.ref, (.base.repo.id // ""), .head.ref, (.head.repo.id // "")')
+          if [[ "$pr_state" != open || "$base_ref" != "$DEFAULT_BRANCH" || "$base_repo_id" != "$REPO_ID" ]]; then
+            echo "Delivery policy tests refused: Queued pull request #$pr_number does not match an open pull request into $DEFAULT_BRANCH."
+            exit 1
+          fi
+          if [[ "$head_repo_id" == "$REPO_ID" && "$head_ref" == rigging/* ]]; then
+            echo "run_tests=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Delivery policy tests skipped: queued pull request #$pr_number ($head_ref) is not a same-repository rigging/ request."
+            echo "run_tests=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        if: github.event_name == 'pull_request' || steps.scope.outputs.run_tests == 'true'
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
           persist-credentials: false
       - name: Install OPERA packages for template compliance tests
+        if: github.event_name == 'pull_request' || steps.scope.outputs.run_tests == 'true'
         shell: bash
         run: |
           tools_dir="$(mktemp -d "$RUNNER_TEMP/template-tools.XXXXXX")"
@@ -37,4 +78,6 @@ jobs:
           ln -s "$tools_dir/playmaking/opera/shared/lang-check" "$tools_dir/lang-check"
           echo "TEMPLATE_TOOLS_DIR=$tools_dir" >> "$GITHUB_ENV"
           echo "TEMPLATE_REGISTRY=$GITHUB_WORKSPACE/delivery/units.json" >> "$GITHUB_ENV"
-      - run: node --test --test-concurrency=2 delivery/*.test.mjs delivery/*.test.ts delivery/queue/*.test.ts
+      - name: Run delivery policy tests
+        if: github.event_name == 'pull_request' || steps.scope.outputs.run_tests == 'true'
+        run: node --test --test-concurrency=2 delivery/*.test.mjs delivery/*.test.ts delivery/queue/*.test.ts

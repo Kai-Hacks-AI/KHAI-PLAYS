@@ -6,6 +6,8 @@ name: Template compliance
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited, ready_for_review]
+  merge_group:
+    types: [checks_requested]
 
 permissions:
   contents: read
@@ -16,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - name: Validate event identities
@@ -44,6 +46,13 @@ jobs:
           git check-ref-format "refs/heads/$DEFAULT_BRANCH"
           git fetch --no-tags --no-recurse-submodules --no-write-fetch-head origin "+refs/heads/$DEFAULT_BRANCH:refs/remotes/trusted/$DEFAULT_BRANCH"
           default_tip="$(git rev-parse --verify "refs/remotes/trusted/$DEFAULT_BRANCH^{commit}")"
+          if [[ "$GITHUB_EVENT_NAME" == merge_group && "$BASE_SHA" != "$default_tip" ]]; then
+            echo 'Template compliance refused: The default branch advanced. Update the branch to regenerate the test merge.'
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then
+            HEAD_SHA="$(git rev-parse --verify "$GITHUB_SHA^2")"
+          fi
           for sha in "$BASE_SHA" "$HEAD_SHA" "$GITHUB_SHA"; do
             [[ "$(git rev-parse --verify "$sha^{commit}")" == "$sha" ]]
           done

@@ -7,6 +7,9 @@ import {
   DEFAULT_OWNER_LOGIN,
   computeTiming,
   evaluateApprovalAge,
+  formatCheckRunSummary,
+  parseArgs,
+  parseQueuedPullRequestNumber,
   resolveStateArrival,
 } from './approval-age.mjs';
 
@@ -556,6 +559,11 @@ test('13. static workflow security and non-blocking ruleset assertions', () => {
   // Exact triggers.
   assert.match(yml, /^  pull_request_target:\n    types: \[opened, synchronize, reopened\]$/m);
   assert.match(yml, /^  pull_request_review:\n    types: \[submitted, edited, dismissed\]$/m);
+  assert.match(yml, /^  merge_group:\n    types: \[checks_requested\]$/m);
+
+  // Concurrency and job gate support merge_group without dropping PR state filtering.
+  assert.match(yml, /^concurrency:\n  group: approval-age-\$\{\{ github\.event\.pull_request\.number \|\| github\.event\.merge_group\.head_sha \}\}\n  cancel-in-progress: false$/m);
+  assert.match(yml, /^    if: github\.event_name == 'merge_group' \|\| github\.event\.pull_request\.state == 'open'$/m);
 
   // Minimal permissions only.
   const permissionBlocks = [...yml.matchAll(/^( *)permissions:\n((?:\1 +[^\n]+\n)*)/gm)]
@@ -565,12 +573,13 @@ test('13. static workflow security and non-blocking ruleset assertions', () => {
     '    permissions:\n      contents: read\n      pull-requests: read\n      actions: read\n      checks: write\n',
   ]);
 
-  // Checks out ONLY the default branch with persist-credentials: false; never PR head.
+  // Checks out ONLY the default branch with persist-credentials: false; never PR head or merge_group commit.
   assert.equal(yml.match(/\buses:/g)?.length, 1);
   assert.match(yml, /uses: actions\/checkout@[a-f0-9]{40}\b/);
   assert.match(yml, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/);
   assert.match(yml, /persist-credentials: false/);
   assert.doesNotMatch(yml, /pull_request\.head\.sha|github\.head_ref/);
+  assert.doesNotMatch(yml, /ref: [^\n]*merge_group\.head_sha/);
   assert.doesNotMatch(yml, /\bnpm\b|\bnpx\b/);
 
   // Display-only: must NOT be required in opening.json or rehearsal.json.
@@ -583,6 +592,127 @@ test('13. static workflow security and non-blocking ruleset assertions', () => {
       `${file} must not require ${CHECK_RUN_NAME}`,
     );
   }
+});
+
+test('14. merge_group PR parsing, --check-sha, arrival resolution, and summary formatting', () => {
+  const shaA = 'a'.repeat(40);
+  const shaB = 'b'.repeat(40);
+
+  assert.equal(
+    parseQueuedPullRequestNumber(`refs/heads/gh-readonly-queue/repertoire/pr-953-${shaA}`, 'repertoire'),
+    '953',
+  );
+  assert.equal(
+    parseQueuedPullRequestNumber(`refs/heads/gh-readonly-queue/main/pr-953-${shaA}`, 'repertoire'),
+    null,
+  );
+  assert.equal(
+    parseQueuedPullRequestNumber(`refs/heads/gh-readonly-queue/repertoire/pr-0-${shaA}`, 'repertoire'),
+    null,
+  );
+  assert.equal(
+    parseQueuedPullRequestNumber('refs/heads/gh-readonly-queue/repertoire/pr-953-nothex', 'repertoire'),
+    null,
+  );
+  assert.equal(
+    parseQueuedPullRequestNumber(`refs/heads/gh-readonly-queue/repertoire/pr-953-${shaA.slice(0, 39)}`, 'repertoire'),
+    null,
+  );
+  assert.equal(
+    parseQueuedPullRequestNumber(`refs/heads/gh-readonly-queue/repertoire/pr-953-${shaA}\n`, 'repertoire'),
+    null,
+  );
+  assert.equal(parseQueuedPullRequestNumber('', 'repertoire'), null);
+  assert.equal(parseQueuedPullRequestNumber(null, 'repertoire'), null);
+  assert.equal(
+    parseQueuedPullRequestNumber(`refs/heads/gh-readonly-queue/repertoire/pr-953-${shaA}`, ''),
+    null,
+  );
+
+  const opts = parseArgs([
+    '--repo', 'Kai-Hacks-AI/KHAI-PLAYS',
+    '--pr', '953',
+    '--check-sha', shaB,
+    '--publish',
+  ]);
+  assert.equal(opts.checkSha, shaB);
+  assert.throws(
+    () => parseArgs(['--repo', 'Kai-Hacks-AI/KHAI-PLAYS', '--pr', '953', '--check-sha', 'not-a-sha']),
+    /check-sha/i,
+  );
+
+  const arrival = resolveStateArrival({
+    headSha: shaA,
+    workflowRuns: [
+      {
+        id: 10,
+        head_sha: shaA,
+        event: 'pull_request_target',
+        path: APPROVAL_AGE_WORKFLOW_PATH,
+        created_at: '2027-01-01T18:00:00Z',
+      },
+    ],
+    currentRun: {
+      id: 20,
+      head_sha: shaB,
+      event: 'merge_group',
+      path: APPROVAL_AGE_WORKFLOW_PATH,
+      created_at: '2027-01-01T22:00:00Z',
+    },
+  });
+  assert.equal(arrival.ok, true);
+  assert.equal(arrival.at, '2027-01-01T18:00:00Z');
+  assert.equal(arrival.source, 'pull_request_target:approval-age.yml (run 10)');
+
+  const timing = computeTiming({
+    triggerEvent: 'merge_group',
+    runCreatedAt: null,
+    runStartedAt: null,
+    startMs: 1000,
+    nowMs: 1100,
+  });
+  const result = evaluateApprovalAge({
+    headSha: shaA,
+    arrival,
+    reviews: [
+      {
+        id: 1,
+        user: { login: DEFAULT_OWNER_LOGIN },
+        state: 'APPROVED',
+        commit_id: shaA,
+        submitted_at: '2027-01-01T19:00:00Z',
+      },
+    ],
+  });
+
+  const withMergeSha = formatCheckRunSummary({
+    pr: '953',
+    headSha: shaA,
+    checkSha: shaB,
+    ownerLogin: DEFAULT_OWNER_LOGIN,
+    result,
+    timing,
+  });
+  assert.match(withMergeSha, new RegExp(`\\| Merge group commit \\| \`${shaB}\` \\|`));
+
+  const withoutMergeSha = formatCheckRunSummary({
+    pr: '953',
+    headSha: shaA,
+    ownerLogin: DEFAULT_OWNER_LOGIN,
+    result,
+    timing,
+  });
+  assert.doesNotMatch(withoutMergeSha, /Merge group commit/);
+
+  const sameMergeSha = formatCheckRunSummary({
+    pr: '953',
+    headSha: shaA,
+    checkSha: shaA,
+    ownerLogin: DEFAULT_OWNER_LOGIN,
+    result,
+    timing,
+  });
+  assert.doesNotMatch(sameMergeSha, /Merge group commit/);
 });
 
 test('fail-closed on malformed inputs and unparseable review timestamps', () => {
