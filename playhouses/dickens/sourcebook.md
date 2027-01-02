@@ -107,7 +107,7 @@ For the three Positions:
 - In the regulations read, a cut needs the manager's consent and no prompter has a say in it. That is the strongest point against the stop.
 - Calling the rehearsal chair Manager is the house's choice. Cowden Clarke calls Dickens's rehearsal work stage-managership, in 1851 Lemon was stage manager, and a manager could also be whoever ran a theatre and its money.
 - That the Prompter's book is not the marked book on the desk is a choice of this house and rests on no source.
-- Nothing here has been tried in rehearsal.
+- Nothing here has been tried in rehearsal beyond the previews of the pages.
 
 For the marked book and the Place:
 
