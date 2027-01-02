@@ -1,22 +1,28 @@
 #!/usr/bin/env node
-// Shows, in one look, which seat gives signs and which has gone silent while work waits for it. It reads what each seat
-// leaves behind anyway, as last fetched: commits under its name, letters and commission records it sends, its entries in
-// meetings. What waits is worked out as the post and the seat watch work it out. It writes nothing, fetches nothing, sends
+// Shows, in one look, for each seat: whether somebody should be there, its last sign, and everything it owes. It reads the
+// engagements, and what each seat leaves behind anyway, as last fetched: commits under its name, letters and commission
+// records it sends, its entries in meetings. What is owed is worked out as the post and the seat watch work it out. It writes nothing, fetches nothing, sends
 // nothing, and gives nobody the right to act.
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { voices } from './check.mjs';
 import { standingsNow } from './items.mjs';
 import { collect, openLetters } from './post.mjs';
-import { rows, show, type Sign, type Wait } from './queue/signs.ts';
+import { engagementQueue, heldAt, readAgents, readFile } from './queue/engagements.ts';
+import { presence, rows, show, type Claim, type Presence, type Sign, type Wait } from './queue/signs.ts';
 
-const usage = `usage: node delivery/seat-signs.ts [--after <minutes>] [--days <n>] [--github]
-  For each seat: when its last sign was and which, what has waited for it since then and for how long, and one state:
-  alive, at work (it holds a claimed commission), quiet (nothing waits), silent (something waited too long and nothing
-  is claimed), or called (it runs only when somebody starts it, so silence is no fault).
-  --after   minutes after which something that waits makes a seat silent (default 20)
+const usage = `usage: node delivery/seat-signs.ts [--after <minutes>] [--claim <hours>] [--days <n>] [--github] [--all]
+  For each seat three things apart: whether somebody should be there (standing, called or vacant, as the engagements
+  say), its last sign and which, and everything it owes (open letters that ask something of it, commissions where it is
+  next), with their ages, whatever it has done since. Then one state: silent (somebody should be there, no sign for a
+  while, something owed), alive (a sign lately), at work (a claim younger than --claim), quiet (nothing owed), called
+  (it runs only when somebody starts it, so silence is no fault) or vacant. Each claim is shown with its age.
+  --after   minutes without a sign, and that the oldest thing owed has waited, before a seat is silent (default 20)
+  --claim   hours a claim keeps a seat at work without a sign (default 4)
   --days    how far back to look for signs (default 14)
   --github  also count reviews and comments at GitHub whose first line names a seat, such as the Intendant's
+  --all     every letter owed, not only the oldest and the newest three
+  A holder is called when its engagement's allowances carry the word "called".
   It reads what was last fetched. Fetch first: git fetch --prune`;
 
 const home = 'repertoire';
@@ -44,6 +50,21 @@ function arrivals(): Map<string, number> {
     else if (line && !(first.get(line)! <= at)) first.set(line, at);
   }
   return first;
+}
+
+/** Whether somebody should hold each seat, from its engagement file on the queue. A seat with no file is vacant. */
+function presences(): Map<string, Presence> {
+  const found = new Map<string, Presence>();
+  const ref = `refs/remotes/origin/${engagementQueue}`;
+  let paths: string[];
+  try { paths = git('ls-tree', '-r', '-z', '--name-only', '--full-tree', ref, 'company/engagements/').split('\0').filter(Boolean); } catch { return found; }
+  for (const path of paths) {
+    const seat = /^company\/engagements\/([a-z-]+)\.md$/.exec(path)?.[1];
+    if (!seat || !Object.hasOwn(bySlug, seat)) continue;
+    const lines = readFile(path, execFileSync('git', ['show', `${ref}:${path}`], { maxBuffer: 1 << 26 }));
+    found.set(seat, presence(heldAt(lines).map(({ agents }) => ({ allowances: (readAgents(agents) ?? []).flatMap(one => one.allowances) }))));
+  }
+  return found;
 }
 
 /** Commits under a seat's name on any branch, each with the branch it was found on. */
@@ -89,11 +110,12 @@ function githubSigns(days: number): Sign[] {
 }
 
 function main(): void {
-  const { values: v } = parseArgs({ options: { after: { type: 'string' }, days: { type: 'string' }, github: { type: 'boolean' }, help: { type: 'boolean' } } });
+  const { values: v } = parseArgs({ options: { after: { type: 'string' }, days: { type: 'string' }, github: { type: 'boolean' }, all: { type: 'boolean' }, claim: { type: 'string' }, help: { type: 'boolean' } } });
   if (v.help) return void console.log(usage);
   const limit = Number(v.after ?? 20) * 60_000;
+  const claimLimit = Number(v.claim ?? 4) * 3_600_000;
   const days = Number(v.days ?? 14);
-  if (!(limit > 0) || !(days > 0)) throw new Error(usage);
+  if (!(limit > 0) || !(days > 0) || !(claimLimit > 0)) throw new Error(usage);
   const now = Date.now();
   const arrived = arrivals();
   const { letters } = collect();
@@ -115,27 +137,27 @@ function main(): void {
     try { signs.push(...githubSigns(days)); } catch (error: any) { console.error(`GitHub can't be read now, so reviews are left out: ${error.message}`); }
   }
 
-  // What waits: an open letter that asks something of the seat, and a commission where the seat is next.
+  // What is owed: an open letter that asks something of the seat, and a commission where the seat is next.
   const waits: Wait[] = [];
   for (const letter of openLetters(letters)) {
     const at = arrived.get(letter.path);
     if (at) waits.push({ seat: letter.seat, at, kind: 'letter', what: letter.name, from: letter.sender });
   }
-  const held = new Map<string, string[]>();
+  const claims: Claim[] = [];
   for (const { item, state, asked, commissioner, holder, lines } of standings) {
     const next = (state === 'commissioned' || state === 'released') ? asked
       : state === 'delivered' ? commissioner
       : state === 'returned' ? holder : undefined;
     const at = arrived.get(`delivery/items/${item}/${lines.length}.md`);
     if (next && byName.has(next) && at) waits.push({ seat: byName.get(next)!, at, kind: 'commission', what: item });
-    if (state === 'claimed' && holder && byName.has(holder)) held.set(byName.get(holder)!, [...held.get(byName.get(holder)!) ?? [], item]);
+    if (state === 'claimed' && holder && byName.has(holder) && at) claims.push({ seat: byName.get(holder)!, at, what: item });
   }
 
-  const order = ['silent', 'alive', 'at work', 'quiet', 'called'];
-  const table = rows(Object.keys(bySlug), signs, waits, held, now, limit).sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
+  const order = ['silent', 'alive', 'at work', 'quiet', 'called', 'vacant'];
+  const table = rows(Object.keys(bySlug), presences(), signs, waits, claims, now, limit, claimLimit).sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
   const silent = table.filter(({ state }) => state === 'silent').map(({ seat }) => bySlug[seat]);
   console.log(silent.length ? `Silent: ${silent.join(', ')}. Tell the Owner which session to open, in one sentence.` : 'No seat is silent.');
-  for (const row of table) console.log(`\n${show(row, bySlug[row.seat], now)}`);
+  for (const row of table) console.log(`\n${show(row, bySlug[row.seat], now, v.all)}`);
 }
 
 try { main(); } catch (error: any) { console.error(error.message); process.exitCode = 2; }

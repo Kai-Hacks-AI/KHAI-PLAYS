@@ -1,22 +1,33 @@
-// Which seat gives signs and which has gone silent while work waits for it, worked out from what each seat leaves behind
-// anyway: its commits, the letters and records it sends, its entries in meetings. Pure: the signs and what waits come in,
-// one row a seat goes out, and nothing here reads Git or the network. It shows what is and wakes nobody.
+// Which seat gives signs and which has gone silent while something is owed by it, worked out from what each seat leaves
+// behind anyway: its commits, the letters and records it sends, its entries in meetings. Pure: the engagements, the signs
+// and what is owed come in, one row a seat goes out, and nothing here reads Git or the network. It shows what is and wakes
+// nobody.
 
 /** Something a seat left behind, and when: a commit, a letter or record it sent, a meeting entry, a review. */
 export type Sign = { seat: string; at: number; kind: string; what: string };
-/** Something that waits for a seat, since when: an open letter to it, or a commission where it is next. */
+/** Something a seat owes, since when: an open letter that asks something of it, or a commission where it is next. */
 export type Wait = { seat: string; at: number; kind: 'letter' | 'commission'; what: string; from?: string };
-export type State = 'alive' | 'at work' | 'quiet' | 'silent' | 'called';
-export type Row = { seat: string; state: State; sign?: Sign; waiting: Wait[]; open: Wait[]; held: string[] };
-
+/** A commission a seat has claimed and not yet delivered or released, since when. */
+export type Claim = { seat: string; at: number; what: string };
 /**
- * Seats that run only when somebody starts them. Their silence is no fault, so they are never silent. Each seat says once
- * whether it is there all the time or is called; until it has said so, it counts as there all the time.
+ * Whether somebody should be there, as the engagements say: standing (held, and there all the time), called (held, and run
+ * only when somebody starts it), or vacant (nobody holds the role).
  */
-export const calledSeats = new Set(['critic', 'colombina']);
+export type Presence = { there: 'standing' | 'called' | 'vacant'; holders: number };
+export type State = 'silent' | 'alive' | 'at work' | 'quiet' | 'called' | 'vacant';
+export type Row = { seat: string; state: State; presence: Presence; sign?: Sign; owed: Wait[]; claims: Claim[] };
 
-/** The Critic meets a finished work and nothing of its making: only whether the seat has given a sign is shown. */
+/** The word in an engagement's allowances that says its holder runs only when somebody starts it. */
+export const calledWord = 'called';
+
+/** The Critic meets a finished work and nothing of its making: of what it owes, only from whom and since when. */
 export const signOnly = new Set(['critic']);
+
+/** Where each role stands by its engagements: how many hold it, and whether any holder is there all the time. */
+export function presence(held: { allowances: string[] }[]): Presence {
+  if (!held.length) return { there: 'vacant', holders: 0 };
+  return { there: held.every(({ allowances }) => allowances.includes(calledWord)) ? 'called' : 'standing', holders: held.length };
+}
 
 /** The last sign of each seat. */
 export function lastSigns(signs: Iterable<Sign>): Map<string, Sign> {
@@ -26,27 +37,33 @@ export function lastSigns(signs: Iterable<Sign>): Map<string, Sign> {
 }
 
 /**
- * Where each seat stands. What waits counts only if it came after the seat's last sign, since what came before it the seat
- * has seen, and a letter it has not answered is for the post to show, not a fault. A seat that holds a claimed commission is
- * at work, whatever waits. Nothing waiting is quiet. Waiting longer than `limit` with nothing claimed is silent. Waiting
- * less is alive. Open letters that ask something stay in sight whatever the state, since a sign given elsewhere, such as a
- * review, shows that somebody is there and not that the post has been read.
+ * Where each seat stands, from three things kept apart: whether somebody should be there, its last sign, and everything it
+ * owes, whatever it has done since. A sign given elsewhere shows that somebody is there, not that the post was read, so what
+ * is owed never drops out because of a later sign.
+ *
+ * Vacant and called come from the engagements. Nothing owed is quiet. A sign within `limit` is alive. A claim younger than
+ * `claimLimit` is at work, since a seat at work may leave nothing behind for a while; an older claim no longer covers it.
+ * Otherwise, once the oldest thing owed has waited longer than `limit`, the seat is silent: somebody should be there, there
+ * was no sign for a while, and something is owed.
  */
-export function rows(seats: string[], signs: Iterable<Sign>, waits: Iterable<Wait>, held: ReadonlyMap<string, string[]>,
-  now: number, limit: number, called: ReadonlySet<string> = calledSeats): Row[] {
+export function rows(seats: string[], presences: ReadonlyMap<string, Presence>, signs: Iterable<Sign>, waits: Iterable<Wait>,
+  claims: Iterable<Claim>, now: number, limit: number, claimLimit: number): Row[] {
   const last = lastSigns(signs);
-  const waiting = Map.groupBy([...waits], ({ seat }) => seat);
+  const owedBy = Map.groupBy([...waits], ({ seat }) => seat);
+  const claimedBy = Map.groupBy([...claims], ({ seat }) => seat);
   return seats.map(seat => {
+    const there = presences.get(seat) ?? { there: 'vacant', holders: 0 };
     const sign = last.get(seat);
-    const since = (waiting.get(seat) ?? []).filter(({ at }) => !sign || at > sign.at).sort((a, b) => a.at - b.at);
-    const claimed = held.get(seat) ?? [];
-    const state: State = called.has(seat) ? 'called'
-      : claimed.length ? 'at work'
-      : !since.length ? 'quiet'
-      : now - since[0].at > limit ? 'silent'
+    const owed = [...owedBy.get(seat) ?? []].sort((a, b) => a.at - b.at);
+    const held = [...claimedBy.get(seat) ?? []].sort((a, b) => a.at - b.at);
+    const state: State = there.there === 'vacant' ? 'vacant'
+      : there.there === 'called' ? 'called'
+      : !owed.length ? 'quiet'
+      : sign && now - sign.at <= limit ? 'alive'
+      : held.some(({ at }) => now - at <= claimLimit) ? 'at work'
+      : now - owed[0].at > limit ? 'silent'
       : 'alive';
-    const open = (waiting.get(seat) ?? []).filter(({ kind }) => kind === 'letter').sort((a, b) => a.at - b.at);
-    return { seat, state, sign, waiting: since, open, held: claimed };
+    return { seat, state, presence: there, sign, owed, claims: held };
   });
 }
 
@@ -57,27 +74,34 @@ const minutes = (ms: number) => {
 const clock = (at: number) => new Date(at).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
 
 /**
- * One block a seat, for people. For the Critic, only whether and when it gave a sign, how much came since when, and of each
- * open letter from whom and since when.
+ * One block a seat, for people: who should be there, the last sign, what is owed. Of the letters owed the number, the oldest
+ * and the newest three, or all of them with `all`; every commission. For the Critic, only whether and when it gave a sign, of
+ * each letter owed from whom and since when, and how many commissions wait, unnamed.
  */
-export function show(row: Row, name: string, now: number): string {
-  const { seat, state, sign, waiting, open, held } = row;
+export function show(row: Row, name: string, now: number, all = false): string {
+  const { seat, state, presence: { there, holders }, sign, owed, claims } = row;
   const hidden = signOnly.has(seat);
-  const head = `${name}: ${state}`;
-  const signLine = sign ? `  last sign ${clock(sign.at)}, ${minutes(now - sign.at)} ago${hidden ? '' : `: ${sign.kind} ${sign.what}`}` : '  no sign in the time looked at';
-  const out = [head, signLine];
-  if (held.length && !hidden) out.push(`  holds, claimed: ${held.join(', ')}`);
-  if (waiting.length) {
-    out.push(`  came since then: ${waiting.length}, the oldest for ${minutes(now - waiting[0].at)}`);
-    if (!hidden) for (const { what, at } of waiting.filter(({ kind }) => kind === 'commission')) out.push(`  - commission ${what}, ${minutes(now - at)}`);
+  const out = [`${name}: ${state}`];
+  out.push(there === 'vacant' ? '  nobody holds the role' : `  ${there}, held by ${holders}`);
+  out.push(sign ? `  last sign ${clock(sign.at)}, ${minutes(now - sign.at)} ago${hidden ? '' : `: ${sign.kind} ${sign.what}`}` : '  no sign in the time looked at');
+  if (claims.length && !hidden) for (const { what, at } of claims) out.push(`  claimed ${what}, ${minutes(now - at)} ago`);
+  const letters = owed.filter(({ kind }) => kind === 'letter');
+  const commissions = owed.filter(({ kind }) => kind === 'commission');
+  const after = (wait: Wait) => sign && wait.at > sign.at ? ', since the last sign' : '';
+  // Of a letter to the Critic only that it exists, from whom and since when.
+  const line = (wait: Wait) => `  - ${hidden ? `from ${wait.from ?? 'somebody'}` : wait.what}, ${minutes(now - wait.at)}${after(wait)}`;
+  if (!owed.length) out.push('  owes nothing');
+  if (commissions.length) {
+    out.push(`  commissions where it is next: ${commissions.length}, the oldest for ${minutes(now - commissions[0].at)}`);
+    if (!hidden) out.push(...commissions.map(line));
   }
-  if (open.length) {
-    out.push(`  open letters that ask something: ${open.length}, the oldest for ${minutes(now - open[0].at)}`);
-    for (const wait of open) {
-      const after = sign && wait.at > sign.at ? ', since the last sign' : '';
-      // Of a letter to the Critic only that it exists, from whom and since when.
-      out.push(`  - ${hidden ? `from ${wait.from ?? 'somebody'}` : wait.what}, ${minutes(now - wait.at)}${after}`);
-    }
+  if (letters.length) {
+    out.push(`  open letters that ask something: ${letters.length}, the oldest for ${minutes(now - letters[0].at)}`);
+    const shown = all || letters.length <= 4 ? letters : [letters[0], ...letters.slice(-3)];
+    shown.forEach((wait, i) => {
+      if (!all && letters.length > 4 && i === 1) out.push(`  … ${letters.length - 4} between, all with --all`);
+      out.push(line(wait));
+    });
   }
   return out.join('\n');
 }
