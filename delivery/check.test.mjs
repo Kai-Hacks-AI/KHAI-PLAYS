@@ -2309,3 +2309,280 @@ for (const [label, opts] of [
     assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
   });
 }
+
+const roundPage = sessions => [
+  '# Generalprobe round',
+  '',
+  ...sessions.map(line => line.startsWith('Session:') ? line : `Session: ${line}`),
+  '',
+].join('\n');
+
+const reviewWithRound = (entries, roundPath, opts = {}) => [
+  reviewRecord(entries, opts).trimEnd(),
+  ...(roundPath === null ? [] : [`Round: ${roundPath}`]),
+  '',
+].join('\n');
+
+const houseFixture = (unit = 'playhouses/probe', commission = 'probe-house') => {
+  const textPath = `${unit}/playhouse.md`;
+  const text = '# Probe Playhouse\n';
+  const base = `${unit}/commissions/${commission}`;
+  const extra = unit.startsWith('playhouses/') ? { [`${unit}/company/README.md`]: '# House Company\n' } : {};
+  return { unit, textPath, text, base, entries: [[textPath, text]], extra };
+};
+
+test('company/216 allows a complete round with Round and 3 Session lines', t => {
+  const { unit, textPath, text, base, entries, extra } = houseFixture();
+  const roundPath = `${base}/round-house-generalprobe.md`;
+  const result = runOpeningCase(t, {
+    unit,
+    files: {
+      ...extra,
+      [textPath]: text,
+      [roundPath]: roundPage([
+        'auth-013 two-visitors',
+        'auth-014 house-first-visitor',
+        'auth-015 house-second-visitor',
+      ]),
+      [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+      [`${base}/authorizations/auth-014-record.md`]: gpRecord(entries),
+      [`${base}/authorizations/auth-015-record.md`]: gpRecord(entries),
+      [`${base}/final-review-record.md`]: reviewWithRound(entries, roundPath),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+for (const [label, sessions] of [
+  ['2 sessions', ['auth-001 first', 'auth-002 second']],
+  ['4 sessions', ['auth-001 one', 'auth-002 two', 'auth-003 three', 'auth-004 four']],
+]) {
+  test(`company/216 accepts arbitrary session counts (${label})`, t => {
+    const { unit, textPath, text, base, entries, extra } = houseFixture();
+    const roundPath = `${base}/round-custom.md`;
+    const authFiles = Object.fromEntries(sessions.map(s => {
+      const id = s.split(' ')[0];
+      return [`${base}/authorizations/${id}-record.md`, gpRecord(entries)];
+    }));
+    const result = runOpeningCase(t, {
+      unit,
+      files: {
+        ...extra,
+        [textPath]: text,
+        [roundPath]: roundPage(sessions),
+        ...authFiles,
+        [`${base}/final-review-record.md`]: reviewWithRound(entries, roundPath),
+      },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+  });
+}
+
+test('company/216 accepts a reserve record for a session when the primary record is invalidated or absent', t => {
+  const { unit, textPath, text, base, entries, extra } = houseFixture();
+  const roundPath = `${base}/round-house-generalprobe.md`;
+  const reserve = [
+    '# Record of the reserve play under auth-014',
+    '',
+    'This is the reserve. First attempt timed out. It was played to the end.',
+    '',
+  ].join('\n');
+  const result = runOpeningCase(t, {
+    unit,
+    files: {
+      ...extra,
+      [textPath]: text,
+      [roundPath]: roundPage(['auth-013 two-visitors', 'auth-014 house-first-visitor', 'auth-015 house-second-visitor']),
+      [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+      [`${base}/authorizations/auth-014-record.md`]: gpRecord(entries, { extra: "\n**This play doesn't count.**\n" }),
+      [`${base}/authorizations/auth-014-record-reserve.md`]: reserve,
+      [`${base}/authorizations/auth-015-record-reserve.md`]: reserve.replace('auth-014', 'auth-015'),
+      [`${base}/final-review-record.md`]: reviewWithRound(entries, roundPath),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+test('company/216 Grimm-shaped two-round folder passes when Round names the second round page', t => {
+  const { unit, textPath, text, base, entries, extra } = houseFixture('playhouses/grimm', 'playhouses-grimm');
+  const stoppedRound = `${base}/round-house-generalprobe.md`;
+  const liveRound = `${base}/round-house-2-generalprobe.md`;
+  const result = runOpeningCase(t, {
+    unit,
+    files: {
+      ...extra,
+      [textPath]: text,
+      [stoppedRound]: roundPage(['auth-010 two-visitors', 'auth-011 house-first-visitor', 'auth-012 house-second-visitor'])
+        + '\n## Stopped after the first session, by the Owner\'s word\n',
+      [`${base}/authorizations/auth-010-record.md`]: gpRecord(entries),
+      [liveRound]: roundPage(['auth-013 two-visitors', 'auth-014 house-first-visitor', 'auth-015 house-second-visitor']),
+      [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+      [`${base}/authorizations/auth-014-record.md`]: gpRecord(entries),
+      [`${base}/authorizations/auth-015-record.md`]: gpRecord(entries),
+      [`${base}/final-review-record.md`]: reviewWithRound(entries, liveRound),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+test('company/216 keeps older round pages without Session lines and without Round line passing as today', t => {
+  const { unit, textPath, text, base, entries } = houseFixture('company', 'company-director');
+  const result = runOpeningCase(t, {
+    unit,
+    files: {
+      [textPath]: text,
+      [`${base}/round-director-standing.md`]: '# Legacy round\n\nApproved without Session lines.\n',
+      [`${base}/authorizations/auth-077-record.md`]: gpRecord(entries),
+      [`${base}/final-review-record.md`]: reviewRecord(entries),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim().split('\n').at(-1), 'Delivery route passed: Opening.');
+});
+
+for (const [label, buildFiles, pattern] of [
+  ['missing session and names it', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-013 two-visitors', 'auth-014 house-first-visitor']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Missing counting Generalprobe session record for auth-014 house-first-visitor/],
+  ['non-counting session record (invalidated)', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-013 two-visitors', 'auth-014 house-first-visitor']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/authorizations/auth-014-record.md`]: gpRecord(entries, { extra: "\n**This play doesn't count.**\n" }),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Missing counting Generalprobe session record for auth-014 house-first-visitor/],
+  ['non-counting session record (missing done line)', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-013 two-visitors', 'auth-014 house-first-visitor']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/authorizations/auth-014-record.md`]: '# Record\n\nNo done marker.\n',
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Missing counting Generalprobe session record for auth-014 house-first-visitor/],
+  ['non-plain (100755) session record', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-013 two-visitors', 'auth-014 house-first-visitor']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/authorizations/auth-014-record.md`]: { mode: '100755', text: gpRecord(entries) },
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Missing counting Generalprobe session record for auth-014 house-first-visitor/],
+  ['missing Round line when folder contains a page with Session lines', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-013 two-visitors']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewRecord(entries),
+  }), /Missing Round line in .*final-review-record\.md/],
+  ['multiple Round lines', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-a.md`]: roundPage(['auth-013 two-visitors']),
+    [`${base}/round-b.md`]: roundPage(['auth-013 two-visitors']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: [
+      reviewRecord(entries).trimEnd(),
+      `Round: ${base}/round-a.md`,
+      `Round: ${base}/round-b.md`,
+      '',
+    ].join('\n'),
+  }), /Multiple Round lines/],
+  ['malformed Round line', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-013 two-visitors']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: [
+      reviewRecord(entries).trimEnd(),
+      `Round: ${base}/round-house-generalprobe.md extra`,
+      '',
+    ].join('\n'),
+  }), /Malformed Round line/],
+  ['Round pointing to another commission folder', ({ unit, textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${unit}/commissions/other/round-house.md`]: roundPage(['auth-013 two-visitors']),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${unit}/commissions/other/round-house.md`),
+  }), /must name a markdown round page directly inside/],
+  ['Round using parent traversal', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/../other/round.md`),
+  }), /must name a markdown round page directly inside/],
+  ['Round using commission-relative filename', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-013 two-visitors']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, 'round-house-generalprobe.md'),
+  }), /must name a markdown round page directly inside/],
+  ['Round pointing to missing file', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-missing.md`),
+  }), /missing or not a plain file/],
+  ['Round pointing to executable (100755) file', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: { mode: '100755', text: roundPage(['auth-013 two-visitors']) },
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /missing or not a plain file/],
+  ['Round pointing to symlink (120000) file', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: { mode: '120000', text: 'other.md' },
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /missing or not a plain file/],
+  ['malformed Session line (missing name)', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['Session: auth-013']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Malformed Session line/],
+  ['malformed Session line (spaces in name)', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['Session: auth-013 two visitors']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Malformed Session line/],
+  ['malformed Session line (bad auth id)', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['Session: bad-1 two-visitors']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Malformed Session line/],
+  ['non-plain round-*.md without Round line', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: { mode: '100755', text: '# Round\n' },
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewRecord(entries),
+  }), /is not a plain file \(100644 blob\)/],
+  ['record in another commission authorizations folder does not count', ({ unit, textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-013 two-visitors', 'auth-014 house-first-visitor']),
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${unit}/commissions/other/authorizations/auth-014-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Missing counting Generalprobe session record for auth-014 house-first-visitor/],
+  ['named round page with no Session lines', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-empty.md`]: '# Generalprobe round\n\nNo sessions listed.\n',
+    [`${base}/authorizations/auth-013-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-empty.md`),
+  }), /Named round page .*round-empty\.md in .*final-review-record\.md has no Session lines/],
+  ['duplicate Session authorization on a named round page', ({ textPath, text, base, entries }) => ({
+    [textPath]: text,
+    [`${base}/round-house-generalprobe.md`]: roundPage(['auth-001 first', 'auth-001 second']),
+    [`${base}/authorizations/auth-001-record.md`]: gpRecord(entries),
+    [`${base}/final-review-record.md`]: reviewWithRound(entries, `${base}/round-house-generalprobe.md`),
+  }), /Duplicate Session authorization auth-001 in .*round-house-generalprobe\.md/],
+]) {
+  test(`company/216 refuses ${label}`, t => {
+    const fixture = houseFixture();
+    const result = runOpeningCase(t, { unit: fixture.unit, files: { ...fixture.extra, ...buildFiles(fixture) } });
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, pattern);
+  });
+}
+
