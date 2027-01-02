@@ -67,8 +67,13 @@ const inOrder = (a, b) => a.day.localeCompare(b.day) || a.number - b.number || a
 
 /** A letter that asks for something is open until its seat has answered, or its sender has replaced or settled it. */
 export function openLetters(letters) {
-  const settled = new Set([...letters.values()].flatMap(letter => letter.refers
-    .filter(({ kind, name }) => letter.sender === letters.get(name)?.[kind === 'Answers' ? 'seat' : 'sender']).map(({ name }) => name)));
+  // The count holds to the rules of the check by itself, so that a wrong line that got into the queue hides nobody's work.
+  const counts = (letter, { kind, name }) => {
+    const target = letters.get(name);
+    if (kind === 'Answers') return letter.sender === target?.seat;
+    return letter.sender === target?.sender && (kind !== 'Settles' || letter.seat === target.seat);
+  };
+  const settled = new Set([...letters.values()].flatMap(letter => letter.refers.filter(refer => counts(letter, refer)).map(({ name }) => name)));
   return [...letters.values()].filter(letter => letter.asks && !settled.has(letter.name)).sort(inOrder);
 }
 

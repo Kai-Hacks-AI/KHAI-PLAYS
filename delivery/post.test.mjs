@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { letterProblem, readLetter } from './check.mjs';
 import { here, repository } from './queue-fixture.mjs';
+import { openLetters } from './post.mjs';
 
 const at = name => `company/post/${name}.md`;
 const wish = 'tech-table/2026-12/28-impresario-1';
@@ -324,4 +325,18 @@ test('the Dramaturg has a mailbox and sends letters', () => {
   const known = () => true;
   assert.equal(letterProblem('company/post/dramaturg/2026-12/31-impresario-1.md', Buffer.from('Position: Impresario, news | the reading thread is open | for the record\n\nIt is open.\n\nThe Impresario\n'), known), undefined);
   assert.equal(letterProblem('company/post/postmaster/2026-12/31-dramaturg-1.md', Buffer.from('Position: Dramaturg, news | the thread holds | for the record\n\nAll notes are kept.\n\nThe Dramaturg\n'), known), undefined);
+});
+
+test('the count settles only what the check would let settle, even if a wrong line got into the queue', () => {
+  const one = (name, seat, sender, asks, refers = []) => [name, { name, seat, sender, asks, refers, day: '2026-12-28', number: 1 }];
+  const letters = new Map([
+    one('tech-table/2026-12/28-impresario-1', 'tech-table', 'impresario', 'Tech Table'),
+    one('tech-table/2026-12/28-critic-1', 'tech-table', 'critic', 'Tech Table'),
+    // To another seat, and of another sender: neither settles anything.
+    one('critic/2026-12/28-impresario-2', 'critic', 'impresario', undefined, [{ kind: 'Settles', name: 'tech-table/2026-12/28-impresario-1' }]),
+    one('tech-table/2026-12/28-impresario-3', 'tech-table', 'impresario', undefined, [{ kind: 'Settles', name: 'tech-table/2026-12/28-critic-1' }]),
+  ]);
+  assert.deepEqual(openLetters(letters).map(({ name }) => name).sort(), ['tech-table/2026-12/28-critic-1', 'tech-table/2026-12/28-impresario-1']);
+  letters.set(...one('tech-table/2026-12/28-impresario-4', 'tech-table', 'impresario', undefined, [{ kind: 'Settles', name: 'tech-table/2026-12/28-impresario-1' }]));
+  assert.deepEqual(openLetters(letters).map(({ name }) => name), ['tech-table/2026-12/28-critic-1'], 'its own, to the same seat');
 });
