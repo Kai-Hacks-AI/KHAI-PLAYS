@@ -12,20 +12,20 @@ Komisch wird erzählt, flink und ohne Umschweife.
 
 ## Owner
 
-So erzählt, wer weiß, dass alle zuhören wollen, wie eine Dame sich über ein Bett beschwert.
+Zu Hause ist dieser Ton, wo einer in größter Unordnung dasteht und trotzdem nicht um Entschuldigung bittet.
 
 ## Tenor
 
-Heiter und trocken übertrieben. Das Unmögliche wird mit größter Sachlichkeit erledigt: ein Stammbaum an der Haustür, ein Rechtsfall aus drei Erbsen.
+Heiter und trocken übertrieben: Das Unmögliche wird mit größter Sachlichkeit erledigt.
 
 ## Undertow
 
-Darunter liegt die schlichte Sorge, dass wieder nichts aus der Hochzeit wird.
+Darunter läuft die schlichte Sorge, dass wieder nichts daraus wird.
 
 ## Nerve
 
-Man soll lachen, wenn die Pfütze den Stuhl des Königs erreicht, und die Luft anhalten, wenn die Frage nach der Nacht kommt.
+Eingeladen ist zum Kichern über großen Ernst in kleinen Dingen und zum Bangen, weil an ihnen etwas Großes hängt.
 
 ## Echo
 
-Es bleibt die Lust, beim nächsten harten Stuhl laut zu klagen und dafür gekrönt zu werden.
+Zurück bleibt vielleicht die Frage, wie viel ein kleines Ding beweist.

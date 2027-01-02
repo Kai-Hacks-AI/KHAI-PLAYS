@@ -16,7 +16,7 @@ Diese Ankunft trägt das ganze Haus: einer macht auf, einer fragt aus, eine holt
 
 ## Cue
 
-Es gießt, der Wind wirft sich gegen die Fenster, und jemand schlägt ans Tor. Davor steht ein schönes Mädchen ohne Wagen und ohne Mantelträger und verlangt gleich vor den König.
+Es gießt, der Wind wirft sich gegen die Fenster, und jemand schlägt ans Tor. Davor steht ein wunderschönes Mädchen ohne Wagen und ohne Mantelträger und verlangt gleich vor den König.
 
 ## Aim
 

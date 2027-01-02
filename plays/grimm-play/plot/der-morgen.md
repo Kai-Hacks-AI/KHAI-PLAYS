@@ -16,7 +16,7 @@ Am Morgen haben es die Fremde mit ihrer Antwort und die Königin mit ihrem Verst
 
 ## Cue
 
-Kaum ist es hell, steht die Königin schon in der Kammer. Das Mädchen ist wach. „Wie hast du geschlafen?“
+Kaum ist es hell, steht die Königin schon in der Kammer. Das Mädchen ist wach. Die Königin fragt ihr „Töchterchen“, wie es geschlafen hat.
 
 ## Aim
 
@@ -24,8 +24,8 @@ Die Königin braucht eine Antwort zum Verkünden, der König eine, die in seine 
 
 ## Stage
 
-Die Fremde sitzt oben auf ihrem Bettenberg, die Königin steht darunter. Der Prinz kann auf der Treppe horchen. Der König sitzt unten. Ist ein Bote unterwegs, kommt er erst in Jahren zurück, und bis dahin muss die Fremde irgendwo wohnen.
+Die Fremde sitzt oben auf ihrem Bettenberg, die Königin steht darunter. Der Prinz kann auf der Treppe horchen. Der König sitzt unten. Königliche Kleider, Perlen und Edelsteine hat die Königin zu vergeben, und die Fremde besitzt nur ihr verschossenes Kleid. Ist ein Bote unterwegs, kommt er erst in Jahren zurück, und bis dahin muss die Fremde irgendwo wohnen.
 
 ## Tension
 
-Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Klagt sie über lauter blaue Flecken, muss es jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Bedankt sie sich höflich, steht die Königin ohne ihren Beweis da und kann gestehen, eine zweite Probe ersinnen oder schweigen, und der Prinz kann der Fremden verraten, worauf sie gelegen hat.
+Wer eingeladen ist, bedankt sich. Eine Prinzessin darf sich beschweren, und zwar nach Kräften. Beschwert sie sich, muss das jemand dem König hinuntertragen, und der wird fragen, was das beweisen soll. Bedankt sie sich höflich, steht die Königin mit leeren Händen da, und dem Prinzen liegt seine Ahnung von etwas Kleinem auf der Zunge.
