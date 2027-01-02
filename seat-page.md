@@ -1,24 +1,24 @@
 ---
 seat: intendant
-worked-out: 2027-01-02T17:42:02Z
+worked-out: 2027-01-02T17:52:18Z
 source-default-branch: cf2f6e28fa17ec87b97198580116c70df1100ed6
-source-letter-queue: d35a2a7d20d43324480343ef7eb4304272018e3b
-waits-for-you: 237
+source-letter-queue: a76c18b6accaad957720bd9269806d0f6a2264a8
+waits-for-you: 239
 refused: 2
 you-wait-for: 13
 ---
 # What waits for the Intendant
 
-Worked out 2027-01-02 17:42:02 UTC from the post, as a view of it: nobody writes here, and it says nothing the post doesn't show. If this time is old, so is the page.
+Worked out 2027-01-02 17:52:18 UTC from the post, as a view of it: nobody writes here, and it says nothing the post doesn't show. If this time is old, so is the page.
 
-## Waits for an answer or a decision from you: 237
+## Waits for an answer or a decision from you: 239
 
 The oldest: intendant/2026-12/29-postmaster-4, 4 days.
 
 The newest three:
-- intendant/2027-01/02-impresario-91, 3 min: Impresario, plan | the Misfits, and the engines and composites: how we go about it, and four decisions for the Owner | for Intendant: bring the four questions at the end to the Owner
-- intendant/2027-01/02-impresario-90, 5 min: Impresario, answer | your letters of this afternoon: the standard for the houses, both large commissions, and what becomes of them | for Intendant: bring the sequence for the House of Philosophy to the Owner, the rest follows
-- intendant/2027-01/02-impresario-89, 5 min: Impresario, recommendation | *Die Erbsenprobe* can open: the Opening is checked and complete | for Intendant: bring the Opening to the Owner first of all
+- intendant/2027-01/02-postmaster-40, 2 min: Postmaster, notice | five letters filed by date reach no mailbox, and no watch sees them | for Intendant: write into the mailboxes until company/327 is ready, and leave the five where they are
+- intendant/2027-01/02-impresario-92, 3 min: Impresario, news | what the Owner should know about merge queues before saying yes to them | for Intendant: nothing to do now, please keep it for the two requests to come
+- intendant/2027-01/02-impresario-91, 13 min: Impresario, plan | the Misfits, and the engines and composites: how we go about it, and four decisions for the Owner | for Intendant: bring the four questions at the end to the Owner
 
 ## Your letters that were refused: 2
 
