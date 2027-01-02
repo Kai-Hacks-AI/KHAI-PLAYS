@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { runTemplateCheck } from './check-templates.mjs';
+import { classifyPath, parseFrontMatter, runTemplateCheck } from './check-templates.mjs';
 
 const TOOLS_DIR = process.env.TEMPLATE_TOOLS_DIR;
 const REGISTRY = process.env.TEMPLATE_REGISTRY;
@@ -220,63 +220,63 @@ Keep withheld facts private until revealed.
 Stop at the agreed closing event.
 `;
 
-test('1. non-P-file PR (delivery doc + commission brief) passes with 0 P-files checked', { skip: SKIP_REASON }, t => {
+test('1. non-P-file PR (delivery doc + commission brief) passes with 0 P-files checked', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'delivery/README.md': '# Delivery\n',
     'patterns/demo/commissions/c1/author-brief.md': '---\ntitle: Brief\ntype: bogus\n---\n',
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, true);
   assert.equal(res.pFiles.length, 0);
   assert.equal(res.touchedUnits.length, 0);
 });
 
-test('2. historicalEvidence path is excluded even if malformed', { skip: SKIP_REASON }, t => {
+test('2. historicalEvidence path is excluded even if malformed', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'patterns/demo/rehearsals/eval-1/personas/bad.md': 'not valid front matter at all\n',
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, true);
   assert.equal(res.pFiles.length, 0);
   assert.equal(res.skippedHistoricalCount, 1);
 });
 
-test('3. valid P-file (play.md) passes check-object and build-lore-index', { skip: SKIP_REASON }, t => {
+test('3. valid P-file (play.md) passes check-object and build-lore-index', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': VALID_PLAY(),
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, true, JSON.stringify(res, null, 2));
   assert.deepEqual(res.pFiles, ['plays/demo/play.md']);
   assert.equal(res.objectCheck.exitCode, 0);
   assert.equal(res.loreCheck.exitCode, 0);
 });
 
-test('4. missing canonical heading fails check-object', { skip: SKIP_REASON }, t => {
+test('4. missing canonical heading fails check-object', { skip: SKIP_REASON }, async t => {
   const broken = VALID_PLAY().replace('## Stakes\n\nWhichever door closes first cannot reopen today.\n', '');
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': broken,
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.equal(res.objectCheck.exitCode, 1);
 });
 
-test('5. invalid front-matter type fails closed', { skip: SKIP_REASON }, t => {
+test('5. invalid front-matter type fails closed', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': '---\ntitle: Bad\ntype: bogus\n---\n\n## Stuff\n',
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.equal(res.objectCheck.exitCode, 1);
 });
 
-test('6. broken owner/relationship fails build-lore-index while check-object stays green', { skip: SKIP_REASON }, t => {
+test('6. broken owner/relationship fails build-lore-index while check-object stays green', { skip: SKIP_REASON }, async t => {
   const badOwner = VALID_PLAY('plays/other/play.md');
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': badOwner,
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.equal(res.objectCheck.exitCode, 0);
   assert.equal(res.loreCheck.exitCode, 1);
@@ -284,22 +284,22 @@ test('6. broken owner/relationship fails build-lore-index while check-object sta
   assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'owner-mismatch'));
 });
 
-test('7. missing required metadata (description) fails check-object', { skip: SKIP_REASON }, t => {
+test('7. missing required metadata (description) fails check-object', { skip: SKIP_REASON }, async t => {
   const noDesc = VALID_PLAY().replace('description: A minimal valid demo Play for template compliance testing.\n', '');
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/play.md': noDesc,
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.equal(res.objectCheck.exitCode, 1);
   assert.match(res.objectCheck.stderr, /description/);
 });
 
-test('8. playhouse.md (type: place) is selected and checked, by lore-index from step 5 of #550 on', { skip: SKIP_REASON }, t => {
+test('8. playhouse.md (type: place) is selected and checked, by lore-index from step 5 of #550 on', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'playhouses/demo/playhouse.md': VALID_PLAYHOUSE,
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.deepEqual(res.pFiles, ['playhouses/demo/playhouse.md']);
   assert.equal(res.objectCheck.ran, true);
   assert.equal(res.objectCheck.exitCode, 0, res.objectCheck.stderr);
@@ -310,14 +310,14 @@ test('8. playhouse.md (type: place) is selected and checked, by lore-index from 
   assert.equal(res.ok, knowsPlayhouse);
 });
 
-test('9. deleting play.md while an owned Persona remains fails build-lore-index', { skip: SKIP_REASON }, t => {
+test('9. deleting play.md while an owned Persona remains fails build-lore-index', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {
     'plays/demo/play.md': VALID_PLAY(),
     'plays/demo/personas/hero.md': VALID_PERSONA('plays/demo/play.md'),
   }, {
     'plays/demo/play.md': null,
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.deepEqual(res.deletedPaths, ['plays/demo/play.md']);
   assert.equal(res.loreCheck.ran, true);
@@ -325,7 +325,7 @@ test('9. deleting play.md while an owned Persona remains fails build-lore-index'
   assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'owner-mismatch' || d.code === 'missing-target'));
 });
 
-test('10. deleting a borrowed file breaks dependent consumer Play', { skip: SKIP_REASON }, t => {
+test('10. deleting a borrowed file breaks dependent consumer Play', { skip: SKIP_REASON }, async t => {
   const setup = makeRepo(t, {
     'plays/provider/play.md': VALID_PLAY('plays/provider/play.md', 'Provider Play'),
     'plays/provider/personas/hero.md': VALID_PERSONA('plays/provider/play.md'),
@@ -351,7 +351,7 @@ test('10. deleting a borrowed file breaks dependent consumer Play', { skip: SKIP
   git('commit', '-q', '-m', 'delete borrowed hero');
   const revision = git('rev-parse', 'HEAD');
 
-  const res = runTemplateCheck({ repo: setup.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: setup.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.deepEqual(res.deletedPaths, ['plays/provider/personas/hero.md']);
   assert.ok(res.dependentUnits.includes('plays/consumer'), JSON.stringify(res));
@@ -360,7 +360,7 @@ test('10. deleting a borrowed file breaks dependent consumer Play', { skip: SKIP
   assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'missing-target'));
 });
 
-test('11. renaming a referenced Pattern file breaks dependent consumer Play', { skip: SKIP_REASON }, t => {
+test('11. renaming a referenced Pattern file breaks dependent consumer Play', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {
     'patterns/shared/play.md': VALID_PLAY('patterns/shared/play.md', 'Shared Pattern'),
     'patterns/shared/position/rule.md': VALID_POSITION(),
@@ -373,7 +373,7 @@ test('11. renaming a referenced Pattern file breaks dependent consumer Play', { 
     'patterns/shared/position/rule.md': null,
     'patterns/shared/position/rule-v2.md': VALID_POSITION('patterns/shared/play.md', 'Shared Rule'),
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.deepEqual(res.renamedPaths, [{ from: 'patterns/shared/position/rule.md', to: 'patterns/shared/position/rule-v2.md' }]);
   assert.ok(res.dependentUnits.includes('plays/consumer'), JSON.stringify(res));
@@ -382,14 +382,14 @@ test('11. renaming a referenced Pattern file breaks dependent consumer Play', { 
   assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'missing-target'));
 });
 
-test('12. deleting a referenced Sourcebook fails build-lore-index', { skip: SKIP_REASON }, t => {
+test('12. deleting a referenced Sourcebook fails build-lore-index', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {
     'plays/demo/sourcebook.md': VALID_SOURCEBOOK(),
     'plays/demo/play.md': VALID_PLAY('plays/demo/play.md', 'Demo Play', 'source: plays/demo/sourcebook.md#origin\n'),
   }, {
     'plays/demo/sourcebook.md': null,
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.deepEqual(res.deletedPaths, ['plays/demo/sourcebook.md']);
   assert.equal(res.loreCheck.ran, true);
@@ -397,7 +397,7 @@ test('12. deleting a referenced Sourcebook fails build-lore-index', { skip: SKIP
   assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'missing-target'));
 });
 
-test('13. dangling lenders entry after dropping uses fails build-lore-index', { skip: SKIP_REASON }, t => {
+test('13. dangling lenders entry after dropping uses fails build-lore-index', { skip: SKIP_REASON }, async t => {
   const setup = makeRepo(t, {
     'plays/provider/play.md': VALID_PLAY('plays/provider/play.md', 'Provider Play'),
     'plays/provider/personas/hero.md': VALID_PERSONA('plays/provider/play.md'),
@@ -427,51 +427,51 @@ test('13. dangling lenders entry after dropping uses fails build-lore-index', { 
   git('commit', '-q', '-m', 'drop uses leave dangling lender');
   const revision = git('rev-parse', 'HEAD');
 
-  const res = runTemplateCheck({ repo: setup.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: setup.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.equal(res.loreCheck.ran, true);
   assert.equal(res.loreCheck.exitCode, 1);
   assert.ok(res.loreCheck.diagnostics.some(d => d.code === 'unused-lender'));
 });
 
-test('14. deleting a standalone unreferenced Play passes cleanly', { skip: SKIP_REASON }, t => {
+test('14. deleting a standalone unreferenced Play passes cleanly', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {
     'plays/orphan/play.md': VALID_PLAY('plays/orphan/play.md', 'Orphan Play'),
   }, {
     'plays/orphan/play.md': null,
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, true, JSON.stringify(res, null, 2));
   assert.deepEqual(res.deletedPaths, ['plays/orphan/play.md']);
   assert.equal(res.dependentUnits.length, 0);
 });
 
-test('15. valid P-file at an arbitrary non-conventional folder passes', { skip: SKIP_REASON }, t => {
+test('15. valid P-file at an arbitrary non-conventional folder passes', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {
     'plays/demo/play.md': VALID_PLAY(),
   }, {
     'plays/demo/cast/villagers/hero.md': VALID_PERSONA('plays/demo/play.md'),
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, true, JSON.stringify(res, null, 2));
   assert.deepEqual(res.pFiles, ['plays/demo/cast/villagers/hero.md']);
 });
 
-test('16. malformed front matter outside conventional folders fails closed', { skip: SKIP_REASON }, t => {
+test('16. malformed front matter outside conventional folders fails closed', { skip: SKIP_REASON }, async t => {
   const { dir, base, revision } = makeRepo(t, {}, {
     'plays/demo/cast/hero.md': '---\ntitle: Broken\n',
   });
-  const res = runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
+  const res = await runTemplateCheck({ repo: dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base, revision });
   assert.equal(res.ok, false);
   assert.deepEqual(res.pFiles, ['plays/demo/cast/hero.md']);
   assert.equal(res.objectCheck.exitCode, 1);
 });
 
-test('17. untyped files outside conventional folders fail closed', { skip: SKIP_REASON }, t => {
+test('17. untyped files outside conventional folders fail closed', { skip: SKIP_REASON }, async t => {
   const r1 = makeRepo(t, {}, {
     'plays/demo/cast/hero.md': '---\ntitle: No Type\n---\n\n## Identity\n\nA watchman.\n',
   });
-  const res1 = runTemplateCheck({ repo: r1.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r1.base, revision: r1.revision });
+  const res1 = await runTemplateCheck({ repo: r1.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r1.base, revision: r1.revision });
   assert.equal(res1.ok, false);
   assert.deepEqual(res1.pFiles, ['plays/demo/cast/hero.md']);
   assert.equal(res1.objectCheck.exitCode, 1);
@@ -479,36 +479,36 @@ test('17. untyped files outside conventional folders fail closed', { skip: SKIP_
   const r2 = makeRepo(t, {}, {
     'plays/demo/notes/plain.md': '# Just plain markdown without front matter\n',
   });
-  const res2 = runTemplateCheck({ repo: r2.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r2.base, revision: r2.revision });
+  const res2 = await runTemplateCheck({ repo: r2.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r2.base, revision: r2.revision });
   assert.equal(res2.ok, false);
   assert.deepEqual(res2.pFiles, ['plays/demo/notes/plain.md']);
   assert.equal(res2.objectCheck.exitCode, 1);
 });
 
-test('18. removing type from an existing arbitrary-path P-file fails closed (M, non-P collection, and R)', { skip: SKIP_REASON }, t => {
+test('18. removing type from an existing arbitrary-path P-file fails closed (M, non-P collection, and R)', { skip: SKIP_REASON }, async t => {
   const noType = VALID_PERSONA('plays/demo/play.md').replace('type: persona\n', '');
 
   const r1 = makeRepo(t, { 'plays/demo/cast/hero.md': VALID_PERSONA() }, { 'plays/demo/cast/hero.md': noType });
-  const res1 = runTemplateCheck({ repo: r1.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r1.base, revision: r1.revision });
+  const res1 = await runTemplateCheck({ repo: r1.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r1.base, revision: r1.revision });
   assert.equal(res1.ok, false);
   assert.deepEqual(res1.pFiles, ['plays/demo/cast/hero.md']);
   assert.equal(res1.objectCheck.exitCode, 1);
 
   const r2 = makeRepo(t, { 'productions/prod-1/custom/hero.md': VALID_PERSONA() }, { 'productions/prod-1/custom/hero.md': noType });
-  const res2 = runTemplateCheck({ repo: r2.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r2.base, revision: r2.revision });
+  const res2 = await runTemplateCheck({ repo: r2.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r2.base, revision: r2.revision });
   assert.equal(res2.ok, false);
   assert.deepEqual(res2.pFiles, ['productions/prod-1/custom/hero.md']);
   assert.equal(res2.objectCheck.exitCode, 1);
 
   const r3 = makeRepo(t, { 'plays/demo/cast/hero.md': VALID_PERSONA() }, { 'plays/demo/cast/hero.md': null, 'plays/demo/misc/hero.md': noType });
-  const res3 = runTemplateCheck({ repo: r3.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r3.base, revision: r3.revision });
+  const res3 = await runTemplateCheck({ repo: r3.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r3.base, revision: r3.revision });
   assert.equal(res3.ok, false);
   assert.deepEqual(res3.pFiles, ['plays/demo/misc/hero.md']);
   assert.deepEqual(res3.renamedPaths, [{ from: 'plays/demo/cast/hero.md', to: 'plays/demo/misc/hero.md' }]);
   assert.equal(res3.objectCheck.exitCode, 1);
 });
 
-test('19. filename-exception smuggling (README.md, non-LORE sourcebook.md, Play repertoire.md) fails closed', { skip: SKIP_REASON }, t => {
+test('19. filename-exception smuggling (README.md, non-LORE sourcebook.md, Play repertoire.md) fails closed', { skip: SKIP_REASON }, async t => {
   for (const [rel, body] of [
     ['plays/demo/README.md', 'Disguised file\n'],
     ['plays/demo/README.md', '---\nowner: plays/demo/play.md\n---\n\n# Disguised file\n'],
@@ -519,28 +519,28 @@ test('19. filename-exception smuggling (README.md, non-LORE sourcebook.md, Play 
     ['plays/demo/repertoire.md', '# Demo Repertoire\n'],
   ]) {
     const r = makeRepo(t, {}, { [rel]: body });
-    const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+    const res = await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
     assert.equal(res.ok, false, `expected ${rel} to fail closed`);
     assert.deepEqual(res.pFiles, [rel]);
     assert.equal(res.objectCheck.exitCode, 1);
   }
 });
 
-test('20. legitimate authoritative non-P documents preserved; invalid lore: 2 fails closed', { skip: SKIP_REASON }, t => {
+test('20. legitimate authoritative non-P documents preserved; invalid lore: 2 fails closed', { skip: SKIP_REASON }, async t => {
   const okRepo = makeRepo(t, {}, {
     'plays/demo/sourcebook.md': VALID_SOURCEBOOK(1),
     'playhouses/demo/repertoire.md': '# Demo Repertoire\n\nEmpty.\n',
     'productions/prod-1/performance-promptbook.md': VALID_PROMPTBOOK,
     'plays/README.md': '# Plays\n\nCollection overview.\n',
   });
-  const okRes = runTemplateCheck({ repo: okRepo.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: okRepo.base, revision: okRepo.revision });
+  const okRes = await runTemplateCheck({ repo: okRepo.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: okRepo.base, revision: okRepo.revision });
   assert.equal(okRes.ok, true, JSON.stringify(okRes, null, 2));
   assert.deepEqual(okRes.pFiles, []);
 
   const badSb = makeRepo(t, {}, {
     'plays/demo/sourcebook.md': VALID_SOURCEBOOK(2),
   });
-  const badRes = runTemplateCheck({ repo: badSb.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: badSb.base, revision: badSb.revision });
+  const badRes = await runTemplateCheck({ repo: badSb.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: badSb.base, revision: badSb.revision });
   assert.equal(badRes.ok, false);
   assert.equal(badRes.loreCheck.ran, true);
   assert.equal(badRes.loreCheck.exitCode, 1);
@@ -577,46 +577,46 @@ The shelter of agreement.
 The wish to be moved meets the wish not to be carried away.
 `;
 
-test('21. company/: Positions are checked, the overview and the chart pass', { skip: SKIP_REASON }, t => {
+test('21. company/: Positions are checked, the overview and the chart pass', { skip: SKIP_REASON }, async t => {
   const r = makeRepo(t, {}, {
     'company/critic.md': STANDING_POSITION(),
     'company/README.md': '# The Company\n\n[Critic](critic.md)\n',
     'company/company.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>\n',
     'company/commissions/c1/brief.md': '# Brief\n',
   });
-  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  const res = await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
   assert.equal(res.ok, true, JSON.stringify(res, null, 2));
   assert.deepEqual(res.pFiles, ['company/critic.md']);
   assert.deepEqual(res.touchedUnits, ['company']);
   assert.equal(res.loreCheck.ran, true);
 });
 
-test('21b. company/post/: a letter is correspondence and no P-file', { skip: SKIP_REASON }, t => {
+test('21b. company/post/: a letter is correspondence and no P-file', { skip: SKIP_REASON }, async t => {
   const r = makeRepo(t, {}, { 'company/post/critic/2026-12/28-impresario-1.md': 'Position: Impresario, wish | a word | for the record\n' });
-  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  const res = await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
   assert.equal(res.ok, true, JSON.stringify(res, null, 2));
   assert.deepEqual(res.pFiles, []);
 });
 
-test('21c. company/meetings/: a meeting is a record of the Company and no P-file', { skip: SKIP_REASON }, t => {
+test('21c. company/meetings/: a meeting is a record of the Company and no P-file', { skip: SKIP_REASON }, async t => {
   const r = makeRepo(t, {}, {
     'company/meetings/whose-turn/question.md': '---\nfrom: intendant\nwith: [tech-table]\nsubject: "whose turn"\ndecides: together\ncloses: "each has spoken"\n---\n\nWhose turn is it?\n',
     'company/meetings/whose-turn/tech-table.md': '---\nfrom: tech-table\n---\n\nMine.\n',
     'company/meetings/whose-turn/conclusion.md': '---\nfrom: intendant\n---\n\nTech Table takes it.\n',
   });
-  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  const res = await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
   assert.equal(res.ok, true, JSON.stringify(res, null, 2));
   assert.deepEqual(res.pFiles, []);
 });
 
-test('21d. company/register/: a line of the register is no P-file', { skip: SKIP_REASON }, t => {
+test('21d. company/register/: a line of the register is no P-file', { skip: SKIP_REASON }, async t => {
   const r = makeRepo(t, {}, { 'company/register/ear/1.md': '---\nid: 1\naddress: ear\nstep: opened\n---\n\nSome words.\n' });
-  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  const res = await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
   assert.equal(res.ok, true, JSON.stringify(res, null, 2));
   assert.deepEqual(res.pFiles, []);
 });
 
-test('22. company/: everything else fails closed, the overview exception included', { skip: SKIP_REASON }, t => {
+test('22. company/: everything else fails closed, the overview exception included', { skip: SKIP_REASON }, async t => {
   for (const [rel, body] of [
     ['company/critic.md', STANDING_POSITION().replace('## Loses', '## Costs')],
     ['company/critic.md', STANDING_POSITION().replace('type: position\n', '')],
@@ -630,47 +630,130 @@ test('22. company/: everything else fails closed, the overview exception include
     ['plays/demo/company/README.md', '# The Company\n'],
   ]) {
     const r = makeRepo(t, {}, { [rel]: body });
-    const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+    const res = await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
     assert.equal(res.ok, false, `expected ${rel} to fail closed: ${JSON.stringify(body)}`);
     assert.deepEqual(res.pFiles, [rel]);
   }
 
   // A Position can't turn into the overview.
   const r = makeRepo(t, { 'company/critic.md': STANDING_POSITION() }, { 'company/critic.md': null, 'company/README.md': `# Critic\n${STANDING_POSITION().split('---\n')[2]}` });
-  const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+  const res = await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
   assert.equal(res.ok, false);
 });
 
-test('23. company/README.md may name its casting, and the lore check reads it', { skip: SKIP_REASON }, t => {
+test('23. company/README.md may name its casting, and the lore check reads it', { skip: SKIP_REASON }, async t => {
   const overview = target => `---\nlanguage: en\nuses:\n  sections:\n    critic:\n      required:\n        - ${target}\n---\n\n# The Company\n\n## Critic\n\nSomebody sits here.\n`;
-  const run = target => {
+  const run = async target => {
     const r = makeRepo(t, { 'company/critic.md': STANDING_POSITION() }, { 'company/README.md': overview(target) });
-    return runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+    return await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
   };
-  const good = run('company/critic.md');
+  const good = await run('company/critic.md');
   assert.equal(good.ok, true, JSON.stringify(good, null, 2));
   assert.deepEqual(good.pFiles, []);
   assert.equal(good.loreCheck.ran, true);
-  assert.equal(run('company/nobody.md').ok, false, 'a casting that names a missing file is refused');
+  assert.equal((await run('company/nobody.md')).ok, false, 'a casting that names a missing file is refused');
 });
 
-test('24. the doors of a unit, README.md and AGENTS.md at its root, need no type', { skip: SKIP_REASON }, t => {
+test('24. the doors of a unit, README.md and AGENTS.md at its root, need no type', { skip: SKIP_REASON }, async t => {
   for (const unit of ['plays/demo', 'patterns/demo', 'playhouses/demo']) {
     const r = makeRepo(t, {}, { [`${unit}/README.md`]: '# Demo\n\nCome in.\n', [`${unit}/AGENTS.md`]: '# Working here\n' });
-    const res = runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+    const res = await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
     assert.equal(res.ok, true, JSON.stringify(res, null, 2));
     assert.deepEqual(res.pFiles, []);
   }
 });
 
-test('25. a Playhouse has a Company of its own, checked like the one at the root', { skip: SKIP_REASON }, t => {
+test('25. a Playhouse has a Company of its own, checked like the one at the root', { skip: SKIP_REASON }, async t => {
   const at = 'playhouses/demo/company';
-  const run = position => {
+  const run = async position => {
     const r = makeRepo(t, {}, { [`${at}/README.md`]: '# Das Ensemble\n\n[Gastgeber](gastgeber.md)\n', [`${at}/gastgeber.md`]: position });
-    return runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
+    return await runTemplateCheck({ repo: r.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: r.base, revision: r.revision });
   };
-  const good = run(STANDING_POSITION('Host'));
+  const good = await run(STANDING_POSITION('Host'));
   assert.equal(good.ok, true, JSON.stringify(good, null, 2));
   assert.deepEqual(good.pFiles, [`${at}/gastgeber.md`]);
-  assert.equal(run(STANDING_POSITION('Host').replace('## Loses', '## Costs')).ok, false);
+  assert.equal((await run(STANDING_POSITION('Host').replace('## Loses', '## Costs'))).ok, false);
 });
+
+test('26. front-matter parsing uses yaml 2.9.1 for flow style, escapes, comments, aliases, duplicate keys, and tabs', { skip: SKIP_REASON }, async t => {
+  // Direct parseFrontMatter assertions for quoted colon, escapes, Unicode escapes, inline # comment, flow style, aliases, duplicate keys
+  const quotedColon = parseFrontMatter('---\ntitle: "Act I: The Pea"\n---\n', { toolsDir: TOOLS_DIR });
+  assert.deepEqual(quotedColon.errors, []);
+  assert.equal(quotedColon.data.title, 'Act I: The Pea');
+
+  const escapedQuotes = parseFrontMatter('---\ntitle: "Act I: \\"The Pea\\""\n---\n', { toolsDir: TOOLS_DIR });
+  assert.deepEqual(escapedQuotes.errors, []);
+  assert.equal(escapedQuotes.data.title, 'Act I: "The Pea"');
+
+  const commentedTitle = parseFrontMatter('---\ntitle: "Act I: The Pea" # opening\n---\n', { toolsDir: TOOLS_DIR });
+  assert.deepEqual(commentedTitle.errors, []);
+  assert.equal(commentedTitle.data.title, 'Act I: The Pea');
+
+  const unquotedComment = parseFrontMatter('---\ntitle: Act I # opening\n---\n', { toolsDir: TOOLS_DIR });
+  assert.deepEqual(unquotedComment.errors, []);
+  assert.equal(unquotedComment.data.title, 'Act I');
+
+  const unicodeTitle = parseFrontMatter('---\ntitle: "\\u0041ct I"\n---\n', { toolsDir: TOOLS_DIR });
+  assert.deepEqual(unicodeTitle.errors, []);
+  assert.equal(unicodeTitle.data.title, 'Act I');
+
+  const emptyFm = parseFrontMatter('---\n---\n', { toolsDir: TOOLS_DIR });
+  assert.deepEqual(emptyFm.errors, []);
+  assert.deepEqual(emptyFm.data, {});
+
+  // Flow-style sourcebook recognized cleanly
+  const flowSb = makeRepo(t, {}, {
+    'plays/demo/sourcebook.md': '---\n{ lore: 1, language: en }\n---\n\n## Line of Work\n\nDemo.\n\n## Origin\n\nOriginal.\n\n## Restrictions\n\nNone.\n\n## Encoding\n\nNone.\n',
+  });
+  const sbRes = await runTemplateCheck({ repo: flowSb.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: flowSb.base, revision: flowSb.revision });
+  assert.equal(sbRes.ok, true, JSON.stringify(sbRes, null, 2));
+  assert.deepEqual(sbRes.pFiles, []);
+
+  // Flow-style P-file with quoted colon and escaped quotes in title passes check-object and build-lore-index
+  const flowPlay = VALID_PLAY().replace(
+    /^---[\s\S]*?---/,
+    '---\n{ title: "Act I: \\"The Pea\\"", type: play, description: "A minimal valid demo Play for template compliance testing.", language: en, owner: plays/demo/play.md }\n---',
+  );
+  const fpRepo = makeRepo(t, {}, { 'plays/demo/play.md': flowPlay });
+  const fpRes = await runTemplateCheck({ repo: fpRepo.dir, toolsDir: TOOLS_DIR, registry: REGISTRY, base: fpRepo.base, revision: fpRepo.revision });
+  assert.equal(fpRes.ok, true, JSON.stringify(fpRes, null, 2));
+  assert.deepEqual(fpRes.pFiles, ['plays/demo/play.md']);
+
+  // classifyPath edge cases the hand-written parser got wrong
+  const loreBody = '\n## Line of Work\n\nDemo.\n\n## Origin\n\nOriginal.\n\n## Restrictions\n\nNone.\n\n## Encoding\n\nNone.\n';
+  assert.deepEqual(
+    classifyPath('plays/demo/cast/hero.md', '---\n{ type: persona, title: "Act I: The Pea" }\n---\n', []),
+    { check: true, reason: 'front-matter-type:persona', type: 'persona', hasRelations: false },
+  );
+  assert.deepEqual(
+    classifyPath('plays/demo/cast/hero.md', '---\ntype: "\\u0070lay"\n---\n', []),
+    { check: true, reason: 'front-matter-type:play', type: 'play', hasRelations: false },
+  );
+  assert.deepEqual(
+    classifyPath('plays/demo/cast/hero.md', '---\ntype: play # active play\n---\n', []),
+    { check: true, reason: 'front-matter-type:play', type: 'play', hasRelations: false },
+  );
+
+  // YAML aliases, duplicate keys, and leading tabs must fail closed as malformed-front-matter
+  assert.equal(
+    classifyPath('plays/demo/sourcebook.md', `---\na: &x foo\nb: *x\n---\n${loreBody}`, []).reason,
+    'malformed-front-matter',
+  );
+  const dupType = classifyPath('plays/demo/cast/hero.md', '---\ntype: play\ntype: persona\n---\n', []);
+  assert.equal(dupType.reason, 'malformed-front-matter');
+  assert.equal(dupType.type, undefined);
+  assert.equal(
+    classifyPath('plays/demo/sourcebook.md', `---\nlanguage: en\nlanguage: de\n---\n${loreBody}`, []).reason,
+    'malformed-front-matter',
+  );
+  assert.equal(
+    classifyPath('plays/demo/sourcebook.md', `---\n\tlore: 1\n---\n${loreBody}`, []).reason,
+    'malformed-front-matter',
+  );
+
+  // Flow-style owner in company/README.md must not bypass the overview exception
+  const flowOverview = classifyPath('company/README.md', '---\n{ owner: company/critic.md }\n---\n\n# The Company\n', []);
+  assert.equal(flowOverview.check, true);
+  assert.notEqual(flowOverview.reason, 'authoritative-company-overview');
+});
+

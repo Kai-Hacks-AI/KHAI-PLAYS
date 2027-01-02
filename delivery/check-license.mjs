@@ -1,6 +1,7 @@
 // Central SPDX licence validator and REUSE .license sidecar checker (company/238).
-// Pure Node built-ins only; reads pinned SPDX data from delivery/spdx-licenses.json.
+// Uses the shared yaml 2.9.1 front-matter parser from check-templates.mjs and pinned SPDX data from delivery/spdx-licenses.json.
 import { readFileSync } from 'node:fs';
+import { parseFrontMatter } from './check-templates.mjs';
 
 const SPDX_DATA = JSON.parse(
   readFileSync(new URL('./spdx-licenses.json', import.meta.url), 'utf8'),
@@ -74,152 +75,87 @@ export function validateSpdxIdentifier(raw) {
   };
 }
 
-function parseQuotedScalar(raw, quote) {
-  let value = '';
-  let i = 1;
-  while (i < raw.length) {
-    const ch = raw[i];
-    if (quote === "'") {
-      if (ch === "'") {
-        if (raw[i + 1] === "'") {
-          value += "'";
-          i += 2;
-          continue;
-        }
-        const rest = raw.slice(i + 1);
-        if (!/^(?:[ \t]*|[ \t]+#.*)$/.test(rest)) {
-          return { ok: false, message: 'Unexpected trailing text after the closing single quote in license.' };
-        }
-        return { ok: true, value };
-      }
-      value += ch;
-      i += 1;
-    } else {
-      if (ch === '\\') {
-        if (i + 1 >= raw.length) {
-          return { ok: false, message: 'The license value has an unclosed double quote.' };
-        }
-        const esc = raw[i + 1];
-        if (esc === 'n') value += '\n';
-        else if (esc === 'r') value += '\r';
-        else if (esc === 't') value += '\t';
-        else if (esc === '0') value += '\0';
-        else value += esc;
-        i += 2;
-        continue;
-      }
-      if (ch === '"') {
-        const rest = raw.slice(i + 1);
-        if (!/^(?:[ \t]*|[ \t]+#.*)$/.test(rest)) {
-          return { ok: false, message: 'Unexpected trailing text after the closing double quote in license.' };
-        }
-        return { ok: true, value };
-      }
-      value += ch;
-      i += 1;
-    }
-  }
-  const label = quote === "'" ? 'single' : 'double';
-  return { ok: false, message: `The license value has an unclosed ${label} quote.` };
-}
-
-function parseYamlLicenseScalar(rawAfterColon) {
-  const trimmedStart = rawAfterColon.replace(/^[ \t]+/, '');
-  if (trimmedStart.length === 0 || trimmedStart.startsWith('#')) {
-    return { ok: false, empty: true, message: 'Front-matter license field is empty; provide a single SPDX identifier or omit the field.' };
-  }
-  if (trimmedStart[0] === "'" || trimmedStart[0] === '"') {
-    return parseQuotedScalar(trimmedStart, trimmedStart[0]);
-  }
-  const unquoted = trimmedStart.replace(/[ \t]+#.*$/, '').trimEnd();
-  if (unquoted.length === 0) {
-    return { ok: false, empty: true, message: 'Front-matter license field is empty; provide a single SPDX identifier or omit the field.' };
-  }
-  if (unquoted.startsWith('[') || unquoted.startsWith('{') || unquoted === '-' || unquoted.startsWith('- ')) {
-    return {
-      ok: false,
-      message: 'Front-matter license field must be a single SPDX identifier string, not a list or mapping.',
-    };
-  }
-  if (/^[|>][+-]?\d*$/.test(unquoted)) {
-    return {
-      ok: false,
-      message: 'Front-matter license field must be a single SPDX identifier string, not a block scalar.',
-    };
-  }
-  return { ok: true, value: unquoted };
-}
-
-export function checkMarkdownLicense(rel, text) {
+export function checkMarkdownLicense(rel, text, opts = {}) {
   if (typeof text !== 'string') return [];
-  const norm = text.replace(/^\uFEFF/, '');
-  const lines = norm.split(/\r?\n/);
-  if (!/^---[ \t]*$/.test(lines[0] ?? '')) return [];
+  const fm = parseFrontMatter(text, { toolsDir: opts.toolsDir, allowDocumentEnd: true });
+  if (!fm.hasFm || fm.unclosed) return [];
 
-  const end = lines.findIndex((line, i) => i > 0 && /^(?:---|\.\.\.)[ \t]*$/.test(line));
-  if (end === -1) return [];
-
-  const diagnostics = [];
-  let seen = false;
-
-  for (let i = 1; i < end; i += 1) {
-    const line = lines[i];
-    const lineNo = i + 1;
-    const match = /^license[ \t]*:(.*)$/.exec(line);
-    if (!match) continue;
-
-    if (seen) {
-      diagnostics.push({
-        path: rel,
-        line: lineNo,
-        message: 'Duplicate license key in front matter; only one license field is allowed.',
-      });
-      continue;
-    }
-    seen = true;
-
-    const rawAfterColon = match[1];
-    const parsed = parseYamlLicenseScalar(rawAfterColon);
-
-    // Inspect the next non-blank, non-comment line to catch block/list/mapping continuations.
-    let nextNonEmpty = '';
-    for (let j = i + 1; j < end; j += 1) {
-      const candidate = lines[j];
-      if (!candidate.trim() || /^[ \t]*#/.test(candidate)) continue;
-      nextNonEmpty = candidate;
-      break;
-    }
-    const hasContinuation = /^[ \t]+/.test(nextNonEmpty) || /^-[ \t]*(?:$|[^-])/.test(nextNonEmpty);
-
-    if (!parsed.ok) {
-      if (parsed.empty && hasContinuation) {
-        diagnostics.push({
-          path: rel,
-          line: lineNo,
-          message: 'Front-matter license field must be a single SPDX identifier string, not a list, mapping, or block value.',
-        });
-      } else {
-        diagnostics.push({ path: rel, line: lineNo, message: parsed.message });
-      }
-      continue;
-    }
-
-    if (hasContinuation) {
-      diagnostics.push({
-        path: rel,
-        line: lineNo,
-        message: 'Front-matter license field must be a single SPDX identifier string without continuation lines.',
-      });
-      continue;
-    }
-
-    const res = validateSpdxIdentifier(parsed.value);
-    if (!res.ok) {
-      diagnostics.push({ path: rel, line: lineNo, message: res.message });
-    }
+  if (fm.errors.length > 0) {
+    return fm.errors.map(err => ({
+      path: rel,
+      line: err.line,
+      message: err.message,
+    }));
   }
 
-  return diagnostics;
+  if (!fm.document || !fm.yaml.isMap(fm.document.contents)) {
+    return [];
+  }
+
+  const pair = fm.document.contents.items.find(
+    item => fm.yaml.isScalar(item.key) && item.key.value === 'license',
+  );
+  if (!pair) return [];
+
+  const keyLine = Array.isArray(pair.key.range)
+    ? fm.lineCounter.linePos(pair.key.range[0]).line + 1
+    : 2;
+
+  const valueNode = pair.value;
+  if (!valueNode || (fm.yaml.isScalar(valueNode) && (valueNode.value === null || valueNode.value === undefined))) {
+    return [{
+      path: rel,
+      line: keyLine,
+      message: 'Front-matter license field is empty; provide a single SPDX identifier or omit the field.',
+    }];
+  }
+
+  if (fm.yaml.isSeq(valueNode) || fm.yaml.isMap(valueNode)) {
+    return [{
+      path: rel,
+      line: keyLine,
+      message: 'Front-matter license field must be a single SPDX identifier string, not a list or mapping.',
+    }];
+  }
+
+  if (!fm.yaml.isScalar(valueNode)) {
+    return [{
+      path: rel,
+      line: keyLine,
+      message: 'Front-matter license field must be a single SPDX identifier string.',
+    }];
+  }
+
+  if (valueNode.type === 'BLOCK_LITERAL' || valueNode.type === 'BLOCK_FOLDED') {
+    return [{
+      path: rel,
+      line: keyLine,
+      message: 'Front-matter license field must be a single SPDX identifier string, not a block scalar.',
+    }];
+  }
+
+  if (typeof valueNode.value !== 'string') {
+    return [{
+      path: rel,
+      line: keyLine,
+      message: 'Licence value must be a single SPDX identifier string, not a non-string value.',
+    }];
+  }
+
+  if (valueNode.value.length === 0) {
+    return [{
+      path: rel,
+      line: keyLine,
+      message: 'Front-matter license field is empty; provide a single SPDX identifier or omit the field.',
+    }];
+  }
+
+  const res = validateSpdxIdentifier(valueNode.value);
+  if (!res.ok) {
+    return [{ path: rel, line: keyLine, message: res.message }];
+  }
+
+  return [];
 }
 
 const SIDECAR_ID_RE = /^\s*(?:#\s*)?SPDX-License-Identifier:\s*(.*)$/;
