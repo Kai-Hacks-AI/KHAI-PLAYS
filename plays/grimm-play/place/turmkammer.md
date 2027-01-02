@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Dies ist ein Raum, unter den Räumen eine Schlafkammer, und unter den Schlafkammern die prächtigste und höchstgelegene.
+Schlafkammern sind Räume, in denen man liegt. In dieser liegt man am höchsten und am prächtigsten.
 
 ## Owner
 

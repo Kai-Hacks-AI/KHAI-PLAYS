@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Dies ist ein Raum, unter den Räumen ein Saal, und unter den Sälen einer mit dem Haustor gleich darin.
+Ein Saal, also ein Raum, aber einer, bei dem das Haustor gleich mit drin ist.
 
 ## Owner
 

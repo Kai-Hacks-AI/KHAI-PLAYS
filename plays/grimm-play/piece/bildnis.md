@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Ein Ding, unter den Dingen ein Bild, unter den Bildern ein Aushang mit dem Gesicht eines ledigen Prinzen.
+Ein Aushang: Papier mit Bild, und auf dem Bild ein lediger Prinz.
 
 ## Owner
 

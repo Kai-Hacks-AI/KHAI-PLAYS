@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Ich bin ein Mensch, unter den Menschen ein Sohn, und unter den Söhnen ein Königssohn, der immer noch ledig ist.
+Mensch bin ich, Mann auch, Sohn sowieso. Königssohn dazu, und zwar der einzige, der hier noch zu verheiraten ist.
 
 ## Owner
 
@@ -26,8 +26,8 @@ Ich halte ein Blatt mit meinem Gesicht neben mein Gesicht, lächle genauso und w
 
 ## Shadow
 
-Ich weiß nicht, dass ich jede Prinzessin schon für die richtige halte, sobald sie durch die Tür ist.
+Bisher war jede die Richtige, ungefähr bis zur dritten Frage meines Vaters. Ich halte das für Pech.
 
 ## Tell
 
-Will mein Vater etwas nachfragen, knurrt mir hörbar der Magen.
+Fragt mein Vater noch einmal nach, stehe ich schon zwischen ihm und dem Tor, ehe ich es selbst gemerkt habe.

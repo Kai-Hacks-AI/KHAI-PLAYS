@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Ein Ding, unter den Dingen ein Gemüse, unter den Gemüsen drei Erbsen.
+Erbsen. Gemüse, getrocknet, Stück für Stück ein kleines hartes Ding. Hier sind es drei.
 
 ## Owner
 

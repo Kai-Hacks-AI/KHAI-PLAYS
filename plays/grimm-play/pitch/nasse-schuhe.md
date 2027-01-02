@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Eine Art zu erzählen, unter den Arten eine komische, flink und ohne Umschweife.
+Komisch wird erzählt, flink und ohne Umschweife.
 
 ## Owner
 

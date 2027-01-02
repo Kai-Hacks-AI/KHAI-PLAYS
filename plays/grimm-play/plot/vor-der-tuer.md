@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Eine Ankunft, unter den Ankünften eine nasse, bei der der Gast gleich heiraten will.
+Ein Gast kommt bei Nacht und Regen an und will, kaum im Trockenen, heiraten.
 
 ## Owner
 

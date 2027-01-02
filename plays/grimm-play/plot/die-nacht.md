@@ -8,7 +8,7 @@ owner: plays/grimm-play/play.md
 
 ## Taxonomy
 
-Eine Probe, unter den Proben eine im Liegen, von der die Geprüfte nichts erfahren hat.
+Geprüft wird im Liegen. Die Geprüfte hat davon nichts erfahren.
 
 ## Owner
 
