@@ -4,18 +4,20 @@ on:
     types: [opened, synchronize, reopened]
   pull_request_review:
     types: [submitted, edited, dismissed]
+  merge_group:
+    types: [checks_requested]
 
 permissions:
   contents: read
 
 concurrency:
-  group: approval-age-${{ github.event.pull_request.number }}
+  group: approval-age-${{ github.event.pull_request.number || github.event.merge_group.head_sha }}
   cancel-in-progress: false
 
 jobs:
   check:
     name: Approval age record
-    if: github.event.pull_request.state == 'open'
+    if: github.event_name == 'merge_group' || github.event.pull_request.state == 'open'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -33,14 +35,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          QUEUED_REF: ${{ github.event.merge_group.head_ref }}
+          MERGE_GROUP_SHA: ${{ github.event.merge_group.head_sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if [[ ! -f delivery/approval-age.mjs ]]; then
             echo "Approval age bootstrap: delivery/approval-age.mjs is not yet on the default branch."
             exit 0
+          fi
+          extra_args=()
+          if [[ "$GITHUB_EVENT_NAME" == merge_group ]]; then
+            queue="refs/heads/gh-readonly-queue/$DEFAULT_BRANCH/pr-"
+            if [[ "$QUEUED_REF" != "$queue"* || ! "${QUEUED_REF#"$queue"}" =~ ^([1-9][0-9]*)-[0-9a-f]{40}$ ]]; then
+              echo "Approval age skipped: merge_group ref did not name a single pull request into $DEFAULT_BRANCH."
+              exit 0
+            fi
+            PR_NUMBER="${BASH_REMATCH[1]}"
+            extra_args=(--check-sha "$MERGE_GROUP_SHA")
           fi
           node delivery/approval-age.mjs \
             --repo "$GITHUB_REPOSITORY" \
             --pr "$PR_NUMBER" \
             --event "$GITHUB_EVENT_NAME" \
             --run-id "$GITHUB_RUN_ID" \
+            ${extra_args[@]+"${extra_args[@]}"} \
             --publish

@@ -150,3 +150,51 @@ test('a group of two, another target, another commit and a tip that moved are re
   r.stand(main, two);
   refuses(r.verdict(first, r.first, pull), /not the default tip with one pull request/);
 });
+
+test('a closed Play Opening behind the default tip lands as Opening', t => {
+  const r = repository(t);
+  const playReg = (more = '') => ({ 'delivery/commissions/sample.json': `{"rehearsal":"rehearsal/plays/sample","unit":"plays/sample","issue":613${more}}` });
+  const base = r.commit(r.first, playReg());
+  r.stand(main, base);
+  const head = r.commit(base, {
+    ...playReg(',"spent":true'),
+    'plays/sample/notes.md': '# Sample play notes\n',
+  });
+  r.stand('rehearsal/plays/sample', head);
+  const tip = r.commit(base, { 'README.md': 'moved on\n' });
+  r.stand(main, tip);
+  passes(r.verdict(r.land(tip, head), tip, r.recorded('rehearsal/plays/sample', head)), 'Opening');
+});
+
+test('a Play Opening without its Closing Casting mark or with a spent default-tip registration is refused', t => {
+  const r = repository(t);
+  const playReg = (more = '') => ({ 'delivery/commissions/sample.json': `{"rehearsal":"rehearsal/plays/sample","unit":"plays/sample","issue":613${more}}` });
+  const base = r.commit(r.first, playReg());
+  r.stand(main, base);
+  const unmarked = r.commit(base, { 'plays/sample/notes.md': '# Sample play notes\n' });
+  r.stand('rehearsal/plays/sample', unmarked);
+  const tip = r.commit(base, { 'README.md': 'moved on\n' });
+  r.stand(main, tip);
+  refuses(r.verdict(r.land(tip, unmarked), tip, r.recorded('rehearsal/plays/sample', unmarked)), /Closing Casting before Opening/);
+
+  const marked = r.commit(base, {
+    ...playReg(',"spent":true'),
+    'plays/sample/notes.md': '# Sample play notes\n',
+  });
+  r.stand('rehearsal/plays/sample', marked);
+  const spentTip = r.commit(tip, playReg(',"spent":true'));
+  r.stand(main, spentTip);
+  refuses(r.verdict(r.land(spentTip, marked), spentTip, r.recorded('rehearsal/plays/sample', marked)), /no live registration on the default tip/);
+});
+
+test('a standing Skill Opening behind the default tip lands as Opening without a spent mark', t => {
+  const r = repository(t);
+  const base = r.commit(r.first, registration('khai-director'));
+  r.stand(main, base);
+  const head = r.commit(base, { [`${skill}/SKILL.md`]: 'updated skill\n' });
+  r.stand('rehearsal/opera/khai-director', head);
+  const tip = r.commit(base, { 'README.md': 'moved on\n' });
+  r.stand(main, tip);
+  passes(r.verdict(r.land(tip, head), tip, r.recorded('rehearsal/opera/khai-director', head)), 'Opening');
+});
+
