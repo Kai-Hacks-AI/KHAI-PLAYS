@@ -26,6 +26,7 @@ A seat is a name in the post through which work is carried: it sends and receive
 
 - **Work comes by [commission](items.md).** Questions and answers go by [letter](post.md). Talk about a review goes on the pull request.
 - **One letter, one matter. One commission, one result.**
+- **Claim a commission before you begin it.** The claim is the sign that you are at work, since a seat that works for an hour leaves nothing else behind meanwhile. Send no message only to show that you are alive: what you do anyway is your sign, and [`node delivery/seat-signs.ts`](post.md) reads it.
 - **A letter names no pull request, issue, branch, commit or file of this repository.** A record of a commission names no pull request or issue; a delivery names the commit that holds the work.
 - **Zero is a valid result.** Say what you checked, what came of it and what couldn't be done.
 - **Pass on another's judgement as it was given,** and put your own beside it.
