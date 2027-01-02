@@ -30,6 +30,7 @@ The Impresario
 - **It is only news:** end it with `for the record`.
 - **You answer:** put `Answers: tech-table/2026-12/28-impresario-4` under the first line, and send your letter to the one who asked. "Not yet, I am waiting for the dictionary" is an answer too.
 - **You change your mind:** write a new letter with `Replaces: <letter>`. A letter that was sent stays as it was.
+- **Your question needs no answer any more,** because the matter is done another way: write a letter to the same seat with `Settles: <letter>`, one line for each of your own letters it settles, and end it with `for the record` if it asks nothing new. Only your own letters to that seat can be settled. Nothing in the old letter changes; only the count of what waits leaves it out. Settling one that is answered already changes nothing.
 
 **A question for the Owner is a letter to the Owner,** one question in each, in the Owner's mailbox. It stays open until a letter answers it with the Owner's word, and that keeps a question from being lost in a conversation: what is only said in chat is no record.
 

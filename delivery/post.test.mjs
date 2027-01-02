@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { letterProblem, readLetter } from './check.mjs';
 import { here, repository } from './queue-fixture.mjs';
+import { openLetters } from './post.mjs';
 
 const at = name => `company/post/${name}.md`;
 const wish = 'tech-table/2026-12/28-impresario-1';
@@ -127,6 +128,7 @@ test('a letter is a plain file with one matter in the agreed form', () => {
   assert.equal(problem(wish, asked), undefined);
   assert.equal(problem(wish, asked.replace('for Tech Table', 'for the Tech Table')), undefined);
   assert.equal(problem(answer, answered), undefined);
+  assert.equal(problem('tech-table/2026-12/28-impresario-2', letter('Impresario', 'for the record', undefined, `Settles: ${wish}\nSettles: ${wish}\n`)), undefined, 'a sender settles its own letter to the same seat');
   for (const [name, text, why] of [
     ['tech-table/2026-12/32-impresario-1', asked, /day/],
     ['tech-table/2026-12/28-impresario-01', asked, /path/],
@@ -144,6 +146,10 @@ test('a letter is a plain file with one matter in the agreed form', () => {
     [answer, answered.replace(wish, 'tech-table/2026-12/28-impresario-9'), /no letter/],
     ['critic/2026-12/28-scene-shop-1', letter('Scene Shop', 'for the record', undefined, `Answers: ${wish}\n`), /neither written/],
     [answer, answered.replace('Answers', 'Replaces'), /Only its sender/],
+    [answer, answered.replace('Answers', 'Settles'), /Only its sender/],
+    ['critic/2026-12/28-impresario-2', letter('Impresario', 'for the record', undefined, `Settles: ${wish}\n`), /only a letter to the same seat/],
+    ['tech-table/2026-12/28-impresario-2', letter('Impresario', 'for the record', undefined, `Settles: tech-table/2026-12/28-impresario-9\n`), /no letter/],
+    [answer, answered.replace('Some words.', `Some words.\nSettles: ${wish}`), /is not read there/],
     [answer, answered.replace('Some words.', `Some words.\nAnswers: ${wish}`), /is not read there/],
     [answer, answered.replace('Answers: ', 'Answers:'), /is not read there/],
     [answer, answered.replace('Answers: ', '**Answers:** '), /is not read there/],
@@ -198,14 +204,21 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
   const waiting = commit({ ...asks(10, 'come to dinner'),
     [at(name('impresario', 'tech-table', 1))]: letter('Tech Table', 'for the record', undefined, `Answers: ${name('tech-table', 'impresario', 1)}\n`),
     [at(name('tech-table', 'impresario', 11))]: letter('Impresario', 'for the record', undefined, `Answers: ${name('impresario', 'tech-table', 1)}\nReplaces: ${name('tech-table', 'impresario', 10)}\n`),
-    [at(name('critic', 'impresario', 1))]: letter('Impresario', 'for the record', undefined, `Replaces: ${name('tech-table', 'impresario', 3)}\n`) }, base);
+    [at(name('critic', 'impresario', 1))]: letter('Impresario', 'for the record', undefined, `Replaces: ${name('tech-table', 'impresario', 3)}\n`),
+    // Settling: its own letters that wait, and one that is answered already. Another sender's letter stays open.
+    ...asks(4, 'sort the letters'), ...asks(5, 'file the letters'),
+    [at(name('tech-table', 'critic', 1))]: letter('Critic', 'for Tech Table: look at this'),
+    [at(name('tech-table', 'impresario', 6))]: letter('Impresario', 'for the record', undefined, `Settles: ${name('tech-table', 'impresario', 4)}\nSettles: ${name('tech-table', 'impresario', 5)}\nSettles: ${name('tech-table', 'impresario', 1)}\n`) }, base);
   ref(queue, waiting);
   const seen = run(['tech-table'], join(cwd, 'delivery')).stdout;
-  assert.match(seen, /^Tech Table\n\nWaits for you: 1\n- .*count the pages/);
-  assert.doesNotMatch(seen, /find a dictionary|weigh the paper|come to dinner|taken back/);
+  assert.match(seen, /^Tech Table\n\nWaits for you: 2\n/);
+  assert.match(seen, /count the pages/);
+  assert.match(seen, /look at this/, 'a letter of another sender stays open');
+  assert.doesNotMatch(seen, /find a dictionary|weigh the paper|come to dinner|sort the letters|file the letters|taken back/);
   assert.match(run(['queue']).stdout, new RegExp(`^${queue} at ${waiting}\nNot ready: it lacks the newest repertoire`));
   assert.match(run(['impresario']).stdout, /Waits for you: nothing\n\nYou wait for an answer: 1\n[\s\S]*News for you since yesterday: 1/);
   assert.equal(run(['next', 'impresario', 'tech-table']).stdout.trim(), at(name('tech-table', 'impresario', 12)));
+  assert.match(run(['read', name('tech-table', 'impresario', 4)]).stdout, /Answered, replaced or settled by:\n- company\/post\/tech-table\/\S+-impresario-6\.md/);
   // A letter that was written here and isn't pushed yet has its number, committed or not.
   const letterHere = (seat, number) => [at(name(seat, 'impresario', number)), letter('Impresario', 'for the record')];
   const [path, text] = letterHere('tech-table', 12);
@@ -224,7 +237,7 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
   // It waits for nobody before it is sent.
   assert.match(run(['scene-shop']).stdout, /Waits for you: nothing[\s\S]*yesterday: nothing/);
   git('rm', '-q', '-f', lying);
-  assert.equal(run(['queue']).stdout.match(/^- Position: /gm).length, 4);
+  assert.equal(run(['queue']).stdout.match(/^- Position: /gm).length, 8);
   assert.doesNotMatch(run(['queue']).stdout, /count the pages|Can't be/);
 
   // One letter comes after those that led to it, however it is named, and nothing else comes along.
@@ -234,7 +247,7 @@ test('post.mjs shows a seat what waits, from what has arrived and from the queue
     assert.deepEqual(paths(run(['read', wanted]).stdout),
       [name('tech-table', 'impresario', 1), name('impresario', 'tech-table', 1), name('tech-table', 'impresario', 10), last], wanted);
   }
-  assert.match(run(['read', name('tech-table', 'impresario', 1)]).stdout, /Answered or replaced by:\n- company\/post\/impresario\//);
+  assert.match(run(['read', name('tech-table', 'impresario', 1)]).stdout, /Answered, replaced or settled by:\n- company\/post\/impresario\//);
   assert.equal(run(['read', name('critic', 'impresario', 9)]).status, 2);
   ref('repertoire', base);
   assert.match(run(['read', name('impresario', 'tech-table', 1)]).stdout, /^Not found here: tech-table\/\S+-impresario-1\./);
@@ -312,4 +325,18 @@ test('the Dramaturg has a mailbox and sends letters', () => {
   const known = () => true;
   assert.equal(letterProblem('company/post/dramaturg/2026-12/31-impresario-1.md', Buffer.from('Position: Impresario, news | the reading thread is open | for the record\n\nIt is open.\n\nThe Impresario\n'), known), undefined);
   assert.equal(letterProblem('company/post/postmaster/2026-12/31-dramaturg-1.md', Buffer.from('Position: Dramaturg, news | the thread holds | for the record\n\nAll notes are kept.\n\nThe Dramaturg\n'), known), undefined);
+});
+
+test('the count settles only what the check would let settle, even if a wrong line got into the queue', () => {
+  const one = (name, seat, sender, asks, refers = []) => [name, { name, seat, sender, asks, refers, day: '2026-12-28', number: 1 }];
+  const letters = new Map([
+    one('tech-table/2026-12/28-impresario-1', 'tech-table', 'impresario', 'Tech Table'),
+    one('tech-table/2026-12/28-critic-1', 'tech-table', 'critic', 'Tech Table'),
+    // To another seat, and of another sender: neither settles anything.
+    one('critic/2026-12/28-impresario-2', 'critic', 'impresario', undefined, [{ kind: 'Settles', name: 'tech-table/2026-12/28-impresario-1' }]),
+    one('tech-table/2026-12/28-impresario-3', 'tech-table', 'impresario', undefined, [{ kind: 'Settles', name: 'tech-table/2026-12/28-critic-1' }]),
+  ]);
+  assert.deepEqual(openLetters(letters).map(({ name }) => name).sort(), ['tech-table/2026-12/28-critic-1', 'tech-table/2026-12/28-impresario-1']);
+  letters.set(...one('tech-table/2026-12/28-impresario-4', 'tech-table', 'impresario', undefined, [{ kind: 'Settles', name: 'tech-table/2026-12/28-impresario-1' }]));
+  assert.deepEqual(openLetters(letters).map(({ name }) => name), ['tech-table/2026-12/28-critic-1'], 'its own, to the same seat');
 });

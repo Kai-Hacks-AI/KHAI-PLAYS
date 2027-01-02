@@ -569,7 +569,7 @@ export function letterAt(path) {
   return { path, name: path.slice(postDirectory.length + 1, -3), seat, sender, day: `${month}-${date}`, number: Number(number) };
 }
 
-/** Reads the lines a script needs: the opening line, and under it the letters this one answers or replaces. */
+/** Reads the lines a script needs: the opening line, and under it the letters this one answers, replaces or settles. */
 export function readLetter(text) {
   const [first, ...rest] = text.split('\n');
   const [, sender, action] = /^Position: ([^,|]+), [^|]*[^|\s] \| [^|]*[^|\s] \| (for [^|]*[^|\s])$/.exec(first) ?? [];
@@ -578,12 +578,12 @@ export function readLetter(text) {
   let stray;
   let body = false;
   for (const line of rest) {
-    const [, kind, name] = /^(Answers|Replaces): (\S+)$/.exec(line) ?? [];
+    const [, kind, name] = /^(Answers|Replaces|Settles): (\S+)$/.exec(line) ?? [];
     if (kind && !body) refers.push({ kind, name });
     else if (line.trim()) {
       body = true;
       // A line that looks like one of these and isn't read would leave the other letter open without a word.
-      if (/^\W*(?:answers|replaces)\W*:/i.test(line)) stray ??= line;
+      if (/^\W*(?:answers|replaces|settles)\W*:/i.test(line)) stray ??= line;
     }
   }
   return { sender, asks, news: action === 'for the record', refers, stray };
@@ -678,11 +678,15 @@ export function letterProblem(path, bytes, known) {
   }
   if (sender !== voices[letter.sender]) return `Its first line names ${JSON.stringify(sender)}, its path ${JSON.stringify(voices[letter.sender])}.`;
   if (asks && asks !== addressees[letter.seat]) return `Its first line is for ${JSON.stringify(asks)}, its folder belongs to ${JSON.stringify(addressees[letter.seat])}.`;
-  if (stray) return `${JSON.stringify(stray)} is not read there. "Answers: <letter>" and "Replaces: <letter>" stand under the first line, each on a line of its own.`;
+  if (stray) return `${JSON.stringify(stray)} is not read there. "Answers: <letter>", "Replaces: <letter>" and "Settles: <letter>" stand under the first line, each on a line of its own.`;
   for (const { kind, name } of refers) {
     const target = letterAt(`${postDirectory}/${name}.md`);
     if (!target || name === letter.name || !known(target.path)) return `${kind}: there is no letter ${JSON.stringify(name)}.`;
     if (kind === 'Replaces' && target.sender !== letter.sender) return `Only its sender can replace ${name}.`;
+    // Settling says that a letter of one's own needs no answer any more. It changes nothing in the old letter, and is said to
+    // the seat that was asked.
+    if (kind === 'Settles' && target.sender !== letter.sender) return `Only its sender can settle ${name}.`;
+    if (kind === 'Settles' && target.seat !== letter.seat) return `${name} went to another seat: a letter settles only a letter to the same seat.`;
     // A question for the Owner is answered by whichever seat heard the Owner's answer and writes it down.
     const forTheOwner = kind === 'Answers' && target.seat === 'owner';
     if (!forTheOwner && target.sender !== letter.sender && target.seat !== letter.sender) return `${name} was neither written by ${sender} nor sent to ${sender}.`;
