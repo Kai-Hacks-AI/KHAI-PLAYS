@@ -33,6 +33,8 @@ The review was held after the Play's Generalprobe and its checked records. The C
 
 Neither judgement is an approval or a bar. The Owner decides the Opening.
 
+**What both playings did that no text asks for.** One performer played all four people. In both playings of this Play, and in both of *Prindsessen paa Ærten*, the guest asks at the end for a single mattress for the next night (here: „Aber heute Nacht will ich eine Matratze. Eine!“ and „heute Nacht schlafe ich auf einer einzigen Matratze“). No text of the Play asks for it. Where it comes from, the tale, the model or the Play, this record doesn’t decide.
+
 ## For the delivery check
 
 Round: plays/grimm-play/commissions/plays-grimm-play/round-play-generalprobe.md
