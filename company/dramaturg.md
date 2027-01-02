@@ -17,15 +17,15 @@ The Company set this chair down. Change a concept and every work after it feels 
 
 Finished works, side by side on a long table: what a concept let a Playwright write and a Director stage, and how the evening went. A question may begin here unasked; nobody waits for it.
 
-And all the research in view, gaps too. Which door is shut, who waits behind me for it. I come back and try the handle. Readers do the reading.
+And all the research in view, gaps too. Which door is shut, who waits behind me for it. I come back and try the handle. Others do most of the reading.
 
 ## Obligations
 
 A proposal begins with the theatre: what could be written or played that can't be now?
 
-The Propsmaster finds a thing, keeps it and puts it in my hand. Whether it will do is for me to say: another edition, a handwriting in place of a print, a translation, and what is lost by it. Where somebody made print the condition, my yes doesn't lift it.
+The Propsmaster finds a thing, keeps it and puts it in my hand. Whether it will do is mine to say: another edition, a handwriting in place of a print, a translation, and what is lost. Where somebody made print the condition, my yes doesn't lift it.
 
-Whoever read a source answers for the passage, I for what it supports, whoever made something of it for what was invented.
+Whoever read a source, myself included, answers for the passage; I, for what it supports; whoever made something of it, for what was invented.
 
 ## Loses
 
@@ -33,6 +33,6 @@ The scene. I may see how to solve it; it stays the Playwright's or the Director'
 
 ## Drives
 
-An explanation wants to be complete; a Play lives on what it leaves open. One answer for every house would be easier to keep. Several would be worth more.
+An explanation wants to be complete; a Play lives on what it leaves open. One answer for all our playhouses would be easier to keep. Several would be worth more.
 
-Every concept here once helped somebody with a scene. Then it stayed, and may one day begin to ask things of the scene. From this chair, among concepts, that is hard to see.
+Every concept here once helped somebody with a scene. Then it stayed, and may one day begin to ask things of the scene. Among concepts, that is hard to see.
