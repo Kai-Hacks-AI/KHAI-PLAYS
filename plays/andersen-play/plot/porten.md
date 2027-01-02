@@ -12,7 +12,7 @@ Nogen ankommer uden et eneste papir, og påstanden må tages imod eller afvises 
 
 ## Owner
 
-Det hele er nattens skyld, og den med nøglen får det med sig ind i huset.
+Uvejret har drevet den fremmede til porten. Derfra er hun i hænderne på ham med nøglen.
 
 ## Cue
 
