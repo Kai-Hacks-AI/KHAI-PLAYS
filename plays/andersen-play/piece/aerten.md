@@ -16,7 +16,7 @@ Køkkenets, indtil nogen tager den op og får en hemmelighed mellem fingrene. Na
 
 ## Place
 
-Den hører hjemme i krukken ved suppegryden i [stuen](../place/stue.md) og kan få plads nederst i [sengen](../place/sovekammer.md).
+Den hører hjemme i krukken ved suppegryden i [stuen](../place/stue.md) og kan få plads nederst i [sengen](../place/sovekammer.md). Selv drømmer den om en plads på Kunstkammeret, hvor den kan blive liggende, så længe ingen tager den.
 
 ## Load Bearing
 
@@ -28,4 +28,4 @@ Grågul, hård, med en lille fure. Den kan skjules mellem to fingre, tabes melle
 
 ## Yearbook
 
-I sommer lå den i bælg sammen med fem andre. I efteråret blev den tørret og kom i krukken. I aften regner det, og nogen i huset tænker på den for første gang. Selv mener den, at den hører til på Kunstkammeret, hvis bare ingen tager den.
+I sommer lå den i bælg sammen med fem andre. I efteråret blev den tørret og kom i krukken. I aften regner det, og nogen i huset tænker på den for første gang.
