@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+// Shows, in one look, which seat gives signs and which has gone silent while work waits for it. It reads what each seat
+// leaves behind anyway, as last fetched: commits under its name, letters and commission records it sends, its entries in
+// meetings. What waits is worked out as the post and the seat watch work it out. It writes nothing, fetches nothing, sends
+// nothing, and gives nobody the right to act.
+import { execFileSync } from 'node:child_process';
+import { parseArgs } from 'node:util';
+import { voices } from './check.mjs';
+import { standingsNow } from './items.mjs';
+import { collect, openLetters } from './post.mjs';
+import { rows, show, type Sign, type Wait } from './queue/signs.ts';
+
+const usage = `usage: node delivery/seat-signs.ts [--after <minutes>] [--days <n>] [--github]
+  For each seat: when its last sign was and which, what has waited for it since then and for how long, and one state:
+  alive, at work (it holds a claimed commission), quiet (nothing waits), silent (something waited too long and nothing
+  is claimed), or called (it runs only when somebody starts it, so silence is no fault).
+  --after   minutes after which something that waits makes a seat silent (default 20)
+  --days    how far back to look for signs (default 14)
+  --github  also count reviews and comments at GitHub whose first line names a seat, such as the Intendant's
+  It reads what was last fetched. Fetch first: git fetch --prune`;
+
+const home = 'repertoire';
+const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
+const bySlug = voices as Record<string, string>;
+const byName = new Map(Object.entries(bySlug).map(([slug, name]) => [name, slug]));
+const positionOf = (text: string | null | undefined) =>
+  byName.get(/^Position:\s*([^,|\n]+?)\s*,/m.exec((text ?? '').split('\n').find(line => /^Position:/.test(line.trim()))?.trim() ?? '')?.[1] ?? '');
+
+/** When each letter and record first arrived, on the default branch or its queue, by the time of the commit that added it. */
+function arrivals(): Map<string, number> {
+  const first = new Map<string, number>();
+  let at = 0;
+  const refs = [home, 'queue/communication', 'queue/commission'].map(branch => `refs/remotes/origin/${branch}`);
+  for (const line of git('log', '--format=@%ct', '--name-only', '--no-renames', '--diff-filter=A', ...refs, '--', 'company/post/', 'delivery/items/').split('\n')) {
+    if (line.startsWith('@')) at = Number(line.slice(1)) * 1000;
+    else if (line && !(first.get(line)! <= at)) first.set(line, at);
+  }
+  return first;
+}
+
+/** Commits under a seat's name on any branch, each with the branch it was found on. */
+function commitSigns(days: number): Sign[] {
+  return git('log', '--remotes=origin', `--since=${days}.days`, '--source', '--format=%an%x09%ct%x09%S').split('\n').flatMap(line => {
+    const [author, time, ref] = line.split('\t');
+    const seat = byName.get(author);
+    return seat ? [{ seat, at: Number(time) * 1000, kind: 'commit on', what: (ref ?? '').replace(/^(refs\/remotes\/)?origin\//, '') }] : [];
+  });
+}
+
+/** An entry a seat made in a meeting, when the file that holds its words changed. */
+function meetingSigns(days: number): Sign[] {
+  const signs: Sign[] = [];
+  let at = 0;
+  for (const line of git('log', '--remotes=origin/meeting/*', `--since=${days}.days`, '--format=@%ct', '--name-only', '--', 'company/meetings/').split('\n')) {
+    if (line.startsWith('@')) { at = Number(line.slice(1)) * 1000; continue; }
+    const [, meeting, seat] = /^company\/meetings\/([^/]+)\/(?:apart-)?([a-z-]+)\.md$/.exec(line) ?? [];
+    if (seat && Object.hasOwn(bySlug, seat)) signs.push({ seat, at, kind: 'meeting entry in', what: meeting });
+  }
+  return signs;
+}
+
+/** Reviews and comments at GitHub whose first line names a seat, on pull requests that moved in the time looked at. */
+function githubSigns(days: number): Sign[] {
+  const repo = /github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?\s*$/.exec(git('remote', 'get-url', 'origin'))?.[1];
+  if (!repo) return [];
+  const api = (path: string) => JSON.parse(execFileSync('gh', ['api', `repos/${repo}/${path}`], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 60_000 }));
+  const since = Date.now() - days * 86_400_000;
+  const signs: Sign[] = [];
+  for (const pull of api('pulls?state=all&sort=updated&direction=desc&per_page=50') as any[]) {
+    if (Date.parse(pull.updated_at) < since) break;
+    for (const review of api(`pulls/${pull.number}/reviews?per_page=100`) as any[]) {
+      const seat = positionOf(review.body);
+      if (seat) signs.push({ seat, at: Date.parse(review.submitted_at), kind: 'review of pull request', what: String(pull.number) });
+    }
+    for (const comment of api(`issues/${pull.number}/comments?per_page=100`) as any[]) {
+      const seat = positionOf(comment.body);
+      if (seat) signs.push({ seat, at: Date.parse(comment.created_at), kind: 'comment on pull request', what: String(pull.number) });
+    }
+  }
+  return signs;
+}
+
+function main(): void {
+  const { values: v } = parseArgs({ options: { after: { type: 'string' }, days: { type: 'string' }, github: { type: 'boolean' }, help: { type: 'boolean' } } });
+  if (v.help) return void console.log(usage);
+  const limit = Number(v.after ?? 20) * 60_000;
+  const days = Number(v.days ?? 14);
+  if (!(limit > 0) || !(days > 0)) throw new Error(usage);
+  const now = Date.now();
+  const arrived = arrivals();
+  const { letters } = collect();
+  const standings = [...standingsNow().values()];
+
+  const signs: Sign[] = [...commitSigns(days), ...meetingSigns(days)];
+  // A letter names its sender, so a seat whose commits carry another name still leaves a sign by what it sends.
+  for (const letter of letters.values()) {
+    const at = arrived.get(letter.path);
+    if (at && Object.hasOwn(bySlug, letter.sender)) signs.push({ seat: letter.sender, at, kind: 'letter', what: letter.name });
+  }
+  for (const [path, at] of arrived) {
+    const [, item] = /^delivery\/items\/([^/]+\/\d+)\/\d+\.md$/.exec(path) ?? [];
+    if (!item || at < now - days * 86_400_000) continue;
+    const seat = positionOf(standings.find(standing => standing.item === item)?.lines[Number(path.split('/').at(-1)!.slice(0, -3)) - 1]);
+    if (seat) signs.push({ seat, at, kind: 'record on', what: item });
+  }
+  if (v.github) {
+    try { signs.push(...githubSigns(days)); } catch (error: any) { console.error(`GitHub can't be read now, so reviews are left out: ${error.message}`); }
+  }
+
+  // What waits: an open letter that asks something of the seat, and a commission where the seat is next.
+  const waits: Wait[] = [];
+  for (const letter of openLetters(letters)) {
+    const at = arrived.get(letter.path);
+    if (at) waits.push({ seat: letter.seat, at, kind: 'letter', what: letter.name, from: letter.sender });
+  }
+  const held = new Map<string, string[]>();
+  for (const { item, state, asked, commissioner, holder, lines } of standings) {
+    const next = (state === 'commissioned' || state === 'released') ? asked
+      : state === 'delivered' ? commissioner
+      : state === 'returned' ? holder : undefined;
+    const at = arrived.get(`delivery/items/${item}/${lines.length}.md`);
+    if (next && byName.has(next) && at) waits.push({ seat: byName.get(next)!, at, kind: 'commission', what: item });
+    if (state === 'claimed' && holder && byName.has(holder)) held.set(byName.get(holder)!, [...held.get(byName.get(holder)!) ?? [], item]);
+  }
+
+  const order = ['silent', 'alive', 'at work', 'quiet', 'called'];
+  const table = rows(Object.keys(bySlug), signs, waits, held, now, limit).sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
+  const silent = table.filter(({ state }) => state === 'silent').map(({ seat }) => bySlug[seat]);
+  console.log(silent.length ? `Silent: ${silent.join(', ')}. Tell the Owner which session to open, in one sentence.` : 'No seat is silent.');
+  for (const row of table) console.log(`\n${show(row, bySlug[row.seat], now)}`);
+}
+
+try { main(); } catch (error: any) { console.error(error.message); process.exitCode = 2; }
